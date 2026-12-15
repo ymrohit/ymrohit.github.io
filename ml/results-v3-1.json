@@ -1,0 +1,641 @@
+{
+  "planner": {
+    "sha256": "056d0eb598aca730ab528464ef10f2fa3945d1a906300fe29ffb419bc1a30827",
+    "exact": 33,
+    "total": 40,
+    "no_answer": 7,
+    "declined_correctly": 6,
+    "predictions": [
+      {
+        "q": "Can I have a short introduction to the person whose site I'm on?",
+        "expected": "identity",
+        "predicted": [
+          "identity"
+        ],
+        "correct": true
+      },
+      {
+        "q": "How long has he worked for the pharma business in Birmingham?",
+        "expected": "career",
+        "predicted": [
+          "career"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Give an example of shipping assistants for employees to use in Slack.",
+        "expected": "agents",
+        "predicted": [
+          "agents"
+        ],
+        "correct": true
+      },
+      {
+        "q": "What's his big Django project called?",
+        "expected": "dax",
+        "predicted": [
+          "dax"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Did he make the pages in his internal app load more quickly?",
+        "expected": "speed",
+        "predicted": [
+          "speed"
+        ],
+        "correct": true
+      },
+      {
+        "q": "What's his experience with test coverage for statutory reporting?",
+        "expected": "reporting",
+        "predicted": [
+          "reporting"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Digitise scanned prescriptions using optical character recognition.",
+        "expected": "ocr",
+        "predicted": [
+          "ocr"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Has he trained a tiny model to link drugs with internal codes?",
+        "expected": "mapping",
+        "predicted": [
+          "mapping",
+          "training",
+          "trainkernel"
+        ],
+        "correct": false
+      },
+      {
+        "q": "Work closely with company directors to define software requirements.",
+        "expected": "lead",
+        "predicted": [
+          "lead"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Looking for Python and Django developers with Celery and Redis experience.",
+        "expected": "stack",
+        "predicted": [
+          "stack",
+          "dax"
+        ],
+        "correct": false
+      },
+      {
+        "q": "Any hands-on experience with parameter-efficient fine-tuning?",
+        "expected": "training",
+        "predicted": [],
+        "correct": false
+      },
+      {
+        "q": "Does he have a track record of contracting to speed up inference?",
+        "expected": "anthology",
+        "predicted": [
+          "anthology"
+        ],
+        "correct": true
+      },
+      {
+        "q": "What was his masters degree in and which uni did he attend?",
+        "expected": "education",
+        "predicted": [
+          "education"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Tell me how he went about predicting emotion from brainwaves.",
+        "expected": "eeg",
+        "predicted": [
+          "eeg"
+        ],
+        "correct": true
+      },
+      {
+        "q": "I want to arrange an interview. How do I reach him?",
+        "expected": "contact",
+        "predicted": [
+          "contact"
+        ],
+        "correct": true
+      },
+      {
+        "q": "How many pull requests counted towards his Docathon win?",
+        "expected": "docathon",
+        "predicted": [
+          "docathon"
+        ],
+        "correct": true
+      },
+      {
+        "q": "How much did he submit to the Halo contest?",
+        "expected": "halo",
+        "predicted": [],
+        "correct": false
+      },
+      {
+        "q": "What fraction of peak allocation did the long Inkling run save?",
+        "expected": "inkling",
+        "predicted": [
+          "inkling"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Did he speed up reinforcement learning on Nemotron?",
+        "expected": "nemotron",
+        "predicted": [
+          "nemotron"
+        ],
+        "correct": true
+      },
+      {
+        "q": "What did it cost in time to reduce GPT OSS memory use?",
+        "expected": "gpt",
+        "predicted": [
+          "gpt"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Any CPU tokenization results for Qwen 3?",
+        "expected": "qwen",
+        "predicted": [
+          "qwen",
+          "mistral"
+        ],
+        "correct": false
+      },
+      {
+        "q": "When does the photo model prompt for a retake?",
+        "expected": "photo",
+        "predicted": [
+          "photo"
+        ],
+        "correct": true
+      },
+      {
+        "q": "What did the five NeurIPS entries cover?",
+        "expected": "neurips",
+        "predicted": [
+          "neurips"
+        ],
+        "correct": true
+      },
+      {
+        "q": "How well did the fresh RaZeR numbers agree?",
+        "expected": "razer",
+        "predicted": [
+          "razer"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Which prediction sets were wider in the ORCA experiment?",
+        "expected": "orca",
+        "predicted": [
+          "orca",
+          "selfdistill"
+        ],
+        "correct": false
+      },
+      {
+        "q": "How many ICML replications are available for me to read?",
+        "expected": "icml",
+        "predicted": [
+          "icml"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Out of the kernels that beat max autotune how many did the AI write?",
+        "expected": "kernel",
+        "predicted": [
+          "kernel"
+        ],
+        "correct": true
+      },
+      {
+        "q": "What did he enter in the Build Small competition?",
+        "expected": "small",
+        "predicted": [
+          "small"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Is there a measured difference in pass at one for Crucible?",
+        "expected": "pass",
+        "predicted": [
+          "pass"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Compare his two approaches to understanding videos.",
+        "expected": "video ollama",
+        "predicted": [
+          "ollama",
+          "video"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Can we keep our video files on premises with his tools?",
+        "expected": "ollama",
+        "predicted": [
+          "ollama"
+        ],
+        "correct": true
+      },
+      {
+        "q": "What kind of transformer is answering me here?",
+        "expected": "profile",
+        "predicted": [
+          "profile"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Where can I read his experiments on Hugging Face?",
+        "expected": "hf",
+        "predicted": [
+          "hf"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Must have production Kafka and Flink experience.",
+        "expected": "-",
+        "predicted": [],
+        "correct": true
+      },
+      {
+        "q": "Do you have an Azure Solutions Architect certification?",
+        "expected": "-",
+        "predicted": [
+          "mta"
+        ],
+        "correct": false
+      },
+      {
+        "q": "Need to maintain iOS applications in Swift.",
+        "expected": "-",
+        "predicted": [],
+        "correct": true
+      },
+      {
+        "q": "How much money did he make at Anthology?",
+        "expected": "-",
+        "predicted": [],
+        "correct": true
+      },
+      {
+        "q": "In which neighbourhood does he live?",
+        "expected": "-",
+        "predicted": [],
+        "correct": true
+      },
+      {
+        "q": "Did his NeurIPS paper win an award?",
+        "expected": "-",
+        "predicted": [],
+        "correct": true
+      },
+      {
+        "q": "What's his availability to start next month?",
+        "expected": "-",
+        "predicted": [],
+        "correct": true
+      }
+    ]
+  },
+  "previous": {
+    "sha256": "8000d297d13745088e88404422a810c5c21c4fec3ccff686e0da270df1b4df88",
+    "exact": 33,
+    "total": 40,
+    "no_answer": 7,
+    "declined_correctly": 5,
+    "predictions": [
+      {
+        "q": "Can I have a short introduction to the person whose site I'm on?",
+        "expected": "identity",
+        "predicted": [
+          "identity"
+        ],
+        "correct": true
+      },
+      {
+        "q": "How long has he worked for the pharma business in Birmingham?",
+        "expected": "career",
+        "predicted": [
+          "career"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Give an example of shipping assistants for employees to use in Slack.",
+        "expected": "agents",
+        "predicted": [
+          "agents"
+        ],
+        "correct": true
+      },
+      {
+        "q": "What's his big Django project called?",
+        "expected": "dax",
+        "predicted": [
+          "dax"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Did he make the pages in his internal app load more quickly?",
+        "expected": "speed",
+        "predicted": [
+          "speed"
+        ],
+        "correct": true
+      },
+      {
+        "q": "What's his experience with test coverage for statutory reporting?",
+        "expected": "reporting",
+        "predicted": [
+          "reporting"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Digitise scanned prescriptions using optical character recognition.",
+        "expected": "ocr",
+        "predicted": [
+          "ocr"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Has he trained a tiny model to link drugs with internal codes?",
+        "expected": "mapping",
+        "predicted": [
+          "mapping",
+          "ocr",
+          "trainkernel"
+        ],
+        "correct": false
+      },
+      {
+        "q": "Work closely with company directors to define software requirements.",
+        "expected": "lead",
+        "predicted": [
+          "lead"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Looking for Python and Django developers with Celery and Redis experience.",
+        "expected": "stack",
+        "predicted": [
+          "stack",
+          "dax"
+        ],
+        "correct": false
+      },
+      {
+        "q": "Any hands-on experience with parameter-efficient fine-tuning?",
+        "expected": "training",
+        "predicted": [],
+        "correct": false
+      },
+      {
+        "q": "Does he have a track record of contracting to speed up inference?",
+        "expected": "anthology",
+        "predicted": [
+          "anthology"
+        ],
+        "correct": true
+      },
+      {
+        "q": "What was his masters degree in and which uni did he attend?",
+        "expected": "education",
+        "predicted": [
+          "education"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Tell me how he went about predicting emotion from brainwaves.",
+        "expected": "eeg",
+        "predicted": [
+          "eeg"
+        ],
+        "correct": true
+      },
+      {
+        "q": "I want to arrange an interview. How do I reach him?",
+        "expected": "contact",
+        "predicted": [
+          "contact"
+        ],
+        "correct": true
+      },
+      {
+        "q": "How many pull requests counted towards his Docathon win?",
+        "expected": "docathon",
+        "predicted": [
+          "docathon"
+        ],
+        "correct": true
+      },
+      {
+        "q": "How much did he submit to the Halo contest?",
+        "expected": "halo",
+        "predicted": [],
+        "correct": false
+      },
+      {
+        "q": "What fraction of peak allocation did the long Inkling run save?",
+        "expected": "inkling",
+        "predicted": [
+          "inkling"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Did he speed up reinforcement learning on Nemotron?",
+        "expected": "nemotron",
+        "predicted": [
+          "nemotron"
+        ],
+        "correct": true
+      },
+      {
+        "q": "What did it cost in time to reduce GPT OSS memory use?",
+        "expected": "gpt",
+        "predicted": [
+          "gpt"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Any CPU tokenization results for Qwen 3?",
+        "expected": "qwen",
+        "predicted": [
+          "qwen",
+          "mistral"
+        ],
+        "correct": false
+      },
+      {
+        "q": "When does the photo model prompt for a retake?",
+        "expected": "photo",
+        "predicted": [
+          "photo"
+        ],
+        "correct": true
+      },
+      {
+        "q": "What did the five NeurIPS entries cover?",
+        "expected": "neurips",
+        "predicted": [
+          "neurips"
+        ],
+        "correct": true
+      },
+      {
+        "q": "How well did the fresh RaZeR numbers agree?",
+        "expected": "razer",
+        "predicted": [
+          "razer"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Which prediction sets were wider in the ORCA experiment?",
+        "expected": "orca",
+        "predicted": [
+          "orca"
+        ],
+        "correct": true
+      },
+      {
+        "q": "How many ICML replications are available for me to read?",
+        "expected": "icml",
+        "predicted": [
+          "icml"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Out of the kernels that beat max autotune how many did the AI write?",
+        "expected": "kernel",
+        "predicted": [
+          "kernel"
+        ],
+        "correct": true
+      },
+      {
+        "q": "What did he enter in the Build Small competition?",
+        "expected": "small",
+        "predicted": [
+          "small"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Is there a measured difference in pass at one for Crucible?",
+        "expected": "pass",
+        "predicted": [
+          "pass"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Compare his two approaches to understanding videos.",
+        "expected": "video ollama",
+        "predicted": [
+          "video",
+          "ollama"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Can we keep our video files on premises with his tools?",
+        "expected": "ollama",
+        "predicted": [
+          "ollama"
+        ],
+        "correct": true
+      },
+      {
+        "q": "What kind of transformer is answering me here?",
+        "expected": "profile",
+        "predicted": [
+          "profile"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Where can I read his experiments on Hugging Face?",
+        "expected": "hf",
+        "predicted": [
+          "hf"
+        ],
+        "correct": true
+      },
+      {
+        "q": "Must have production Kafka and Flink experience.",
+        "expected": "-",
+        "predicted": [
+          "agents"
+        ],
+        "correct": false
+      },
+      {
+        "q": "Do you have an Azure Solutions Architect certification?",
+        "expected": "-",
+        "predicted": [
+          "mta"
+        ],
+        "correct": false
+      },
+      {
+        "q": "Need to maintain iOS applications in Swift.",
+        "expected": "-",
+        "predicted": [],
+        "correct": true
+      },
+      {
+        "q": "How much money did he make at Anthology?",
+        "expected": "-",
+        "predicted": [],
+        "correct": true
+      },
+      {
+        "q": "In which neighbourhood does he live?",
+        "expected": "-",
+        "predicted": [],
+        "correct": true
+      },
+      {
+        "q": "Did his NeurIPS paper win an award?",
+        "expected": "-",
+        "predicted": [],
+        "correct": true
+      },
+      {
+        "q": "What's his availability to start next month?",
+        "expected": "-",
+        "predicted": [],
+        "correct": true
+      }
+    ]
+  }
+}

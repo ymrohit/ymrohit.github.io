@@ -1,0 +1,36 @@
+identity|Hi, can you give me a quick intro to yourself?
+career|Which year did you join your current employer?
+agents|How are people at work actually using your Slack bots?
+dax|Did you write a system to help run the factory?
+speed|How much did you reduce load times at your company?
+reporting|What automated tests do you have around NHS reports?
+ocr|Have you built a tool to search through scanned prescriptions?
+lead|Do you talk directly with directors to gather requirements?
+anthology|Who did you do the contract inference work for?
+education|Where did you do your master's in AI?
+eeg|How did you approach the EEG classification task?
+contact|Where should I send you an offer for a contract?
+docathon|What position did you take in this year's PyTorch Docathon?
+exec|How did you contribute to mobile vision docs?
+halo|Tell me how you took part in the White Circle competition.
+inkling|How much peak memory did your 200 update Inkling test save?
+gpt|How did your shared GPT-OSS teacher affect memory?
+grad|Did you notice any gradient issues when testing Nemotron?
+meta|Did you see the same benefit on Muse Glimmer?
+qwen|What tokens per second did you get on Qwen3-4B?
+neurips|Were you part of the NeurIPS ML Intern event?
+razer|How close did you get to matching RaZeR on an A100?
+starts|What counterexample did you come up with for Exploring Starts?
+icml|How many logbooks did you make for ICML?
+kernel|How many kernels of yours were faster than torch compile?
+small|Which GPU did you use for your Build Small entry?
+pass|Did your system for repairing code increase pass@1?
+ollama|Can I analyse video privately on my laptop using your software?
+profile|Is my browser doing the work when I ask you questions?
+-|What are you getting paid for your day job?
+-|Have you earned a doctorate at Oxford?
+-|What did you win in the NeurIPS event?
+-|Can you text me from your mobile?
+-|What is your current bank balance?
+-|Have you used Elixir for a production backend?
+-|Can you manage my calendar and set up an interview?

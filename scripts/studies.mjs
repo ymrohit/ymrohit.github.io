@@ -5,10 +5,10 @@ const studies = {
   "profile-reasoner": [
     "Can a portfolio answer questions offline?",
     "I trained three 198,180-parameter planners with PyTorch. They share a frozen MiniLM encoder. Each reuses its own transformer block four times to compare a question with 64 public records. Their combined scores select up to three sources. A small GRU copies approved spans and adds connecting words. When a check fails the site quotes the source.",
-    "Both versions selected exactly the expected sources on 33 of 40 new questions. The updated planner declined six of seven unsupported requests. It confused a database credential with an Azure qualification. The test covers author-written questions and measures source selection only. I haven’t established a benefit from recurrence alone.",
-    "Load the home page, wait for Ready and disconnect. Ask a question and inspect the top record from each pass. Then change or remove the Inkling number in the experiment. To reproduce the full test, run the browser harness with tests/visitor.txt against a local preview.",
+    "I wrote 36 new questions and compared both planners in Chrome. The updated one matched the expected sources 33 times, up from 32. It still missed my master’s degree and surfaced my backend stack for a question about Elixir. The small test measures source selection. It doesn’t establish a benefit from recurrence alone.",
+    "Load the home page, wait for the green indicator and disconnect. Ask a question and inspect the top record from each pass. Then change or remove the Inkling number in the experiment. To reproduce the full test, run the browser harness with tests/conversation.txt against a local preview.",
     "/#lab", "Run the offline experiments",
-    "The reading list uses a separate online logistic regression model. Each reading action updates a small set of topic weights in memory. The model learns from opens and skips. You can inspect the weights, reset them or turn the feature off. The answer model never sees those preferences.",
+    "MiniLM encodes the project descriptions, reports and plots in this tab. Pauses, opened work and cited public records update a separate logistic regression model. It uses those embeddings to suggest a question, rank reading and order projects. Scrolling determines which project is in view. Matching evidence determines which study and chart can accompany an answer. Turn off Adaptive view or reset it to clear preferences. The answer model never learns from visitors.",
   ],
   "ouroboros-kernelsmith": [
     "Can a model write faster GPU kernels?",

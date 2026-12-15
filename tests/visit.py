@@ -23,7 +23,8 @@ with sync_playwright() as pw:
         p.locator(section).first.evaluate('n=>n.scrollIntoView({block:"start"})')
         p.screenshot(path="screenshots/"+name+".png")
 
-    snap("#lab","lab")
+    click("Test the model")
+    snap("dialog","lab")
     for i,(real,edited) in enumerate([("57.74","82.51"),("69","153"),("47","99")]):
         p.locator(".experiment select").select_option(str(i))
         p.locator('input[aria-label="Test value"]').fill(edited)
@@ -36,6 +37,7 @@ with sync_playwright() as pw:
         assert real not in after.inner_text() and edited not in after.inner_text()
         print(i,"removed:",after.inner_text()[:105])
     click("Reset experiment")
+    click("Close")
     q = p.locator("#profile-prompt")
     q.fill("How many points did he score at PyTorch Docathon?")
     q.press("Enter")
@@ -43,7 +45,7 @@ with sync_playwright() as pw:
     p.locator(".trace summary").click()
     assert p.locator(".trace > div").count()==4 and "NaN" not in p.locator(".trace").inner_text()
     click("Clear context")
-    click("Compare a job")
+    p.locator("#experience button").click()
     ta = p.locator("textarea")
     ta.fill("Build Django web applications\nMust have production Kafka and Flink experience.\nDo you have an Azure Solutions Architect certification?")
     click("Find evidence")
@@ -57,39 +59,20 @@ with sync_playwright() as pw:
     ta.fill("One line\n"*13)
     assert p.get_by_role("button",name="Find evidence").is_disabled()
     click("Clear description")
-    next_link = p.locator(".next-title").first
-    initial = next_link.inner_text()
-    click("More about vision")
-    assert next_link.inner_text()!=initial and "Gemma" in next_link.inner_text()
-    click("Reset weights")
-    p.locator(".bench select").select_option("1")
-    assert next_link.inner_text()!=initial
-    assert "137.8" in p.locator(".bench").inner_text()
-    snap("#learning","learning")
-    click("KernelSmith")
-    assert "2.0381" in p.locator(".bench").inner_text()
+    click("Close")
+    p.locator("#halo .work-row").click()
+    p.locator(".proof select").select_option("1")
+    assert "137.8" in p.locator(".proof").inner_text()
+    p.locator("#ouroboros-kernelsmith .work-row").click()
+    assert "2.0381" in p.locator(".proof").inner_text()
     assert p.locator(".kernel-chart i").count()==69
-    snap("#benchmarks","bench")
-    p.locator(".bench select").select_option("68")
-    assert "1.1132" in p.locator(".bench").inner_text()
-    p.locator(".adapt summary").first.click()
-    assert p.locator(".adapt li").first.is_visible()
-    click("Reset suggestions")
-    assert next_link.inner_text()==initial
-    click("Suggest another")
-    assert next_link.inner_text()!=initial
-    click("Turn off")
-    p.locator(".work-row").nth(2).click()
-    assert next_link.inner_text()==initial
-    click("Turn on")
-    p.locator(".work-row").nth(3).click()
-    assert next_link.inner_text()!=initial
-    click("ICML")
-    click("Show all 15 results ↓")
-    assert p.locator(".catalog a").count()==15
-    click("All")
-    click("Show all 32 results ↓")
+    p.locator(".proof select").select_option("68")
+    assert "1.1132" in p.locator(".proof").inner_text()
+    click("Browse all 32 articles and reports ↓")
     assert p.locator(".catalog a").count()==32
+    p.locator(".filters select").select_option("ICML")
+    assert p.locator(".catalog a").count()==15
+    p.locator(".filters select").select_option("All")
     p.locator(".filters input").fill("referee")
     assert p.locator(".catalog a").count()==1
     p.locator(".filters input").fill("")
@@ -97,11 +80,7 @@ with sync_playwright() as pw:
     for width in [390,320]:
         p.set_viewport_size({"width":width,"height":844})
         snap("#content","fresh-phone"+str(width))
-        snap("#benchmarks","bench"+str(width))
         assert p.evaluate("document.documentElement.scrollWidth<=window.innerWidth")
-        click("Menu")
-        p.locator("#primary a").first.click()
-        assert not p.locator("#primary").is_visible()
     assert not errors, errors
     assert not network, network
     print("No network requests during offline experiments")

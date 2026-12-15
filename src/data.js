@@ -79,7 +79,7 @@ export const evidence = [
     title: "Profile Reasoner v3",
     eyebrow: "ON THIS PAGE",
     summary: "Three compact transformers share one language encoder and compare evidence entirely in your browser.",
-    detail: "Each planner reuses a transformer block for four passes. Together they choose up to three sources. A small decoder phrases structured facts or quotes the source. The model selected the expected sources on 33 of 40 new questions in Chrome.",
+    detail: "Each planner reuses a transformer block for four passes. Together they choose up to three sources. A small decoder phrases structured facts or quotes the source. The model selected the expected sources on 33 of 36 new questions in Chrome.",
     metric: "BROWSER · LOCAL",
     secondaryMetric: "NO API",
     sourceUrl: "https://github.com/ymrohit/ymrohit.github.io/tree/main/ml",

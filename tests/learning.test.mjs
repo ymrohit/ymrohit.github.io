@@ -1,36 +1,43 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { fresh, learn, recommend } from "../src/learning.js";
+import { fresh, update, rank, closest, unit } from "../src/learning.js";
 import { byId, selectedWork } from "../src/data.js";
 import { caseHtml } from "../scripts/studies.mjs";
 
-const library = [
-  {url:"1", tags:["vision"]}, {url:"2", tags:["GPU"]},
-  {url:"3", tags:["GPU","evaluation"]},
-];
+const library = ["x","y","xy"].map(key=>({key}));
+const index = {x:unit([1,0]),y:unit([0,1]),xy:unit([1,1]),z:unit([-1,-1])};
 
-test("feedback changes rank online and ignores text fields", () => {
-  const a = learn(fresh, {tags:["GPU"], question:"private", job:"private"});
-  assert.equal(a.weights.GPU, 0.425);
-  assert.equal(recommend(a, library).url, "2");
+test("positive evidence changes rank, a skip reverses it, text is excluded", () => {
+  const a = update(fresh(), {ids:["y"], question:"private", job:"private"}, index);
+  assert.equal(a.weights[1], .625);
+  assert.equal(rank(library,index,a)[0].key,"y");
   assert.equal(JSON.stringify(a).includes("private"),false);
-  const b = learn(a, {...library[1], type:"dismiss"});
-  assert.ok(b.weights.GPU < 0);
-  assert.equal(recommend(b, library).url,"1");
-  assert.deepEqual(learn(b, {type:"reset"}),fresh);
-  assert.deepEqual(fresh.weights,{});
+  const b = update(a, {ids:["y"], type:"skip"}, index);
+  assert.ok(b.weights[1] < 0);
+  assert.equal(rank(library,index,b)[0].key,"x");
+  assert.deepEqual(update(b,{type:"reset"}),fresh());
+  assert.equal(closest(library,index,["z"]),null);
+  assert.equal(closest(library,index,["x","y"]).key,"xy");
 });
 
-test("seen URLs rotate and turning off clears the model", () => {
-  let state = fresh;
-  for (let i=0; i<60; i++) state = learn(state, {url:String(i), tags:["GPU"]});
-  assert.equal(state.seen.length,16);
-  assert.ok(state.weights.GPU < 2);
-  const off = learn(state,{type:"toggle"});
-  assert.deepEqual(off,{...fresh,enabled:false});
-  assert.equal(learn(off,library[0]),off);
-  assert.deepEqual(learn(off,{type:"toggle"}),fresh);
+test("semantic neighbours work for arbitrary new content and IDs", () => {
+  const data = {...index, neverSeen:unit([.03,.89]), extra:unit([.002,.97])};
+  const a = update(fresh(),{ids:["neverSeen"]},data);
+  assert.equal(rank([{key:"x"},{key:"extra"}],data,a)[0].key,"extra");
+  assert.equal(update(a,{ids:["job description"]},data),a);
+});
+
+test("reading pauses get less weight, never repeat in a row and opt-out clears memory",()=>{
+  const a=update(fresh(),{type:"dwell",ids:["y"]},index);
+  assert.ok(a.weights[1]>0 && a.weights[1]<.625);
+  assert.equal(update(a,{type:"dwell",ids:["y"]},index),a);
+  assert.equal(rank(library,index,a,[],true)[0].key,"xy");
+  const off = update(a,{type:"toggle"});
+  assert.deepEqual(off,{...fresh(),enabled:false});
+  assert.equal(update(off,{ids:["x"]},index),off);
+  assert.deepEqual(update(off,{type:"toggle"}),fresh());
+  assert.deepEqual(rank(library,index,off,["y"]),library);
 });
 
 test("every study renders without a script and has a unique canonical URL",async () => {

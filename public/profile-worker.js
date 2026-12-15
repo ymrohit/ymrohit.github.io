@@ -87,7 +87,7 @@ async function encode(model, table, rows, width) {
   return tensor(result, [rows.length, width, WIDTH]);
 }
 
-async function load() {
+async function load(catalog = []) {
   post("progress", { stage: "loading", text: "Loading the local model" });
   const [vocabulary, weights, docs, encoder, planner, writer, grammar] = await Promise.all([
     asset("vocab.txt").then(r => r.text()),
@@ -104,7 +104,45 @@ async function load() {
   post("progress", { stage: "loading", text: "Encoding public evidence" });
   const inputs = await memory(docs, vocab, encoder, table);
   state = { vocab, table, docs, encoder, planner, writer, grammar, inputs };
+  if (catalog.length) {
+    try {
+      const vectors = await buildIndex(catalog);
+      self.postMessage({type:"index", vectors, records:docs.map(({title,text,url})=>({title,text,url}))}, Object.values(vectors).map(v => v.buffer));
+    } catch {
+      post("index-error", {});
+    }
+  }
   post("ready", { records: docs.length });
+}
+
+// Mean-pool only real tokens. Retain no question text or question embeddings.
+function pool(hidden, row, offset) {
+  const v = new Float32Array(WIDTH);
+  for (let token=0; token<row.length && row[token]; token++) {
+    for (let i=0; i<WIDTH; i++) v[i] += hidden[(offset+token)*WIDTH + i];
+  }
+  const norm = Math.hypot(...v) || 1;
+  return v.map(value => value / norm);
+}
+
+async function buildIndex(catalog) {
+  const {inputs, vocab, encoder, table, docs} = state;
+  const index = {};
+  for (let i=0; i<docs.length; i++) {
+    index["record/"+docs[i].id] = pool(inputs.dh.data, inputs.d.data.subarray(i*DOC,(i+1)*DOC), i*DOC);
+  }
+  for (let i=0; i<catalog.length; i+=8) {
+    const chunk = catalog.slice(i,i+8);
+    const rows = chunk.map(({text,url,key}) => {
+      const source = docs.find(d => d.url === url);
+      const value = source && !key.startsWith("work/") ? source.title + ". " + source.text + ". " + text : text;
+      return pad(wordpiece(vocab, value).slice(0,DOC-2),DOC);
+    });
+    const hidden = await encode(encoder,table,rows,DOC);
+    chunk.forEach(({key},j) => { index[key] = pool(hidden.data,rows[j],j*DOC); });
+    hidden.dispose();
+  }
+  return index;
 }
 
 async function memory(docs, vocab, encoder, table) {
@@ -164,12 +202,13 @@ async function realize(doc, previous) {
   return { ...doc, sentence, mode: "generated" };
 }
 
-async function ask({ id, question, priorIds = [] }, runtime = state) {
+async function ask({ id, question, priorIds = [], type }, runtime = state) {
   const start = performance.now();
   const { vocab, table, docs, encoder, planner, inputs } = runtime;
   const trace = [];
+  let primary;
   const finish = (answer, sources = [], passes = 0) => ({
-    id, answer, sources, passes, trace, corpusSize: docs.length, latencyMs: Math.round(performance.now() - start),
+    id, answer, sources, passes, trace, primary, corpusSize: docs.length, latencyMs: Math.round(performance.now() - start),
   });
   const tokens = wordpiece(vocab, question);
   if (tokens.length > QUERY - 2) return finish("That question is too long for the local model. Try one part at a time.");
@@ -203,7 +242,20 @@ async function ask({ id, question, priorIds = [] }, runtime = state) {
   prior.dispose();
   logits.dispose();
   steps.dispose();
+  // Choose the most relevant *cited* passage for a companion visual.
+  // Never expose query embeddings to the page or update weights from a draft.
+  if (sources.length) {
+    const questionVector = pool(qh.data,row,0);
+    let score = -Infinity;
+    for (const source of sources) {
+      const i = docs.indexOf(source) * DOC;
+      const v = pool(inputs.dh.data, inputs.d.data.subarray(i,i+DOC),i);
+      const similarity = v.reduce((sum,x,j) => sum + x*questionVector[j],0);
+      if (similarity>score) { primary=source.id; score=similarity; }
+    }
+  }
   qh.dispose();
+  if (type === "preview") return { id, primary };
   if (!sources.length) return finish("I couldn’t find enough evidence in Rohit’s public profile to answer that.", [], passes);
   post("progress", { id, stage: "writing", text: "Composing the answer" });
   const cited = [];
@@ -245,8 +297,8 @@ async function match({ id, lines }) {
 
 async function handle(data) {
   try {
-    if (data.type === "load") await load();
-    if (data.type === "ask") post("answered", await ask(data));
+    if (data.type === "load") await load(data.catalog);
+    if (data.type === "ask" || data.type === "preview") post("answered", await ask(data));
     if (data.type === "challenge") post("answered", await challenge(data));
     if (data.type === "match") post("answered", await match(data));
   } catch (error) {

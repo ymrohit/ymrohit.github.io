@@ -23,18 +23,22 @@ with sync_playwright() as pw:
     snap("desktop-v3")
     assert p.locator(".work-item").count() == 7
     assert p.locator("#experience article").count() == 3
+    examples = set()
     for i in range(4):
-        p.locator(".prompt-starters button").nth(i).click()
-        p.locator("#profile-prompt").press("Enter")
+        examples.add(p.locator(".prompt-starters button").inner_text())
+        p.locator(".prompt-starters button").click()
+
         p.wait_for_selector(".profile-answer")
         print("prompt", i, p.locator(".profile-answer").inner_text()[:90])
         assert p.locator(".claim").count() > 0
         p.locator(".answer-footer button").click()
+    assert len(examples)==4,examples
     p.locator("#profile-prompt").fill("What did he optimize in Halo?")
     p.locator("#profile-prompt").press("Enter")
     p.wait_for_selector(".claim")
     p.locator(".local-router").scroll_into_view_if_needed()
     snap("answer-v3")
+    p.locator(".answer-footer button").click()
     for w in [1440, 1024, 390, 320]:
         p.set_viewport_size({"width": w, "height": 900})
         p.wait_for_timeout(250)
@@ -44,7 +48,7 @@ with sync_playwright() as pw:
         for i, item in enumerate(p.locator(".work-item").all()):
             item.locator(".work-row").click()
             p.wait_for_timeout(80)
-            assert item.locator(".inline-receipt").is_visible()
+            assert p.locator(".proof").is_visible()
             bad = item.evaluate(
                 "n=> [n.scrollWidth-n.clientWidth,n.scrollHeight-n.clientHeight]"
             )
@@ -52,7 +56,7 @@ with sync_playwright() as pw:
             if i == 0 and w in [1440, 390]:
                 item.scroll_into_view_if_needed()
                 snap("work-" + str(w))
-            item.locator(".receipt-close").click()
+            item.locator(".work-row").click()
         assert p.evaluate("document.documentElement.scrollWidth<=window.innerWidth"), w
     assert not errors, errors
     print("UI passed")

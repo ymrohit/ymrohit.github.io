@@ -24,6 +24,15 @@ def examples(balanced=True):
         keys, questions = line.split("|")
         for q in questions.split(";"):
             add(q, "" if keys == "-" else keys)
+    # Second-person augmentation for visitors addressing the portfolio owner.
+    # This transformation supplies training pairs only. Never rewrite live questions.
+    for text, target, prior in list(rows):
+        direct = re.sub(r"\b(rohit['’]s|his)\b", "your", text)
+        direct = re.sub(r"\b(is|has|does|was) (he|rohit)\b",
+                        lambda m: {"is":"are","has":"have","does":"do","was":"were"}[m[1]] + " you", direct)
+        direct = re.sub(r"\b(rohit|he|him)\b", "you", direct)
+        if direct != text:
+            add(direct, target, prior)
     for key in [
         "rust programming",
         "javascript games",

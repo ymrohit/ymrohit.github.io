@@ -106,13 +106,8 @@ export function Experiments({request, state, busy, mode, setMode}) {
     finally { setWaiting(false); }
   }
   const Panel = mode === "challenge" ? Challenge : Match;
-  return <section className="chapter lab" id="lab">
-    <div className="section-intro">
-      <p className="eyebrow">Profile Reasoner v3 · Live in this tab</p>
-      <h2>Put the model <br/>to the test.</h2>
-      <p>I trained three small transformers to search my public work. Once the model loads, you can disconnect and try both experiments offline.</p>
-      <a className="text-link" href="/work/profile-reasoner/">Architecture, test results and misses →</a>
-    </div>
+  return <section className="chapter lab">
+    <p className="lab-intro">These experiments run locally after the model loads. <a href="/work/profile-reasoner/">Methods and limitations →</a></p>
     <div className="lab-box">
       <div className="switches">{[["challenge","Change a fact"],["match","Compare a job"]].map(([key,label]) =>
         <button key={key} disabled={waiting} aria-pressed={key===mode} onClick={() => {setMode(key);run(null);}}>{label}</button>)}</div>

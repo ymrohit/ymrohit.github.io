@@ -2,136 +2,163 @@
   {
     "group": "Articles",
     "title": "The Method Behind OUROBOROS: Make the Reward Hard to Fool",
-    "url": "https://huggingface.co/blog/YMRohit/ouroboros"
+    "url": "https://huggingface.co/blog/YMRohit/ouroboros",
+    "study": "ouroboros-kernelsmith"
   },
   {
     "group": "Articles",
     "title": "The Referee Is the Product: teaching a 1B model to write GPU kernels you can trust",
-    "url": "https://huggingface.co/blog/YMRohit/ouroboros-kernel-mint"
+    "url": "https://huggingface.co/blog/YMRohit/ouroboros-kernel-mint",
+    "study": "ouroboros-kernelsmith"
   },
   {
     "group": "ICML",
     "title": "To Grok Grokking: Provable Grokking in Ridge Regression",
-    "url": "https://huggingface.co/spaces/YMRohit/icml17708-grokking-logbook"
+    "url": "https://huggingface.co/spaces/YMRohit/icml17708-grokking-logbook",
+    "study": "studies"
   },
   {
     "group": "ICML",
     "title": "Towards Understanding Adam Convergence on Highly Degenerate Polynomials",
-    "url": "https://huggingface.co/spaces/YMRohit/icml2026-20531-adam-degenerate-logbook"
+    "url": "https://huggingface.co/spaces/YMRohit/icml2026-20531-adam-degenerate-logbook",
+    "study": "studies"
   },
   {
     "group": "ICML",
     "title": "Optimal Unconstrained Self-Distillation in Ridge Regression",
-    "url": "https://huggingface.co/spaces/YMRohit/icml2026-22249-self-distillation-logbook"
+    "url": "https://huggingface.co/spaces/YMRohit/icml2026-22249-self-distillation-logbook",
+    "study": "studies"
   },
   {
     "group": "ICML",
     "title": "Scaling Laws for Precision in High-Dimensional Linear Regression",
-    "url": "https://huggingface.co/spaces/YMRohit/icml2026-32583-precision-scaling-logbook"
+    "url": "https://huggingface.co/spaces/YMRohit/icml2026-32583-precision-scaling-logbook",
+    "study": "studies"
   },
   {
     "group": "ICML",
     "title": "Combinatorial Sparse PCA Beyond the Spiked Identity Model",
-    "url": "https://huggingface.co/spaces/YMRohit/icml2026-10232-sparse-pca-logbook"
+    "url": "https://huggingface.co/spaces/YMRohit/icml2026-10232-sparse-pca-logbook",
+    "study": "studies"
   },
   {
     "group": "ICML",
     "title": "Efficiently Training Time-to-First-Spike SNNs from Scratch",
-    "url": "https://huggingface.co/spaces/YMRohit/icml2026-66489-ettfs-logbook"
+    "url": "https://huggingface.co/spaces/YMRohit/icml2026-66489-ettfs-logbook",
+    "study": "studies"
   },
   {
     "group": "ICML",
     "title": "d3LLM: Ultra-Fast Diffusion LLM using Pseudo-Trajectory Distillation",
-    "url": "https://huggingface.co/spaces/YMRohit/icml2026-61269-d3llm-logbook"
+    "url": "https://huggingface.co/spaces/YMRohit/icml2026-61269-d3llm-logbook",
+    "study": "studies"
   },
   {
     "group": "ICML",
     "title": "Reproducing Maximum Likelihood Reinforcement Learning (ICML 2026 #65332)",
-    "url": "https://huggingface.co/spaces/YMRohit/icml2026-65332-maxrl-logbook"
+    "url": "https://huggingface.co/spaces/YMRohit/icml2026-65332-maxrl-logbook",
+    "study": "studies"
   },
   {
     "group": "ICML",
     "title": "MemoryBench: A Benchmark for Memory and Continual Learning in LLM Systems",
-    "url": "https://huggingface.co/spaces/YMRohit/icml2026-64918-memorybench-logbook"
+    "url": "https://huggingface.co/spaces/YMRohit/icml2026-64918-memorybench-logbook",
+    "study": "studies"
   },
   {
     "group": "ICML",
     "title": "FOAM: Blocked State Folding for Memory-Efficient LLM Training",
-    "url": "https://huggingface.co/spaces/YMRohit/icml2026-62070-foam-logbook"
+    "url": "https://huggingface.co/spaces/YMRohit/icml2026-62070-foam-logbook",
+    "study": "studies"
   },
   {
     "group": "ICML",
     "title": "Fast and Scalable Analytical Diffusion (GoldDiff)",
-    "url": "https://huggingface.co/spaces/YMRohit/icml2026-64125-golddiff-logbook"
+    "url": "https://huggingface.co/spaces/YMRohit/icml2026-64125-golddiff-logbook",
+    "study": "studies"
   },
   {
     "group": "ICML",
     "title": "Improved Analysis of the Accelerated Noisy Power Method with Applications to Decentralized PCA",
-    "url": "https://huggingface.co/spaces/YMRohit/icml2026-27119-noisypower-logbook"
+    "url": "https://huggingface.co/spaces/YMRohit/icml2026-27119-noisypower-logbook",
+    "study": "studies"
   },
   {
     "group": "ICML",
     "title": "Can Adaptive Gradient Methods Converge under Heavy-Tailed Noise? A Case Study of AdaGrad",
-    "url": "https://huggingface.co/spaces/YMRohit/icml2026-31042-adagrad-heavytail-logbook"
+    "url": "https://huggingface.co/spaces/YMRohit/icml2026-31042-adagrad-heavytail-logbook",
+    "study": "studies"
   },
   {
     "group": "ICML",
     "title": "Softmax as Linear Attention in the Large-Prompt Regime: a Measure-based Perspective",
-    "url": "https://huggingface.co/spaces/YMRohit/icml2026-5886-softmax-linear-attention-logbook"
+    "url": "https://huggingface.co/spaces/YMRohit/icml2026-5886-softmax-linear-attention-logbook",
+    "study": "studies"
   },
   {
     "group": "ICML",
     "title": "On Uniform Error Bounds for Kernel Regression under Non-Gaussian Noise",
-    "url": "https://huggingface.co/spaces/YMRohit/icml2026-27364-kernel-bounds-logbook"
+    "url": "https://huggingface.co/spaces/YMRohit/icml2026-27364-kernel-bounds-logbook",
+    "study": "studies"
   },
   {
     "group": "NeurIPS",
     "title": "Spiked covariance classification (additional study, not submitted)",
-    "url": "https://huggingface.co/spaces/YMRohit/neurips26-repro-spiked"
+    "url": "https://huggingface.co/spaces/YMRohit/neurips26-repro-spiked",
+    "study": "neurips"
   },
   {
     "group": "Halo",
     "title": "The same 103,527,061 Gemma token IDs, eight seconds sooner",
-    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-gemma.html"
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-gemma.html",
+    "study": "halo"
   },
   {
     "group": "Halo",
     "title": "Getting Qwen3-4B past 5 million tokens a second on CPU",
-    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-hf.html"
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-hf.html",
+    "study": "halo"
   },
   {
     "group": "Halo",
     "title": "Why unpack 30 GiB of weights the optimizer never touches?",
-    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-inkling.html"
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-inkling.html",
+    "study": "halo"
   },
   {
     "group": "Halo",
     "title": "How I got Muse Spark to tokenize 6.48 million tokens a second",
-    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-meta.html"
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-meta.html",
+    "study": "halo"
   },
   {
     "group": "Halo",
     "title": "How much training time does a faster tokenizer buy?",
-    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-mistral.html"
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-mistral.html",
+    "study": "halo"
   },
   {
     "group": "Halo",
     "title": "What one repeated matrix cost Nemotron Lightning",
-    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-nemotron.html"
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-nemotron.html",
+    "study": "halo"
   },
   {
     "group": "Halo",
     "title": "Can GPT-OSS learn from a second 20B model on the same GPU?",
-    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-gpt-oss.html"
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-gpt-oss.html",
+    "study": "halo"
   },
   {
     "group": "Halo",
     "title": "When should Gemma ask for another photo?",
-    "url": "https://ymrohit-halo-competition-entries.static.hf.space/ft-gemma.html"
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/ft-gemma.html",
+    "study": "halo"
   },
   {
     "group": "Halo",
     "title": "I stopped calling the tokenizer once per document",
-    "url": "https://ymrohit-halo-competition-entries.static.hf.space/tokenizers.html"
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/tokenizers.html",
+    "study": "halo"
   }
 ]
