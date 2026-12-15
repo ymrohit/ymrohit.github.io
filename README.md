@@ -40,7 +40,9 @@ The [charts](src/Benchmarks.jsx) show recorded measurements. The kernel plot use
 
 ## Reproduce the checks
 
-Node 24 builds the static React page, a script-free version, seven studies and the Sites packaging. The [build test](tests/payload.test.mjs) caps the entire uncompressed client directory at 50,000,000 bytes. This release is about 38.34 MB including ONNX Runtime Web, weights, text, fonts and media. A normal visit uses a subset of the files.
+Node 24 builds the static React page, a script-free version, seven studies and the Sites packaging. The [build test](tests/payload.test.mjs) caps the entire uncompressed client directory at 50,000,000 bytes. This release is about 38.35 MB including ONNX Runtime Web, weights, text, fonts and media. A normal visit uses a subset of the files.
+
+The build calculates SHA-256 fingerprints for seven public binary files. The worker checks each cached copy before reuse. Where supported, a browser lock lets simultaneous tabs share downloads. If storage is blocked or cleared, inference still works after a fresh download. [The return-visit test](tests/returns.py) checks the transfer budget across five navigations, verifies all retained files against the build and checks that each new view starts without learned preferences. It also tests damaged storage, blocked storage and two tabs in parallel on a local preview. Progress reflects decoded bytes of those seven files. If startup makes no measurable progress for 90 seconds, Retry can resume the queued question. Editing the question cancels that submission.
 
 ```sh
 npm ci
@@ -71,6 +73,7 @@ python tests/first_paint.py
 python tests/recovery.py
 python tests/summary.py
 python tests/download.py
+python tests/returns.py
 ```
 
 The [substitution check](tests/counterfactual.py) shuffles records and changes eight facts in memory. The browser followed all eight edits and declined all eight queries after removal. The [transfer check](tests/transfer.py) inserts ten explicitly named fictional records locally. It selected nine exactly and declined the other. With those records absent it declined all ten. This narrow check cannot establish generalisation to unrelated sites. The [snapshot check](tests/snapshot.py) compares all 45 development answers with and without an intact cache.

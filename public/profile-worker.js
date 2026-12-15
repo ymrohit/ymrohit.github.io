@@ -118,22 +118,109 @@ async function unpack(buffer, key) {
   return Float32Array.from(payload, bits=>values[bits]);
 }
 
-async function load(catalog = []) {
+// Chrome can evict large assets between two ordinary page navigations.
+// Keep only fixed public binaries here. The build fingerprints their bytes.
+// Keys never depend on a visitor, their questions or the pages they read.
+function binaryLoader(fingerprints) {
+  // Use the actual decoded binary lengths. Content-Length may be compressed.
+  const total = Object.values(fingerprints || {}).reduce((sum,file)=>sum+file.bytes,0);
+  let received = 0, last = 0;
+  const advance = bytes => {
+    received += bytes;
+    if (!total) return;
+    const percent = Math.min(100,Math.floor(received*100/total));
+    if (percent <= last) return;
+    last = percent;
+    post("progress", percent===100 ?
+      {stage:"loading", text:"Starting local AI"} :
+      {stage:"loading", text:"Loading local AI", percent});
+  };
+  const download = async response => {
+    if (!total || !response.body?.pipeThrough || typeof TransformStream==="undefined") {
+      const bytes = await response.arrayBuffer();
+      advance(bytes.byteLength);
+      return bytes;
+    }
+    const stream = response.body.pipeThrough(new TransformStream({
+      transform(chunk,controller) {
+        advance(chunk.byteLength);
+        controller.enqueue(chunk);
+      },
+    }));
+    return new Response(stream).arrayBuffer();
+  };
+  const available = (async () => {
+    try {
+      if (fingerprints && self.crypto?.subtle) return await caches.open("ymrohit-public-models");
+    } catch { /* No storage permission. The direct download still works. */ }
+    return null;
+  })();
+  return async path => {
+    const url = new URL("./" + path, self.location.href);
+    const expected = fingerprints?.[path]?.sha256;
+    const cache = expected && await available;
+    const read = async () => {
+      if (cache) {
+        try {
+          const hit = await cache.match(url);
+          if (hit) {
+            const bytes = await hit.arrayBuffer();
+            if (await digest(bytes) === expected) {
+              advance(bytes.byteLength);
+              return bytes;
+            }
+          }
+        } catch { /* Missing or damaged entries are recoverable. */ }
+      }
+      const response = await fetch(url, {cache:"no-cache"});
+      if (!response.ok) throw Error(path + " missing");
+      const bytes = await download(response);
+      if (cache) {
+        try {
+          // Reuse the key, replacing the old version instead of accumulating copies.
+          if (await digest(bytes) === expected) await cache.put(url,new Response(bytes));
+        } catch { /* Storage may be full. Inference does not require it. */ }
+      }
+      return bytes;
+    };
+    // If two tabs open together, the second can reuse the first transfer.
+    // A network error must still be reported to the interface for manual retry.
+    if (cache) {
+      let entered = false;
+      try {
+        if (navigator.locks) return await navigator.locks.request("ymrohit:" + path, () => {
+          entered = true;
+          return read();
+        });
+      } catch (error) {
+        if (entered) throw error;
+      }
+    }
+    return read();
+  };
+}
+
+async function load(catalog = [], fingerprints) {
   post("progress", { stage: "loading", text: "Loading the local model" });
+  const binary = binaryLoader(fingerprints);
+  const runtime = binary("vendor/onnxruntime/ort-wasm-simd-threaded.wasm").then(bytes => {
+    ort.env.wasm.wasmBinary = new Uint8Array(bytes);
+  });
   const network = async (name, fingerprint=false)=>{
-    const bytes = await (await asset(name)).arrayBuffer();
+    const [bytes] = await Promise.all([binary("v3/" + name),runtime]);
     const hash = fingerprint ? await digest(bytes) : "";
     return {session:await ort.InferenceSession.create(bytes, options),hash};
   };
   const [vocabulary, weights, docs, base, plan, language, grammar, projection, snapshot] = await Promise.all([
     asset("vocab.txt").then(r => r.text()),
-    asset("words.bin").then(r => r.arrayBuffer()),
+    binary("v3/words.bin"),
     asset("evidence.json").then(r => r.json()),
     network("encoder.onnx",true), network("planner.onnx"), network("writer.onnx"),
     asset("writer.json").then(r => r.json()),
     network("related.onnx",true).catch(()=>({session:null,hash:""})),
-    asset("memory.bin").then(r=>r.arrayBuffer()).catch(()=>null),
+    binary("v3/memory.bin").catch(()=>null),
   ]);
+  ort.env.wasm.wasmBinary = undefined;
   const {session:encoder} = base, {session:planner} = plan;
   const {session:writer} = language, {session:related} = projection;
   const vocab = new Map(vocabulary.trimEnd().split(/\r?\n/).map((word, i) => [word, i]));
@@ -347,7 +434,7 @@ async function ask({ id, question, priorIds = [], type }) {
 
 async function handle(data) {
   try {
-    if (data.type === "load") await load(data.catalog);
+    if (data.type === "load") await load(data.catalog,data.fingerprints);
     if (data.type === "ask" || data.type === "preview") post("answered", await ask(data));
   } catch (error) {
     post("error", { id: data.id, error: String(error.message || error) });

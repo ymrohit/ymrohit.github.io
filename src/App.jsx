@@ -17,6 +17,7 @@ import { Answer, EvidenceSummary } from "./Evidence";
 export function App() {
   const [routerState, setRouterState] = useState("idle");
   const [routerStatus, setRouterStatus] = useState("Local AI · starting");
+  const [loadingPercent,setLoadingPercent] = useState(null);
   const [query, setQuery] = useState("");
   const [queued,setQueued] = useState(null);
   const [vectors, index] = useState(null);
@@ -44,26 +45,29 @@ export function App() {
     pendingRef.current.clear();
     setRouterState("error");
     setRouterStatus("Local AI unavailable");
+    setLoadingPercent(null);
     setActivity(null);
     setDraft(null);
   }
 
-  // Download time depends on the connection. Once installed, a worker that
-  // stops responding should release the field and offer an explicit retry.
+  // Renew the startup timeout while real bytes or loading stages arrive.
+  // Inference has a separate limit once all files are available.
   useEffect(()=>{
-    if (routerState!=="ready" || !activity) return;
-    const timer=setTimeout(stopRouter,30000);
+    const starting=routerState==="loading";
+    if (!starting && !(routerState==="ready" && activity)) return;
+    const timer=setTimeout(stopRouter,starting?90000:30000);
     return ()=>clearTimeout(timer);
-  },[routerState,activity]);
+  },[routerState,activity,routerStatus,loadingPercent]);
 
   function activateRouter() {
     if (routerState === "loading" || routerState === "ready") return;
     setRouterState("loading");
     setRouterStatus("Starting local inference");
+    setLoadingPercent(null);
     workerRef.current?.terminate();
     let worker;
     try {
-      worker = new Worker(new URL("/profile-worker.js?v=3.6", window.location.href), { type: "module" });
+      worker = new Worker(new URL("/profile-worker.js?v=3.7", window.location.href), { type: "module" });
     } catch {
       stopRouter();
       return;
@@ -77,7 +81,10 @@ export function App() {
       if (workerRef.current!==worker) return;
       const message = event.data || {};
       if (message.type === "progress") {
-        if (message.stage === "loading") setRouterStatus(message.text || "loading local AI");
+        if (message.stage === "loading") {
+          setRouterStatus(message.text || "Loading local AI");
+          setLoadingPercent(message.percent ?? null);
+        }
         if (message.id && pendingRef.current.get(message.id)?.type === "ask") setActivity({ stage: message.stage, text: message.text });
       } else if (message.type === "index") {
         index(message.vectors);
@@ -87,6 +94,7 @@ export function App() {
       } else if (message.type === "ready") {
         setRouterState("ready");
         setRouterStatus("Ready");
+        setLoadingPercent(null);
       } else if (message.type === "answered") {
         const pending = pendingRef.current.get(message.id);
         if (pending) {
@@ -103,7 +111,7 @@ export function App() {
         stopRouter();
       }
     });
-    try { worker.postMessage({ type: "load", catalog:[...catalog,...careerCatalog] }); }
+    try { worker.postMessage({ type: "load", catalog:[...catalog,...careerCatalog], fingerprints:__PUBLIC_BINARIES__ }); }
     catch { stopRouter(); }
   }
 
@@ -344,9 +352,9 @@ export function App() {
   // Let someone send their first question while the local assets arrive.
   // Editing the field cancels the pending submission.
   useEffect(()=>{
-    if (!queued || routerState==="loading" || routerState==="idle") return;
+    if (!queued || routerState!=="ready") return;
     setQueued(null);
-    if (routerState==="ready") ask(queued.question,queued.history);
+    ask(queued.question,queued.history);
   },[queued,routerState]);
   function clear(focusInput=true) {
     if (activity) return;
@@ -449,12 +457,17 @@ export function App() {
                   placeholder={priorIds.length ? "Ask a follow-up…" : "Ask about my work…"}/>
                 <button aria-label="Ask the local profile" disabled={routerState==="error" || !!queued || !!activity || !query.trim()}><ArrowRightIcon size={21}/></button>
               </form>
-              {queued && <p className="queued" role="status">I’ll answer when the local model is ready. Edit to cancel.</p>}
+              {queued && <p className="queued" role="status">{routerState==="error"
+                ? "The local AI couldn’t start. Retry to answer, or edit to cancel."
+                : "I’ll answer when the local model is ready. Edit to cancel."}</p>}
               {commandResult && <Answer result={commandResult} onClear={clear} visit={visit} inline={small} focus={focus} onFocus={highlight}/>}
               {draft && citation && <p className="preview-note">Related work · {sources.length>1 ? sources.map(s=>s.title.replace(" · CV","")).join(" / ") : citation.title.replace(" · CV","")}</p>}
               {!answered && !query && <div className="prompt-starters"><button key={prompt.key} disabled={routerState==="error"} onClick={()=>tryExample(prompt.text)}>{prompt.text} <ArrowUpRightIcon size={13}/></button></div>}
               <div className="meta">
-                <span className={"router-state "+routerState} role="status"><i/>{activity ? activity.text+"…" : ready?"Local AI · runs in this tab":routerStatus}</span>
+                {loadingPercent!==null ?
+                  <span className="router-state loading" role="progressbar" aria-label="Loading local AI files"
+                    aria-valuenow={loadingPercent}><i/>Loading local AI · {loadingPercent}%</span>
+                  : <span className={"router-state "+routerState} role="status"><i/>{activity ? activity.text+"…" : ready?"Local AI · runs in this tab":routerStatus}</span>}
                 {routerState==="error" ? <button onClick={activateRouter}>Retry</button> : controls}
               </div>
             </div>
@@ -514,9 +527,9 @@ export function App() {
           <button className="close" aria-label="Close" onClick={()=>setPanel("")}><XIcon size={23}/></button>
         </div>
         {panel==="preferences" && <div id="preferences">
-          <p>As you read, your browser uses the projects you open, articles you visit and public records cited in answers to suggest related work. A longer pause on an item also counts as a signal.</p>
-          <p>As you type, the local model previews related work. Drafts never update its weights. As you explore, the page can prioritise relevant projects, articles, examples within each role and the order of cited results. When you return to the top, a related story may lead the page. Job titles and dates stay fixed. It can guess wrong. The model never trains on your text or changes my evidence.</p>
-          <p>Preferences stay in this tab. Reset, turn off or reload to erase the learned preferences.</p>
+          <p>Open a project or pause on an article and you may see related work first. The opening story, examples within a role and order of sources can change. Job titles, dates and facts stay fixed.</p>
+          <p>Typing previews evidence. The page learns from the public records you explore and the sources in your answers. It never trains on your words.</p>
+          <p>Questions and preferences stay in this tab. Reset, turn off or reload to clear preferences. Your browser can keep the public model files for faster return visits.</p>
           <small>{vectors===false ? "Page matching unavailable" : reader.count+" local "+(reader.count===1?"update":"updates")+" this visit"}</small>
           <div className="controls">
             <button className="solid" onClick={()=>interact({type:"toggle"})}>{reader.enabled?"Turn off":"Turn on"}</button>

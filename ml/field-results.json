@@ -59,7 +59,7 @@
           "docathon"
         ],
         "correct": false,
-        "latency": 47,
+        "latency": 48,
         "answer": "Rohit joined Xeal Pharma in Birmingham as Python Developer in 2021. In April 2023 he became the sole Python / AI Developer. Since 2026 he has also been technical lead for digital transformation. Rohit finished first worldwide in the 2026 PyTorch Docathon with 47 points from 19 merged documentation pull requests. He led the PyTorch repository and tied for the ExecuTorch lead."
       },
       {
@@ -96,7 +96,7 @@
         "expected": "agents kernel lead",
         "predicted": [],
         "correct": false,
-        "latency": 23,
+        "latency": 24,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -108,7 +108,7 @@
           "profile"
         ],
         "correct": false,
-        "latency": 27,
+        "latency": 28,
         "answer": "Rohit worked part time as a Casual Researcher at the University of Hertfordshire in 2022. He built a cancer image annotation tool with CNN tumour detection, automatic binary masks, manual correction and JSON export. Rohit joined Xeal Pharma in Birmingham as Python Developer in 2021. In April 2023 he became the sole Python / AI Developer. Since 2026 he has also been technical lead for digital transformation. Profile Reasoner v3 runs a compact MiniLM encoder and a looped transformer inside this browser using ONNX Runtime and WebAssembly. The same transformer block revisits the evidence four times. Questions stay in this tab."
       },
       {
@@ -118,7 +118,7 @@
           "limits"
         ],
         "correct": true,
-        "latency": 27,
+        "latency": 28,
         "answer": "The documented leadership experience covers technical ownership and mentoring one analyst. It gives little evidence about managing a large engineering team."
       },
       {
@@ -128,7 +128,7 @@
           "limits"
         ],
         "correct": false,
-        "latency": 30,
+        "latency": 29,
         "answer": "The documented leadership experience covers technical ownership and mentoring one analyst. It gives little evidence about managing a large engineering team."
       },
       {
@@ -139,7 +139,7 @@
           "lead"
         ],
         "correct": false,
-        "latency": 24,
+        "latency": 28,
         "answer": "Rohit joined Xeal Pharma in Birmingham as Python Developer in 2021. In April 2023 he became the sole Python / AI Developer. Since 2026 he has also been technical lead for digital transformation. Since 2026 Rohit has been technical lead for digital transformation at Xeal Pharma. He works directly with directors on requirements, architecture, deployment and adoption. He also hired and mentors an Operations Analyst."
       },
       {
@@ -149,7 +149,7 @@
           "career"
         ],
         "correct": true,
-        "latency": 23,
+        "latency": 26,
         "answer": "Rohit joined Xeal Pharma in Birmingham as Python Developer in 2021. In April 2023 he became the sole Python / AI Developer. Since 2026 he has also been technical lead for digital transformation."
       },
       {
@@ -168,7 +168,7 @@
         "expected": "identity",
         "predicted": [],
         "correct": false,
-        "latency": 21,
+        "latency": 23,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -186,7 +186,7 @@
         "expected": "lead adoption",
         "predicted": [],
         "correct": false,
-        "latency": 23,
+        "latency": 22,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -239,7 +239,7 @@
           "agents"
         ],
         "correct": false,
-        "latency": 26,
+        "latency": 25,
         "answer": "Rohit joined Xeal Pharma in Birmingham as Python Developer in 2021. In April 2023 he became the sole Python / AI Developer. Since 2026 he has also been technical lead for digital transformation. Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting."
       },
       {
@@ -249,7 +249,7 @@
           "stack"
         ],
         "correct": false,
-        "latency": 26,
+        "latency": 25,
         "answer": "His production stack includes Python, Django, SQL, Celery, Redis, NGINX and Gunicorn. He also works with FastAPI, Docker, React and GitHub Actions."
       },
       {
@@ -271,7 +271,7 @@
           "speed"
         ],
         "correct": false,
-        "latency": 24,
+        "latency": 25,
         "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. Rohit reduced page loads on Xeal Pharma’s production platform from 5–10 seconds to 1–2 seconds."
       },
       {
@@ -301,7 +301,7 @@
           "speed"
         ],
         "correct": true,
-        "latency": 24,
+        "latency": 22,
         "answer": "Rohit reduced page loads on Xeal Pharma’s production platform from 5–10 seconds to 1–2 seconds."
       },
       {
@@ -319,7 +319,7 @@
           "clinical"
         ],
         "correct": true,
-        "latency": 25,
+        "latency": 24,
         "answer": "Rohit built a clinician-support agent for reviewing patient histories and referrals. The data stays on the premises and clinical decisions remain with staff."
       },
       {
@@ -329,7 +329,7 @@
           "ocr"
         ],
         "correct": true,
-        "latency": 26,
+        "latency": 23,
         "answer": "PharmaOCR combines YOLOv8 with custom OCR to split scanned PDFs and make prescription records searchable locally for dispensary staff."
       },
       {
@@ -349,7 +349,7 @@
           "mapping"
         ],
         "correct": true,
-        "latency": 23,
+        "latency": 26,
         "answer": "Rohit fine-tuned Gemma 3 270M to match pharmaceutical product names to stock codes. His CV reports 99% accuracy on that task."
       },
       {
@@ -367,7 +367,7 @@
         "expected": "adoption",
         "predicted": [],
         "correct": false,
-        "latency": 25,
+        "latency": 24,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -378,7 +378,7 @@
           "career"
         ],
         "correct": false,
-        "latency": 26,
+        "latency": 23,
         "answer": "From October to November 2026, Rohit was a contract ML Engineer for Inference Optimization and GPU Kernels at Anthology. He proposed and delivered the work through GitHub review. Rohit joined Xeal Pharma in Birmingham as Python Developer in 2021. In April 2023 he became the sole Python / AI Developer. Since 2026 he has also been technical lead for digital transformation."
       },
       {
@@ -419,7 +419,7 @@
           "eeg"
         ],
         "correct": true,
-        "latency": 21,
+        "latency": 22,
         "answer": "His MSc project classified emotion from DREAMER EEG signals with random forests. He reported 92% accuracy for valence, 97.5% for arousal and 90% for dominance."
       },
       {
@@ -462,7 +462,7 @@
           "docathon"
         ],
         "correct": false,
-        "latency": 22,
+        "latency": 23,
         "answer": "Rohit contributed Flux image generation blocks using the Replicate API through two merged AutoGPT pull requests in 2024. He also finished first worldwide in the 2026 PyTorch Docathon with 47 points from 19 merged documentation pull requests. He led the PyTorch repository and tied for the ExecuTorch lead."
       },
       {
@@ -472,7 +472,7 @@
           "packages"
         ],
         "correct": true,
-        "latency": 26,
+        "latency": 27,
         "answer": "Rohit has published three Python packages on PyPI, openscenesense, openscenesense-ollama and ukpostcodeio."
       },
       {
@@ -482,7 +482,7 @@
           "icml"
         ],
         "correct": false,
-        "latency": 27,
+        "latency": 26,
         "answer": "Rohit published 15 agent-assisted ICML reproduction logbooks. Each records the claim, execution logs and which checks passed or remained inconclusive."
       },
       {
@@ -492,7 +492,7 @@
           "neurips"
         ],
         "correct": true,
-        "latency": 23,
+        "latency": 24,
         "answer": "Rohit submitted five agent-assisted studies to the NeurIPS 2026 ML Intern reproduction hackathon. They covered RaZeR, Sharpness, GP Bandits, ORCA and Exploring Starts."
       },
       {
@@ -502,7 +502,7 @@
           "halo"
         ],
         "correct": true,
-        "latency": 25,
+        "latency": 24,
         "answer": "Rohit submitted eight Halo entries. Seven target efficiency in tokenization, training or memory use. The eighth fine-tunes Gemma to identify photos that may need a retake."
       },
       {
@@ -512,7 +512,7 @@
           "inkling"
         ],
         "correct": true,
-        "latency": 24,
+        "latency": 25,
         "answer": "Keeping Inkling’s frozen weights packed cut peak GPU allocation by 57.74% over 200 updates on an H200. The final adapters matched byte for byte in three pairs of runs. Warm throughput fell 3.05%."
       },
       {
@@ -523,7 +523,7 @@
           "inkling"
         ],
         "correct": false,
-        "latency": 26,
+        "latency": 27,
         "answer": "GPT-OSS peak allocation fell from 81.77 to 44.82 GiB on one H200, a reduction of 45.2%. The adapters matched, but the 16-update job took 137.8 seconds instead of 53.8. Keeping Inkling’s frozen weights packed cut peak GPU allocation by 57.74% over 200 updates on an H200. The final adapters matched byte for byte in three pairs of runs. Warm throughput fell 3.05%."
       },
       {
@@ -533,7 +533,7 @@
           "tokenizers"
         ],
         "correct": true,
-        "latency": 22,
+        "latency": 23,
         "answer": "Batching documents for the Rust tokenizer increased raw tokenization throughput by 37.20% to 56.26% across four Halo workloads. The token IDs matched the originals. These figures measure preprocessing alone."
       },
       {
@@ -543,7 +543,7 @@
           "nemotron"
         ],
         "correct": true,
-        "latency": 23,
+        "latency": 25,
         "answer": "Offline GRPO training rose from 5.00 to 5.51 rated completions per second per GPU on eight H200s, a gain of 10.20%. Two Triton kernels reduced repeated matrix copies in Nemotron’s Mamba scan."
       },
       {
@@ -553,7 +553,7 @@
           "kernel"
         ],
         "correct": true,
-        "latency": 24,
+        "latency": 26,
         "answer": "In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. An independent referee checks compilation, adversarial inputs and CUDA timings outside the model’s control."
       },
       {
@@ -564,7 +564,7 @@
           "crucible"
         ],
         "correct": false,
-        "latency": 23,
+        "latency": 24,
         "answer": "In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. An independent referee checks compilation, adversarial inputs and CUDA timings outside the model’s control. Crucible Studio executes Gemma-generated applications in Docker against blind integration tests and repairs failures from counterexamples. Four of four products passed, compared with zero of four from one-shot generation."
       },
       {
@@ -574,7 +574,7 @@
           "trainkernel"
         ],
         "correct": true,
-        "latency": 23,
+        "latency": 22,
         "answer": "Rohit trained Qwen3.6-27B with supervised fine-tuning and GRPO using feedback from the kernel referee. The model authored 65 of the 69 kernels in the stability set."
       },
       {
@@ -603,7 +603,7 @@
         "expected": "writing",
         "predicted": [],
         "correct": false,
-        "latency": 22,
+        "latency": 23,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -613,7 +613,7 @@
           "profile"
         ],
         "correct": false,
-        "latency": 23,
+        "latency": 24,
         "answer": "Profile Reasoner v3 runs a compact MiniLM encoder and a looped transformer inside this browser using ONNX Runtime and WebAssembly. The same transformer block revisits the evidence four times. Questions stay in this tab."
       },
       {
@@ -639,7 +639,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 22,
+        "latency": 24,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -657,7 +657,7 @@
           "github"
         ],
         "correct": false,
-        "latency": 23,
+        "latency": 24,
         "answer": "Rohit publishes code under ymrohit on GitHub. His profile lists original repositories and forks separately."
       },
       {
@@ -665,7 +665,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 21,
+        "latency": 22,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -673,7 +673,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 23,
+        "latency": 21,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -683,7 +683,7 @@
           "mta"
         ],
         "correct": false,
-        "latency": 21,
+        "latency": 24,
         "answer": "He earned Microsoft’s MTA Database Fundamentals certification in 2018."
       },
       {
@@ -707,7 +707,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 23,
+        "latency": 25,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -715,7 +715,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 28,
+        "latency": 27,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -723,7 +723,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 31,
+        "latency": 26,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -731,7 +731,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 28,
+        "latency": 22,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -739,7 +739,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 25,
+        "latency": 22,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -747,7 +747,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 26,
+        "latency": 22,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -757,7 +757,7 @@
           "kernel"
         ],
         "correct": false,
-        "latency": 23,
+        "latency": 21,
         "answer": "In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. An independent referee checks compilation, adversarial inputs and CUDA timings outside the model’s control."
       },
       {
@@ -768,7 +768,7 @@
           "kernel"
         ],
         "correct": false,
-        "latency": 24,
+        "latency": 21,
         "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. An independent referee checks compilation, adversarial inputs and CUDA timings outside the model’s control."
       },
       {
@@ -776,7 +776,7 @@
         "expected": "identity",
         "predicted": [],
         "correct": false,
-        "latency": 24,
+        "latency": 21,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -786,7 +786,7 @@
           "limits"
         ],
         "correct": true,
-        "latency": 24,
+        "latency": 22,
         "answer": "The documented leadership experience covers technical ownership and mentoring one analyst. It gives little evidence about managing a large engineering team."
       },
       {
@@ -796,7 +796,7 @@
           "career"
         ],
         "correct": false,
-        "latency": 24,
+        "latency": 22,
         "answer": "Rohit joined Xeal Pharma in Birmingham as Python Developer in 2021. In April 2023 he became the sole Python / AI Developer. Since 2026 he has also been technical lead for digital transformation."
       },
       {
@@ -807,7 +807,7 @@
           "kernel"
         ],
         "correct": false,
-        "latency": 26,
+        "latency": 24,
         "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. An independent referee checks compilation, adversarial inputs and CUDA timings outside the model’s control."
       },
       {
@@ -823,7 +823,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 23,
+        "latency": 24,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -839,7 +839,7 @@
         "expected": "lead",
         "predicted": [],
         "correct": false,
-        "latency": 26,
+        "latency": 25,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -847,7 +847,7 @@
         "expected": "kernel",
         "predicted": [],
         "correct": false,
-        "latency": 26,
+        "latency": 22,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -855,7 +855,7 @@
         "expected": "lead",
         "predicted": [],
         "correct": false,
-        "latency": 23,
+        "latency": 22,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -863,7 +863,7 @@
         "expected": "icml",
         "predicted": [],
         "correct": false,
-        "latency": 24,
+        "latency": 22,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -871,7 +871,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 23,
+        "latency": 22,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -879,7 +879,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 24,
+        "latency": 22,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -897,7 +897,7 @@
           "limits"
         ],
         "correct": true,
-        "latency": 23,
+        "latency": 24,
         "answer": "The documented leadership experience covers technical ownership and mentoring one analyst. It gives little evidence about managing a large engineering team."
       },
       {
@@ -907,7 +907,7 @@
           "trainkernel"
         ],
         "correct": true,
-        "latency": 25,
+        "latency": 23,
         "answer": "Rohit trained Qwen3.6-27B with supervised fine-tuning and GRPO using feedback from the kernel referee. The model authored 65 of the 69 kernels in the stability set."
       },
       {
@@ -918,7 +918,7 @@
           "nemotron"
         ],
         "correct": false,
-        "latency": 26,
+        "latency": 22,
         "answer": "Keeping Inkling’s frozen weights packed cut peak GPU allocation by 57.74% over 200 updates on an H200. The final adapters matched byte for byte in three pairs of runs. Warm throughput fell 3.05%. Offline GRPO training rose from 5.00 to 5.51 rated completions per second per GPU on eight H200s, a gain of 10.20%. Two Triton kernels reduced repeated matrix copies in Nemotron’s Mamba scan."
       },
       {
@@ -948,7 +948,7 @@
           "contact"
         ],
         "correct": true,
-        "latency": 23,
+        "latency": 25,
         "answer": "For professional enquiries, email Rohit at mahendrarohittigon@gmail.com or use LinkedIn at linkedin.com/in/ym-rohit."
       },
       {
@@ -958,7 +958,7 @@
           "identity"
         ],
         "correct": true,
-        "latency": 22,
+        "latency": 23,
         "answer": "Rohit Yelukati Mahendra is a UK-based AI engineer. He leads digital transformation at Xeal Pharma and builds open-source tools for testing models and speeding up training."
       },
       {
@@ -969,7 +969,7 @@
           "career"
         ],
         "correct": false,
-        "latency": 23,
+        "latency": 24,
         "answer": "Since 2026 Rohit has been technical lead for digital transformation at Xeal Pharma. He works directly with directors on requirements, architecture, deployment and adoption. He also hired and mentors an Operations Analyst. Rohit joined Xeal Pharma in Birmingham as Python Developer in 2021. In April 2023 he became the sole Python / AI Developer. Since 2026 he has also been technical lead for digital transformation."
       }
     ]
@@ -988,8 +988,8 @@
     },
     "files": {
       "worker": {
-        "bytes": 16173,
-        "sha256": "33586d94f81d167fe93d1f3e4ee6a5f99e1d8d0b2c0a2b794a8fa73cbd27e9cb"
+        "bytes": 19480,
+        "sha256": "3ea5a49a4452eda15d1382a1e177fbc344e9b77e36bea02d58e5502db2488b6a"
       },
       "planner": {
         "bytes": 4463370,
@@ -1038,7 +1038,7 @@
           "kernel"
         ],
         "correct": true,
-        "latency": 84,
+        "latency": 83,
         "answer": "Rohit finished first worldwide in the 2026 PyTorch Docathon with 47 points from 19 merged documentation pull requests. He led the PyTorch repository and tied for the ExecuTorch lead. He also shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing."
       },
       {
@@ -1050,7 +1050,7 @@
           "agents"
         ],
         "correct": true,
-        "latency": 50,
+        "latency": 52,
         "answer": "Rohit finished first worldwide in the 2026 PyTorch Docathon with 47 points from 19 merged documentation pull requests. He led the PyTorch repository and tied for the ExecuTorch lead. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing. Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting."
       },
       {
@@ -1062,7 +1062,7 @@
           "lead"
         ],
         "correct": true,
-        "latency": 50,
+        "latency": 51,
         "answer": "In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing. Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. Since 2026 Rohit has led digital transformation at Xeal Pharma, working directly with directors from requirements and architecture through deployment and adoption. He also hired and mentors an Operations Analyst."
       },
       {
@@ -1074,7 +1074,7 @@
           "kernel"
         ],
         "correct": false,
-        "latency": 50,
+        "latency": 48,
         "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. Rohit Yelukati Mahendra is an applied AI engineer based in Birmingham, UK. He leads digital transformation at Xeal Pharma and builds open-source tools for testing models and speeding up training. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing."
       },
       {
@@ -1086,7 +1086,7 @@
           "kernel"
         ],
         "correct": true,
-        "latency": 50,
+        "latency": 48,
         "answer": "Since 2026 Rohit has led digital transformation at Xeal Pharma, working directly with directors from requirements and architecture through deployment and adoption. He also hired and mentors an Operations Analyst. Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing."
       },
       {
@@ -1098,7 +1098,7 @@
           "kernel"
         ],
         "correct": false,
-        "latency": 53,
+        "latency": 50,
         "answer": "Since 2026 Rohit has led digital transformation at Xeal Pharma, working directly with directors from requirements and architecture through deployment and adoption. He also hired and mentors an Operations Analyst. Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing."
       },
       {
@@ -1108,7 +1108,7 @@
           "limits"
         ],
         "correct": true,
-        "latency": 46,
+        "latency": 48,
         "answer": "Rohit’s track record is strongest in hands-on technical leadership. He has mentored one analyst. His public work doesn’t establish experience managing a large engineering team."
       },
       {
@@ -1116,7 +1116,7 @@
         "expected": "identity agents kernel",
         "predicted": [],
         "correct": false,
-        "latency": 45,
+        "latency": 46,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -1126,7 +1126,7 @@
           "career"
         ],
         "correct": true,
-        "latency": 46,
+        "latency": 45,
         "answer": "Rohit has over five years of industry experience at Xeal Pharma. He joined as a Python Developer in 2021 and became the sole Python / AI Developer in April 2023. He has led digital transformation since 2026."
       },
       {
@@ -1136,7 +1136,7 @@
           "career"
         ],
         "correct": true,
-        "latency": 47,
+        "latency": 45,
         "answer": "Rohit has over five years of industry experience at Xeal Pharma. He joined as a Python Developer in 2021 and became the sole Python / AI Developer in April 2023. He has led digital transformation since 2026."
       },
       {
@@ -1148,7 +1148,7 @@
           "researcher"
         ],
         "correct": true,
-        "latency": 48,
+        "latency": 46,
         "answer": "Rohit has over five years of industry experience at Xeal Pharma. He joined as a Python Developer in 2021 and became the sole Python / AI Developer in April 2023. He has led digital transformation since 2026. In October and November 2026, Rohit worked remotely for Anthology as a contract ML Engineer for Inference Optimization and GPU Kernels. He proposed and delivered optimisations through GitHub review. Rohit worked part time as a Casual Researcher at the University of Hertfordshire in 2022. He built a cancer image annotation tool with CNN tumour detection, automatic binary masks, manual correction and JSON export."
       },
       {
@@ -1158,7 +1158,7 @@
           "identity"
         ],
         "correct": true,
-        "latency": 42,
+        "latency": 41,
         "answer": "Rohit Yelukati Mahendra is an applied AI engineer based in Birmingham, UK. He leads digital transformation at Xeal Pharma and builds open-source tools for testing models and speeding up training."
       },
       {
@@ -1168,7 +1168,7 @@
           "lead"
         ],
         "correct": true,
-        "latency": 47,
+        "latency": 44,
         "answer": "Since 2026 Rohit has led digital transformation at Xeal Pharma, working directly with directors from requirements and architecture through deployment and adoption. He also hired and mentors an Operations Analyst."
       },
       {
@@ -1179,7 +1179,7 @@
           "lead"
         ],
         "correct": true,
-        "latency": 45,
+        "latency": 42,
         "answer": "Rohit led the company-wide rollout of Slack, Jira and Confluence. He handled permissions, staff training and integrations so teams could use the systems in their daily work. Since 2026 Rohit has led digital transformation at Xeal Pharma, working directly with directors from requirements and architecture through deployment and adoption. He also hired and mentors an Operations Analyst."
       },
       {
@@ -1189,7 +1189,7 @@
           "training"
         ],
         "correct": false,
-        "latency": 50,
+        "latency": 48,
         "answer": "Rohit works with PyTorch, Transformers, PEFT, LoRA, supervised fine-tuning and GRPO. His inference tools include Triton, Ollama, llama.cpp, ONNX Runtime and WebAssembly."
       },
       {
@@ -1199,7 +1199,7 @@
           "training"
         ],
         "correct": true,
-        "latency": 48,
+        "latency": 49,
         "answer": "Rohit works with PyTorch, Transformers, PEFT, LoRA, supervised fine-tuning and GRPO. His inference tools include Triton, Ollama, llama.cpp, ONNX Runtime and WebAssembly."
       },
       {
@@ -1233,7 +1233,7 @@
           "anthology"
         ],
         "correct": true,
-        "latency": 49,
+        "latency": 44,
         "answer": "Rohit works with PyTorch, Transformers, PEFT, LoRA, supervised fine-tuning and GRPO. His inference tools include Triton, Ollama, llama.cpp, ONNX Runtime and WebAssembly. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing. In October and November 2026, Rohit worked remotely for Anthology as a contract ML Engineer for Inference Optimization and GPU Kernels. He proposed and delivered optimisations through GitHub review."
       },
       {
@@ -1245,7 +1245,7 @@
           "speed"
         ],
         "correct": true,
-        "latency": 48,
+        "latency": 47,
         "answer": "His backend stack includes Python, Django, FastAPI, SQL, PostgreSQL, SQL Server, Celery and Redis. He also works with Docker, NGINX, Gunicorn, React and GitHub Actions. Rohit built Dax, a Django platform that has run production workflows at Xeal Pharma since 2022. It connects QR scans, real-time costing, dashboards and document reprints. Rohit reduced page loads on Xeal Pharma’s production platform from 5–10 seconds to 1–2 seconds."
       },
       {
@@ -1257,7 +1257,7 @@
           "ocr"
         ],
         "correct": true,
-        "latency": 50,
+        "latency": 52,
         "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. He also built Dax, a Django platform that has run production workflows at Xeal Pharma since 2022. It connects QR scans, real-time costing, dashboards and document reprints. PharmaOCR combines YOLOv8 with custom OCR to split scanned PDFs and make prescription records searchable locally for dispensary staff."
       },
       {
@@ -1269,7 +1269,7 @@
           "reporting"
         ],
         "correct": true,
-        "latency": 45,
+        "latency": 46,
         "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. Rohit reduced page loads on Xeal Pharma’s production platform from 5–10 seconds to 1–2 seconds. Rohit rebuilt a statutory NHS reporting workflow as a reconciled pipeline covered by 97 tests."
       },
       {
@@ -1279,7 +1279,7 @@
           "agents"
         ],
         "correct": true,
-        "latency": 44,
+        "latency": 47,
         "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting."
       },
       {
@@ -1289,7 +1289,7 @@
           "dax"
         ],
         "correct": true,
-        "latency": 48,
+        "latency": 49,
         "answer": "Rohit built Dax, a Django platform that has run production workflows at Xeal Pharma since 2022. It connects QR scans, real-time costing, dashboards and document reprints."
       },
       {
@@ -1299,7 +1299,7 @@
           "speed"
         ],
         "correct": true,
-        "latency": 45,
+        "latency": 42,
         "answer": "Rohit reduced page loads on Xeal Pharma’s production platform from 5–10 seconds to 1–2 seconds."
       },
       {
@@ -1309,7 +1309,7 @@
           "delivery"
         ],
         "correct": true,
-        "latency": 43,
+        "latency": 41,
         "answer": "At Xeal Pharma, Rohit automated dispatch across six couriers and added order-volume forecasting to the manufacturing platform."
       },
       {
@@ -1329,7 +1329,7 @@
           "ocr"
         ],
         "correct": true,
-        "latency": 48,
+        "latency": 45,
         "answer": "PharmaOCR combines YOLOv8 with custom OCR to split scanned PDFs and make prescription records searchable locally for dispensary staff."
       },
       {
@@ -1340,7 +1340,7 @@
           "reporting"
         ],
         "correct": false,
-        "latency": 44,
+        "latency": 45,
         "answer": "Rohit built quality software for testing, corrective actions and batch release. He assessed vendors against GxP requirements including Annex 11 and GAMP 5. He also rebuilt a statutory NHS reporting workflow as a reconciled pipeline covered by 97 tests."
       },
       {
@@ -1350,7 +1350,7 @@
           "mapping"
         ],
         "correct": true,
-        "latency": 47,
+        "latency": 46,
         "answer": "Rohit fine-tuned Gemma 3 270M to match pharmaceutical product names to stock codes. His CV reports 99% accuracy on that task."
       },
       {
@@ -1360,7 +1360,7 @@
           "reporting"
         ],
         "correct": true,
-        "latency": 45,
+        "latency": 44,
         "answer": "Rohit rebuilt a statutory NHS reporting workflow as a reconciled pipeline covered by 97 tests."
       },
       {
@@ -1381,7 +1381,7 @@
           "career"
         ],
         "correct": false,
-        "latency": 43,
+        "latency": 44,
         "answer": "In October and November 2026, Rohit worked remotely for Anthology as a contract ML Engineer for Inference Optimization and GPU Kernels. He proposed and delivered optimisations through GitHub review. Rohit has over five years of industry experience at Xeal Pharma. He joined as a Python Developer in 2021 and became the sole Python / AI Developer in April 2023. He has led digital transformation since 2026."
       },
       {
@@ -1391,7 +1391,7 @@
           "researcher"
         ],
         "correct": true,
-        "latency": 43,
+        "latency": 44,
         "answer": "Rohit worked part time as a Casual Researcher at the University of Hertfordshire in 2022. He built a cancer image annotation tool with CNN tumour detection, automatic binary masks, manual correction and JSON export."
       },
       {
@@ -1411,7 +1411,7 @@
           "education"
         ],
         "correct": true,
-        "latency": 45,
+        "latency": 44,
         "answer": "Rohit earned an MSc in Artificial Intelligence and Robotics at the University of Hertfordshire in 2022 and a BTech in Computer Science and Engineering at Vidya Jyothi Institute of Technology in 2019."
       },
       {
@@ -1431,7 +1431,7 @@
           "contact"
         ],
         "correct": true,
-        "latency": 47,
+        "latency": 48,
         "answer": "For professional enquiries, email Rohit at mahendrarohittigon@gmail.com or use LinkedIn at linkedin.com/in/ym-rohit."
       },
       {
@@ -1452,7 +1452,7 @@
           "docathon"
         ],
         "correct": true,
-        "latency": 46,
+        "latency": 48,
         "answer": "Rohit finished first worldwide in the 2026 PyTorch Docathon with 47 points from 19 merged documentation pull requests. He led the PyTorch repository and tied for the ExecuTorch lead."
       },
       {
@@ -1464,7 +1464,7 @@
           "packages"
         ],
         "correct": true,
-        "latency": 43,
+        "latency": 42,
         "answer": "Rohit finished first worldwide in the 2026 PyTorch Docathon with 47 points from 19 merged documentation pull requests. He led the PyTorch repository and tied for the ExecuTorch lead. He also contributed Flux image generation blocks using the Replicate API through two merged AutoGPT pull requests in 2024. He also has published three Python packages on PyPI, openscenesense, openscenesense-ollama and ukpostcodeio."
       },
       {
@@ -1474,7 +1474,7 @@
           "packages"
         ],
         "correct": true,
-        "latency": 50,
+        "latency": 51,
         "answer": "Rohit has published three Python packages on PyPI, openscenesense, openscenesense-ollama and ukpostcodeio."
       },
       {
@@ -1485,7 +1485,7 @@
           "neurips"
         ],
         "correct": true,
-        "latency": 50,
+        "latency": 47,
         "answer": "Rohit published 15 agent-assisted ICML reproduction logbooks. Each records the claim, execution logs and which checks passed or remained inconclusive. He also submitted five agent-assisted studies to the NeurIPS 2026 ML Intern reproduction hackathon. They covered RaZeR, Sharpness, GP Bandits, ORCA and Exploring Starts."
       },
       {
@@ -1495,7 +1495,7 @@
           "neurips"
         ],
         "correct": true,
-        "latency": 45,
+        "latency": 44,
         "answer": "Rohit submitted five agent-assisted studies to the NeurIPS 2026 ML Intern reproduction hackathon. They covered RaZeR, Sharpness, GP Bandits, ORCA and Exploring Starts."
       },
       {
@@ -1505,7 +1505,7 @@
           "halo"
         ],
         "correct": true,
-        "latency": 47,
+        "latency": 46,
         "answer": "Rohit submitted eight Halo entries. Seven target efficiency in tokenization, training or memory use. The eighth fine-tunes Gemma to identify photos that may need a retake."
       },
       {
@@ -1525,7 +1525,7 @@
           "gpt"
         ],
         "correct": true,
-        "latency": 52,
+        "latency": 51,
         "answer": "GPT-OSS peak allocation fell from 81.77 to 44.82 GiB on one H200, a reduction of 45.2%. The adapters matched, but the 16-update job took 137.8 seconds instead of 53.8."
       },
       {
@@ -1535,7 +1535,7 @@
           "tokenizers"
         ],
         "correct": true,
-        "latency": 44,
+        "latency": 42,
         "answer": "Batching documents for the Rust tokenizer increased raw tokenization throughput by 37.20% to 56.26% across four Halo workloads. The token IDs matched the originals. These figures measure preprocessing alone."
       },
       {
@@ -1545,7 +1545,7 @@
           "nemotron"
         ],
         "correct": true,
-        "latency": 44,
+        "latency": 45,
         "answer": "Offline GRPO training rose from 5.00 to 5.51 rated completions per second per GPU on eight H200s, a gain of 10.20%. Two Triton kernels reduced repeated matrix copies in Nemotron’s Mamba scan."
       },
       {
@@ -1555,7 +1555,7 @@
           "kernel"
         ],
         "correct": true,
-        "latency": 44,
+        "latency": 45,
         "answer": "In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing."
       },
       {
@@ -1585,7 +1585,7 @@
           "pass"
         ],
         "correct": true,
-        "latency": 47,
+        "latency": 45,
         "answer": "For Crucible, pass@1 rose from 39.2% to 52.5%, a gain of 13.3 percentage points."
       },
       {
@@ -1606,7 +1606,7 @@
           "writing"
         ],
         "correct": true,
-        "latency": 43,
+        "latency": 44,
         "answer": "Rohit has published engineering articles on Hugging Face about training models to write GPU kernels and building independent checks for generated code. His project reports include the methods, measurements and limitations."
       },
       {
@@ -1616,7 +1616,7 @@
           "adaptive"
         ],
         "correct": true,
-        "latency": 45,
+        "latency": 46,
         "answer": "A separate model learns from pauses, opened projects and cited records to prioritise relevant work, reading and examples. Preferences stay in memory in this tab and disappear on reload. Adaptive view lets visitors pause or reset it."
       },
       {
@@ -1626,7 +1626,7 @@
           "profile"
         ],
         "correct": true,
-        "latency": 45,
+        "latency": 43,
         "answer": "Profile Reasoner v3 runs a MiniLM encoder and recurrent transformers in this browser using ONNX Runtime and WebAssembly. Each planner reuses one block for four passes to select public evidence. Questions stay in this tab."
       },
       {
@@ -1634,7 +1634,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 41,
+        "latency": 42,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -1650,7 +1650,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 43,
+        "latency": 42,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -1658,7 +1658,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 42,
+        "latency": 43,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -1674,7 +1674,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 44,
+        "latency": 42,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -1690,7 +1690,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 46,
+        "latency": 47,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -1706,7 +1706,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 46,
+        "latency": 47,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -1714,7 +1714,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 50,
+        "latency": 51,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -1722,7 +1722,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 49,
+        "latency": 48,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -1730,7 +1730,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 43,
+        "latency": 41,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -1746,7 +1746,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 42,
+        "latency": 44,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -1770,7 +1770,7 @@
           "lead"
         ],
         "correct": true,
-        "latency": 41,
+        "latency": 40,
         "answer": "In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing. Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. Since 2026 Rohit has led digital transformation at Xeal Pharma, working directly with directors from requirements and architecture through deployment and adoption. He also hired and mentors an Operations Analyst."
       },
       {
@@ -1790,7 +1790,7 @@
           "limits"
         ],
         "correct": true,
-        "latency": 40,
+        "latency": 39,
         "answer": "Rohit’s track record is strongest in hands-on technical leadership. He has mentored one analyst. His public work doesn’t establish experience managing a large engineering team."
       },
       {
@@ -1802,7 +1802,7 @@
           "career"
         ],
         "correct": true,
-        "latency": 38,
+        "latency": 40,
         "answer": "Rohit worked part time as a Casual Researcher at the University of Hertfordshire in 2022. He built a cancer image annotation tool with CNN tumour detection, automatic binary masks, manual correction and JSON export. In October and November 2026, Rohit worked remotely for Anthology as a contract ML Engineer for Inference Optimization and GPU Kernels. He proposed and delivered optimisations through GitHub review. Rohit has over five years of industry experience at Xeal Pharma. He joined as a Python Developer in 2021 and became the sole Python / AI Developer in April 2023. He has led digital transformation since 2026."
       },
       {
@@ -1814,7 +1814,7 @@
           "kernel"
         ],
         "correct": true,
-        "latency": 42,
+        "latency": 44,
         "answer": "Since 2026 Rohit has led digital transformation at Xeal Pharma, working directly with directors from requirements and architecture through deployment and adoption. He also hired and mentors an Operations Analyst. Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing."
       },
       {
@@ -1822,7 +1822,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 40,
+        "latency": 39,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -1850,7 +1850,7 @@
           "lead"
         ],
         "correct": true,
-        "latency": 44,
+        "latency": 45,
         "answer": "Since 2026 Rohit has led digital transformation at Xeal Pharma, working directly with directors from requirements and architecture through deployment and adoption. He also hired and mentors an Operations Analyst."
       },
       {
@@ -1860,7 +1860,7 @@
           "kernel"
         ],
         "correct": true,
-        "latency": 41,
+        "latency": 42,
         "answer": "In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing."
       },
       {
@@ -1870,7 +1870,7 @@
           "lead"
         ],
         "correct": true,
-        "latency": 42,
+        "latency": 40,
         "answer": "Since 2026 Rohit has led digital transformation at Xeal Pharma, working directly with directors from requirements and architecture through deployment and adoption. He also hired and mentors an Operations Analyst."
       },
       {
@@ -1888,7 +1888,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 44,
+        "latency": 41,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -1904,7 +1904,7 @@
         "expected": "-",
         "predicted": [],
         "correct": true,
-        "latency": 41,
+        "latency": 42,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -1914,7 +1914,7 @@
           "limits"
         ],
         "correct": true,
-        "latency": 43,
+        "latency": 42,
         "answer": "Rohit’s track record is strongest in hands-on technical leadership. He has mentored one analyst. His public work doesn’t establish experience managing a large engineering team."
       },
       {
@@ -1935,7 +1935,7 @@
           "tokenizers"
         ],
         "correct": true,
-        "latency": 40,
+        "latency": 42,
         "answer": "Keeping Inkling’s frozen weights packed cut peak GPU allocation by 57.74% over 200 updates on an H200. The final adapters matched byte for byte in three pairs of runs. Warm throughput fell 3.05%. Batching documents for the Rust tokenizer increased raw tokenization throughput by 37.20% to 56.26% across four Halo workloads. The token IDs matched the originals. These figures measure preprocessing alone."
       },
       {
@@ -1955,7 +1955,7 @@
           "pet"
         ],
         "correct": true,
-        "latency": 43,
+        "latency": 42,
         "answer": "Pet Me earned Rohit T-Hub Young Innovator recognition in 2017. He presented the project at IEEE IACC in 2018."
       },
       {
@@ -1965,7 +1965,7 @@
           "contact"
         ],
         "correct": true,
-        "latency": 46,
+        "latency": 44,
         "answer": "For professional enquiries, email Rohit at mahendrarohittigon@gmail.com or use LinkedIn at linkedin.com/in/ym-rohit."
       },
       {
@@ -1973,7 +1973,7 @@
         "expected": "identity",
         "predicted": [],
         "correct": false,
-        "latency": 42,
+        "latency": 40,
         "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that."
       },
       {
@@ -1983,7 +1983,7 @@
           "career"
         ],
         "correct": true,
-        "latency": 42,
+        "latency": 41,
         "answer": "Rohit has over five years of industry experience at Xeal Pharma. He joined as a Python Developer in 2021 and became the sole Python / AI Developer in April 2023. He has led digital transformation since 2026."
       }
     ]
