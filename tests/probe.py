@@ -11,21 +11,17 @@ def probe(p, cases, verbose=False):
         """window.events=[];window.Worker=class extends Worker{constructor(...args){super(...args);if(String(args[0]).includes('profile-worker')){window.w=this;this.addEventListener('message',e=>window.events.push(e.data));this.addEventListener('error',e=>window.events.push({type:'error',error:e.message}))}}}"""
     )
     p.goto(url, wait_until="domcontentloaded", timeout=30000)
-    p.wait_for_function(
-        "events.some(e=>['ready','error'].includes(e.type))", timeout=45000
-    )
+    p.wait_for_function("events.some(e=>['ready','error'].includes(e.type))", timeout=45000)
     last = p.evaluate("events.at(-1)")
     print("startup", round(time.perf_counter() - start, 2), last)
     assert last["type"] == "ready", last
     requests = []
-    p.on("request", lambda req: requests.append(req.url))
+    p.context.on("request", lambda req: requests.append(req.url))
     out = []
     for i, (goal, text, *prior) in enumerate(cases):
         a = p.evaluate(
             """msg=>new Promise((resolve,reject)=>{const fn=({data})=>{if(data.id===msg.id && ['answered','error'].includes(data.type)){w.removeEventListener('message',fn);resolve(data)}};w.addEventListener('message',fn);w.postMessage(msg);setTimeout(()=>reject('timeout'),12000)})""",
-            dict(
-                type="ask", id=2000 + i, question=text, priorIds=" ".join(prior).split()
-            ),
+            dict(type="ask", id=2000 + i, question=text, priorIds=" ".join(prior).split()),
         )
         assert a["type"] == "answered", a
         pred = [d["id"] for d in a["sources"]]

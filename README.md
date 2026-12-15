@@ -1,64 +1,46 @@
 # Rohit Yelukati Mahendra
 
-[ymrohit.com](https://ymrohit.com/) is my portfolio and a browser experiment in answering questions about professional work. It covers production AI at Xeal Pharma, [eight Halo entries](https://huggingface.co/spaces/YMRohit/halo-competition-entries), [five NeurIPS hackathon studies](https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/neurips26-repro-agent-trace), [ICML reproduction logbooks](https://huggingface.co/YMRohit/collections) and [PyTorch Docathon 2026](https://docs.pytorch.org/docs/docathons/docathon-leaderboard-2026.html).
+[ymrohit.com](https://ymrohit.com/) is my portfolio and an experiment in running small neural models in a browser. It covers production engineering at Xeal Pharma, [KernelSmith](https://ymrohit.com/work/ouroboros-kernelsmith/), [Halo](https://ymrohit.com/work/halo/), [NeurIPS reproduction studies](https://ymrohit.com/work/neurips/), [Hugging Face writing](https://ymrohit.com/#writing) and [PyTorch Docathon 2026](https://docs.pytorch.org/docs/docathons/docathon-leaderboard-2026.html).
 
-## Profile Reasoner v3
+Ask about my strengths, then ask for more detail on the second example. The answer uses the order you saw. Alternatively, spend time reading about GPU performance or production software and return to the top. The opening story and supporting examples can change as you read.
 
-The experiment asks whether repeatedly applying the same transformer block can help a small model choose evidence in a browser. The shipped version uses three planners that share one frozen language encoder. Each planner has its own learned weights and reuses its transformer block four times. The planners jointly decode a sequence of source pointers. The model can stop with an empty answer.
+## How well does it answer interview questions?
 
-Using [the profile records before the career update](https://github.com/ymrohit/ymrohit.github.io/blob/e5c2634/public/v3/evidence.json), the current planner matched the exact source set on **33 of 36** [new conversational questions](tests/conversation.txt). The [previous release](https://github.com/ymrohit/ymrohit.github.io/tree/fb122de2cf15914404d858e84310a41eb6036942) scored 32. Both took a median of 24 ms per question in the same headless Chrome test after loading. The updated model declined six of seven unsupported requests, down from seven. It returned a backend stack record on an Elixir question, missed a question about my master’s degree and returned an extra record for a question on gradient spikes. These are small author-designed tests of evidence selection. The one-question improvement is inconclusive.
+I compared [the previous site](https://github.com/ymrohit/ymrohit.github.io/tree/de903129e37a25f89338d6d28f105fa0ad465e67) with this release on [96 questions](tests/field.txt) in headless Chrome 156. The [full report](ml/field-results.json) includes both sets of answers, source IDs, per-question timings and asset hashes.
 
-[All predictions and model hashes](ml/results.json) · [Previous 40-question test](ml/results-v3-1.json). None of the 36 conversational questions matched a training example after normalising case and punctuation. The previous 208 questions now serve as regression checks. In the Python harness the new planner matched 196 of those, up from 193. Second-person variants are added only in the offline training pipeline.
+| Measure | Previous | Current |
+| --- | ---: | ---: |
+| Exact source sets, including correct declines | 53/96 | **89/96** |
+| Exact sources for answerable questions | 36/76 | **69/76** |
+| At least one expected source | 57/76 | **74/76** |
+| Answerable questions incorrectly declined | 14 | **2** |
+| Correct declines without supporting evidence | 17/20 | **20/20** |
+| Median inference time after loading | 24 ms | 44 ms |
 
-### How this page adapts
+The model missed a hiring committee briefing and a location question after a change of subject. Five other answers added, omitted or substituted evidence. In one case it gave three strengths when the question also asked about a gap. A source link identifies the basis for a statement. It cannot independently verify a résumé claim.
 
-The page has three distinct behaviours.
+I wrote and reviewed the interview prompts and reference sets. An offline MiniCPM model suggested alternative phrasings. I fixed the second set before the last round of training. It includes short prompts, typos, follow-ups, switches of subject and questions outside the public record. None of its questions exactly matched a training prompt after normalising case and punctuation. Related phrasings and topics do occur in training.
 
-1. Scrolling or pausing on a project shows its companion view. This is ordinary [interface code](src/attention.js). The project and article links, measurements, chart renderers and suggested question texts are editorial content.
-2. The worker runs the same MiniLM encoder over public evidence, projects, charts, reading entries and suggested questions. The planner can preview a related study after a 350 ms typing pause. When it selects multiple sources, the strongest semantic match between the question and its cited records supplies the context for choosing a chart. For weak matches the page can omit the companion study. The model can still return tangential evidence.
-3. A separate [online logistic regression model](src/learning.js) learns a preference vector over 384-dimensional representations in the current tab. It learns from public source IDs in submitted answers, selections, skips and pauses on visible content of about two seconds. A pause is a weaker signal than a click. The model decays older weights and combines learned preference with the current context to suggest questions and reading. Work and writing can change order away from the reader’s current position. Reading time is a heuristic. It cannot tell us why a visitor stopped.
+Exact scoring compares unordered source IDs with one reference per question. Unsupported questions require an empty selection. Overlap allows other sources. These are small, author-designed tests of a specific portfolio. They measure source selection. They do not measure prose quality, predict recruiter opinions or isolate the effect of any one architectural change. Both the models and the coverage of public records changed. The timings are from one desktop machine with one WASM thread. Phone viewport checks cover layout only.
 
-Drafts do not train the model. No raw question text enters the preference vector. [Adaptive view](https://ymrohit.com/#learning) lets visitors disable the automatic behaviour or reset it. Reloading also clears the in-memory state. The page writes no preferences to storage. There are no remote inference calls.
+The first [72-question comparison](ml/interview-initial.json) went from 26 to 63 exact matches. Its misses informed further training, so the final [70/72 result](ml/interview-results.json) is a regression check. The initial [model manifest](ml/interview-initial-models.json) is preserved. The final browser release also matched 43/45 recruiter development cases and 242/244 earlier cases. Older experiments are archived in [the original v3 comparison](ml/results-v3.json), [the 40-question follow-up](ml/results-v3-1.json) and [the earlier conversation test](ml/results.json).
 
-### Experience and studies
+## What runs in a tab
 
-* [Experience](https://ymrohit.com/#experience) shows two Xeal Pharma positions, the Anthology contract and a part-time research appointment. [Education](https://ymrohit.com/#education) has its own section. The page can prioritise relevant examples within a job before the section enters the viewport. Titles, dates and the sequence of roles stay fixed.
-* The [benchmark explorer](https://ymrohit.com/#benchmarks) uses the published Halo reports and the [pinned KernelSmith stability file](https://github.com/ymrohit/ouroboros-kernelsmith/blob/b0e8e49f18e94cea21cdb05a3e298b08240dd2ee/reports/rebench_stability_v2.json). It displays recorded measurements. The [project studies](scripts/studies.mjs) build to seven standalone HTML pages that work without JavaScript.
+1. **Public evidence.** The [worker](public/profile-worker.js) reads [72 replaceable records](public/v3/evidence.json). Each carries text and a source. The PDF, private project files, training prompts and visitor data are excluded from these records. The site's [professional history](src/career.js) separates four appointments, including both Xeal roles, from education. The public profile doubles as a one-page print view.
+2. **Language and retrieval.** A frozen [MiniLM-L6-v2 encoder](public/v3/NOTICE.txt) uses int8 linear weights, a blockwise 4-bit word table and 384-dimensional vectors. A [learned projection](ml/related.py) was trained on 13,855 positive examples. A checksummed half-precision snapshot stores token states and vectors for public content. If the inputs change or the file is damaged or missing, the browser computes them again.
+3. **Source selection.** Eight [planners](ml/model.py) share this encoder. Each has a 128-wide, four-head transformer block reused four times. They compare the question with every record, including title, token alignment and context from the last answer. The [ensemble](ml/ensemble.py) averages scores at each step and can stop before selecting any record. It can choose up to three distinct sources. Training includes unrelated context, masked evidence, numbered references, requested example counts and unsupported questions. There is no per-project classifier or keyword router.
+4. **Writing.** A [26,473-parameter GRU](ml/writer.py) can assemble 26 structured records from approved spans and connecting words. The worker checks copied spans, field coverage and direction of change. For unstructured records or failed checks it quotes the source. Overview headings, shorter excerpts, chart labels and story text are edited content. The page never runs a general-purpose text generator.
+5. **Reading preferences.** A separate [online logistic model](src/learning.js) updates a preference vector from the public items a visitor opens, skips, pauses on or receives in an answer. Longer pauses are weak signals. The model ranks projects, stories, reading, examples within a role, and the order of already selected evidence. A draft can preview evidence without updating preferences. An example attached to a skill must name that exact term in its own public record. Dates, job titles, underlying claims and the set of cited answers stay fixed.
+6. **Presentation.** A [small layout network](src/layout.js) predicts column widths from text lengths, viewport dimensions and the chart elements in a submitted answer. Training used [27,456 Chrome measurements](ml/measure_layout.py) over 208 examples and 12 screen sizes. I reserved 41 examples from the fit. The [objective](ml/layout.py) penalises clipping, scrolling, cramped charts and long answers. In 656 follow-up comparisons across 16 screens the graph area averaged 362 pixels wide against 351 with fixed splits. Answers averaged about three pixels taller. This is a rendering check, without usability survey data. Small screens show evidence inline.
 
-### How it works
+The [charts](src/Benchmarks.jsx) show recorded measurements. The kernel plot uses [69 operators measured five times](https://github.com/ymrohit/ouroboros-kernelsmith/blob/b0e8e49f18e94cea21cdb05a3e298b08240dd2ee/reports/rebench_stability_v2.json). The in-browser models run live. The GPU experiments were run elsewhere.
 
-1. The worker loads [64 evidence records](public/v3/evidence.json), including professional highlights and source links. The raw CV stays outside this repository. A new session encodes the records in batches of eight. Only assets from this site are fetched.
-2. A frozen [MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) encoder supplies 384-dimensional representations for questions and records. The exported network uses int8 linear weights and a separate blockwise 4-bit word table. The original vocabulary contains 30,522 WordPieces.
-3. Each [planner](ml/model.py) sees contextual token alignment, token equality, sentence and title similarities, and the previous answer’s source membership. It uses four attention heads, a width of 96 and a learned mix of the initial and recurrent state. All records are considered without document-specific output classes. Input order is immaterial to the architecture, though the quantized encoder can vary with batch padding.
-4. The [ensemble](ml/ensemble.py) averages next-pointer scores before every selection. There are up to three evidence pointers, with a learned stop symbol and a mask against repeat selections. There are no topic-specific branches in the browser. Training deliberately removes supporting records, injects unrelated history, and includes unsupported questions.
-5. A [26,473-parameter GRU](ml/writer.py) generates linking words and copy pointers for 26 records with structured annotations. Its synthetic training examples describe grammatical structures. It cannot generate arbitrary vocabulary. The [worker](public/profile-worker.js) checks the fields against their source text, coverage and direction of change. For unstructured records or a failed check the worker quotes the record. The output is constrained, with a separate citation per passage. A citation identifies what the model used. It does not prove relevance or independently verify a CV claim.
+**Privacy and limits.** Questions stay in the current tab. The site sends no question or preference telemetry. Its assets load from the same origin. Following links opens their destinations. The input allows 400 characters and the encoder accepts up to 96 question WordPieces and 78 per titled record. Follow-ups receive only the previous selection. Clear context drops that selection. [Adaptive view](https://ymrohit.com/#learning) can pause or reset learning. Reloading clears preferences. The answer models are frozen during a visit. Reading time is an imperfect proxy for interest.
 
-The question and prior record IDs stay in the tab. Clear context drops the previous conversational IDs. Reset this visit clears the separate preference model. No remote inference or telemetry is used. Following a source opens its destination. Limits include 42 question tokens, 78 tokens per titled record, a single prior selection, fixed depth, and no free-form long answer generation. Longer questions receive a request to shorten them. These models are trained for this subject. Generalization to unrelated portfolios is untested.
+## Reproduce the checks
 
-### Original v3 comparison
-
-These measurements refer to the earlier release. The results do not isolate an advantage from recurrence. The ensemble uses more inference compute and multiple training runs.
-
-The browser comparison ran in headless Chrome 156 on one local workstation using one WASM thread. Median times cover inference after initialization. A mobile viewport test checks layout only. The payload is 19,666,804 bytes for the model graphs, word table, vocabulary and writer vocabulary. ONNX Runtime Web adds about 11.28 MB before HTTP compression, plus the separate evidence file and page assets.
-
-| Browser model | Exact source sets | Correct refusals | Median answer time |
-| --- | ---: | ---: | ---: |
-| Single pass | 46/60 | 10/12 | 17 ms |
-| Four distinct blocks | 46/60 | 10/12 | 18 ms |
-| One block reused four times | 45/60 | 9/12 | 18 ms |
-| Three recurrent planners, original | 50/60 | 9/12 | 25 ms |
-
-[Questions](tests/unseen.txt) · [All predictions and planner checksums](ml/results-v3.json) · [Browser comparison](tests/compare.py)
-
-The test measures unordered source IDs, including exact abstentions. It gives no partial credit and does not measure prose quality. These are author-designed questions on familiar subject matter, with no exact training question duplicates after normalization. The test is now public. Use fresh questions for future claims. The 108 development questions guided iteration and model selection. The original model matched 107 of those, including the 16 initial regression questions.
-
-The ensemble missed three valid requests about mentoring, Build Small and Gemma tokenization. Four answers had extra or missing sources. Three unsupported requests returned tangential records about clinical software, degrees and coding scores. No personal medical information is in the corpus. The model can still mistake a related topic for an answer.
-
-The [in-memory substitution test](tests/counterfactual.py) changed eight values and shuffled the records. The current planner followed all eight edits. With those records removed it declined seven questions and returned a related Dax record for the page-speed question. The previous planner declined all eight. Neither repeated the missing value.
-
-### Run and verify
-
-Node 24 builds the static site. The build copies ONNX Runtime assets from the locked package tree. Keep the local site running for browser tests in a second terminal.
+Node 24 builds the static React page, a script-free version, seven studies and the Sites packaging. The [build test](tests/payload.test.mjs) caps the entire uncompressed client directory at 50,000,000 bytes. This release is about 38.34 MB including ONNX Runtime Web, weights, text, fonts and media. A normal visit uses a subset of the files.
 
 ```sh
 npm ci
@@ -68,40 +50,41 @@ node --test tests/*.test.mjs
 npm run preview -- --host 127.0.0.1 --port 4187
 ```
 
-The tests use Python with Playwright and Chrome. Set `CHROME` if Chrome is installed elsewhere. Use `PROFILE_URL` to target a different preview.
+The browser tests use Python with Playwright 1.62 and local Chrome. Set `CHROME` for a different executable. Install the Playwright Firefox and WebKit browsers for cross-engine checks. Set `PROFILE_URL` for another preview. The historical comparison requires a local preview and the baseline commit in Git history.
 
 ```sh
-python tests/browser_v3.py
-python tests/visit.py
-python tests/adaptive.py
-python tests/offline.py
+python tests/interview_eval.py --fresh
+python tests/interview_eval.py
+python tests/interview_eval.py --regression
 python tests/counterfactual.py
-python tests/probe.py tests/conversation.txt
+python tests/transfer.py
+python tests/snapshot.py
+python tests/offline.py
+python tests/visit.py
+python tests/readers.py
+python tests/adaptive.py
+python tests/browser_v3.py
+python tests/engines.py
+python tests/interface.py
+python tests/visual_records.py
+python tests/first_paint.py
+python tests/recovery.py
+python tests/summary.py
+python tests/download.py
 ```
 
-### Rebuild the models
+The [substitution check](tests/counterfactual.py) shuffles records and changes eight facts in memory. The browser followed all eight edits and declined all eight queries after removal. The [transfer check](tests/transfer.py) inserts ten explicitly named fictional records locally. It selected nine exactly and declined the other. With those records absent it declined all ten. This narrow check cannot establish generalisation to unrelated sites. The [snapshot check](tests/snapshot.py) compares all 45 development answers with and without an intact cache.
 
-Run from the project root. The training environment used Python 3.13 and PyTorch 2.10 with CUDA 13 on a single RTX 4090. The [pinned dependencies](ml/requirements.txt) are separate from the web build. The encoder downloads its pinned revision from Hugging Face unless already cached. The curated supervision is included, so generating new teacher suggestions is optional. No teacher model runs in production.
+## Rebuild the models
+
+The checked-in graphs are the tested release. Training used Python 3.13, PyTorch 2.10 with CUDA 13 and an RTX 4090. The layout model and relatedness projection train on CPU. The [manifest](ml/interview-models.json) specifies planner seeds, dimensions, curricula and row counts. Running the audit alone checks training coverage, labels and both reserved sets. The full replay writes candidate graphs under `.training/`. Floating point and quantisation differences across platforms can affect predictions.
 
 ```sh
 python -m pip install -r ml/requirements.txt
-python ml/encoder.py
-python ml/corpus.py
-python ml/writer.py
-python ml/train.py --name selection470 --seed 470 --standard
-python ml/train.py --name selection1917 --seed 1917 --standard
-python ml/train.py --name balancedloop --seed 470
-python ml/train.py --name balancedone --seed 470 --depth 1
-python ml/train.py --name balanceddense --seed 470 --depth 4 --untied
-python ml/ensemble.py selection470 balancedloop selection1917
+python ml/release.py
+python ml/release.py --retrain
 ```
 
-The standard curriculum has 11,315 rows. The balanced curriculum adds 880 paired exclusion examples. Each comparison planner uses that balanced curriculum for 21 epochs with seed 470. Two other ensemble members use the standard curriculum. The single-pass and shared-block planners each have 198,180 trainable parameters. Four distinct blocks use 422,532. The separate encoder is frozen throughout. Training and quantization can vary by platform. New candidate checkpoints stay in `.training/`. The tracked graphs are the actual release artifacts.
+[Encoder export](ml/encoder.py) and [writer training](ml/writer.py) are separate. Edit [claims](ml/claims.txt), [copy spans](ml/spans.json), [display metadata](ml/presentation.txt) and [opening stories](ml/features.txt) together when changing the public evidence. Run `python ml/corpus.py` to produce the public file. Its exporter omits the training examples in the fifth field.
 
-Use the browser harness to compare candidates before replacing the tracked planner. The first result is the current site. Remaining models are substituted locally in separate browser sessions.
-
-```sh
-python tests/compare.py tests/unseen.txt .training/balancedloop.onnx .training/balancedone.onnx .training/balanceddense.onnx
-```
-
-To update the facts, edit [claims.txt](ml/claims.txt) and the optional [copy spans](ml/spans.json), then run `python ml/corpus.py`. The fifth field in each claim supplies training examples and is omitted from the browser data. New facts can change retrieval and warrant regression checks. The encoder license and changes are recorded in [NOTICE](public/v3/NOTICE.txt).
+To prepare a new release, stage the candidate `.training/interview.onnx` as `public/v3/planner.onnx` and `.training/related.onnx` as `public/v3/related.onnx` in a working tree. Rebuild and serve the preview. Run `python ml/snapshot.py` after changing evidence, catalog text, the language encoder or projection, then rebuild. To fit the layout again, run `python ml/measure_layout.py` followed by `python ml/layout.py --output src/layout.json`. Rebuild and check it with `python ml/measure_layout.py --check`. Compare the exported graphs with fresh, independently reserved questions before making new performance claims.

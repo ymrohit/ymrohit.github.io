@@ -1,0 +1,85 @@
+"""Public fallback, native print and layout stability on the production build."""
+
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from probe import url
+import os
+import shutil
+import subprocess
+
+
+def check(page, label):
+    path = Path(".training") / (label + ".pdf")
+    path.parent.mkdir(exist_ok=True)
+    page.pdf(path=str(path), format="A4" if "a4" in label else "Letter", print_background=True)
+    if shutil.which("pdftotext"):
+        output = subprocess.check_output(["pdftotext", str(path), "-"]).decode()
+        text = " ".join(output.split())
+        assert all(
+            token in text
+            for token in [
+                "Rohit Yelukati Mahendra",
+                "Developer",
+                "Anthology",
+                "Casual Researcher",
+                "Education",
+                "KernelSmith",
+                "Halo",
+                "Docathon",
+            ]
+        ), text[:400]
+        assert "private-marker" not in text and "Local AI" not in text
+        assert len(output.rstrip().split("\f")) == 1
+        assert all(
+            x in text
+            for x in [
+                "BTech",
+                "MSc",
+                "57.74%",
+                "69 kernels",
+                "Python / AI Developer",
+                "SQL Server",
+                "Triton",
+            ]
+        )
+        print(label, len(output), "characters, one public page")
+
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(
+        headless=True, executable_path=os.getenv("CHROME", "/usr/bin/google-chrome")
+    )
+    p = browser.new_page(java_script_enabled=False, viewport={"width": 1350, "height": 920})
+    responses = []
+    p.on("request", lambda r: responses.append(r.url))
+    p.goto(url)
+    assert p.locator(".paper article").count() == 4
+    assert p.locator(".paper-project a").count() == 7
+    assert p.locator("#writing a").count() >= 2
+    assert not any("/v3/" in src for src in responses)
+    check(p, "nojs-a4")
+    p.set_viewport_size({"width": 320, "height": 820})
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    p.locator("#halo a").click()
+    assert p.locator(".study").count() == 1
+    p.close()
+    p = browser.new_page(viewport={"width": 1430, "height": 900}, reduced_motion="reduce")
+    p.add_init_script("""
+      window.shifts=[];
+      new PerformanceObserver(list=>list.getEntries().forEach(e=>{
+        if(!e.hadRecentInput) shifts.push(e.value)
+      })).observe({type:"layout-shift",buffered:true});
+    """)
+    p.goto(url)
+    p.wait_for_selector(".router-state.ready", timeout=60000)
+    print("Entry layout shifts", p.evaluate("shifts"))
+    field = p.locator("#profile-prompt")
+    field.fill("What are your strengths?")
+    field.press("Enter")
+    p.wait_for_selector(".claim")
+    field.fill("private-marker")
+    for label in ["after-a4", "after-letter"]:
+        check(p, label)
+        assert field.input_value() == "private-marker"
+        assert not p.locator(".paper").count()
+    browser.close()

@@ -65,3 +65,50 @@ export function closest(rows, index, keys, minimum=.26) {
   }
   return best;
 }
+
+// Reorder only the items related to recent reading. Callers retain
+// the planner's order for everything outside this subset.
+export function prioritise(rows,index,state,minimum=.34) {
+  if (!index || !state.enabled || !state.latest) return [];
+  const related = rows.filter(row=>index[row.key] && dot(state.latest,index[row.key])>=minimum);
+  return rank(related,index,state);
+}
+
+// Qualify a related link only if its source independently names the same
+// term. Compare published evidence to published evidence, never to the query.
+// Preserve case for library names and word boundaries for e.g. SQL/PostgreSQL.
+function namesTerm(text,term) {
+  const word=char=>/[\p{Letter}\p{Number}_]/u.test(char || "");
+  if (!term) return false;
+  for (let i=text.indexOf(term); i>=0; i=text.indexOf(term,i+1)) {
+    if (!word(text[i-1]) && !word(text[i+term.length])) return true;
+  }
+  return false;
+}
+
+export function examplesFor(source, records, index, state) {
+  const {visual}=source;
+  if (!index || visual?.kind!=="terms") return [];
+  const eligible=records.filter(row=>row.id!==source.id).map(record=>({
+    key:"record/"+record.id, title:record.title, url:record.url,
+    terms:visual.values.filter(term=>namesTerm(record.text,term))
+  })).filter(row=>row.terms.length);
+  const ordered=rank(eligible,index,state.enabled ? state : fresh(),["record/"+source.id]);
+  // Show both a first-party CV entry and an independently accessible
+  // work sample when possible. Preserve learned order inside each group.
+  const inPage=row=>row.url.startsWith("#");
+  const [first,...others]=ordered;
+  if (!first) return [];
+  const different=row=>inPage(row)!==inPage(first);
+  const candidates=[first,...others.filter(different),...others.filter(row=>!different(row))];
+  const seen=new Set();
+  const links=[];
+  for (const row of candidates) {
+    const terms=row.terms.filter(term=>!seen.has(term));
+    if (!terms.length || links.some(link=>link.url===row.url)) continue;
+    links.push({...row,terms});
+    terms.forEach(term=>seen.add(term));
+    if (links.length===2) return links;
+  }
+  return [];
+}

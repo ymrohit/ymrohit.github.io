@@ -1,14 +1,25 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { byId, selectedWork } from "../src/data.js";
+import { profileHtml } from "./profile.mjs";
+
+// Only aggregate results reach the interactive page. The full per-question
+// evaluation, model hashes and predictions stay in the public source tree.
+const reportName = "field-results.json";
+const report = JSON.parse(readFileSync("ml/" + reportName, "utf8"));
+const manifest = JSON.parse(readFileSync("ml/interview-models.json", "utf8"));
+const evidence = JSON.parse(readFileSync("public/v3/evidence.json", "utf8"));
+const {previous: {metrics: before}, current: {metrics: now}} = report;
+const reportUrl = "https://github.com/ymrohit/ymrohit.github.io/blob/main/ml/" + reportName;
+export const interview = {before, now, reportUrl};
 
 const studies = {
   "profile-reasoner": [
     "Can a portfolio answer questions offline?",
-    "I trained three 198,180-parameter planners with PyTorch. They share a frozen MiniLM encoder. Each reuses its own transformer block four times to compare a question with 64 public records. Their combined scores select up to three sources. A small GRU copies approved spans and adds connecting words. When a check fails the site quotes the source.",
-    "I wrote 36 new questions and compared both planners in Chrome using the profile records available before the career update. The updated one matched the expected sources 33 times, up from 32. It still missed my master’s degree and surfaced my backend stack for a question about Elixir. The small test measures source selection. It doesn’t establish a benefit from recurrence alone.",
-    "The browser loads the public records and the model once. Ask about a project and open the source under each claim to see what the planner selected. The site repository contains the training code, evaluation questions and predictions.",
+    `I trained ${manifest.planners.length} small planners in PyTorch. A shared MiniLM encoder turns each question into vectors. Each planner reuses one transformer block four times to compare the question and the last answer with ${evidence.length} public records. Their combined scores select up to three records, or none. A GRU can assemble verified phrases from a record. If its output fails a check, the page quotes the record.`,
+    `I compared two versions of this site in Chrome on ${now.total} questions I set aside from training. The new version matched my complete set of expected sources ${now.exact} times, up from ${before.exact}. Of ${now.supported} answerable questions, it matched ${now.supported_exact} exactly and declined ${now.declined_supported}. It declined ${now.correct_declines} of ${now.unsupported} questions without public evidence. I changed both the models and the records. This measures source selection against one reference per question. It says little about the quality of the writing or the value of recurrence alone.`,
+    "Once the local model is ready, disconnect the network and ask about a project. The answer and charts work offline. External sources need a connection. The project includes my interview questions, both sets of predictions and the code to repeat the comparison.",
     "/#reasoner", "Ask about my work",
-    "MiniLM encodes the project descriptions, reports and plots in this tab. Pauses, opened work and cited public records update a separate logistic regression model. It uses those embeddings to suggest a question, rank reading and order projects. Scrolling determines which project is in view. Matching evidence determines which study and chart can accompany an answer. Turn off Adaptive view or reset it to clear preferences. The answer model never learns from visitors.",
+    "A separate logistic regression model learns from the projects you open, articles you pause on and sources you explore. It can change the opening story, the order of projects and the examples within a role. If you ask a question, it can put a relevant source first. The answer model decides which records qualify. A small layout model trained on browser measurements sizes the two columns using text lengths, viewport dimensions and chart elements. Turn off Adaptive view, reset it or reload to clear your preferences. Questions stay in this tab.",
   ],
   "ouroboros-kernelsmith": [
     "Can a model write faster GPU kernels?",
@@ -61,7 +72,7 @@ export function caseHtml(id, template) {
   const [question, method, limits, replay, target, label, extra] = studies[id];
   const title = escape(item.title + " | Rohit Yelukati Mahendra");
   const links = [{label:item.linkLabel,url:item.sourceUrl},...(item.relatedLinks || [])];
-  if (id === "profile-reasoner") links.push({label:"All test predictions",url:"https://github.com/ymrohit/ymrohit.github.io/blob/main/ml/results.json"});
+  if (id === "profile-reasoner") links.push({label:"All interview predictions",url:reportUrl});
   const body = [
     '<main class="study"><nav><a href="/">Rohit Yelukati Mahendra</a><a href="/#work">All work ↗</a></nav>',
     '<article><p class="eyebrow">'+escape(item.title)+'</p><h1>'+escape(question)+'</h1>',
@@ -86,6 +97,9 @@ export function caseHtml(id, template) {
 export function studiesPlugin() {
   return {
     name: "static-project-studies",
+    transformIndexHtml(html, ctx) {
+      return ctx.server ? profileHtml(html,evidence) : html;
+    },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const id = req.url.match(/^\/work\/([^/]+)\/?$/)?.[1];
@@ -102,6 +116,7 @@ export function studiesPlugin() {
         mkdirSync(path,{recursive:true});
         writeFileSync(path+"/index.html",caseHtml(id,template));
       }
+      writeFileSync(dir+"/index.html", profileHtml(template,evidence));
     }
   };
 }

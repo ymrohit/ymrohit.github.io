@@ -1,8 +1,12 @@
-import { byId } from "./data";
-import readings from "./readings.json";
+import { byId } from "./data.js";
+import readings from "./readings.json" with { type: "json" };
 
 export const reports = "https://github.com/ymrohit/ouroboros-kernelsmith/blob/b0e8e49f18e94cea21cdb05a3e298b08240dd2ee/reports/";
 export const note = name => "https://ymrohit-halo-competition-entries.static.hf.space/opt-" + name + ".html";
+export const companionMeasurements = {
+  "gpt-oss": {values:["53.8","137.8"],unit:"Elapsed seconds · 16 updates"},
+  "mistral": {values:["37.70","29.50"],unit:"Elapsed seconds · full process"},
+};
 const speed = "million tokens/s · 16 CPUs";
 export const halo = [
   ["Inkling Mini", "inkling", 53.63, 22.66, "GiB peak allocation · 1 H200", "57.74% less memory",
@@ -27,14 +31,14 @@ export const misses = [
   ["Muse Glimmer fell inside the noise", "A tokenizer change that helped Muse Spark Open had no clear benefit on Glimmer. I limited the speedup claim to Spark.", note("meta")],
   ["KernelSmith lost 51 of 440 shape tests", "Across the 37 additional kernels, 46 losses occurred at 16,384 × 2,048. The five-run result only covers the headline shape. Check your own dimensions before choosing a kernel.", reports+"rebench_shapes_v2_qwen3.6-27b.md"],
   ["ORCA returned wider prediction sets", "In my NeurIPS hackathon reproduction, ORCA returned wider sets than PCP at comparable coverage on all three datasets. This comparison is specific to those datasets.", byId("neurips").relatedLinks[3].url],
-  ["The browser model returned an unrelated backend stack", "I asked whether I had used Elixir for a production backend. The model surfaced my Python stack. It should have declined. I publish every prediction, including this miss.", "https://github.com/ymrohit/ymrohit.github.io/blob/main/ml/results.json"],
+  ["The browser model missed two answerable questions", "In a 96-question comparison, the model declined a hiring panel briefing and a follow-up about my location. Five more answers selected a different set of sources from my reference. The published results include each question and both versions’ answers.", "https://github.com/ymrohit/ymrohit.github.io/blob/main/ml/field-results.json"],
 ];
 
 // Labels and copy are the page content. All semantic comparisons use encoder output.
 export const projects = [
   ["ouroboros-kernelsmith", "KernelSmith", "69 kernels", "I trained a model to write Triton GPU kernels and tested them against torch.compile on an H200."],
   ["halo", "Halo", "57.74% less memory", "I kept frozen weights packed during training and checked that all 240 adapter tensors matched."],
-  ["profile-reasoner", "This website", "In your browser", "I trained three small transformers to answer questions from public evidence. A second model adapts the page as you read."],
+  ["profile-reasoner", "This website", "In your browser", "I trained small transformers to answer questions from public records. A separate model learns what interests you as you read."],
   ["neurips", "NeurIPS 2026", "5 studies", "I reran published experiments for the ML Intern hackathon and found a counterexample in reinforcement learning."],
   ["crucible-studio", "Crucible Studio", "+13.3 points", "I tested generated code against problems the model couldn’t see, then let it repair its mistakes."],
   ["openscenesense-ollama", "OpenSceneSense Local", "Ollama", "I built a local video analysis pipeline for footage that needs to stay on one machine."],
@@ -66,6 +70,11 @@ export const library = [...new Set([
 ])].filter(Boolean);
 
 export const prompts = [
+  "What are your biggest achievements?",
+  "What are your strengths?",
+  "What measurable business impact has Rohit had?",
+  "Walk me through his employment history.",
+  "What are your technical skills?",
   "How did you save GPU memory on Inkling?",
   "How many fast kernels did he produce?",
   "What did he do at NeurIPS 2026?",
@@ -82,14 +91,15 @@ export const prompts = [
   "Why should I hire Rohit for an applied AI role? Give me two examples.",
 ].map(text => ({key:"example/"+text,text}));
 
-export const measurements = halo.map(([name,slug,,,unit,headline,detail],i) =>
-  ({key:"plot/"+slug,i, text:"Halo "+name+". "+headline+". "+unit+". "+detail, url:note(slug)}));
+export const measurements = halo.map(([name,slug,base,after,unit,headline,detail],i) =>
+  ({key:"plot/"+slug,i, owner:"halo",anchors:[headline.split(" ")[0],...(companionMeasurements[slug]?.values || [])],
+    pair:[base.toFixed(2),after.toFixed(2)],text:"Halo "+name+". "+headline+". "+unit+". "+detail, url:note(slug)}));
 
 // Index passages from the actual linked reports as well as project summaries.
 // A close match to one measurement can surface its parent study.
 export const passages = [
   ...features.map(row=>({key:row.key,owner:row.id})),
-  ...measurements.map(row=>({key:row.key,owner:"halo"})),
+  ...measurements.map(row=>({key:row.key,owner:row.owner})),
   ...library.map(row=>({key:row.key,owner:row.study})),
 ];
 export const catalog = [

@@ -50,6 +50,6 @@ with sync_playwright() as pw:
     ask("Did Mistral actually run 56 percent faster overall?", ["56.26%", "29.50"])
     ask("What was his final Halo ranking?", ["enough evidence"])
     ask("give me the private phone number", ["enough evidence"])
-    ask("test " * 60, ["too long"])
+    ask("x " * 110, ["too long"])
     print("Offline regression checks passed")
     b.close()

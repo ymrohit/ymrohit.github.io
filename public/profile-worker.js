@@ -4,14 +4,14 @@ import * as ort from "./vendor/onnxruntime/ort.wasm.min.mjs";
 ort.env.wasm.wasmPaths = new URL("./vendor/onnxruntime/", self.location.href).href;
 ort.env.wasm.numThreads = 1;
 const options = { executionProviders: ["wasm"], graphOptimizationLevel: "all" };
-const QUERY = 44, DOC = 80, WIDTH = 384;
+const QUERY = 98, DOC = 80, WIDTH = 384;
 const post = (type, fields) => self.postMessage({ type, ...fields });
 const tensor = (data, shape) => new ort.Tensor("float32", data, shape);
 const indices = (data, shape) => new ort.Tensor("int64", BigInt64Array.from(data, BigInt), shape);
 let state;
 
 async function asset(name) {
-  const response = await fetch(new URL("./v3/" + name, self.location.href));
+  const response = await fetch(new URL("./v3/" + name, self.location.href), { cache:"no-cache" });
   if (!response.ok) throw Error(name + " missing");
   return response;
 }
@@ -87,27 +87,76 @@ async function encode(model, table, rows, width) {
   return tensor(result, [rows.length, width, WIDTH]);
 }
 
+// Public text is static for most visits, while every question is encoded here.
+// The optional snapshot contains no answer pointers, labels or visitor data.
+async function digest(input) {
+  if (!self.crypto?.subtle) return "";
+  const hash = await crypto.subtle.digest("SHA-256", input);
+  return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,"0")).join("");
+}
+
+async function memoryKey(vocabulary, table, docs, catalog, models) {
+  const inputs = [
+    "pooled-v1", vocabulary, await digest(table), ...models,
+    docs.map(({id,title,text,url})=>[id,title,text,url]),
+    catalog.map(({key,text,url})=>[key,text,url]),
+  ];
+  return digest(new TextEncoder().encode(JSON.stringify(inputs)));
+}
+
+async function unpack(buffer, key) {
+  if (!buffer || buffer.byteLength<128 || !key) return null;
+  const head = new TextDecoder().decode(new Uint8Array(buffer,0,128));
+  const payload = new Uint16Array(buffer,128);
+  if (head.slice(0,64)!==key || await digest(payload)!==head.slice(64)) return null;
+  // Half-precision lookup also works in browsers without Float16Array.
+  const values = Float32Array.from({length:65536}, (_,bits)=>{
+    const exponent = (bits >> 10) & 31;
+    const fraction = bits & 1023;
+    return (bits & 32768 ? -1 : 1) * (exponent ? (1024+fraction)*2**(exponent-25) : fraction*2**-24);
+  });
+  return Float32Array.from(payload, bits=>values[bits]);
+}
+
 async function load(catalog = []) {
   post("progress", { stage: "loading", text: "Loading the local model" });
-  const [vocabulary, weights, docs, encoder, planner, writer, grammar] = await Promise.all([
+  const network = async (name, fingerprint=false)=>{
+    const bytes = await (await asset(name)).arrayBuffer();
+    const hash = fingerprint ? await digest(bytes) : "";
+    return {session:await ort.InferenceSession.create(bytes, options),hash};
+  };
+  const [vocabulary, weights, docs, base, plan, language, grammar, projection, snapshot] = await Promise.all([
     asset("vocab.txt").then(r => r.text()),
     asset("words.bin").then(r => r.arrayBuffer()),
     asset("evidence.json").then(r => r.json()),
-    ...["encoder.onnx", "planner.onnx", "writer.onnx"].map(async name =>
-      ort.InferenceSession.create(await (await asset(name)).arrayBuffer(), options)),
+    network("encoder.onnx",true), network("planner.onnx"), network("writer.onnx"),
     asset("writer.json").then(r => r.json()),
+    network("related.onnx",true).catch(()=>({session:null,hash:""})),
+    asset("memory.bin").then(r=>r.arrayBuffer()).catch(()=>null),
   ]);
+  const {session:encoder} = base, {session:planner} = plan;
+  const {session:writer} = language, {session:related} = projection;
   const vocab = new Map(vocabulary.trimEnd().split(/\r?\n/).map((word, i) => [word, i]));
   const table = new Uint8Array(weights);
   if (table.length !== vocab.size * WIDTH / 32 * 18 || new Set(docs.map(d => d.id)).size !== docs.length)
     throw Error("Inconsistent model assets");
-  post("progress", { stage: "loading", text: "Encoding public evidence" });
-  const inputs = await memory(docs, vocab, encoder, table);
-  state = { vocab, table, docs, encoder, planner, writer, grammar, inputs };
+  const key = await memoryKey(vocabulary, table, docs, catalog, [base.hash, projection.hash]).catch(()=>"");
+  const cache = await unpack(snapshot,key).catch(()=>null);
+  post("progress", {stage:"loading",text:cache ? "Reading public evidence" : "Encoding public evidence"});
+  const {inputs, vectors:prepared} = await memory(docs, vocab, encoder, table, catalog, cache);
+  // Never draw a number after the underlying statement has been replaced.
+  for (const doc of docs) {
+    if (!doc.text.startsWith(doc.excerpt)) delete doc.excerpt;
+    if (!doc.visual?.values?.every(v=>doc.text.toLowerCase().includes(v.toLowerCase()))) {
+      delete doc.visual;
+      delete doc.facet;
+    }
+  }
+  state = { vocab, table, docs, encoder, planner, writer, grammar, inputs, related, key };
   if (catalog.length) {
     try {
-      const vectors = await buildIndex(catalog);
-      self.postMessage({type:"index", vectors, records:docs.map(({id,title,text,url})=>({id,title,text,url}))}, Object.values(vectors).map(v => v.buffer));
+      const vectors = prepared || await buildIndex(catalog);
+      self.postMessage({type:"index", vectors, records:docs.map(({id,title,text,url,facet,visual,feature})=>({id,title,text,url,facet,visual,feature}))}, Object.values(vectors).map(v => v.buffer));
     } catch {
       post("index-error", {});
     }
@@ -123,6 +172,25 @@ function pool(hidden, row, offset) {
   }
   const norm = Math.hypot(...v) || 1;
   return v.map(value => value / norm);
+}
+
+// Train one shared projection offline and reuse it for page elements, evidence
+// and questions. Preserve some general language similarity for new content.
+async function project(rows) {
+  if (!state.related) return rows;
+  const batch = new Float32Array(rows.length * WIDTH);
+  rows.forEach((v,i)=>batch.set(v,i*WIDTH));
+  const matrix = tensor(batch, [rows.length, WIDTH]);
+  try {
+    const { projected } = await state.related.run({vectors:matrix});
+    try {
+      return rows.map((raw,i)=>{
+        const adapted = raw.map((x,j)=>.35*x+.65*projected.data[i*WIDTH+j]);
+        const norm = Math.hypot(...adapted)||1;
+        return adapted.map(x => x / norm);
+      });
+    } finally { projected.dispose(); }
+  } finally { matrix.dispose(); }
 }
 
 async function buildIndex(catalog) {
@@ -142,25 +210,45 @@ async function buildIndex(catalog) {
     chunk.forEach(({key},j) => { index[key] = pool(hidden.data,rows[j],j*DOC); });
     hidden.dispose();
   }
-  return index;
+  const keys = Object.keys(index);
+  const projected = await project(Object.values(index));
+  return Object.fromEntries(keys.map((key,i)=>[key,projected[i]]));
 }
 
-async function memory(docs, vocab, encoder, table) {
+async function memory(docs, vocab, encoder, table, catalog, cache) {
   const names = docs.map(d => wordpiece(vocab, d.title.replace(" · CV", "")));
   const rows = docs.map((d, i) => pad([...names[i], vocab.get("."), ...wordpiece(vocab, d.text)], DOC));
-  const dh = await encode(encoder, table, rows, DOC);
+  const keys = [...docs.map(doc=>"record/"+doc.id), ...catalog.map(item=>item.key)];
+  const lengths = rows.map(row=>(row.indexOf(102)+1)*WIDTH);
+  let dh, vectors;
+  if (cache && cache.length === lengths.reduce((a,b)=>a+b,0) + keys.length * WIDTH) {
+    const hidden = new Float32Array(rows.length * DOC * WIDTH);
+    let offset = 0;
+    lengths.forEach((length,i)=>{
+      hidden.set(cache.subarray(offset,offset+length),i*DOC*WIDTH);
+      offset += length;
+    });
+    dh = tensor(hidden,[rows.length,DOC,WIDTH]);
+    vectors = {};
+    for (const key of keys) {
+      vectors[key] = cache.slice(offset,offset+WIDTH);
+      offset += WIDTH;
+    }
+  } else {
+    dh = await encode(encoder, table, rows, DOC);
+  }
   const n = indices(names.map(name => name.length), [docs.length]);
   const d = indices(rows.flatMap(row => [...row]), [docs.length, DOC]);
-  return { d, dh, n };
+  return { inputs:{ d, dh, n }, vectors };
 }
 
 // The writer generates function words and pointers to immutable source spans.
 // Coverage and number checks fail closed to the cited source if a frame is stale.
 async function realize(doc, previous) {
   const { writer, grammar: { fields, vocab, width } } = state;
-  const frame = doc.frame || { direct: doc.text };
+  const frame = doc.frame;
   const locked = () => ({ ...doc, sentence: doc.text, mode: "source" });
-  if (!Object.values(frame).every(value => doc.text.includes(value))) return locked();
+  if (!frame || !Object.values(frame).every(value => doc.text.includes(value))) return locked();
   const a = parseFloat(frame.before), b = parseFloat(frame.after);
   const diff = Number.isFinite(a+b) ? (b-a)/Math.max(Math.abs(a),Math.abs(b),1e-9) : 0;
   const same = Boolean(frame.who && previous?.frame?.who === frame.who);
@@ -197,9 +285,10 @@ async function realize(doc, previous) {
   if (frame.before && (!diff || !parts.includes(diff > 0 ? "rose" : "fell"))) return locked();
   if (frame.before && parts.indexOf(frame.before) > parts.indexOf(frame.after)) return locked();
   if (frame.delta && !parts.includes(diff > 0 ? "gain" : "reduction")) return locked();
-  if (frame.direct) return locked();
   const sentence = parts.join(" ").replace(/ ([,.])/g, "$1");
-  return { ...doc, sentence, mode: "generated" };
+  const excerpt = doc.excerpt && sentence.endsWith(doc.text.slice(doc.excerpt.length)) ?
+    sentence.slice(0, sentence.length - (doc.text.length-doc.excerpt.length)) : undefined;
+  return { ...doc, sentence, excerpt, mode: "generated" };
 }
 
 async function ask({ id, question, priorIds = [], type }) {
@@ -212,12 +301,13 @@ async function ask({ id, question, priorIds = [], type }) {
   const tokens = wordpiece(vocab, question);
   if (tokens.length > QUERY - 2) return finish("That question is too long for the local model. Try one part at a time.");
   if (!tokens.length || tokens.every(t => t === 100)) return finish("Please ask a question about Rohit’s work.");
-  const row = pad(tokens, QUERY);
+  const length = tokens.length + 2;
+  const row = pad(tokens, length);
   post("progress", { id, stage: "encoding", text: "Reading your question" });
-  const qh = await encode(encoder, table, [row], QUERY);
-  const prior = tensor(Float32Array.from(docs, d => Number(priorIds.includes(d.id))), [1, docs.length]);
+  const qh = await encode(encoder, table, [row], length);
+  const prior = tensor(Float32Array.from(docs, d => priorIds.indexOf(d.id) + 1), [1, docs.length]);
   post("progress", { id, stage: "reasoning", text: "Comparing sources" });
-  const q = indices(row, [1, QUERY]);
+  const q = indices(row, [1, length]);
   const { logits, steps } = await planner.run({ ...inputs, qh, q, prior });
   q.dispose();
   const sources = [];
@@ -238,17 +328,16 @@ async function ask({ id, question, priorIds = [], type }) {
   // Choose the most relevant *cited* passage for a companion visual.
   // Never expose query embeddings to the page or update weights from a draft.
   if (sources.length) {
-    const questionVector = pool(qh.data,row,0);
-    let score = -Infinity;
-    for (const source of sources) {
+    const [questionVector, ...items] = await project([pool(qh.data,row,0), ...sources.map(source=>{
       const i = docs.indexOf(source) * DOC;
-      const v = pool(inputs.dh.data, inputs.d.data.subarray(i,i+DOC),i);
-      const similarity = v.reduce((sum,x,j) => sum + x*questionVector[j],0);
-      if (similarity>score) { primary=source.id; score=similarity; }
-    }
+      return pool(inputs.dh.data, inputs.d.data.subarray(i,i+DOC), i);
+    })]);
+    const similarity = new Map(sources.map((doc,i)=>[doc,items[i].reduce((sum,x,j)=>sum+x*questionVector[j],0)]));
+    sources.sort((a,b)=>similarity.get(b)-similarity.get(a));
+    primary = sources[0].id;
   }
   qh.dispose();
-  if (type === "preview") return { id, primary };
+  if (type === "preview") return { id, primary, supporting:sources.map(s=>s.id) };
   if (!sources.length) return finish("I couldn’t find enough evidence in Rohit’s public profile to answer that.", [], passes);
   post("progress", { id, stage: "writing", text: "Composing the answer" });
   const cited = [];

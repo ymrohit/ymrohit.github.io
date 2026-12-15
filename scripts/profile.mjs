@@ -1,0 +1,38 @@
+import { profile, byId } from "../src/data.js";
+import { roles, education } from "../src/career.js";
+import { projects, library } from "../src/research.js";
+
+const escape = value => value.replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const link = (url,text) => '<a href="'+escape(url)+'">'+escape(text)+'</a>';
+
+// Use the same public-only HTML for native print and script-free browsing.
+export function profileHtml(template,records) {
+  const tools = id=>escape(records.find(row=>row.id===id).visual.values.join(", "));
+  const award = byId("docathon-2026");
+  const profileBody=[
+    '<main id="content" class="paper">',
+    '<header><div><h1>'+escape(profile.name)+'</h1><p>Applied AI Engineer · '+escape(roles[0].place)+'</p></div>',
+    '<div class="paper-contact">'+link("https://ymrohit.com/","ymrohit.com")+link("mailto:"+profile.email,profile.email)+'</div></header>',
+    '<div class="paper-award">'+link(award.sourceUrl,award.title+" · "+award.summary)+'</div>',
+    '<div class="paper-skills"><p><b>AI and inference</b> · '+tools("training")+'</p><p><b>Software</b> · '+tools("stack")+'</p></div>',
+    '<section id="experience"><h2>Experience</h2>',
+    ...roles.map(role=>[
+      '<article id="'+role.id+'"><div class="paper-row"><h3>'+escape(role.title)+'</h3><span>'+escape(role.dates)+'</span></div>',
+      '<p class="paper-firm">'+[role.company,role.place,role.arrangement].filter(Boolean).map(escape).join(" · ")+'</p>',
+      '<p>'+escape(role.lead)+'</p>',
+      role.highlights?'<ul>'+role.highlights.map(([v,k])=>'<li><b>'+escape(v)+'</b> '+escape(k)+'</li>').join("")+'</ul>':'',
+      '</article>'
+    ].join("")),
+    '</section><section id="work"><h2>Selected work</h2>',
+    ...projects.map((project,i)=>'<div class="paper-project'+(i>3?' on-screen':'')+'" id="'+project.id+'">'+
+      '<div>'+link("/work/"+project.id+"/",project.name)+'<small>'+escape(project.result)+'</small></div><p>'+escape(project.description)+'</p></div>'),
+    '</section><section id="education"><h2>Education</h2>',
+    ...education.map(item=>'<div class="paper-row"><p><b>'+escape(item.degree)+'</b> · '+escape(item.school)+'</p><span>'+escape(item.dates)+'</span></div>'),
+    '</section>',
+    '<section id="writing" class="on-screen"><h2>Writing</h2>',
+    ...library.filter(row=>row.group==="Articles").map(row=>'<p>'+link(row.url,row.title+' ↗')+'</p>'),
+    '</section><div class="paper-social">'+link(profile.githubUrl,"GitHub · "+profile.handle)+link(profile.huggingFaceUrl,"Hugging Face · YMRohit")+link(profile.linkedinUrl,"LinkedIn")+'</div>',
+    '</main>',
+  ].join("\n");
+  return template.replace('<div id="root"></div>',()=>'<noscript id="public-profile"><style>#root{display:none}</style>'+profileBody+'</noscript>\n<div id="root"></div>');
+}

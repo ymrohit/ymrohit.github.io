@@ -17,10 +17,7 @@ class Council(nn.Module):
         self.models = nn.ModuleList(members)
 
     def forward(self, qv, valid, qt, dt, matches, dense, prior, live):
-        reps = [
-            m.encode(qv, valid, qt, dt, matches, dense, prior, live)
-            for m in self.models
-        ]
+        reps = [m.encode(qv, valid, qt, dt, matches, dense, prior, live) for m in self.models]
         h = [r[0][:, 0] for r in reps]
         written = [torch.zeros_like(v) for v in h]
         available = live
@@ -29,9 +26,7 @@ class Council(nn.Module):
             outs = []
             reads = []
             for j, (m, (hidden, scores)) in enumerate(zip(self.models, reps)):
-                out, read = m.predict(
-                    hidden[:, 1:], scores[:, -1], h[j], written[j], available, i
-                )
+                out, read = m.predict(hidden[:, 1:], scores[:, -1], h[j], written[j], available, i)
                 outs.append(out)
                 reads.append(read)
             z = torch.stack(outs).mean(0)
@@ -39,14 +34,11 @@ class Council(nn.Module):
             if i < 2:
                 index = z[:, :-1].argmax(1)
                 one = (
-                    torch.arange(live.shape[1], device=live.device)[None]
-                    == index[:, None]
+                    torch.arange(live.shape[1], device=live.device)[None] == index[:, None]
                 ).float()
                 available = available * (1 - one)
                 for j, (m, (hidden, _)) in enumerate(zip(self.models, reps)):
-                    written[j] = written[j] + m.write(
-                        (hidden[:, 1:] * one[:, :, None]).sum(1)
-                    )
+                    written[j] = written[j] + m.write((hidden[:, 1:] * one[:, :, None]).sum(1))
                     h[j] = h[j] + m.read(reads[j])
         return torch.stack(logits, 1), torch.stack([r[1] for r in reps]).mean(0)
 
@@ -83,10 +75,16 @@ if __name__ == "__main__":
     args = p.parse_args()
     members = []
     for name in args.names:
-        state = torch.load(
-            CACHE / (name + ".pt"), map_location="cpu", weights_only=True
+        state = torch.load(CACHE / (name + ".pt"), map_location="cpu", weights_only=True)
+        config = state["args"]
+        net = Reasoner(
+            config["depth"],
+            not config["untied"],
+            config.get("width", 96),
+            config.get("contextual", False),
+            config.get("projected", False),
+            config.get("ordered", False),
         )
-        net = Reasoner()
         net.load_state_dict(state["weights"])
         members.append(net)
     torch.set_num_threads(4)

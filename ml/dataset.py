@@ -24,12 +24,105 @@ def examples(balanced=True):
         keys, questions = line.split("|")
         for q in questions.split(";"):
             add(q, "" if keys == "-" else keys)
+    # Recruitment questions have a different distribution from technical lookups.
+    # These labels and augmentations are offline supervision only.
+    catalog = {text: target for text, target, _ in sorted(rows)}
+    for file in ["interviews.txt", "contrasts.txt"]:
+        for line in (root / "ml" / file).read_text().splitlines():
+            keys, phrases = line.split("|")
+            for phrase in phrases.split(";"):
+                catalog[phrase.lower().strip()] = "" if keys == "-" else keys
+    rows = {(q, target, "") for q, target in sorted(catalog.items())}
+    # Pair unsupported tools with plausible contexts instead of treating any
+    # overlap with "production", "ML" or "certificate" as an answer.
+    for skill in [
+        "Kotlin",
+        "Elixir",
+        "Ruby on Rails",
+        "Haskell",
+        "Scala",
+        "Swift",
+        "Go",
+        "PHP",
+        "Java and Spring Boot",
+        "Rust",
+        "Power BI",
+        "Tableau",
+        "Airflow",
+        "TypeScript",
+        "SAP",
+        "Terraform",
+        "Snowflake",
+        "Cassandra",
+        "Kubernetes",
+        "Flink",
+        "Kafka",
+        "Apache Spark",
+        "BigQuery",
+        "Hadoop",
+        "MongoDB",
+        "iOS",
+    ]:
+        for template in [
+            "our team needs {} experience",
+            "has he built a production system in {}",
+            "knowledge of {} in a real backend",
+            "is he a fit for a {} developer role",
+            "maintaining apps using {}",
+            "years with {} as a professional",
+        ]:
+            add(template.format(skill))
+    for name in [
+        "ISO 9001",
+        "CISSP",
+        "AWS",
+        "Microsoft Azure",
+        "Microsoft cloud",
+        "Azure Solutions Architecture",
+        "PRINCE2",
+        "Google Cloud",
+        "Cisco",
+        "Kubernetes",
+        "PMP",
+        "Scrum Master",
+        "CCNA",
+        "CompTIA",
+    ]:
+        for template in [
+            "has he ever had {} certification",
+            "is this candidate {} certified",
+            "which {} certificate does he hold",
+            "did he pass the {} exam",
+        ]:
+            add(template.format(name))
+    for prize in [
+        "Fields Medal",
+        "Turing Award",
+        "Kaggle gold medal",
+        "Pulitzer prize",
+        "best paper award",
+        "award from Meta",
+        "hackathon grand prize",
+    ]:
+        for template in [
+            "did he ever win a {}",
+            "when did rohit receive his {}",
+            "tell me about winning the {}",
+        ]:
+            add(template.format(prize))
+    for line in (root / "ml/interactions.txt").read_text().splitlines():
+        prior, target, phrases = line.split("|")
+        for q in phrases.split(";"):
+            add(q, target, prior)
     # Second-person augmentation for visitors addressing the portfolio owner.
     # This transformation supplies training pairs only. Never rewrite live questions.
     for text, target, prior in list(rows):
         direct = re.sub(r"\b(rohit['’]s|his)\b", "your", text)
-        direct = re.sub(r"\b(is|has|does|was) (he|rohit)\b",
-                        lambda m: {"is":"are","has":"have","does":"do","was":"were"}[m[1]] + " you", direct)
+        direct = re.sub(
+            r"\b(is|has|does|was) (he|rohit)\b",
+            lambda m: {"is": "are", "has": "have", "does": "do", "was": "were"}[m[1]] + " you",
+            direct,
+        )
         direct = re.sub(r"\b(rohit|he|him)\b", "you", direct)
         if direct != text:
             add(direct, target, prior)
@@ -358,9 +451,7 @@ def examples(balanced=True):
     for _ in range(90):
         a, b, c = rng.sample(list(seeds), 3)
         add(
-            ", ".join([rng.choice(seeds[k]) for k in (a, b)])
-            + " and "
-            + rng.choice(seeds[c]),
+            ", ".join([rng.choice(seeds[k]) for k in (a, b)]) + " and " + rng.choice(seeds[c]),
             a + " " + b + " " + c,
         )
     # Vary casing, punctuation, persona and phrasing across the positive curriculum.
@@ -380,9 +471,7 @@ def examples(balanced=True):
                     ]
                 )
                 + q
-                + rng.choice(
-                    ["?", "? explain briefly.", " please", " about rohit", "?", "?"]
-                ),
+                + rng.choice(["?", "? explain briefly.", " please", " about rohit", "?", "?"]),
                 keys,
             )
     for q, keys, prior in base:
@@ -406,9 +495,7 @@ def examples(balanced=True):
                 ]
             )
             add(
-                prefix
-                + s
-                + rng.choice(["?", "", " please", " in brief", " in detail", "?", ""]),
+                prefix + s + rng.choice(["?", "", " please", " in brief", " in detail", "?", ""]),
                 keys,
                 prior,
             )
@@ -533,14 +620,40 @@ def tokenize(texts, width):
     )["input_ids"]
 
 
-def prepare(balanced=True):
+def prepare(
+    balanced=True,
+    screening=False,
+    strict=False,
+    ordered=False,
+    short=False,
+    varied=False,
+    dialogue=False,
+):
     docs, _ = read()
     rows = examples(balanced)
+    if screening or strict:
+        from screens import extend
+
+        rows = extend(rows, strict=strict)
+    if ordered:
+        from continuations import expand
+
+        rows = expand(rows, [d["id"] for d in docs])
+    if short:
+        from continuations import fragments
+
+        rows = fragments(rows, [d["id"] for d in docs])
+    if varied:
+        from continuations import varied as vary
+
+        rows = vary(rows, [d["id"] for d in docs])
+    if dialogue:
+        from continuations import dialogue as frame
+
+        rows = frame(rows, [d["id"] for d in docs])
     docids = {d["id"]: i for i, d in enumerate(docs)}
     ids = lambda keys: [docids[k] for k in keys.split()]
-    questions = [
-        " ".join(re.findall(r"[a-z0-9]+|[^\sa-z0-9]", q.lower())) for q, _, _ in rows
-    ]
+    questions = [" ".join(re.findall(r"[a-z0-9]+|[^\sa-z0-9]", q.lower())) for q, _, _ in rows]
     names = [d["title"].replace(" · CV", "") for d in docs]
     d = tokenize([t + " . " + v["text"] for t, v in zip(names, docs)], 80)
     n = (tokenize(names, 80) > 0).sum(1) - 2
@@ -549,8 +662,18 @@ def prepare(balanced=True):
     history = np.zeros_like(y)
     for j, (_, keys, prior) in enumerate(rows):
         y[j, ids(keys)] = 1
-        history[j, ids(prior)] = 1
-    cache = CACHE / ("final.npz" if balanced else "v3.npz")
+        history[j, ids(prior)] = np.arange(1, len(ids(prior)) + 1) if ordered else 1
+    cache = CACHE / ("interview-balanced.npz" if balanced else "interview.npz")
+    if screening or strict:
+        cache = cache.with_name(("strict-" if strict else "screen-") + cache.name)
+    if ordered:
+        cache = cache.with_name("ordered-" + cache.name)
+    if short:
+        cache = cache.with_name("short-" + cache.name)
+    if varied:
+        cache = cache.with_name("varied-" + cache.name)
+    if dialogue:
+        cache = cache.with_name("dialogue-" + cache.name)
     digest = hashlib.sha256(
         q.tobytes()
         + d.tobytes()
@@ -577,9 +700,7 @@ def prepare(balanced=True):
                         mask=(z[:, :length] != 0).astype("f"),
                     ),
                 )[0]
-                parts.append(
-                    np.pad(h, ((0, 0), (0, z.shape[1] - length), (0, 0))).astype("f2")
-                )
+                parts.append(np.pad(h, ((0, 0), (0, z.shape[1] - length), (0, 0))).astype("f2"))
             return np.concatenate(parts)
 
         np.savez(cache, digest=digest, qh=encode(q, 1), dh=encode(d, 8))

@@ -1,0 +1,24 @@
+agents|I build AI agents|for daily work.|I lead digital transformation at Xeal Pharma. Operations staff use the agents for tasks like processing orders and preparing reports.
+speed|I made the factory|software faster.|At Xeal Pharma I brought production page loads down to a couple of seconds on the system I built for the shop floor.
+reporting|I make automated|reports auditable.|At Xeal Pharma I rebuilt the NHS Specials return so a team can reconcile the figures and run checks before filing.
+dax|I build software|for the shop floor.|I designed Dax at Xeal Pharma. Staff use QR scans to take orders through manufacturing, from pricing to document reprints.
+lead|I lead technical|delivery at Xeal.|I work with directors to define requirements and stay involved through architecture, deployment and adoption. I also mentor an Operations Analyst.
+mapping|I train small models|for real workflows.|At Xeal Pharma I fine-tuned Gemma to match product names to stock codes. The figure here measures that specific task.
+clinical|I build tools for|clinical teams.|I built an on-site assistant to help staff review patient histories and referrals. Staff make the clinical decisions.
+docathon|I write docs for|PyTorch users.|I improved the Neural Networks tutorial and added mobile vision guidance to ExecuTorch. My contributions took first place in the PyTorch Docathon.
+kernel|I train AI to write|faster GPU kernels.|I lead digital transformation at Xeal Pharma. I built the software that runs the production floor and five AI agents staff use every day.
+inkling|I train models with|less GPU memory.|I kept the frozen weights in Inkling Mini packed. The final adapters matched byte for byte, with a small drop in training throughput.
+tokenizers|I speed up data|preparation for AI.|I batched documents for a Rust tokenizer across four Halo workloads. The output tokens stayed identical. The gains measure preprocessing alone.
+mistral|I cut the wait for|tokenization.|I batched documents for Mistral Small 4. Faster tokenization also brought down the time for the full process.
+gpt|I made distillation|fit in less memory.|Sharing the GPT-OSS teacher’s weights saved GPU memory. The trade-off was a longer training run.
+nemotron|I made GRPO|training faster.|I replaced repeated matrix copies in Nemotron’s Mamba scan with two Triton kernels, then checked the speed gain on a fresh seed.
+halo|I optimise how|models train.|For White Circle Halo I worked on memory use, training throughput and tokenization. I checked the results against the original runs.
+neurips|I check whether|research holds up.|For the NeurIPS ML Intern hackathon I reran published work, recorded the process and released the code and reports.
+razer|I rerun the tests|behind ML papers.|For the NeurIPS hackathon I tested RaZeR on a fresh A100. I checked both the perplexities and the exact windows of tokens.
+icml|I make research|easier to check.|My ICML reproduction logbooks pair each claim with its execution logs. They show which checks passed and what remains open.
+pass|I test the code|that models write.|I gave Gemma blind coding problems, ran its answers and used failing cases to guide repairs. I compared the first-pass results across three seeds.
+crucible|I use failing tests|to improve AI code.|In Crucible Studio, Gemma writes an application and a separate test checks it in Docker. The model uses failures to repair its work.
+video|I turn video into|searchable events.|I built OpenSceneSense to select frames locally and return timestamped events as structured data using a managed vision service.
+ollama|I analyse video|on one device.|I built a local edition of OpenSceneSense for footage that needs to stay on the same machine. It can also transcribe audio with Whisper.
+profile|I run neural models|in your browser.|I trained the models on this site to choose evidence about my work. Your questions stay on this device, even when you ask follow-ups.
+adaptive|I build pages that|learn as you read.|Your browser uses your reading to prioritise relevant projects and examples. Reloading clears what it learned about this visit.

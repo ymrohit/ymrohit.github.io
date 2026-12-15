@@ -1,0 +1,43 @@
+agents kernel lead|agents|which one is actually deployed at work;what have you delivered to users;can you name an example of production AI;what do his slack bots do;what is the business application
+agents kernel lead|kernel|give me details on the GPU work;what about low level optimization;the gpu one please;the second strength;the example with triton
+agents kernel lead|lead|who do you lead;can you expand on leadership;what about working with directors;how do you manage people
+agents kernel lead|docathon inkling|what else is impressive;anything else you can offer;any other examples;what else are you good at;other things worth mentioning
+agents kernel lead|limits|what about weaknesses;what would you improve;any gaps;where is the weak spot
+docathon kernel agents|docathon|tell me more about the award;which of those was first place;how many points and prs;where did you win
+docathon kernel agents|inkling neurips pet|other achievements;what else has he achieved;what else;any others;more examples;anything else
+docathon kernel agents|trainkernel|how much did the model write;how did he train the model;what model did he use
+docathon|pet|any other examples;what else;any older wins;has he won before;another accolade
+docathon|exec tutorial|what exactly did he contribute;show me examples of the prs;what did he write;what kind of pull requests were they;any examples of the actual work
+lead|limits|how many;how big is that team;how many people;how many report to him;what size team;what scale;how much management;does he manage a large team
+lead|adoption|can you give a concrete example;what's an example;give an example of adoption;how did he get people to use it;what collaboration software
+agents|speed reporting|what impact did that have at work;any numbers at his employer;what were the results at xeal;what else has he improved;what are the numbers for his work;any hard metrics there;what impact did he have;how did that help the business
+agents|agents|how do they work;how many;what tasks;who uses them;how often;what did they do;how did that work;what was the technology
+agents|automation|what else was automated;what about email;can it query sql
+career|lead agents|what are his responsibilities there;what does he do there;what does that role entail;what has he done for them;what has he delivered;what has he been responsible for
+career|dax|what did he start with;what was his first project;what was he working on early in that role
+career|anthology researcher|where else did he work;any other jobs;which other roles;what about other companies
+career anthology researcher|career|which is his current job;how many years;how long has he been at the first one;how long
+dax|speed|what was the speedup;how much faster;what was the improvement;what was the latency;what were the results
+dax|stack|what was the tech stack;which technologies;how did he build that
+kernel|review|how did he verify them;more detail on the checks;how can i trust those results;how did he check them;how is that measured
+kernel|trainkernel|how did you do it;how did he accomplish that;did he write them himself;how did you train it;how was that done
+kernel|small|did he try a smaller model;any smaller reproduction;what about locally on consumer hardware
+halo|inkling tokenizers|what results did he get;what improved;show the numbers;what were the results;how much was the improvement;what were the efficiency gains;how much improvement;how did he optimise things
+inkling|gpt|any other memory savings;where else did he save memory;what was the other one
+nemotron|grad|any caveats;what went wrong;was it stable;any issues;other seeds
+neurips|razer starts|show me two examples;what were the results;what did he find;any highlights;what happened in those studies
+education|eeg|which project;what was his dissertation;what did he work on during it;what did he study for his project
+identity|career|what does he do now;how long;how much experience;where is he currently working
+identity|agents kernel lead|what is he good at;why would i hire him;what makes him special;what does he excel at
+profile|adaptive|how does it learn;does it adapt to me;does it remember me;where does it store my personalisation
+agents|reporting speed|what did that achieve;any measurable outcomes;what kind of impact did that have;how about achievements at that employer;what were the measurable benefits;are there numbers for that
+halo|inkling tokenizers|how did he improve it;what exactly did he manage to improve by doing that;how much better did things get;give some results;which aspects improved;did anything get faster
+neurips|razer starts|what about the technical highlights;anything notable from those;what were the findings;what kind of results
+career|lead|is there any management there;has he led anything there;is he the technical lead
+video ollama|ollama|one for regulated footage;which one keeps our video off the cloud;which is suitable for confidential videos;how about if there is no internet
+limits|lead|what leadership can he demonstrate;where has he taken ownership
+agents kernel|docathon lead|what else;anything else;other strengths;any more
+agents kernel lead|agents kernel|give me evidence;concrete examples please;which examples show that
+agents kernel lead|speed reporting|what is the measurable business impact;give me numbers from his role
+docathon kernel agents|lead|is there any leadership beyond those
+training stack|agents kernel|can you show me an example;which projects prove that;can he actually apply them

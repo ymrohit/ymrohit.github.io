@@ -1,9 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { fresh, update, rank, closest, unit } from "../src/learning.js";
+import { fresh, update, rank, closest, unit, prioritise, examplesFor } from "../src/learning.js";
 import { byId, selectedWork } from "../src/data.js";
-import { caseHtml } from "../scripts/studies.mjs";
+import { caseHtml, interview } from "../scripts/studies.mjs";
+import { panelShare } from "../src/layout.js";
 
 const library = ["x","y","xy"].map(key=>({key}));
 const index = {x:unit([1,0]),y:unit([0,1]),xy:unit([1,1]),z:unit([-1,-1])};
@@ -47,6 +48,11 @@ test("every study renders without a script and has a unique canonical URL",async
     assert.ok(page.includes("https://ymrohit.com/work/"+id+"/"));
     assert.ok(page.includes(byId(id).title));
     assert.ok(!page.includes("<script"));
+    if (id==="profile-reasoner") {
+      assert.ok(page.includes(interview.reportUrl));
+      assert.ok(page.includes(interview.now.total+" questions"));
+      assert.ok(page.includes(interview.now.exact+" times, up from "+interview.before.exact));
+    }
   }
 });
 
@@ -69,4 +75,39 @@ test("the reading catalog contains 32 distinct public entries", async () => {
   const urls = [...items.map(r => r.url), ...byId("neurips").relatedLinks.map(r => r.url)];
   assert.equal(new Set(urls).size,32);
   for(const url of urls) assert.match(url,/^https:\/\/(huggingface.co|ymrohit-halo-competition-entries.static.hf.space)\//);
+});
+
+test("the last thing read changes priority only within the supplied evidence",()=>{
+  const docs = [library[0],library[1],{key:"z"}];
+  const first=update(fresh(),{ids:["y"],type:"open"},index);
+  const second=update(first,{ids:["x"],type:"dwell"},index);
+  assert.deepEqual(prioritise(docs,index,first),[library[1]]);
+  assert.deepEqual(prioritise(docs,index,second),[library[0]]);
+  assert.deepEqual(prioritise(docs,index,update(second,{type:"reset"})),[]);
+  assert.equal(docs[0].key,"x");
+});
+
+test("related skills use whole terms in separate public records and follow the local ranking",()=>{
+  const source={id:"base",visual:{kind:"terms",values:["SQL","Django","LoRA"]}};
+  const docs=[
+    {id:"x",text:"PostgreSQL on Docker and django",url:"a"},
+    {id:"y",text:"SQL reports",url:"b"},
+    {id:"z",text:"Django and LoRA.",url:"c"},
+  ];
+  const vectors={"record/base":index.xy,"record/x":index.xy,"record/y":index.x,"record/z":index.y};
+  const visit=key=>update(fresh(),{type:"open",ids:[key]},vectors);
+  const view=state=>examplesFor(source,docs,vectors,state);
+  assert.deepEqual(view(visit("record/y")).map(x=>x.terms),[["SQL"],["Django","LoRA"]]);
+  assert.deepEqual(view(visit("record/z")).map(x=>x.terms),[["Django","LoRA"],["SQL"]]);
+  assert.deepEqual(examplesFor(source,docs.slice(0,2),vectors,fresh()),[]);
+});
+
+test("layout inference handles malformed measurements and only predicts within measured bounds",async()=>{
+  const {mean,std,splits}=JSON.parse(await readFile("src/layout.json","utf8"));
+  assert.equal(panelShare(null),null);
+  assert.equal(panelShare([]),null);
+  assert.equal(panelShare(mean.map(()=>NaN)),null);
+  const shares=Array.from({length:64},(_,i)=>panelShare(mean.map((x,k)=>x+std[k]*Math.sin(k+i))));
+  assert.ok(shares.every(share=>share>=Math.min(...splits) && share<=Math.max(...splits)));
+  assert.ok(new Set(shares).size>1);
 });

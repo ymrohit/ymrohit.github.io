@@ -1,0 +1,153 @@
+{
+  "planners": [
+    {
+      "name": "panel527",
+      "seed": 527,
+      "width": 128,
+      "epochs": 22,
+      "depth": 4,
+      "switches": [
+        "standard",
+        "contextual",
+        "screening",
+        "ordered",
+        "short",
+        "varied",
+        "dialogue",
+        "counted"
+      ],
+      "rows": 35580,
+      "trainable": 421636
+    },
+    {
+      "name": "panel619",
+      "seed": 619,
+      "width": 128,
+      "epochs": 22,
+      "depth": 4,
+      "switches": [
+        "contextual",
+        "strict",
+        "ordered",
+        "short",
+        "varied",
+        "dialogue",
+        "counted"
+      ],
+      "rows": 37134,
+      "trainable": 421636
+    },
+    {
+      "name": "panel154",
+      "seed": 154,
+      "width": 128,
+      "epochs": 22,
+      "depth": 4,
+      "switches": [
+        "contextual",
+        "projected",
+        "strict",
+        "ordered",
+        "short",
+        "varied",
+        "dialogue"
+      ],
+      "rows": 37134,
+      "trainable": 428196
+    },
+    {
+      "name": "varied731",
+      "seed": 731,
+      "width": 128,
+      "epochs": 23,
+      "depth": 4,
+      "switches": [
+        "standard",
+        "contextual",
+        "screening",
+        "ordered",
+        "short",
+        "varied"
+      ],
+      "rows": 32848,
+      "trainable": 421636
+    },
+    {
+      "name": "order584",
+      "seed": 584,
+      "width": 128,
+      "epochs": 24,
+      "depth": 4,
+      "switches": [
+        "contextual",
+        "projected",
+        "strict",
+        "ordered"
+      ],
+      "rows": 28503,
+      "trainable": 428196
+    },
+    {
+      "name": "short668",
+      "seed": 668,
+      "width": 128,
+      "epochs": 23,
+      "depth": 4,
+      "switches": [
+        "contextual",
+        "strict",
+        "ordered",
+        "short"
+      ],
+      "rows": 31477,
+      "trainable": 421636
+    },
+    {
+      "name": "varied406",
+      "seed": 406,
+      "width": 128,
+      "epochs": 23,
+      "depth": 4,
+      "switches": [
+        "contextual",
+        "strict",
+        "ordered",
+        "short",
+        "varied"
+      ],
+      "rows": 34402,
+      "trainable": 421636
+    },
+    {
+      "name": "order683",
+      "seed": 683,
+      "width": 128,
+      "epochs": 24,
+      "depth": 4,
+      "switches": [
+        "standard",
+        "contextual",
+        "strict",
+        "ordered"
+      ],
+      "rows": 27622,
+      "trainable": 421636
+    }
+  ],
+  "projection": {
+    "count": 164,
+    "top1_and_top3": {
+      "frozen": [
+        123,
+        139
+      ],
+      "adapted": [
+        158,
+        164
+      ]
+    },
+    "seed": 194,
+    "training_pairs": 13855,
+    "parameters": 123040
+  }
+}

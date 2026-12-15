@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { ArrowUpRightIcon } from "@primer/octicons-react";
-import { award, career, studies, halo, note, reports } from "./research";
+import { projects, halo, note, reports, companionMeasurements } from "./research";
+import { Diagram, Comparison } from "./Evidence";
 import operators from "./kernels.json";
+import { OperatorField, sameSample } from "./Operators";
 
 function External({href,children,onClick}) {
   return <a href={href} target="_blank" rel="noreferrer" onClick={onClick}>{children} <ArrowUpRightIcon size={13}/></a>;
@@ -16,40 +18,25 @@ export function KernelFeature() {
     <p>All beat <code>torch.compile</code> with max-autotune. My model wrote 65. Four came from the seed set.</p>
     <div className="feature-chart">
       <div className="chart-axis" aria-hidden="true"><span>2×</span><span>1.5×</span><span>1×</span></div>
-      <div className="plot-field">
-        <div className="kernel-chart" aria-hidden="true">{operators.map(([op,avg],i)=>
-          <i key={op} style={{height:((avg-1)/1.1)*100+"%"}} className={i===index?"chosen":""}/>)}</div>
-        <input type="range" aria-label="Explore kernel speedups" min={0} max={operators.length-1} value={index}
-          aria-valuetext={name+" "+mean+" times baseline"} onChange={e=>inspect(+e.target.value)}
-          onPointerMove={e=>{
-            if (e.pointerType!=="mouse") return;
-            const box=e.currentTarget.getBoundingClientRect();
-            inspect(Math.max(0, Math.min(operators.length-1, Math.floor((e.clientX-box.left)/box.width*operators.length))));
-          }}/>
-      </div>
+      <OperatorField index={index} inspect={inspect}/>
     </div>
     <div className="chart-readout"><div><code>{name}</code><small>{author==="LM"?"Model-written":"Seed kernel"}</small></div><strong>{mean.toFixed(3)}×</strong></div>
     <a className="study-link" href="/work/ouroboros-kernelsmith/">Read the study <ArrowUpRightIcon size={16}/></a>
   </div>;
 }
 
-function Bars({rows,unit}) {
-  const max = Math.max(...rows.map(([,value])=>value));
-  return <div className="bars">
-    {rows.map(([label,value,display]) => <div key={label}><span>{label}</span>
-      <div><i style={{width:value/max*100+"%"}}/></div><strong>{display||value.toFixed(2)}</strong></div>)}
-    <small>{unit}</small>
-  </div>;
-}
-
 function Halo({plot,onPlot,cited}) {
   const [,slug,base,after,unit,headline,detail,branch] = halo[plot];
+  const companion = companionMeasurements[slug];
   return <>
     <select value={plot} aria-label="Halo experiment" onChange={e=>onPlot(+e.target.value)}>
       {halo.map(([name],j)=><option value={j} key={name}>{name}</option>)}
     </select>
-    <h3>{headline}</h3>
-    <Bars rows={[[ "Stock",base ],["Optimised",after]]} unit={unit}/>
+    <div key={slug} className="measure swap">
+      <h3>{headline}</h3>
+      <Comparison labels={["Stock","Tuned"]} values={[base.toFixed(2),after.toFixed(2)]} unit={unit}/>
+      {companion && <Comparison labels={["Stock","Tuned"]} {...companion}/>}
+    </div>
     {!cited && <p>{detail}</p>}
     <details><summary>Measurement and replay</summary><div className="links"><External href={note(slug)}>Measurement</External>
       <External href={"https://github.com/ymrohit/halo/blob/halo-"+branch+"/competition/SUBMISSION.md"}>{plot ? "Replay command" : "16-update replay"}</External></div></details>
@@ -69,7 +56,7 @@ function Kernels({onOpen}) {
       const box=e.currentTarget.getBoundingClientRect();
       select(Math.max(0,Math.min(operators.length-1,Math.floor((e.clientX-box.left)/box.width*operators.length))));
     }}>
-      {operators.map(([op,avg],j)=><i key={op} title={op+" · "+avg+"×"} style={{height:(avg-1)*92+"%"}} className={n===j ? "chosen":""}/>)}
+      {operators.map(([op,avg],j)=><i key={op} title={op+" · "+avg+"×"} style={{"--i":j,height:(avg-1)*92+"%"}} className={n===j ? "chosen":""}/>)}
     </div>
     <small>1× baseline · torch.compile max-autotune</small>
     <p>65 model-written kernels and four seeds passed the five-run stability check. Across a separate shape test, the compiler won 51 of 440 comparisons.</p>
@@ -81,39 +68,43 @@ function Kernels({onOpen}) {
   </>;
 }
 
-const visuals = {
-  "profile-reasoner": <><h3>33 of 36</h3>
-    <div className="dots" aria-label="33 exact source sets and 3 misses">{Array.from({length:36},(_,i)=><i key={i} className={i<33 ? "hit":""}/>)}</div>
-    <small>Exact source selections · Earlier profile data</small>
-    <p>The three planners reuse their transformer blocks four times. They picked the expected sources on 33 of 36 new questions. The previous version scored 32. Both missed a question about my master’s degree.</p>
-    <External href="https://github.com/ymrohit/ymrohit.github.io/blob/main/ml/results.json">See the three misses</External></>,
-  "crucible-studio": <><h3>+13.3 points</h3>
-    <Bars rows={[["Initial",39.2,"39.2%"],["Repaired",52.5,"52.5%"]]} unit="Gemma 4 31B · pass@1 across three seeds"/>
-    <p>Blind tests and repair improved results across 40 coding problems. In a separate test, four applications passed Docker integration checks, up from zero.</p></>,
-  "experience": <><h3>5 Slack agents</h3>
-    <p>Staff use them daily at Xeal Pharma. A read-only MCP server gives the agents access to company data.</p>
-    <Bars rows={[["Before",10,"5–10 s"],["After",2,"1–2 s"]]} unit="Production page loads · upper end of each range"/>
-    <p>I also built Dax, the Django platform behind manufacturing workflows.</p>
-    <a href="#experience">See both roles at Xeal →</a></>,
-  "neurips": <><h3>16 of 16</h3><small>RaZeR perplexities reproduced · A100</small>
-    <p>The token-window hashes also matched. In a separate study I found a counterexample to a cycling claim in reinforcement learning.</p></>,
-  "docathon-2026": <><h3>#1 worldwide</h3><p>47 points from 19 merged documentation pull requests. I led the PyTorch repository and tied for the ExecuTorch lead.</p></>,
-  "studies": <><h3>15 logbooks</h3><p>{studies.description} {studies.detail}</p></>,
-};
+function Evaluation() {
+  const {before, now, reportUrl} = __INTERVIEW_METRICS__;
+  return <div className="measure release-metrics">
+    <h3><strong>{now.exact}</strong> / {now.total}<small>Questions handled as expected</small></h3>
+    <Comparison labels={["Previous","Current"]} values={[String(before.supported_exact),String(now.supported_exact)]}
+      unit={"Exact source matches · "+now.supported+" answerable questions"} scale={now.supported}/>
+    <Comparison labels={["Previous","Current"]} values={[String(before.correct_declines),String(now.correct_declines)]}
+      unit={"Correct declines · "+now.unsupported+" unsupported questions"} scale={now.unsupported}/>
+    <small>I checked both versions in Chrome against one reference per question. Both the models and the public records changed.</small>
+    <External href={reportUrl}>See every prediction</External>
+  </div>;
+}
 
-export function WorkProof({report,detail,cited,item,plot,onPlot,read,visit,skip,related,focusQuestion}) {
-  const study = ![award,career,studies].includes(item);
+export function WorkProof({report,finding,question,matched,cited,item,plot,onPlot,read,visit,skip,related,focusQuestion}) {
+  const study = projects.includes(item);
+  const detail = report?.url===finding?.url && finding;
+  const recorded = item.chart==="operators" && sameSample(finding?.visual);
+  const chart = !report && (!question || matched || recorded || item.chart==="evaluation") && item.chart;
   return <article className="proof swap" data-study={item.id}>
     <div className="proof-heading"><strong>{item.name}</strong>
-      <small>{["halo","ouroboros-kernelsmith","crucible-studio","profile-reasoner","neurips"].includes(item.id) ? "Recorded results" : item.eyebrow || "From my work"}</small></div>
-    {report ? <>
-       <h3 className="report-name">{report.title}</h3>
-       {detail && <p>{detail.text}</p>}
-       <External href={report.url}>Read the report</External>
-     </> : item.id==="halo" ? <Halo plot={plot} onPlot={onPlot} cited={cited}/> :
-      item.id==="ouroboros-kernelsmith" ? <Kernels onOpen={()=>visit(item.key)}/> :
-      visuals[item.id] || <><h3>{item.metric}</h3><p>{item.detail}</p></>}
-    {item.id==="neurips" && <details><summary>All five submissions</summary><div className="links">{item.relatedLinks.map(link=><External key={link.url} href={link.url}>{link.label}</External>)}</div></details>}
+      <small>{report ? "Published report" : chart ? "Recorded results" : "Project evidence"}</small></div>
+    {chart==="workloads" ? <Halo plot={plot} onPlot={onPlot} cited={cited}/> :
+      chart==="evaluation" ? <Evaluation/> :
+      chart==="operators" ? <Kernels onOpen={()=>visit(item.key)}/> :
+      report ? <>
+        <h3 className="report-name">{report.title}</h3>
+        {detail?.visual && <div className="finding"><Diagram visual={detail.visual}/></div>}
+        {!question && detail && <p>{detail.text}</p>}
+        <External href={report.url}>Read the report</External>
+      </> : finding ? <div className="finding swap" key={finding.id}>
+        <h3 className="report-name">{finding.facet || finding.title}</h3>
+        <Diagram visual={finding.visual}/>
+        {!question && <p>{finding.text}</p>}
+        {finding.url!==item.sourceUrl && <External href={finding.url}>See the source</External>}
+      </div> : <><h3>{item.metric || item.name}</h3><p>{item.detail}</p></>}
+    {item.relatedLinks?.length>0 && <details><summary>More sources</summary>
+      <div className="links">{item.relatedLinks.map(link=><External key={link.url} href={link.url}>{link.label}</External>)}</div></details>}
     <div className="links primary-links">
       {study && <a href={"/work/"+item.id+"/"}>Full study →</a>}
       {item.sourceUrl && <External href={item.sourceUrl}>{item.linkLabel||"Open collection"}</External>}

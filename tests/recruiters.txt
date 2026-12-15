@@ -1,0 +1,72 @@
+docathon kernel agents|Which achievements belong at the top of your résumé?
+docathon kernel agents|show me your big wins
+docathon kernel agents|wht are his acheivements so far?
+docathon|What would you call your biggest individual accomplishment?
+agents kernel lead|Which strengths would you highlight to a hiring manager?
+agents kernel lead|Where would this person add the most value on an engineering team?
+agents kernel lead|top 3 strenghts of rohit pls
+agents kernel lead|I'm screening fifty people today. What makes you worth a conversation?
+agents kernel lead|What makes you different as a candidate?
+agents kernel lead|any reason to short list this guy?
+identity agents kernel|Could you brief our hiring panel on this candidate?
+identity agents kernel|Sum up this profile for me in a few lines.
+limits|What blind spots would you check for before hiring him?
+agents kernel limits|Give me both the strengths and the gaps on this CV.
+career|How long have you been working in tech?
+career|What's his total number of years in industry?
+career|Which title does he hold now and when did he get it?
+identity|In what part of the UK is your professional base?
+career anthology researcher|Walk me through the last few years of your career, from your first role to your current position.
+career anthology researcher|Can you give the employers, dates and titles in his work history?
+lead|Has he owned delivery through to adoption or just written code?
+lead adoption|Do you have examples of working across functions with non-technical staff?
+lead|Are there examples of you bringing on and coaching someone?
+limits|What is the largest engineering team he has managed?
+adoption|Who was responsible for introducing Jira across the business?
+agents speed reporting|What's a specific outcome you've delivered at your current employer that you'd want us to know about?
+agents speed reporting|How has his employer actually benefited in numbers?
+agents ocr dax|I need more than demos. What software have people used for real?
+stack training|Give me a quick run through his technical skill set.
+training|What programming languages and libraries have you used most frequently for ML work?
+stack|Which databases are you comfortable with?
+dax stack speed|What makes you worth interviewing for a Python back end vacancy?
+training kernel anthology|Our vacancy involves speeding up GPU inference. Which parts of his background line up?
+agents mapping kernel|We're building ML features for paying customers. Is there a case for him as an applied AI engineer?
+lead adoption agents|Can you make the case for him to lead delivery of AI products?
+docathon pet|Any formal accolades worth flagging?
+docathon autogpt packages|What projects do you actively maintain or contribute to upstream?
+neurips icml|Has he tried to validate results in published ML papers?
+neurips halo small|Which recent contests and hackathons did you get involved with?
+education|Can you walk me through the academic journey you followed?
+contact|How do I typically reach you for an interview?
+inkling|What was the reduction in memory usage after two hundred steps on Inkling?
+grad|Were there any problems with the Nemotron gradients?
+reporting|How much test coverage went into the NHS submission?
+anthology|Was he doing freelance ML work alongside his main job?
+adaptive|What decides the order of the reading list on this page?
+deployment|How many steps does it take to release the platform?
+writing|I'd like to see a technical blog post he wrote.
+delivery|Has he automated outbound shipping?
+automation|Did any of these agents handle extracting information from emails?
+trainkernel|Of those, how many did the LLM create?|kernel
+eeg|What was the dissertation topic there?|education
+limits|What about at the level of managing a whole department?|lead
+pet|Did you win anything earlier in your career?|docathon
+ollama|Which can I use for material that has to stay on site?|video ollama
+inkling tokenizers|Any performance figures you can show me?|halo
+-|What compensation range do you expect for the position you're applying for?
+-|What's the typical timeframe to start a new role?
+-|Do you prefer working remotely, or are you okay with a hybrid setup?
+-|What does the visa status look like for your position in London?
+-|What patents have you been granted?
+-|Which employer could sponsor his visa if we interviewed him?
+-|Can I get his personal phone number for a screening call?
+-|Can you tell me where his family lives?
+-|Was his paper accepted at NeurIPS or just submitted?
+-|Which award did he win for the Halo run?
+-|What did the company save in pounds each year?
+-|How much did Anthology pay him per hour?
+-|Did he run production services on Kubernetes at Xeal?
+-|Has he personally secured ISO 27001 certification?
+-|Which university awarded you a PhD in computer science?
+-|Make up a statement from one of his former managers.

@@ -1,0 +1,72 @@
+identity|Applied AI engineering|location+|Birmingham, UK|Professional base
+career|Career progression at Xeal Pharma|timeline|2021/April 2023/2026|Python Developer/Python / AI Developer/Leads digital transformation
+agents|Shipping AI into daily use|count+|five|Slack agents in daily use
+dax|Building production software|since+|2022|Django platform in use
+speed|Speeding up manufacturing software|compare|5–10/1–2|Page load time · seconds
+reporting|Verifying regulated reports|count|97|Tests for NHS reporting
+ocr|Document processing|sequence|YOLOv8/custom OCR/local|Detection/Text extraction/Local search
+mapping|Fine-tuning small models|fraction|99%|Stock code matching accuracy · CV
+clinical|Keeping clinical data on site|sequence|patient histories/referrals/staff|History review/Referral support/Staff decision
+quality|Working in a regulated environment|terms|GxP/Annex 11/GAMP 5|Compliance requirements
+lead|Technical leadership|sequence|requirements/architecture/deployment/adoption|Requirements/Architecture/Deployment/Adoption
+limits|Management experience|count|one|Analyst mentored · larger teams unconfirmed
+stack|Backend and product engineering|terms|Python/Django/FastAPI/SQL/PostgreSQL/SQL Server/Celery/Redis/Docker/NGINX/Gunicorn/React/GitHub Actions|Software and delivery
+training|Model training and inference|terms|PyTorch/Transformers/PEFT/LoRA/GRPO/Triton/Ollama/llama.cpp/ONNX Runtime/WebAssembly|ML tools and techniques
+anthology|Contract ML Engineer at Anthology|timeline+|October/November 2026|Contract began/Contract ended
+researcher|Casual Researcher at Hertfordshire|sequence+|CNN/binary masks/manual correction/JSON|Tumour detection/Binary masks/Manual review/JSON export
+education|Academic qualifications|timeline|2019/2022|BTech · Computer Science and Engineering/MSc · Artificial Intelligence and Robotics
+eeg|Classifying emotion from EEG|series|92%/97.5%/90%|Valence/Arousal/Dominance|Reported accuracy
+contact|Professional contact|link|mahendrarohittigon@gmail.com|Email Rohit
+docathon|Open-source recognition|honour+|first/47/19|Worldwide/Points/Merged PRs
+exec|Writing developer guides|terms|ExecuTorch/mobile computer vision|Documentation
+api|Documenting runtime APIs|terms|ExecuTorch/extension APIs|API reference
+tutorial|Teaching neural networks|terms|PyTorch/Neural Networks|Tutorial examples
+numpy|Resolving array assignment bugs|terms|NumPy/array assignments|Proposed fix
+halo|Competing in systems optimisation|ratio|seven/eight|Entries targeting efficiency
+inkling|Reducing training memory|fraction|57.74%|Less peak GPU allocation · 200 updates
+inkshort|Reducing peak CUDA allocation|compare|51.06/20.23|GiB allocated · 16 updates
+nemotron|Improving GRPO throughput|compare|5.00/5.51|Rated completions per second per GPU
+grad|Testing repeatability|sequence|gradient spike/fresh seed|Gradient spike/Retest on a fresh seed
+tokenizers|Accelerating data preparation|range|37.20%/56.26%|Raw tokenization gain · four workloads
+mistral|Batching documents for tokenization|compare|4.77/7.45|Million tokens per second
+meta|Checking performance across models|fraction|53.30%|More tokens per second · Spark Open
+qwen|Benchmarking Qwen tokenization|compare|3.88/5.66|Million tokens per second
+gemmatok|Preserving token identity|compare|3.58/4.91|Million tokens per second
+gpt|Sharing model weights|compare|81.77/44.82|Peak allocation · GiB
+photo|Improving retake warnings|compare|253/518|Correct warnings at a fixed alert budget
+neurips|Reproducing NeurIPS studies|count+|five|Hackathon studies
+razer|Reproducing model evaluations|count|16|Perplexities matched · A100
+sharp|Reproducing loss peaks|terms|1,279/663|Training steps with loss peaks
+bandit|Comparing strategies under uncertainty|count|three|Synthetic settings
+orca|Checking prediction coverage|count|30|Forest fits per dataset
+starts|Finding a counterexample|terms|four-start/exact rational arithmetic|Independent replay
+icml|Publishing reproducible experiments|count|15|ICML reproduction logbooks
+selfdistill|Testing self-distillation|count|five|Checks passed for claim 3
+kernel|GPU performance engineering|stability+|65/69|Model-written kernels in the stability set
+trainkernel|Training a kernel writer|stability|65/69|Kernels written by the model
+small|Running small models locally|count|three|Seeds tested on one RTX 4090
+crucible|Repairing generated applications|compare|zero/four|Products passing blind tests out of four
+pass|Improving first-pass correctness|compare|39.2%/52.5%|Pass@1 · 40 coding problems
+video|Analysing video with a managed service|sequence|frames/managed vision/JSON|Local selection/Managed vision/JSON events
+ollama|Private video analysis|sequence|local models/Whisper/same machine|Local vision/Optional audio/On-device processing
+packages|Publishing Python libraries|terms|openscenesense/openscenesense-ollama/ukpostcodeio|Available on PyPI
+postcode|Maintaining a Python package|terms|Python/UKPostCodeIO|Postcode lookups
+autogpt|Contributing code upstream|count|two|Merged AutoGPT pull requests
+weather|Building with GitHub Copilot|terms|Weather Copilot/TechGig|Microsoft Copilot hackathon
+pet|Early recognition at T-Hub|timeline|2017/2018|T-Hub Young Innovator/IEEE IACC presentation
+mta|Database certification|since|2018|MTA Database Fundamentals
+early|Prototyping new products|terms|smart car/Find My Grocery/Treasure Scan/Pet Me|Early projects
+community|Organising hackathon participation|since|2019|Infotsav · Hyderabad
+security|Evaluating AI applications|terms|SentinelEval/KairoScan|Assessment tools
+profile|Running models in the browser|sequence|MiniLM/recurrent transformers/public evidence|Local encoder/Four passes/Cited evidence
+past|Building a neural planner|count|98|Public records · earlier version
+github|Open-source code|link|ymrohit|GitHub
+hf|Publishing models and experiments|link|YMRohit|Hugging Face
+adoption|Leading change across teams|terms+|Slack/Jira/Confluence|Company-wide rollout
+delivery|Automating dispatch|count|six|Couriers connected
+automation|Extracting operational data|terms|email/SQL reporting|Operations workflows
+deployment|Simplifying software releases|duration|two minutes|Deployment time
+qa|Testing across the stack|terms|pytest/Hypothesis/Playwright|Testing tools
+writing|Explaining model engineering|terms+|GPU kernels/generated code|Hugging Face articles
+adaptive|Personalising the page locally|sequence|pauses/cited records/in memory|Reading signals/Public evidence/Local preferences
+review|Verifying generated kernels|sequence|compiles/adversarial inputs/CUDA events|Compile/Test correctness/Measure time

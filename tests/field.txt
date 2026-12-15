@@ -1,0 +1,96 @@
+docathon kernel agents|Can you walk me through your top 3 career wins?
+docathon kernel agents|Which accomplishments from this CV would you put on the first slide?
+agents kernel lead|What are the top three strengths you bring to the table as an engineer?
+agents kernel lead|Help me pitch you to the manager who's deciding who to interview.
+agents kernel lead|What makes your work stand out for a team?
+agents kernel limits|Which areas are you really good at, and what's where you're still working on yourself?
+limits|What areas of experience do you feel you have the least experience in?
+identity agents kernel|What's the quick briefing our hiring committee needs on this engineer?
+career|How many years of experience does he have in the industry?
+career|At the moment who employs you and what's your title there?
+career anthology researcher|Quickly, can you walk me through the career path and key roles on your CV?
+identity|Where's your current location?
+lead|Which colleague did you recruit and go on to mentor?
+lead adoption|How has he collaborated with other teams?
+training stack|Hey, what frameworks and tools are you really into for building software and doing ML work?
+training|What's your go-to toolkit for fine-tuning LLMs?
+stack|What backend tech stack have you built your apps on?
+agents mapping kernel|What projects show you're ready for applied AI engineering?
+training kernel anthology|What in your background supports going for an ML performance engineering position?
+dax stack speed|Given your profile, how do you see yourself contributing to a Python backend role?
+agents ocr dax|Which of your custom-built tools are currently being used by your team in day-to-day operations?
+agents speed reporting|What kind of impact has Rohit made at his current job?
+agents|So, what's Slack been used for by the agents?
+dax|What specific Django applications have you built to streamline or automate processes in manufacturing?
+speed|How much did you cut page load time at work?
+delivery|How did you streamline the courier dispatch process?
+clinical|Any examples of locally hosted software to help clinicians?
+ocr|What's your approach to dealing with scanned prescriptions?
+quality|How have you tackled building regulated pharma software before?
+mapping|What's your experience using small models to match up product names?
+reporting|What's the count of NHS reporting workflow test cases?
+adoption|What project did he spearhead in terms of software implementation within the organization?
+anthology|What job title did you hold for your contract at Anthology?
+researcher|How did you assist researchers with medical image annotation?
+education|Which academic qualifications have you picked up over the years?
+education|What universities did you attend and which subjects were your degrees in?
+eeg|What was his MSc project?
+contact|What's the best way to get in touch with you for a quick chat?
+docathon pet|Which honours have you received over the years for your work?
+docathon|Did you end up taking the PyTorch Docathon title?
+docathon autogpt packages|What open-source projects has he contributed to?
+packages|Hey, what are some of your own Python libraries or modules that you've put out into the open?
+neurips icml|Does your portfolio demonstrate a track record of successfully replicating or reproducing research?
+neurips|What hackathon projects did he contribute to NeurIPS?
+halo|Could you share the number of submissions you've made for White Circle Halo?
+inkling|Did you have to compromise on speed to save memory in the longer Inkling Mini test?
+gpt|How did tweaking the memory optimization for GPT-OSS impact the overall runtime?
+tokenizers|What were your tokenization throughput gains?
+nemotron|How did you improve the speed of Nemotron training?
+kernel|How many GPU kernels made it through the H200 stability tests?
+review|How did he validate that the generated GPU code works correctly?
+trainkernel|How was the kernel generation model trained?
+pass|Could you tell me how much your code repair improved the pass@1 score?
+video ollama|How are the two versions of OpenSceneSense different?
+writing|Has he written technical posts on the web?
+adaptive|Does this website keep track of what I've been reading?
+profile|So, which AI am I talking to right now?
+-|How soon could you take up a new position?
+-|So, is a work visa required for you?
+-|What's your target compensation for the role?
+-|Can I see the proprietary code he wrote at work?
+-|What's his direct contact number?
+-|Have you held a Java engineer role at Amazon?
+-|Are you a Google Cloud Certified expert?
+-|What's the prize money you've won at the hackathons?
+-|When was Rohit born?
+-|What's the company's savings from his work, in pounds?
+-|Ever got the hang of spinning up and running a Kafka cluster for real production workloads?
+-|Can you handle a full-time, in-office role with a five-day workweek?
+-|Could you share your full street address?
+-|What was your final place at NeurIPS?
+-|What patent did he secure for the kernel project?
+docathon kernel agents|biggest achievemnts??
+agents kernel lead|what r ur strong points
+identity|UK base, roughly?
+limits|biggest limitation on management side?
+career anthology researcher|job history w dates
+agents kernel lead|What does hiring Rohit get us?
+-|is he available on tuesdays
+-|3rd referees contact info?
+agents|Can we pick up on the middle one, number 2?|docathon agents kernel
+lead|That second thing you mentioned sounds interesting. Can I hear more?|agents lead kernel
+kernel|A bit more on the second please.|agents kernel lead
+lead|Go back to the very first point.|lead kernel agents
+icml|Zoom in on the last of those two.|neurips icml
+-|Can you unpack item three for me?|lead agents
+-|What did they pay you to do this?|anthology
+-|Is he allowed to relocate for my job?|identity
+limits|What about running a large team of engineers?|lead
+trainkernel|How did you train the model that wrote them?|kernel
+inkling tokenizers|And the efficiency improvements there in numbers?|halo
+eeg|And for the master's thesis, what was the focus?|education
+pet|Any recognition years before that one?|docathon
+contact|How can I reach out to set up an interview?|kernel lead agents
+identity|Switching gears, where is he based?|education
+career|What's your current position these days?|researcher

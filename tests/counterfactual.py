@@ -75,9 +75,7 @@ def main():
             )
             if key == "mistral":
                 changed[i] = json.loads(
-                    json.dumps(changed[i], ensure_ascii=False).replace(
-                        "56.26%", "84.07%"
-                    )
+                    json.dumps(changed[i], ensure_ascii=False).replace("56.26%", "84.07%")
                 )
         out = check(b, changed, [(key, q) for key, before, after, q in changes])
         ok = []
@@ -86,11 +84,13 @@ def main():
             print("replacement", key, ok[-1])
             assert before not in r["answer"]
         print(sum(ok), "of", len(ok), "updated")
+        assert all(ok), "The writer failed to follow a substitution"
         remaining = [d for d in docs if d["id"] not in {k for k, *_ in changes}]
         out = check(b, remaining, [("-", q) for _, _, _, q in changes])
         for (key, before, after, q), r in zip(changes, out):
             assert key not in r["predicted"] and before not in r["answer"]
         print(sum(r["correct"] for r in out), "of", len(out), "refused on removal")
+        assert all(r["correct"] for r in out), "A removed source led to an unsupported answer"
         b.close()
 
 

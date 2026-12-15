@@ -1,0 +1,38 @@
+import { useState } from "react";
+import operators from "./kernels.json";
+
+const authored = operators.filter(([, , , author])=>author==="LM").length;
+export function sameSample(visual) {
+  return visual?.kind==="stability" && Number(visual.values[1])===operators.length &&
+    Number(visual.values[0])===authored;
+}
+
+// All views share the same 69 measured means. The selected bar follows the
+// pointer while the native range input also supports touch and arrow keys.
+export function OperatorField({index,inspect}) {
+  const [name,mean,,author] = operators[index];
+  return <div className="plot-field">
+    <div className="kernel-chart" aria-hidden="true">{operators.map(([op,avg],i)=>
+      <i key={op} style={{"--i":i,height:((avg-1)/1.1)*100+"%"}} className={i===index?"chosen":""}/>)}</div>
+    <input type="range" aria-label="Explore kernel speedups" min={0} max={operators.length-1} value={index}
+      aria-valuetext={name+" "+mean+" times baseline, "+(author==="LM"?"model-written":"seed kernel")}
+      onChange={e=>inspect(+e.target.value)}
+      onPointerMove={e=>{
+        if (e.pointerType!=="mouse") return;
+        const box=e.currentTarget.getBoundingClientRect();
+        inspect(Math.max(0, Math.min(operators.length-1, Math.floor((e.clientX-box.left)/box.width*operators.length))));
+      }}/>
+  </div>;
+}
+
+export function StabilityPlot() {
+  const [index,inspect]=useState(0);
+  const [name,mean,,author]=operators[index];
+  return <div className="stability">
+    <OperatorField index={index} inspect={inspect}/>
+    <div className="operator-readout">
+      <code>{name}</code><b>{mean.toFixed(3)}×</b>
+    </div>
+    <small>{author==="LM"?"Model-written":"Seed kernel"} · 5-run mean vs torch.compile</small>
+  </div>;
+}

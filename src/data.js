@@ -50,6 +50,7 @@ export const evidence = [
   },
   {
     id: "ouroboros-kernelsmith",
+    chart: "operators",
     type: "project",
     title: "OUROBOROS KernelSmith",
     eyebrow: "VERIFIER-GUIDED GPU SYSTEMS",
@@ -76,10 +77,12 @@ export const evidence = [
   },
   {
     id: "profile-reasoner",
+    chart: "evaluation",
+    evidenceUrl: "https://github.com/ymrohit/ymrohit.github.io",
     title: "Profile Reasoner v3",
     eyebrow: "ON THIS PAGE",
-    summary: "Three compact transformers share one language encoder and compare evidence entirely in your browser.",
-    detail: "Each planner reuses a transformer block for four passes. Together they choose up to three sources. A small decoder phrases structured facts or quotes the source. The model selected the expected sources on 33 of 36 new questions in Chrome.",
+    summary: "Small recurrent transformers share one language encoder and compare evidence entirely in your browser.",
+    detail: "Each planner reuses a transformer block for four passes. Together they choose up to three sources. A small decoder phrases structured facts or quotes the source. A separate model learns from the examples you explore in this tab.",
     metric: "BROWSER · LOCAL",
     secondaryMetric: "NO API",
     sourceUrl: "https://github.com/ymrohit/ymrohit.github.io/tree/main/ml",
@@ -87,6 +90,7 @@ export const evidence = [
   },
   {
     id: "halo",
+    chart: "workloads",
     title: "Halo",
     eyebrow: "WHITE CIRCLE COMPETITION",
     summary: "I kept frozen Inkling weights packed during training. Peak GPU allocation fell 57.74% and all final adapters matched byte for byte.",

@@ -1,0 +1,123 @@
+{
+  "planners": [
+    {
+      "name": "order306",
+      "seed": 306,
+      "width": 128,
+      "epochs": 24,
+      "depth": 4,
+      "switches": [
+        "contextual",
+        "strict",
+        "ordered"
+      ],
+      "rows": 28503,
+      "trainable": 421636
+    },
+    {
+      "name": "order584",
+      "seed": 584,
+      "width": 128,
+      "epochs": 24,
+      "depth": 4,
+      "switches": [
+        "contextual",
+        "projected",
+        "strict",
+        "ordered"
+      ],
+      "rows": 28503,
+      "trainable": 428196
+    },
+    {
+      "name": "short668",
+      "seed": 668,
+      "width": 128,
+      "epochs": 23,
+      "depth": 4,
+      "switches": [
+        "contextual",
+        "strict",
+        "ordered",
+        "short"
+      ],
+      "rows": 31477,
+      "trainable": 421636
+    },
+    {
+      "name": "short202",
+      "seed": 202,
+      "width": 128,
+      "epochs": 23,
+      "depth": 4,
+      "switches": [
+        "standard",
+        "contextual",
+        "projected",
+        "screening",
+        "ordered",
+        "short"
+      ],
+      "rows": 29923,
+      "trainable": 428196
+    },
+    {
+      "name": "order683",
+      "seed": 683,
+      "width": 128,
+      "epochs": 24,
+      "depth": 4,
+      "switches": [
+        "standard",
+        "contextual",
+        "strict",
+        "ordered"
+      ],
+      "rows": 27622,
+      "trainable": 421636
+    },
+    {
+      "name": "order258",
+      "seed": 258,
+      "width": 128,
+      "epochs": 24,
+      "depth": 4,
+      "switches": [
+        "contextual",
+        "screening",
+        "ordered"
+      ],
+      "rows": 27828,
+      "trainable": 421636
+    },
+    {
+      "name": "strict831",
+      "seed": 831,
+      "width": 128,
+      "epochs": 25,
+      "depth": 4,
+      "switches": [
+        "contextual",
+        "strict"
+      ],
+      "rows": 23452,
+      "trainable": 363716
+    }
+  ],
+  "projection": {
+    "count": 164,
+    "top1_and_top3": {
+      "frozen": [
+        123,
+        139
+      ],
+      "adapted": [
+        158,
+        164
+      ]
+    },
+    "seed": 194,
+    "training_pairs": 13855,
+    "parameters": 123040
+  }
+}

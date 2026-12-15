@@ -1,0 +1,45 @@
+docathon kernel agents|What are Rohit's achievements?
+docathon kernel agents|achievements
+agents kernel lead|What are your strengths?
+agents kernel lead|strengths
+agents kernel lead|What are his key strenghts?
+docathon kernel agents|What are your biggest accomplishments so far?
+agents kernel lead|Why should I hire you?
+agents kernel lead|What makes him stand out from other candidates?
+identity agents kernel|Give me a professional summary of this candidate.
+career|How much industry experience does Rohit have?
+identity|Where are you based?
+stack training|Quick skills overview?
+stack training|What are his core competencies?
+training kernel|Is Rohit a good fit for an ML systems role?
+agents mapping kernel|What evidence is there he can do applied AI?
+dax stack speed|We're hiring a senior backend engineer. What would you point me to?
+agents speed reporting|What has he delivered for his current employer?
+lead|Can he take ownership of a project from start to finish?
+lead|Give an example of cross functional communication
+lead|Has he ever mentored anyone?
+limits|What are your weaknesses?
+limits|Where are his gaps?
+speed agents reporting|What measurable business impact has Rohit had?
+kernel inkling docathon|What are your strongest technical achievements?
+docathon pet|Which awards has he won?
+docathon autogpt packages|What has he contributed to open source?
+neurips icml|How strong is his research background?
+kernel inkling|Has he actually made AI cheaper to run?
+halo neurips small|Can you list the hackathons you have taken part in?
+career anthology researcher|List his previous roles and job titles.
+education|What is your educational background?
+contact|How do I get in touch for an interview?
+-|When could he join us?
+-|What is his notice period?
+-|Will he need visa sponsorship in the UK?
+-|Can you give me a salary range?
+-|What's his personal mobile number?
+-|How much revenue did he bring into Xeal?
+-|Has he deployed large scale Kubernetes clusters?
+-|Did he win the NeurIPS hackathon?
+speed reporting|What were the measurable results?|agents
+trainkernel|How did he train it?|kernel
+pet|Any other examples?|docathon
+limits|How big was his team?|lead
+tokenizers inkling|What did you manage to improve?|halo

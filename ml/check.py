@@ -1,5 +1,6 @@
 """Inspect the actual exported graphs. This set is for development."""
 
+import re
 import sys
 import onnxruntime as ort
 import numpy as np
@@ -15,11 +16,7 @@ def session(path):
 def main():
     import pathlib
 
-    cases = [
-        l.split("|")
-        for l in pathlib.Path(sys.argv[1]).read_text().splitlines()
-        if l.strip()
-    ]
+    cases = [l.split("|") for l in pathlib.Path(sys.argv[1]).read_text().splitlines() if l.strip()]
     docs, _ = read()
     ids = [d["id"] for d in docs] + ["-"]
     q, qh, d, dh, n, _, _ = prepare()
@@ -27,7 +24,8 @@ def main():
     enc = session(OUT / "encoder.onnx")
     words = table()
     stats = [[] for _ in nets]
-    tok = tokenize([c[1] for c in cases], 44)
+    questions = [" ".join(re.findall(r"[a-z0-9]+|[^\sa-z0-9]", c[1].lower())) for c in cases]
+    tok = tokenize(questions, 98)
     for j, (goal, text, *prior) in enumerate(cases):
         z = tok[j : j + 1]
         length = (z != 0).sum()
@@ -35,16 +33,14 @@ def main():
             None,
             dict(words=words[z[:, :length]], mask=(z[:, :length] != 0).astype("f")),
         )[0]
-        query = np.pad(h, ((0, 0), (0, 44 - length), (0, 0)))
-        hist = np.array(
-            [[float(k in " ".join(prior).split()) for k in ids[:-1]]], dtype="f"
-        )
+        z = z[:, :length]
+        query = h
+        previous = {key: i + 1 for i, key in enumerate(" ".join(prior).split())}
+        hist = np.array([[previous.get(k, 0) for k in ids[:-1]]], dtype="f")
         for k, net in enumerate(nets):
             logits, steps = net.run(
                 None,
-                dict(
-                    q=z, qh=query, d=d.numpy(), dh=dh.numpy(), n=n.numpy(), prior=hist
-                ),
+                dict(q=z, qh=query, d=d.numpy(), dh=dh.numpy(), n=n.numpy(), prior=hist),
             )
             pred = []
             for l in logits[0]:

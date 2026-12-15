@@ -1,27 +1,31 @@
 """Exercise the local portfolio and deep links on a built site."""
+
 from playwright.sync_api import sync_playwright
 from probe import url
 from pathlib import Path
 import json, os
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(headless=True, executable_path=os.getenv("CHROME","/usr/bin/google-chrome"))
+    browser = pw.chromium.launch(
+        headless=True, executable_path=os.getenv("CHROME", "/usr/bin/google-chrome")
+    )
     p = browser.new_page(viewport={"width": 1280, "height": 900}, reduced_motion="reduce")
     errors = []
     p.on("pageerror", lambda e: errors.append(str(e)))
     p.goto(url, wait_until="domcontentloaded")
-    p.wait_for_selector(".router-state.ready",timeout=60000)
+    p.wait_for_selector(".router-state.ready", timeout=60000)
     p.set_default_timeout(12000)
     p.evaluate("document.fonts.ready")
     p.context.set_offline(True)
     network = []
-    p.on("request",lambda req: network.append(req.url))
-    def click(text):
-        p.get_by_role("button",name=text,exact=True).first.click()
+    p.on("request", lambda req: network.append(req.url))
 
-    def snap(section,name):
+    def click(text):
+        p.get_by_role("button", name=text, exact=True).first.click()
+
+    def snap(section, name):
         p.locator(section).first.evaluate('n=>n.scrollIntoView({block:"start"})')
-        p.screenshot(path="screenshots/"+name+".png")
+        p.screenshot(path="screenshots/" + name + ".png")
 
     assert not p.locator("textarea, .experiment, .trace").count()
     for label in ["Test the model", "Compare a job", "Change a fact"]:
@@ -37,7 +41,10 @@ with sync_playwright() as pw:
     expected = {
         "xeal-ai": ("Python / AI Developer", "April 2023 – present"),
         "xeal-python": ("Python Developer", "2021 – April 2023"),
-        "anthology": ("ML Engineer: Inference Optimization and GPU Kernels", "October – November 2026"),
+        "anthology": (
+            "ML Engineer: Inference Optimization and GPU Kernels",
+            "October – November 2026",
+        ),
         "hertfordshire": ("Casual Researcher", "2022"),
     }
     p.locator('nav a[href="#experience"]').click()
@@ -51,7 +58,7 @@ with sync_playwright() as pw:
     for record in json.loads(Path("public/v3/evidence.json").read_text()):
         if record["url"].startswith("#"):
             assert p.locator(record["url"]).count() == 1, record["url"]
-    snap("#experience","career")
+    snap("#experience", "career")
     p.locator('nav a[href="#education"]').click()
     p.wait_for_selector('nav a[href="#education"][aria-current="location"]')
     p.locator('nav a[href="#work"]').click()
@@ -60,32 +67,46 @@ with sync_playwright() as pw:
     assert "137.8" in p.locator(".proof").inner_text()
     p.locator("#ouroboros-kernelsmith .work-row").click()
     assert "2.0381" in p.locator(".proof").inner_text()
-    assert p.locator(".kernel-chart i").count()==69
+    assert p.locator(".kernel-chart i").count() == 69
     p.locator(".proof select").select_option("68")
     assert "1.1132" in p.locator(".proof").inner_text()
+    p.locator("#profile-reasoner .work-row").click()
+    results = p.locator(".release-metrics")
+    file = results.locator("a").get_attribute("href").split("/")[-1]
+    report = json.loads((Path("ml") / file).read_text())
+    for i, column in enumerate(["supported_exact", "correct_declines"]):
+        expected_values = [str(report[r]["metrics"][column]) for r in ["previous", "current"]]
+        assert (
+            results.locator(".comparison-plot").nth(i).locator("b").all_inner_texts()
+            == expected_values
+        )
+    p.screenshot(path="screenshots/site-study.png")
     click("Browse all 32 articles and reports ↓")
-    assert p.locator(".catalog a").count()==32
+    assert p.locator(".catalog a").count() == 32
     p.locator(".filters select").select_option("ICML")
-    assert p.locator(".catalog a").count()==15
+    assert p.locator(".catalog a").count() == 15
     p.locator(".filters select").select_option("All")
     p.locator(".filters input").fill("referee")
-    assert p.locator(".catalog a").count()==1
+    assert p.locator(".catalog a").count() == 1
     p.locator(".filters input").fill("")
-    snap("#writing","writing")
-    for width in [390,320]:
-        p.set_viewport_size({"width":width,"height":844})
-        snap("#content","fresh-phone"+str(width))
+    snap("#writing", "writing")
+    for width in [390, 320]:
+        p.set_viewport_size({"width": width, "height": 844})
+        snap("#content", "fresh-phone" + str(width))
         assert p.evaluate("document.documentElement.scrollWidth<=window.innerWidth")
     assert not errors, errors
     assert not network, network
     print("No network requests during offline browsing")
     p.context.set_offline(False)
     for file in Path("dist/client/work").glob("*/index.html"):
-        path="work/"+file.parent.name+"/"
-        r=p.goto(url.rstrip("/")+"/"+path)
-        assert r.ok and p.locator(".study article").count()==1,path
-        assert p.locator('link[rel="canonical"]').get_attribute('href')=="https://ymrohit.com/"+path
-        assert p.evaluate("document.documentElement.scrollWidth<=window.innerWidth"),path
+        path = "work/" + file.parent.name + "/"
+        r = p.goto(url.rstrip("/") + "/" + path)
+        assert r.ok and p.locator(".study article").count() == 1, path
+        assert (
+            p.locator('link[rel="canonical"]').get_attribute("href")
+            == "https://ymrohit.com/" + path
+        )
+        assert p.evaluate("document.documentElement.scrollWidth<=window.innerWidth"), path
         print(path, p.title())
-    assert not errors,errors
+    assert not errors, errors
     browser.close()
