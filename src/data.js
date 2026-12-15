@@ -4,7 +4,7 @@ export const profile = {
   tagline: "I build AI systems that prove their work.",
   descriptor: "PYTHON · AI SYSTEMS · OPEN SOURCE",
   summary:
-    "I turn operational problems into secure AI, automation, and open-source systems people can inspect and trust.",
+    "I lead digital transformation at a UK pharmaceutical manufacturer. Outside work, I train models to write GPU kernels and test whether published research holds up.",
   email: "mahendrarohittigon@gmail.com",
   githubUrl: "https://github.com/ymrohit",
   linkedinUrl: "https://www.linkedin.com/in/ym-rohit",
@@ -32,12 +32,12 @@ export const evidence = [
   {
     id: "crucible-studio",
     type: "project",
-    title: "CRUCIBLE STUDIO",
+    title: "Crucible Studio",
     eyebrow: "VERIFIER-FIRST CODE GENERATION",
     summary: "Generated code, verified by execution against blind adversarial tests.",
     detail:
-      "Crucible treats the evaluator as the product: generated applications must survive execution and hidden tests, producing a measured +13.3 pass@1 improvement and 4/4 runnable products.",
-    metric: "+13.3 PASS@1",
+      "On 40 coding problems over three seeds, blind testing and repair raised Gemma 4 31B pass@1 from 39.2% to 52.5%. Four of four applications passed separate Docker integration tests, up from zero of four.",
+    metric: "+13.3 PTS PASS@1",
     secondaryMetric: "4/4 RUNNABLE",
     tags: ["verification", "python", "ai-systems"],
     sourceUrl: "https://github.com/ymrohit/crucible-studio",
@@ -51,11 +51,11 @@ export const evidence = [
   {
     id: "ouroboros-kernelsmith",
     type: "project",
-    title: "OUROBOROS KERNELSMITH",
+    title: "OUROBOROS KernelSmith",
     eyebrow: "VERIFIER-GUIDED GPU SYSTEMS",
     summary: "LLM-written Triton kernels, judged by a referee the model cannot edit.",
     detail:
-      "A small-model kernel generation system where candidates must pass correctness and stability gates before promotion. The verifier, not persuasive model output, decides what survives.",
+      "Across five H200 stability runs, 69 Triton kernels beat torch.compile max-autotune. The model wrote 65. A MiniCPM5-1B replication on one RTX 4090 also beat the compiler across three seeds.",
     metric: "69 VERIFIED KERNELS",
     secondaryMetric: "STABILITY GATED",
     tags: ["verification", "gpu", "ai-systems"],
@@ -75,36 +75,55 @@ export const evidence = [
     },
   },
   {
-    id: "universal-router",
-    type: "project",
-    title: "PROFILE REASONER",
-    eyebrow: "BROWSER-LOCAL EVIDENCE AI",
-    summary: "A 10.95 MB planner reasons over 98 replaceable public records in this tab.",
-    detail:
-      "This page runs a distilled six-pass evidence planner through ONNX Runtime WASM. It routes open questions over the public corpus, retrieves evidence, keeps follow-up context, and rejects unsupported or private claims. The release cleared 1,147 fresh validation and hidden cases, including 120 counterfactual pairs, plus 82 full-profile regression checks and 48 browser-persona questions.",
-    metric: "10.95 MB · LOCAL",
-    secondaryMetric: "130/130 PROFILE CHECKS",
-    tags: ["browser-ai", "local-ai", "reasoning", "verification", "ai-systems"],
-    sourceUrl: null,
-    linkLabel: "Running on this page",
-    icon: "sparkles",
-    execution: {
-      mode: "live",
-      stages: ["classify", "link", "validate", "render"],
-    },
+    id: "profile-reasoner",
+    title: "Profile Reasoner v3",
+    eyebrow: "ON THIS PAGE",
+    summary: "Three compact transformers share one language encoder and compare evidence entirely in your browser.",
+    detail: "Each planner reuses a transformer block for four passes. Together they choose up to three sources. A small decoder phrases structured facts or quotes the source. The model selected the expected sources on 50 of 60 held-out questions.",
+    metric: "BROWSER · LOCAL",
+    secondaryMetric: "NO API",
+    sourceUrl: "https://github.com/ymrohit/ymrohit.github.io/tree/main/ml",
+    linkLabel: "Training code",
+  },
+  {
+    id: "halo",
+    title: "Halo",
+    eyebrow: "WHITE CIRCLE COMPETITION",
+    summary: "I kept frozen Inkling weights packed during training. Peak GPU allocation fell 57.74% and all final adapters matched byte for byte.",
+    detail: "On an H200, 200 Inkling updates used 57.74% less peak GPU memory. Warm throughput fell 3.05%. On eight H200s, separate Nemotron kernels increased offline GRPO training throughput by 10.20% per GPU.",
+    metric: "8 ENTRIES",
+    secondaryMetric: "7 OPTIMIZATIONS",
+    sourceUrl: "https://huggingface.co/spaces/YMRohit/halo-competition-entries",
+    linkLabel: "All experiments",
+    relatedLinks: ["Inkling", "Nemotron", "Tokenizers", "Gemma photos", "GPT-OSS"].map((label, i) => ({
+      label, url: "https://ymrohit-halo-competition-entries.static.hf.space/" + ["opt-inkling","opt-nemotron","tokenizers","ft-gemma","opt-gpt-oss"][i] + ".html",
+    })),
+  },
+  {
+    id: "neurips",
+    title: "NeurIPS 2026",
+    eyebrow: "ML INTERN HACKATHON",
+    summary: "Five agent-assisted reproduction studies, from a repeatable A100 result to a counterexample in reinforcement learning.",
+    detail: "A fresh RaZeR run matched all 16 perplexities and token-window hashes. Exploring Starts found a counterexample to universal cycling. I submitted all five studies with open reports, code and an agent trace.",
+    metric: "5 STUDIES",
+    secondaryMetric: "SUBMITTED",
+    sourceUrl: "https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/neurips26-repro-agent-trace",
+    linkLabel: "Agent trace",
+    relatedLinks: ["RaZeR", "Sharpness", "GP Bandits", "ORCA", "Exploring Starts"].map((label,i) => ({
+      label, url: "https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/neurips26-repro-" + ["razer","sharpness","bandits","orca","exploring-starts"][i],
+    })),
   },
   {
     id: "openscenesense",
     type: "project",
-    title: "OPENSCENESENSE",
+    title: "OpenSceneSense",
     eyebrow: "STRUCTURED MULTIMODAL INTELLIGENCE",
     summary: "Typed v1.2 video intelligence with budgeted scene selection and strict schema output.",
     detail:
       "OpenSceneSense v1.2 keeps frame selection and budget control local, then uses managed vision providers to return typed summaries, events, telemetry, and resumable stage results through a strict shared JSON Schema.",
     metric: "V1.2 · PYTHON",
-    secondaryMetric: "26 STARS · 2 FORKS",
+    secondaryMetric: "MANAGED VISION",
     tags: ["multimodal", "python", "ai-systems"],
-    githubStats: { stars: 26, forks: 2 },
     sourceUrl: "https://github.com/ymrohit/openscenesense",
     linkLabel: "Open repository",
     icon: "play",
@@ -116,15 +135,14 @@ export const evidence = [
   {
     id: "openscenesense-ollama",
     type: "project",
-    title: "OPENSCENESENSE OLLAMA",
+    title: "OpenSceneSense Ollama",
     eyebrow: "PRIVATE LOCAL INFERENCE",
     summary: "Private Ollama video intelligence with the same typed v1.2 result contract.",
     detail:
       "The Ollama edition adds model preflight, native structured output, local telemetry, resumable caches, and optional Whisper audio. Its default video install does not require Torch.",
     metric: "V1.2 · LOCAL",
-    secondaryMetric: "52 STARS · 9 FORKS",
+    secondaryMetric: "LOCAL VISION",
     tags: ["multimodal", "local-ai", "python"],
-    githubStats: { stars: 52, forks: 9 },
     sourceUrl: "https://github.com/ymrohit/openscenesense-ollama",
     linkLabel: "Open repository",
     icon: "terminal",
@@ -136,51 +154,14 @@ export const evidence = [
 ];
 
 export const selectedWork = [
-  "crucible-studio",
-  "ouroboros-kernelsmith",
-  "universal-router",
-  "openscenesense",
+  "halo", "neurips", "ouroboros-kernelsmith", "crucible-studio",
+  "profile-reasoner", "openscenesense", "openscenesense-ollama",
 ];
-
-export const pinnedIds = [
-  "openscenesense-ollama",
-  "crucible-studio",
-  "ouroboros-kernelsmith",
-  "universal-router",
-];
-
-export const modeContent = {
-  default: {
-    label: "Full profile",
-    headline: "I build AI systems that prove their work.",
-    order: selectedWork,
-  },
-  cto: {
-    label: "CTO lens",
-    headline: "I turn uncertain model output into systems with enforceable guarantees.",
-    order: ["crucible-studio", "universal-router", "ouroboros-kernelsmith", "openscenesense"],
-  },
-  researcher: {
-    label: "Research lens",
-    headline: "I design loops where models propose and independent verifiers decide.",
-    order: ["ouroboros-kernelsmith", "crucible-studio", "universal-router", "openscenesense"],
-  },
-  recruiter: {
-    label: "Recruiter lens",
-    headline: "A Python and AI systems builder with public, measured proof of execution.",
-    order: ["crucible-studio", "universal-router", "openscenesense", "ouroboros-kernelsmith"],
-  },
-  maintainer: {
-    label: "Maintainer lens",
-    headline: "I ship public tools, documentation, and evidence that other builders can inspect.",
-    order: ["openscenesense", "universal-router", "crucible-studio", "ouroboros-kernelsmith"],
-  },
-};
 
 export const suggestedPrompts = [
-  "Who is Rohit?",
-  "What is he strongest at?",
-  "What has he reproduced?",
+  "Why hire Rohit for applied AI?",
+  "What did he do at NeurIPS 2026?",
+  "What did he optimize in Halo?",
   "How can I contact him?",
 ];
 

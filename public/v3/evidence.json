@@ -1,0 +1,560 @@
+[
+  {
+    "id": "identity",
+    "title": "Applied AI engineer · CV",
+    "text": "Rohit Yelukati Mahendra is a UK-based AI engineer. He leads digital transformation at Xeal Pharma and builds open-source tools for testing models and speeding up training.",
+    "url": "#experience"
+  },
+  {
+    "id": "career",
+    "title": "Production engineering at Xeal Pharma · CV",
+    "text": "Rohit has spent over five years at Xeal Pharma in Birmingham. He joined in 2021 and became its sole Python and AI developer in April 2023. In 2026 he became technical lead for digital transformation.",
+    "url": "#experience"
+  },
+  {
+    "id": "agents",
+    "title": "Production AI agents and MCP · CV",
+    "text": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting.",
+    "url": "#experience",
+    "frame": {
+      "who": "Rohit",
+      "action": "shipped",
+      "what": "five Slack agents used daily",
+      "place": "Xeal Pharma",
+      "tail": "A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting."
+    }
+  },
+  {
+    "id": "dax",
+    "title": "Dax manufacturing platform · CV",
+    "text": "Rohit built Dax, a Django platform that has run production workflows at Xeal Pharma since 2022. It connects QR scans, real-time costing, dashboards and document reprints.",
+    "url": "#experience",
+    "frame": {
+      "who": "Rohit",
+      "action": "built",
+      "what": "Dax, a Django platform that has run production workflows at Xeal Pharma since 2022",
+      "tail": "It connects QR scans, real-time costing, dashboards and document reprints."
+    }
+  },
+  {
+    "id": "speed",
+    "title": "Production performance · CV",
+    "text": "Rohit reduced page loads on Xeal Pharma’s production platform from 5–10 seconds to 1–2 seconds.",
+    "url": "#experience"
+  },
+  {
+    "id": "reporting",
+    "title": "Reporting and quality checks · CV",
+    "text": "Rohit rebuilt a statutory NHS reporting workflow as a reconciled pipeline covered by 97 tests.",
+    "url": "#experience",
+    "frame": {
+      "who": "Rohit",
+      "action": "rebuilt",
+      "what": "a statutory NHS reporting workflow as a reconciled pipeline covered by 97 tests"
+    }
+  },
+  {
+    "id": "ocr",
+    "title": "PharmaOCR · CV",
+    "text": "PharmaOCR combines YOLOv8 with custom OCR to split scanned PDFs and make prescription records searchable locally for dispensary staff.",
+    "url": "#experience"
+  },
+  {
+    "id": "mapping",
+    "title": "Small-model fine-tuning · CV",
+    "text": "Rohit fine-tuned Gemma 3 270M to match pharmaceutical product names to stock codes. His CV reports 99% accuracy on that task.",
+    "url": "#experience",
+    "frame": {
+      "who": "Rohit",
+      "action": "fine-tuned",
+      "what": "Gemma 3 270M to match pharmaceutical product names to stock codes",
+      "tail": "His CV reports 99% accuracy on that task."
+    }
+  },
+  {
+    "id": "clinical",
+    "title": "On-premises clinical tools · CV",
+    "text": "Rohit built a clinician-support agent for reviewing patient histories and referrals. The data stays on the premises and clinical decisions remain with staff.",
+    "url": "#experience",
+    "frame": {
+      "who": "Rohit",
+      "action": "built",
+      "what": "a clinician-support agent for reviewing patient histories and referrals",
+      "tail": "The data stays on the premises and clinical decisions remain with staff."
+    }
+  },
+  {
+    "id": "quality",
+    "title": "Regulated software delivery · CV",
+    "text": "Rohit built quality software for testing, corrective actions and batch release. He assessed vendors against GxP requirements including Annex 11 and GAMP 5.",
+    "url": "#experience",
+    "frame": {
+      "who": "Rohit",
+      "action": "built",
+      "what": "quality software for testing, corrective actions and batch release",
+      "tail": "He assessed vendors against GxP requirements including Annex 11 and GAMP 5."
+    }
+  },
+  {
+    "id": "lead",
+    "title": "Technical leadership · CV",
+    "text": "Rohit works directly with directors on requirements, architecture, deployment and adoption. He also hired and mentors an operations analyst.",
+    "url": "#experience"
+  },
+  {
+    "id": "limits",
+    "title": "Scope of management experience · CV",
+    "text": "The documented leadership experience covers technical ownership and mentoring one analyst. It gives little evidence about managing a large engineering team.",
+    "url": "#experience"
+  },
+  {
+    "id": "stack",
+    "title": "Backend engineering · CV",
+    "text": "His production stack includes Python, Django, SQL, Celery, Redis, NGINX and Gunicorn. He also works with FastAPI, Docker, React and GitHub Actions.",
+    "url": "#experience"
+  },
+  {
+    "id": "training",
+    "title": "Model development skills · CV",
+    "text": "Rohit works with PyTorch, Transformers, PEFT, LoRA, supervised fine-tuning and GRPO. His inference work spans Triton, Ollama, ONNX Runtime and WebAssembly.",
+    "url": "#experience"
+  },
+  {
+    "id": "anthology",
+    "title": "Anthology contract · CV",
+    "text": "In October and November 2026, Rohit worked under contract as an ML engineer for Anthology. He delivered GPU kernel and inference optimization work through GitHub review.",
+    "url": "#experience",
+    "frame": {
+      "who": "Rohit",
+      "action": "worked",
+      "what": "under contract as an ML engineer for Anthology",
+      "time": "October and November 2026",
+      "tail": "He delivered GPU kernel and inference optimization work through GitHub review."
+    }
+  },
+  {
+    "id": "researcher",
+    "title": "Medical imaging research · CV",
+    "text": "As a part-time researcher at the University of Hertfordshire in 2022, he built a cancer image annotation tool with CNN tumour detection, binary masks and manual correction.",
+    "url": "#experience"
+  },
+  {
+    "id": "education",
+    "title": "Degrees and universities · CV",
+    "text": "Rohit earned an MSc in Artificial Intelligence and Robotics at the University of Hertfordshire in 2022 and a BTech in Computer Science and Engineering at Vidya Jyothi Institute of Technology in 2019.",
+    "url": "#experience",
+    "frame": {
+      "who": "Rohit",
+      "action": "earned",
+      "what": "an MSc in Artificial Intelligence and Robotics at the University of Hertfordshire in 2022 and a BTech in Computer Science and Engineering at Vidya Jyothi Institute of Technology",
+      "time": "2019"
+    }
+  },
+  {
+    "id": "eeg",
+    "title": "EEG emotion recognition · CV",
+    "text": "His MSc project classified emotion from DREAMER EEG signals with random forests. He reported 92% accuracy for valence, 97.5% for arousal and 90% for dominance.",
+    "url": "#experience"
+  },
+  {
+    "id": "contact",
+    "title": "Professional contact",
+    "text": "For professional enquiries, email Rohit at mahendrarohittigon@gmail.com or use LinkedIn at linkedin.com/in/ym-rohit.",
+    "url": "mailto:mahendrarohittigon@gmail.com"
+  },
+  {
+    "id": "docathon",
+    "title": "PyTorch Docathon 2026",
+    "text": "Rohit finished first worldwide in the 2026 PyTorch Docathon with 47 points from 19 merged documentation pull requests. He led the PyTorch repository and tied for the ExecuTorch lead.",
+    "url": "https://docs.pytorch.org/docs/docathons/docathon-leaderboard-2026.html",
+    "frame": {
+      "who": "Rohit",
+      "action": "finished",
+      "what": "first worldwide in the 2026 PyTorch Docathon with 47 points from 19 merged documentation pull requests",
+      "tail": "He led the PyTorch repository and tied for the ExecuTorch lead."
+    }
+  },
+  {
+    "id": "exec",
+    "title": "ExecuTorch documentation",
+    "text": "Rohit contributed mobile computer vision guidance to ExecuTorch, including common on-device vision patterns.",
+    "url": "https://github.com/pytorch/executorch/pull/19518",
+    "frame": {
+      "who": "Rohit",
+      "action": "contributed",
+      "what": "mobile computer vision guidance to ExecuTorch, including common on-device vision patterns"
+    }
+  },
+  {
+    "id": "api",
+    "title": "ExecuTorch API reference",
+    "text": "He added extension APIs to the ExecuTorch runtime API reference.",
+    "url": "https://github.com/pytorch/executorch/pull/19385"
+  },
+  {
+    "id": "tutorial",
+    "title": "Neural Networks tutorial",
+    "text": "He modernised examples in the official PyTorch Neural Networks tutorial.",
+    "url": "https://github.com/pytorch/tutorials/pull/3881"
+  },
+  {
+    "id": "numpy",
+    "title": "NumPy pull request",
+    "text": "Rohit proposed a fix for overlapping one-dimensional array assignments in NumPy to preserve source values during copying.",
+    "url": "https://github.com/numpy/numpy/pull/33385",
+    "frame": {
+      "who": "Rohit",
+      "action": "proposed",
+      "what": "a fix for overlapping one-dimensional array assignments in NumPy to preserve source values during copying"
+    }
+  },
+  {
+    "id": "halo",
+    "title": "White Circle Halo competition",
+    "text": "Rohit submitted eight Halo entries. Seven target efficiency in tokenization, training or memory use. The eighth fine-tunes Gemma to identify photos that may need a retake.",
+    "url": "https://huggingface.co/spaces/YMRohit/halo-competition-entries",
+    "frame": {
+      "who": "Rohit",
+      "action": "submitted",
+      "what": "eight Halo entries",
+      "tail": "Seven target efficiency in tokenization, training or memory use. The eighth fine-tunes Gemma to identify photos that may need a retake."
+    }
+  },
+  {
+    "id": "inkling",
+    "title": "Halo · Inkling Mini",
+    "text": "Keeping Inkling’s frozen weights packed cut peak GPU allocation by 57.74% over 200 updates on an H200. The final adapters matched byte for byte in three pairs of runs. Warm throughput fell 3.05%.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-inkling.html"
+  },
+  {
+    "id": "inkshort",
+    "title": "Halo · Inkling short run",
+    "text": "Across 16 updates on one H200, peak CUDA allocation for Inkling Mini fell from 51.06 to 20.23 GiB, a 60.38% reduction in the short benchmark.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-inkling.html",
+    "frame": {
+      "subject": "peak CUDA allocation for Inkling Mini",
+      "before": "51.06",
+      "after": "20.23",
+      "unit": "GiB",
+      "hardware": "one H200",
+      "condition": "16 updates",
+      "delta": "60.38%"
+    }
+  },
+  {
+    "id": "nemotron",
+    "title": "Halo · NVIDIA Nemotron",
+    "text": "Two Triton kernels reduced repeated matrix copies in Nemotron’s Mamba scan. Offline GRPO training rose from 5.00 to 5.51 rated completions per second per GPU on eight H200s, a 10.20% gain.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-nemotron.html",
+    "frame": {
+      "subject": "Offline GRPO training",
+      "before": "5.00",
+      "after": "5.51",
+      "unit": "rated completions per second per GPU",
+      "delta": "10.20%",
+      "hardware": "eight H200s",
+      "tail": "Two Triton kernels reduced repeated matrix copies in Nemotron’s Mamba scan."
+    }
+  },
+  {
+    "id": "grad",
+    "title": "Halo · Nemotron stability",
+    "text": "Two Nemotron runs showed a gradient spike. The speed gain held without the spike on a fresh seed. A separate supervised training test produced different adapters.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-nemotron.html"
+  },
+  {
+    "id": "tokenizers",
+    "title": "Halo · Tokenization across models",
+    "text": "Batching documents for the Rust tokenizer increased raw tokenization throughput by 37.20% to 56.26% across four Halo workloads. The token IDs matched the originals. These figures measure preprocessing alone.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/tokenizers.html"
+  },
+  {
+    "id": "mistral",
+    "title": "Halo · Mistral Small 4",
+    "text": "On 16 pinned CPUs, Mistral Small 4 tokenization rose from 4.77 to 7.45 million tokens per second, a 56.26% gain. The full process took 29.50 seconds, down from 37.70.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-mistral.html",
+    "frame": {
+      "subject": "Mistral Small 4 tokenization",
+      "before": "4.77",
+      "after": "7.45",
+      "unit": "million tokens per second",
+      "delta": "56.26%",
+      "hardware": "16 pinned CPUs",
+      "tail": "The full process took 29.50 seconds, down from 37.70."
+    }
+  },
+  {
+    "id": "meta",
+    "title": "Halo · Meta Muse",
+    "text": "Meta Muse Spark Open processed 6.48 million tokens per second, up 53.30%. On Muse Glimmer, the gain fell within timing noise.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-meta.html"
+  },
+  {
+    "id": "qwen",
+    "title": "Halo · Qwen3-4B",
+    "text": "Qwen3-4B tokenization improved by 45.85%, from 3.88 to 5.66 million tokens per second across six launches per version on a fresh host.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-hf.html",
+    "frame": {
+      "subject": "Qwen3-4B tokenization",
+      "before": "3.88",
+      "after": "5.66",
+      "unit": "million tokens per second",
+      "delta": "45.85%"
+    }
+  },
+  {
+    "id": "gemmatok",
+    "title": "Halo · Gemma tokenization",
+    "text": "Gemma tokenization rose from 3.58 to 4.91 million tokens per second, a 37.20% gain. All 103,527,061 token IDs matched.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-gemma.html",
+    "frame": {
+      "subject": "Gemma tokenization",
+      "before": "3.58",
+      "after": "4.91",
+      "unit": "million tokens per second",
+      "delta": "37.20%",
+      "tail": "All 103,527,061 token IDs matched."
+    }
+  },
+  {
+    "id": "gpt",
+    "title": "Halo · GPT-OSS distillation",
+    "text": "Sharing teacher weights on one H200 cut GPT-OSS peak allocation from 81.77 to 44.82 GiB, saving 45.2%. The adapters matched, but the 16-update job took 137.8 seconds instead of 53.8.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-gpt-oss.html",
+    "frame": {
+      "subject": "GPT-OSS peak allocation",
+      "before": "81.77",
+      "after": "44.82",
+      "unit": "GiB",
+      "delta": "45.2%",
+      "hardware": "one H200",
+      "tail": "The adapters matched, but the 16-update job took 137.8 seconds instead of 53.8."
+    }
+  },
+  {
+    "id": "photo",
+    "title": "Halo · Gemma post-training",
+    "text": "On 4,267 photos, fine-tuned Gemma raised correct retake warnings from 253 to 518 at the same 848 alerts. A retrain reached 496. The test did not measure whether people took better replacement photos.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/ft-gemma.html"
+  },
+  {
+    "id": "neurips",
+    "title": "NeurIPS 2026 reproduction hackathon",
+    "text": "Rohit submitted five agent-assisted studies to the NeurIPS 2026 ML Intern reproduction hackathon. They covered RaZeR, Sharpness, GP Bandits, ORCA and Exploring Starts.",
+    "url": "https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/neurips26-repro-agent-trace",
+    "frame": {
+      "who": "Rohit",
+      "action": "submitted",
+      "what": "five agent-assisted studies to the NeurIPS 2026 ML Intern reproduction hackathon",
+      "tail": "They covered RaZeR, Sharpness, GP Bandits, ORCA and Exploring Starts."
+    }
+  },
+  {
+    "id": "razer",
+    "title": "NeurIPS · RaZeR",
+    "text": "A fresh A100 rerun of RaZeR’s 3B and 8B evaluations matched all 16 perplexities and all 16 token-window hashes.",
+    "url": "https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/neurips26-repro-razer"
+  },
+  {
+    "id": "sharp",
+    "title": "NeurIPS · Sharpness",
+    "text": "The Sharpness study reproduced two loss peaks at steps 1,279 and 663 on both local and cloud CPUs when testing learning rates near the critical value.",
+    "url": "https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/neurips26-repro-sharpness"
+  },
+  {
+    "id": "bandit",
+    "title": "NeurIPS · GP Bandits",
+    "text": "Both Thompson samplers had lower mean regret than PE-GP-UCB across all three synthetic settings. The GP Bandits study includes an OpenEnv environment for testing prior selection.",
+    "url": "https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/neurips26-repro-bandits"
+  },
+  {
+    "id": "orca",
+    "title": "NeurIPS · ORCA",
+    "text": "ORCA produced wider prediction sets than PCP on all three datasets at comparable coverage under the tested protocol. The study used 30 fresh forest fits per dataset.",
+    "url": "https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/neurips26-repro-orca"
+  },
+  {
+    "id": "starts",
+    "title": "NeurIPS · Exploring Starts",
+    "text": "Exploring Starts produced a four-start counterexample to universal six-policy cycling under the specified counts. An independent replay checked it with exact rational arithmetic.",
+    "url": "https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/neurips26-repro-exploring-starts"
+  },
+  {
+    "id": "icml",
+    "title": "ICML 2026 logbooks",
+    "text": "Rohit published 15 agent-assisted ICML reproduction logbooks. Each records the claim, execution logs and which checks passed or remained inconclusive.",
+    "url": "https://huggingface.co/YMRohit/collections",
+    "frame": {
+      "who": "Rohit",
+      "action": "published",
+      "what": "15 agent-assisted ICML reproduction logbooks",
+      "tail": "Each records the claim, execution logs and which checks passed or remained inconclusive."
+    }
+  },
+  {
+    "id": "selfdistill",
+    "title": "ICML · Self-distillation",
+    "text": "For ICML paper 22249, claim 3 passed five predefined checks in a 2,700-row float64 experiment on an L4. Other claims remained open.",
+    "url": "https://huggingface.co/spaces/YMRohit/icml2026-22249-self-distillation-logbook"
+  },
+  {
+    "id": "kernel",
+    "title": "OUROBOROS KernelSmith",
+    "text": "In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. An independent referee checks compilation, adversarial inputs and CUDA timings outside the model’s control.",
+    "url": "https://github.com/ymrohit/ouroboros-kernelsmith"
+  },
+  {
+    "id": "trainkernel",
+    "title": "KernelSmith training",
+    "text": "Rohit trained Qwen3.6-27B with supervised fine-tuning and GRPO using feedback from the kernel referee. The model authored 65 of the 69 kernels in the stability set.",
+    "url": "https://github.com/ymrohit/ouroboros-kernelsmith",
+    "frame": {
+      "who": "Rohit",
+      "action": "trained",
+      "what": "Qwen3.6-27B with supervised fine-tuning and GRPO",
+      "using": "feedback from the kernel referee",
+      "tail": "The model authored 65 of the 69 kernels in the stability set."
+    }
+  },
+  {
+    "id": "small",
+    "title": "Kernel Mint · Build Small",
+    "text": "For the Hugging Face Build Small Hackathon, Rohit ran OUROBOROS Kernel Mint with MiniCPM5-1B on a single RTX 4090. It produced compiler-beating kernels across three seeds.",
+    "url": "https://huggingface.co/blog/YMRohit/ouroboros-kernel-mint"
+  },
+  {
+    "id": "crucible",
+    "title": "Crucible Studio",
+    "text": "Crucible Studio executes Gemma-generated applications in Docker against blind integration tests and repairs failures from counterexamples. Four of four products passed, compared with zero of four from one-shot generation.",
+    "url": "https://github.com/ymrohit/crucible-studio"
+  },
+  {
+    "id": "pass",
+    "title": "Crucible · pass@1",
+    "text": "On 40 medium and hard coding problems over three seeds, Crucible raised Gemma 4 31B pass@1 from 39.2% to 52.5%, a gain of 13.3 percentage points.",
+    "url": "https://github.com/ymrohit/crucible-studio",
+    "frame": {
+      "subject": "pass@1",
+      "before": "39.2%",
+      "after": "52.5%",
+      "condition": "Crucible",
+      "delta": "13.3 percentage points"
+    }
+  },
+  {
+    "id": "video",
+    "title": "OpenSceneSense",
+    "text": "OpenSceneSense selects frames locally and sends selected images to a managed vision provider. It returns timestamped scenes and events as structured JSON with resumable processing.",
+    "url": "https://github.com/ymrohit/openscenesense"
+  },
+  {
+    "id": "ollama",
+    "title": "OpenSceneSense Ollama",
+    "text": "OpenSceneSense Ollama is designed for confidential video. With local models installed, it processes frames and optional Whisper audio on the same machine, keeping the media off external services.",
+    "url": "https://github.com/ymrohit/openscenesense-ollama"
+  },
+  {
+    "id": "packages",
+    "title": "PyPI releases",
+    "text": "Rohit has published three Python packages on PyPI, openscenesense, openscenesense-ollama and ukpostcodeio.",
+    "url": "https://pypi.org/user/ymrohit/",
+    "frame": {
+      "who": "Rohit",
+      "action": "has published",
+      "what": "three Python packages on PyPI, openscenesense, openscenesense-ollama and ukpostcodeio"
+    }
+  },
+  {
+    "id": "postcode",
+    "title": "UKPostCodeIO",
+    "text": "UKPostCodeIO is Rohit’s Python library for UK postcode lookups.",
+    "url": "https://github.com/ymrohit/ukpostcodeio"
+  },
+  {
+    "id": "autogpt",
+    "title": "AutoGPT contributions",
+    "text": "Rohit contributed Flux image generation blocks using the Replicate API through two merged AutoGPT pull requests in 2024.",
+    "url": "https://github.com/Significant-Gravitas/AutoGPT/pulls?q=is%3Apr+author%3Aymrohit+is%3Amerged",
+    "frame": {
+      "who": "Rohit",
+      "action": "contributed",
+      "what": "Flux image generation blocks using the Replicate API through two merged AutoGPT pull requests",
+      "time": "2024"
+    }
+  },
+  {
+    "id": "weather",
+    "title": "Microsoft Copilot hackathon",
+    "text": "Rohit built Weather Copilot, a command-line weather tool, with GitHub Copilot for the TechGig Microsoft Copilot hackathon.",
+    "url": "https://github.com/ymrohit/Weather_Copilot",
+    "frame": {
+      "who": "Rohit",
+      "action": "built",
+      "what": "Weather Copilot, a command-line weather tool, with GitHub Copilot for the TechGig Microsoft Copilot hackathon"
+    }
+  },
+  {
+    "id": "pet",
+    "title": "T-Hub Young Innovator · CV",
+    "text": "Pet Me earned Rohit T-Hub Young Innovator recognition in 2017. He presented the project at IEEE IACC in 2018.",
+    "url": "#experience"
+  },
+  {
+    "id": "mta",
+    "title": "Microsoft certification",
+    "text": "He earned Microsoft’s MTA Database Fundamentals certification in 2018.",
+    "url": "https://www.linkedin.com/in/ym-rohit"
+  },
+  {
+    "id": "early",
+    "title": "Early projects",
+    "text": "His early prototypes included a smart car, Find My Grocery, Treasure Scan and Pet Me, spanning connected devices, mobile apps and computer vision.",
+    "url": "https://www.linkedin.com/in/ym-rohit"
+  },
+  {
+    "id": "community",
+    "title": "Infotsav",
+    "text": "As Infotsav’s Hyderabad zonal executive in 2019, he coordinated participation in national hackathon qualifiers.",
+    "url": "https://www.linkedin.com/in/ym-rohit"
+  },
+  {
+    "id": "security",
+    "title": "SentinelEval and KairoScan · CV",
+    "text": "Rohit built SentinelEval for repeatable LLM evaluations and KairoScan for structured web assessment reports.",
+    "url": "#experience",
+    "frame": {
+      "who": "Rohit",
+      "action": "built",
+      "what": "SentinelEval for repeatable LLM evaluations and KairoScan for structured web assessment reports"
+    }
+  },
+  {
+    "id": "profile",
+    "title": "Profile Reasoner v3",
+    "text": "Profile Reasoner v3 runs a compact MiniLM encoder and a looped transformer inside this browser using ONNX Runtime and WebAssembly. The same transformer block revisits the evidence four times. Questions stay in this tab.",
+    "url": "https://github.com/ymrohit/ymrohit.github.io"
+  },
+  {
+    "id": "past",
+    "title": "Profile Reasoner v2",
+    "text": "The August 2026 version of Profile Reasoner used a neural planner with a rule-based answer writer and 98 public records.",
+    "url": "https://github.com/ymrohit/ymrohit.github.io/tree/af0d40fad0fa7e67fd6e1318d5ea6a193d1a9327"
+  },
+  {
+    "id": "github",
+    "title": "GitHub profile",
+    "text": "Rohit publishes code under ymrohit on GitHub. His profile lists original repositories and forks separately.",
+    "url": "https://github.com/ymrohit"
+  },
+  {
+    "id": "hf",
+    "title": "Hugging Face profile",
+    "text": "On Hugging Face, YMRohit publishes models, datasets, experiment reports and working demos in Spaces.",
+    "url": "https://huggingface.co/YMRohit",
+    "frame": {
+      "who": "YMRohit",
+      "action": "publishes",
+      "what": "models, datasets, experiment reports and working demos in Spaces"
+    }
+  }
+]

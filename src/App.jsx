@@ -7,8 +7,6 @@ import {
   MarkGithubIcon,
   PaperAirplaneIcon,
   PlusIcon,
-  RepoForkedIcon,
-  StarIcon,
   XIcon,
 } from "@primer/octicons-react";
 
@@ -24,9 +22,11 @@ const achievementBadges = [
 function InlineReceipt({ item, onClose }) {
   return (
     <div className="inline-receipt" aria-live="polite">
+      <div className="receipt-heading"><strong>{item.title}</strong>
       <button className="receipt-close" type="button" onClick={onClose} aria-label={`Close ${item.title}`}>
         <XIcon size={18} />
       </button>
+      </div>
       <p>{item.detail}</p>
       <div className="receipt-proof">
         <strong>{item.metric}</strong>
@@ -72,15 +72,6 @@ function ProjectRow({ item, active, onOpen }) {
         </span>
         <strong>{item.title}</strong>
         <span className="work-summary">{item.summary}</span>
-        {item.githubStats && (
-          <span
-            className="work-popularity"
-            aria-label={`${item.githubStats.stars} GitHub stars and ${item.githubStats.forks} forks`}
-          >
-            <span><StarIcon size={14} /> {item.githubStats.stars} stars</span>
-            <span><RepoForkedIcon size={14} /> {item.githubStats.forks} forks</span>
-          </span>
-        )}
         <span className="work-action">
           Explore <PlusIcon size={16} />
         </span>
@@ -92,18 +83,31 @@ function ProjectRow({ item, active, onOpen }) {
   );
 }
 
-function SourceReceipts({ sources }) {
-  if (!sources?.length) return null;
+function Answer({ result, onClear }) {
   return (
-    <div className="answer-sources" aria-label="Public sources">
-      <span>Evidence</span>
-      {sources.map((source) => source.url ? (
-        <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>
-          {source.title.replace(/[—–]/g, "-")} <ArrowUpRightIcon size={12} />
-        </a>
-      ) : (
-        <span className="source-label" key={source.id}>{source.title.replace(/[—–]/g, "-")}</span>
-      ))}
+    <div className="profile-answer" aria-live="polite">
+      {result.sources?.length ? result.sources.map(source => (
+        <div key={source.id} className="claim">
+          <p>{source.sentence}</p>
+          <div className="answer-sources">
+            <a href={source.url} target={source.url.startsWith("https:") ? "_blank" : undefined} rel="noreferrer">
+              {source.title} <ArrowUpRightIcon size={12} />
+            </a>
+            {source.mode === "generated" && source.sentence !== source.text && (
+              <details>
+                <summary>Original record</summary>
+                <p>{source.text}</p>
+              </details>
+            )}
+          </div>
+        </div>
+      )) : <p>{result.answer}</p>}
+      <div className="answer-footer">
+        <small className="answer-proof">
+          {result.passes > 0 && `Live in this tab · ${result.passes} passes · ${result.latencyMs} ms`}
+        </small>
+        <button type="button" onClick={onClear}>Clear context</button>
+      </div>
     </div>
   );
 }
@@ -111,12 +115,11 @@ function SourceReceipts({ sources }) {
 export function App() {
   const [routerState, setRouterState] = useState("idle");
   const [routerStatus, setRouterStatus] = useState("ready when you are");
-  const [modelLabel, setModelLabel] = useState("10.95 MB");
   const [query, setQuery] = useState("");
   const [activeId, setActiveId] = useState(null);
   const [activity, setActivity] = useState(null);
   const [commandResult, setCommandResult] = useState(null);
-  const [conversation, setConversation] = useState([]);
+  const [priorIds, setPriorIds] = useState([]);
   const workerRef = useRef(null);
   const pendingRef = useRef(new Map());
   const requestIdRef = useRef(0);
@@ -145,25 +148,32 @@ export function App() {
   }, []);
 
   const workItems = useMemo(
-    () => [...selectedWork, "openscenesense-ollama"].map(byId).filter(Boolean),
+    () => selectedWork.map(byId).filter(Boolean),
     [],
   );
 
   function activateRouter() {
     if (routerState === "loading" || routerState === "ready") return;
     setRouterState("loading");
-    setRouterStatus(`loading ${modelLabel} locally`);
-    const worker = new Worker(new URL("./profile-worker.js", window.location.href), { type: "module" });
+    setRouterStatus("Starting local inference");
+    workerRef.current?.terminate();
+    const worker = new Worker(new URL("./profile-worker.js?v=3", window.location.href), { type: "module" });
     workerRef.current = worker;
+    worker.addEventListener("error", () => {
+      setRouterState("error");
+      setRouterStatus("Local model unavailable");
+      for (const item of pendingRef.current.values()) item.reject(new Error("Worker stopped"));
+      pendingRef.current.clear();
+      setActivity(null);
+    });
     worker.addEventListener("message", (event) => {
       const message = event.data || {};
       if (message.type === "progress") {
         if (message.stage === "loading") setRouterStatus(message.text || "loading local AI");
         if (message.id) setActivity({ stage: message.stage, text: message.text });
       } else if (message.type === "ready") {
-        if (message.bundleBytes) setModelLabel(`${(message.bundleBytes / 1_000_000).toFixed(2)} MB`);
         setRouterState("ready");
-        setRouterStatus(`online, ${message.records} public records`);
+        setRouterStatus(`Ready · ${message.records} records`);
       } else if (message.type === "answered") {
         const pending = pendingRef.current.get(message.id);
         if (pending) {
@@ -185,16 +195,17 @@ export function App() {
   }
 
   function choosePrompt(prompt) {
+    setPriorIds([]);
     setQuery(prompt);
     activateRouter();
     window.requestAnimationFrame(() => inputRef.current?.focus());
   }
 
-  function askProfile(text, history, priorIds) {
+  function askProfile(text, priorIds) {
     return new Promise((resolve, reject) => {
       const id = ++requestIdRef.current;
       pendingRef.current.set(id, { resolve, reject });
-      workerRef.current.postMessage({ type: "ask", id, question: text, history, priorIds });
+      workerRef.current.postMessage({ type: "ask", id, question: text, priorIds });
     });
   }
 
@@ -212,20 +223,12 @@ export function App() {
 
     setCommandResult(null);
     setActivity({ stage: "understanding", text: "understanding the question" });
-    const previousTurn = conversation.at(-1);
-    const history = previousTurn
-      ? `Earlier question: ${previousTurn.question.slice(0, 120)} Earlier answer: ${previousTurn.answer.slice(0, 260)}`
-      : "";
-    const priorIds = previousTurn?.sources?.map((source) => source.id) || [];
     try {
-      const decision = await askProfile(prompt, history, priorIds);
+      const decision = await askProfile(prompt, priorIds);
       setCommandResult(decision);
-      setConversation((current) => [...current, {
-        question: prompt,
-        answer: decision.answer,
-        sources: decision.sources,
-      }].slice(-3));
-      setRouterStatus(`online, ${decision.corpusSize} public records`);
+      setQuery(current => current.trim() === prompt ? "" : current);
+      setPriorIds(decision.sources.map(source => source.id));
+      setRouterStatus(`Ready · ${decision.corpusSize} records`);
       setActivity(null);
     } catch {
       setRouterState("error");
@@ -252,6 +255,7 @@ export function App() {
           <a href="#proof">Proof</a>
           <a href="#reasoner">Ask</a>
           <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
         </nav>
         <a className="header-link" href={profile.githubUrl} target="_blank" rel="noreferrer">
           <MarkGithubIcon size={18} /> GitHub <ArrowUpRightIcon size={13} />
@@ -296,7 +300,7 @@ export function App() {
                 <strong>Rohit Yelukati Mahendra</strong>
                 <span>United Kingdom</span>
               </div>
-              <p>More than five years of applied AI, automation, and systems ownership in regulated operations.</p>
+              <p>Over five years in production software, from shop-floor automation to AI agents used daily.</p>
               <div className="identity-links">
                 <a href={`mailto:${profile.email}`}>Email</a>
                 <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a>
@@ -326,26 +330,26 @@ export function App() {
           </a>
           <div className="proof-facts" aria-label="Public profile facts">
             <div><strong>5+</strong><span>years at Xeal Pharma</span></div>
-            <div><strong>25</strong><span>public repositories</span></div>
+            <a className="proof-fact-link" href={byId("halo").sourceUrl} target="_blank" rel="noreferrer"><strong>8</strong><span>Halo competition entries</span><ArrowUpRightIcon size={14} /></a>
             <a
               className="proof-fact-link"
               href={profile.huggingFaceCollectionsUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label="Explore Rohit's 15 agent-assisted paper reproductions on Hugging Face"
+              aria-label="Explore Rohit's 15 ICML reproduction logbooks on Hugging Face"
             >
               <strong>15</strong>
-              <span>agent-assisted paper reproductions</span>
+              <span>ICML reproduction logbooks</span>
               <ArrowUpRightIcon size={14} />
             </a>
-            <div><strong>98</strong><span>profile evidence records</span></div>
+            <a className="proof-fact-link" href={byId("neurips").sourceUrl} target="_blank" rel="noreferrer"><strong>5</strong><span>NeurIPS hackathon entries</span><ArrowUpRightIcon size={14} /></a>
           </div>
         </section>
 
         <section className="reasoner-section" id="reasoner" data-reveal>
           <div className="section-intro">
             <h2>Ask the work.<span>Get the receipts.</span></h2>
-            <p>The model runs here, reads the public record, and cites the evidence behind every supported answer.</p>
+            <p>Ask about my work or compare two projects. This experimental model can miss context. Check the source under each claim.</p>
           </div>
 
           <div className="local-router">
@@ -353,9 +357,9 @@ export function App() {
               <div>
                 <span className={`router-state ${routerState}`}><i /> {routerStatus}</span>
                 <p className="runtime-disclosure">
-                  <strong>{modelLabel} neural planner</strong>
+                  <strong>Profile Reasoner v3</strong>
                   <span>runs entirely in this tab</span>
-                  <span>no server</span>
+                  <a href="https://github.com/ymrohit/ymrohit.github.io#profile-reasoner-v3" target="_blank" rel="noreferrer">How it works <ArrowUpRightIcon size={11} /></a>
                 </p>
               </div>
               {routerState !== "ready" && (
@@ -367,12 +371,12 @@ export function App() {
 
             <div className="prompt-starters" aria-label="Suggested questions">
               {suggestedPrompts.map((prompt) => (
-                <button key={prompt} type="button" onClick={() => choosePrompt(prompt)}>{prompt}</button>
+                <button key={prompt} type="button" disabled={commandBusy} onClick={() => choosePrompt(prompt)}>{prompt}</button>
               ))}
             </div>
 
             <form className="command-line" onSubmit={(event) => { event.preventDefault(); submitPrompt(); }}>
-              <label htmlFor="profile-prompt">Ask anything about Rohit’s public profile</label>
+              <label htmlFor="profile-prompt">Ask a question about Rohit</label>
               <div>
                 <input
                   ref={inputRef}
@@ -380,10 +384,10 @@ export function App() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   onFocus={activateRouter}
-                  placeholder="Who is Rohit, and what is he strongest at?"
+                  placeholder={priorIds.length ? "Ask a follow-up…" : "What has Rohit built?"} maxLength={400}
                   autoComplete="off"
                 />
-                <button type="submit" aria-label="Ask the local profile" disabled={commandBusy || !query.trim()}>
+                <button type="submit" aria-label="Ask the local profile" disabled={commandBusy || routerState !== "ready" || !query.trim()}>
                   <PaperAirplaneIcon size={21} />
                 </button>
               </div>
@@ -397,24 +401,19 @@ export function App() {
               </div>
             )}
 
-            {commandResult && (
-              <div className="profile-answer" aria-live="polite">
-                <p>{commandResult.answer}</p>
-                <SourceReceipts sources={commandResult.sources} />
-                {commandResult.verified && (
-                  <small className="answer-proof">
-                    verified here, {commandResult.evidenceRead} records read, {commandResult.latencyMs} ms
-                  </small>
-                )}
-              </div>
-            )}
+            {commandResult && <Answer result={commandResult} onClear={() => {
+              setPriorIds([]);
+              setCommandResult(null);
+              setQuery("");
+              inputRef.current?.focus();
+            }} />}
           </div>
         </section>
 
         <section className="work-section" id="work" data-reveal>
           <div className="section-intro">
-            <h2>Systems, not demos.</h2>
-            <p>Five public builds where models meet execution, verification, privacy, and real constraints.</p>
+            <h2>Selected work.</h2>
+            <p>Explore the experiments, the code and the checks behind each result.</p>
           </div>
 
           <div className="work-list">
@@ -426,6 +425,31 @@ export function App() {
                 onOpen={(id) => setActiveId((current) => current === id ? null : id)}
               />
             ))}
+          </div>
+        </section>
+
+        <section id="experience" className="experience" data-reveal>
+          <div className="section-intro">
+            <p className="eyebrow">Highlights from my CV · December 2026</p>
+            <h2>In production.</h2>
+          </div>
+          <div className="roles">
+            <article>
+              <small>2021 – present · Birmingham, UK</small>
+              <h3>Xeal Pharma</h3>
+              <p>I joined as a Python developer and became the sole Python and AI developer in 2023. I now lead digital transformation, from requirements with directors to rollout and mentoring.</p>
+              <p>I built the Dax manufacturing platform, reduced page loads from 5–10 seconds to 1–2 seconds and shipped five Slack agents backed by a read-only MCP server. My work also covers PharmaOCR, local clinical tools and a statutory reporting pipeline with 97 tests.</p>
+            </article>
+            <article>
+              <small>October – November 2026 · Contract</small>
+              <h3>Anthology</h3>
+              <p>I proposed and delivered GPU kernel and inference optimization work as a contract ML engineer.</p>
+            </article>
+            <article>
+              <small>2020 – 2022 · Research and education</small>
+              <h3>University of Hertfordshire</h3>
+              <p>I built a cancer image annotation tool as a part-time researcher and earned an MSc in Artificial Intelligence and Robotics. My MSc project explored emotion recognition with EEG signals. I previously earned a BTech in Computer Science and Engineering at Vidya Jyothi Institute of Technology.</p>
+            </article>
           </div>
         </section>
 

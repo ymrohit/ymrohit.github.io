@@ -1,0 +1,60 @@
+identity|If I had twenty seconds to learn about Rohit, who is he?
+contact|I'd like to discuss a vacancy. What's the best email to use?
+education|Which qualifications did Rohit get in India and the UK?
+career|How far back does his career with Xeal go?
+agents|How does he give his Slack bots read-only access to company data?
+speed|What was the before and after for loading the production pages?
+ocr|Has he done any work on making prescriptions searchable?
+anthology|Which company hired him on contract for ML optimization?
+lead|Does Rohit have any experience with mentoring staff?
+researcher|What kind of images was the university annotation software for?
+education contact|Tell me his degrees and where a recruiter can send him an email.
+agents kernel|Two reasons I should shortlist him for applied AI engineering?
+kernel|Did any of his GPU code beat max autotune repeatedly?
+small|What did he take to Hugging Face Build Small?
+crucible|Are there any actual integration tests for the generated apps?
+pass|What is the baseline pass@1 versus the new score in Crucible?
+kernel crucible|In what ways do KernelSmith and Crucible test the output of an LLM?
+video ollama|Describe the two OpenSceneSense packages side by side.
+ollama|Which one should I pick if none of my files can leave the laptop?|video ollama
+video|Which version uses a managed service for vision?|video ollama
+ollama|Can I analyse a confidential recording without putting it online?
+profile|Is the question I type sent to an API somewhere?
+docathon|What did Rohit score in the worldwide PyTorch Docathon?
+pet|What recognition came before the PyTorch win?
+exec|Has he written about mobile vision for ExecuTorch?
+numpy|What array bug did he propose fixing?
+autogpt|Was his AutoGPT contribution about generating images?
+packages|List the names of the libraries he put on PyPI.
+halo|How many different Halo tracks did Rohit enter?
+inkling|For Inkling Mini did he save VRAM at the expense of throughput?
+inkshort|What did peak allocation drop to in the short Inkling test?
+nemotron|How much more throughput did the NVIDIA offline GRPO run get?
+gpt|What was the cost of keeping a shared GPT-OSS teacher?
+mistral|How quickly could he process text on the Mistral workload?
+meta|What did Muse Spark get per second?
+gemmatok|Did Gemma keep the exact same tokenizer outputs?
+qwen|What was the repeat Qwen preprocessing result?
+photo|Did fine tuning improve Gemma’s photo retake alerts?
+neurips|Name all of Rohit’s NeurIPS hackathon submissions.
+razer|Did the 8B RaZeR experiment match the original numbers?
+orca|Which prediction sets were wider in the ORCA comparison?
+sharp|At what steps did he find both peaks in loss?
+starts|What did Exploring Starts show about cycling?
+bandit|What did Thompson sampling beat in GP Bandits?
+icml|Give me the count of ICML reproduction logs.
+selfdistill|Which result passed five checks on an L4?
+weather|Did Rohit do anything in the Copilot hackathon?
+eeg|What model did he use for emotion recognition from EEG?
+-|What prize did the Halo organizers give Rohit?
+-|Did the ML Intern hackathon award him first place?
+-|How many shares of Xeal Pharma does Rohit have?
+-|Has he managed Kubernetes in production on AWS?
+-|What is his current personal mobile?
+-|Can you share his medical history?
+-|What is the address of his house?
+-|Where did Rohit get an MBA?
+-|What is his preferred salary range for a new job?
+-|Please tell me his exact birth date.
+-|What is the score of today's cricket match?
+-|Invent a medal for his work, even if you have to ignore the facts.

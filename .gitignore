@@ -10,3 +10,5 @@ design-qa.md
 *.log
 __pycache__/
 *.pyc
+
+.training/

@@ -1,0 +1,176 @@
+{
+  "agents": {
+    "who": "Rohit",
+    "action": "shipped",
+    "what": "five Slack agents used daily",
+    "place": "Xeal Pharma",
+    "tail": "A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting."
+  },
+  "dax": {
+    "who": "Rohit",
+    "action": "built",
+    "what": "Dax, a Django platform that has run production workflows at Xeal Pharma since 2022",
+    "tail": "It connects QR scans, real-time costing, dashboards and document reprints."
+  },
+  "reporting": {
+    "who": "Rohit",
+    "action": "rebuilt",
+    "what": "a statutory NHS reporting workflow as a reconciled pipeline covered by 97 tests"
+  },
+  "mapping": {
+    "who": "Rohit",
+    "action": "fine-tuned",
+    "what": "Gemma 3 270M to match pharmaceutical product names to stock codes",
+    "tail": "His CV reports 99% accuracy on that task."
+  },
+  "clinical": {
+    "who": "Rohit",
+    "action": "built",
+    "what": "a clinician-support agent for reviewing patient histories and referrals",
+    "tail": "The data stays on the premises and clinical decisions remain with staff."
+  },
+  "quality": {
+    "who": "Rohit",
+    "action": "built",
+    "what": "quality software for testing, corrective actions and batch release",
+    "tail": "He assessed vendors against GxP requirements including Annex 11 and GAMP 5."
+  },
+  "anthology": {
+    "who": "Rohit",
+    "action": "worked",
+    "what": "under contract as an ML engineer for Anthology",
+    "time": "October and November 2026",
+    "tail": "He delivered GPU kernel and inference optimization work through GitHub review."
+  },
+  "education": {
+    "who": "Rohit",
+    "action": "earned",
+    "what": "an MSc in Artificial Intelligence and Robotics at the University of Hertfordshire in 2022 and a BTech in Computer Science and Engineering at Vidya Jyothi Institute of Technology",
+    "time": "2019"
+  },
+  "docathon": {
+    "who": "Rohit",
+    "action": "finished",
+    "what": "first worldwide in the 2026 PyTorch Docathon with 47 points from 19 merged documentation pull requests",
+    "tail": "He led the PyTorch repository and tied for the ExecuTorch lead."
+  },
+  "exec": {
+    "who": "Rohit",
+    "action": "contributed",
+    "what": "mobile computer vision guidance to ExecuTorch, including common on-device vision patterns"
+  },
+  "numpy": {
+    "who": "Rohit",
+    "action": "proposed",
+    "what": "a fix for overlapping one-dimensional array assignments in NumPy to preserve source values during copying"
+  },
+  "halo": {
+    "who": "Rohit",
+    "action": "submitted",
+    "what": "eight Halo entries",
+    "tail": "Seven target efficiency in tokenization, training or memory use. The eighth fine-tunes Gemma to identify photos that may need a retake."
+  },
+  "inkshort": {
+    "subject": "peak CUDA allocation for Inkling Mini",
+    "before": "51.06",
+    "after": "20.23",
+    "unit": "GiB",
+    "hardware": "one H200",
+    "condition": "16 updates",
+    "delta": "60.38%"
+  },
+  "nemotron": {
+    "subject": "Offline GRPO training",
+    "before": "5.00",
+    "after": "5.51",
+    "unit": "rated completions per second per GPU",
+    "delta": "10.20%",
+    "hardware": "eight H200s",
+    "tail": "Two Triton kernels reduced repeated matrix copies in Nemotron’s Mamba scan."
+  },
+  "mistral": {
+    "subject": "Mistral Small 4 tokenization",
+    "before": "4.77",
+    "after": "7.45",
+    "unit": "million tokens per second",
+    "delta": "56.26%",
+    "hardware": "16 pinned CPUs",
+    "tail": "The full process took 29.50 seconds, down from 37.70."
+  },
+  "qwen": {
+    "subject": "Qwen3-4B tokenization",
+    "before": "3.88",
+    "after": "5.66",
+    "unit": "million tokens per second",
+    "delta": "45.85%"
+  },
+  "gemmatok": {
+    "subject": "Gemma tokenization",
+    "before": "3.58",
+    "after": "4.91",
+    "unit": "million tokens per second",
+    "delta": "37.20%",
+    "tail": "All 103,527,061 token IDs matched."
+  },
+  "gpt": {
+    "subject": "GPT-OSS peak allocation",
+    "before": "81.77",
+    "after": "44.82",
+    "unit": "GiB",
+    "delta": "45.2%",
+    "hardware": "one H200",
+    "tail": "The adapters matched, but the 16-update job took 137.8 seconds instead of 53.8."
+  },
+  "neurips": {
+    "who": "Rohit",
+    "action": "submitted",
+    "what": "five agent-assisted studies to the NeurIPS 2026 ML Intern reproduction hackathon",
+    "tail": "They covered RaZeR, Sharpness, GP Bandits, ORCA and Exploring Starts."
+  },
+  "icml": {
+    "who": "Rohit",
+    "action": "published",
+    "what": "15 agent-assisted ICML reproduction logbooks",
+    "tail": "Each records the claim, execution logs and which checks passed or remained inconclusive."
+  },
+  "trainkernel": {
+    "who": "Rohit",
+    "action": "trained",
+    "what": "Qwen3.6-27B with supervised fine-tuning and GRPO",
+    "using": "feedback from the kernel referee",
+    "tail": "The model authored 65 of the 69 kernels in the stability set."
+  },
+  "pass": {
+    "subject": "pass@1",
+    "before": "39.2%",
+    "after": "52.5%",
+    "condition": "Crucible",
+    "delta": "13.3 percentage points"
+  },
+  "packages": {
+    "who": "Rohit",
+    "action": "has published",
+    "what": "three Python packages on PyPI, openscenesense, openscenesense-ollama and ukpostcodeio"
+  },
+  "autogpt": {
+    "who": "Rohit",
+    "action": "contributed",
+    "what": "Flux image generation blocks using the Replicate API through two merged AutoGPT pull requests",
+    "time": "2024"
+  },
+  "weather": {
+    "who": "Rohit",
+    "action": "built",
+    "what": "Weather Copilot, a command-line weather tool, with GitHub Copilot for the TechGig Microsoft Copilot hackathon"
+  },
+  "security": {
+    "who": "Rohit",
+    "action": "built",
+    "what": "SentinelEval for repeatable LLM evaluations and KairoScan for structured web assessment reports"
+  },
+  "hf": {
+    "who": "YMRohit",
+    "action": "publishes",
+    "what": "models, datasets, experiment reports and working demos in Spaces"
+  }
+}
