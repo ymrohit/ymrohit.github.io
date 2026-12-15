@@ -79,7 +79,7 @@ export const evidence = [
     title: "Profile Reasoner v3",
     eyebrow: "ON THIS PAGE",
     summary: "Three compact transformers share one language encoder and compare evidence entirely in your browser.",
-    detail: "Each planner reuses a transformer block for four passes. Together they choose up to three sources. A small decoder phrases structured facts or quotes the source. The model selected the expected sources on 50 of 60 held-out questions.",
+    detail: "Each planner reuses a transformer block for four passes. Together they choose up to three sources. A small decoder phrases structured facts or quotes the source. The model selected the expected sources on 33 of 40 new questions in Chrome.",
     metric: "BROWSER · LOCAL",
     secondaryMetric: "NO API",
     sourceUrl: "https://github.com/ymrohit/ymrohit.github.io/tree/main/ml",
@@ -154,8 +154,8 @@ export const evidence = [
 ];
 
 export const selectedWork = [
-  "halo", "neurips", "ouroboros-kernelsmith", "crucible-studio",
-  "profile-reasoner", "openscenesense", "openscenesense-ollama",
+  "profile-reasoner", "ouroboros-kernelsmith", "halo", "neurips",
+  "crucible-studio", "openscenesense", "openscenesense-ollama",
 ];
 
 export const suggestedPrompts = [

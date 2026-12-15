@@ -6,7 +6,16 @@
 
 The experiment asks whether repeatedly applying the same transformer block can help a small model choose evidence in a browser. The shipped version uses three planners that share one frozen language encoder. Each planner has its own learned weights and reuses its transformer block four times. The planners jointly decode a sequence of source pointers. The model can stop with an empty answer.
 
-On a frozen set of 60 questions, the ensemble selected exactly the expected sources on **50**. Both the single-pass and four-distinct-block baselines scored **46**. One four-pass planner scored **45**. This small experiment does not isolate an advantage from recurrence. The ensemble uses more inference compute and multiple training runs.
+The current planner selected the exact expected source set on **33 of 40** [new visitor questions](tests/visitor.txt). The [previous release](https://github.com/ymrohit/ymrohit.github.io/tree/0c1619aca3edd73395914b8fc996f2ecae03276a) scored 33 as well. Under the same Chrome harness, both had a median answer time of 24 ms after setup. The updated planner correctly declined six of seven unsupported requests, up from five. Both surfaced a database credential in response to an Azure certification question. These are small, author-designed tests. A matching record can still leave part of a question unanswered.
+
+[All 40 predictions for both versions](ml/results.json) include the planner hashes. None of these questions matched a training example after case and punctuation normalization. I used the original 60 questions and 108 development questions as regression checks while selecting the update. The updated model scored 160/168 on that combined set in the Python harness and the previous version scored 157/168.
+
+### Interactive experiments
+
+* [Change a fact](https://ymrohit.com/#lab) runs inference twice. The worker re-encodes a temporary copy of the public evidence after changing or removing a record, then disposes of the copy. The simulation has no citations.
+* The role comparison processes at most 12 short requirements, one at a time, without conversation history. It displays selected public records and a separate check of which words appear in the text. That lexical check cannot establish equivalence, proficiency or job fit.
+* [Teach this page](https://ymrohit.com/#learning) uses [online logistic regression](src/learning.js) to select an article from [32 Hugging Face links](https://ymrohit.com/#writing). Topic vectors are unit-normalised. Each explicit interaction takes a gradient step at rate 0.85 and decays existing weights by 10%. Opens count as positive examples, skips as negative. The model remembers the last 16 distinct article URLs opened or dismissed. Recommendations are heuristic and have no measured user satisfaction score. Disable, reset or reload to clear the state. No preferences are saved to browser storage. No questions or job descriptions are used for training.
+* The [benchmark explorer](https://ymrohit.com/#benchmarks) uses the published Halo reports and the [pinned KernelSmith stability file](https://github.com/ymrohit/ouroboros-kernelsmith/blob/b0e8e49f18e94cea21cdb05a3e298b08240dd2ee/reports/rebench_stability_v2.json). It displays recorded measurements. The [project studies](scripts/studies.mjs) build to seven standalone HTML pages that work without JavaScript.
 
 ### How it works
 
@@ -18,7 +27,9 @@ On a frozen set of 60 questions, the ensemble selected exactly the expected sour
 
 The question and prior record IDs stay in the tab. Clear context drops the previous IDs. No remote inference or telemetry is used. Following a source opens its destination. Limits include 42 question tokens, 78 tokens per titled record, a single prior selection, fixed depth, and no free-form long answer generation. Longer questions receive a request to shorten them. These models are trained for this subject. Generalization to unrelated portfolios is untested.
 
-### Measurements
+### Original v3 comparison
+
+These measurements refer to the earlier release. The results do not isolate an advantage from recurrence. The ensemble uses more inference compute and multiple training runs.
 
 The browser comparison ran in headless Chrome 156 on one local workstation using one WASM thread. Median times cover inference after initialization. A mobile viewport test checks layout only. The payload is 19,666,804 bytes for the model graphs, word table, vocabulary and writer vocabulary. ONNX Runtime Web adds about 11.28 MB before HTTP compression, plus the separate evidence file and page assets.
 
@@ -27,15 +38,15 @@ The browser comparison ran in headless Chrome 156 on one local workstation using
 | Single pass | 46/60 | 10/12 | 17 ms |
 | Four distinct blocks | 46/60 | 10/12 | 18 ms |
 | One block reused four times | 45/60 | 9/12 | 18 ms |
-| Three recurrent planners, shipped | 50/60 | 9/12 | 25 ms |
+| Three recurrent planners, original | 50/60 | 9/12 | 25 ms |
 
-[Questions](tests/unseen.txt) · [All predictions and planner checksums](ml/results.json) · [Browser comparison](tests/compare.py)
+[Questions](tests/unseen.txt) · [All predictions and planner checksums](ml/results-v3.json) · [Browser comparison](tests/compare.py)
 
-The test measures unordered source IDs, including exact abstentions. It gives no partial credit and does not measure prose quality. These are author-designed questions on familiar subject matter, with no exact training question duplicates after normalization. The test is now public. Use fresh questions for future claims. The 108 development questions guided iteration and model selection. The final model matched 107 of those, including the 16 initial regression questions.
+The test measures unordered source IDs, including exact abstentions. It gives no partial credit and does not measure prose quality. These are author-designed questions on familiar subject matter, with no exact training question duplicates after normalization. The test is now public. Use fresh questions for future claims. The 108 development questions guided iteration and model selection. The original model matched 107 of those, including the 16 initial regression questions.
 
 The ensemble missed three valid requests about mentoring, Build Small and Gemma tokenization. Four answers had extra or missing sources. Three unsupported requests returned tangential records about clinical software, degrees and coding scores. No personal medical information is in the corpus. The model can still mistake a related topic for an answer.
 
-In [eight in-memory substitutions](tests/counterfactual.py), the model followed all eight changed values after the records were shuffled. Removing the sources led to seven refusals and one related NeurIPS overview. No removed value appeared. This tests external factual memory on a limited sample.
+In [eight in-memory substitutions](tests/counterfactual.py), both releases followed all eight changed values after the records were shuffled. Removing the sources led to seven refusals in the original release and eight in the current release. No removed value appeared.
 
 ### Run and verify
 
@@ -45,7 +56,7 @@ Node 24 builds the static site. The build copies ONNX Runtime assets from the lo
 npm ci
 npm run build
 npm run test:sites
-node --test tests/model.test.mjs
+node --test tests/*.test.mjs
 npm run preview -- --host 127.0.0.1 --port 4187
 ```
 
@@ -53,9 +64,10 @@ The tests use Python with Playwright and Chrome. Set `CHROME` if Chrome is insta
 
 ```sh
 python tests/browser_v3.py
+python tests/visit.py
 python tests/offline.py
 python tests/counterfactual.py
-python tests/probe.py tests/unseen.txt
+python tests/probe.py tests/visitor.txt
 ```
 
 ### Rebuild the models
@@ -75,7 +87,7 @@ python ml/train.py --name balanceddense --seed 470 --depth 4 --untied
 python ml/ensemble.py selection470 balancedloop selection1917
 ```
 
-The standard curriculum has 9,096 rows. The balanced curriculum adds 880 paired exclusion examples. Each comparison planner uses that balanced curriculum for 21 epochs with seed 470. Two other ensemble members use the standard curriculum. The single-pass and shared-block planners each have 198,180 trainable parameters. Four distinct blocks use 422,532. The separate encoder is frozen throughout. Training and quantization can vary by platform. New candidate checkpoints stay in `.training/`. The tracked graphs are the actual release artifacts.
+The standard curriculum has 9,611 rows. The balanced curriculum adds 880 paired exclusion examples. Each comparison planner uses that balanced curriculum for 21 epochs with seed 470. Two other ensemble members use the standard curriculum. The single-pass and shared-block planners each have 198,180 trainable parameters. Four distinct blocks use 422,532. The separate encoder is frozen throughout. Training and quantization can vary by platform. New candidate checkpoints stay in `.training/`. The tracked graphs are the actual release artifacts.
 
 Use the browser harness to compare candidates before replacing the tracked planner. The first result is the current site. Remaining models are substituted locally in separate browser sessions.
 

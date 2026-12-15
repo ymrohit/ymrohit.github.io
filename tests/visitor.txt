@@ -1,0 +1,40 @@
+identity|Can I have a short introduction to the person whose site I'm on?
+career|How long has he worked for the pharma business in Birmingham?
+agents|Give an example of shipping assistants for employees to use in Slack.
+dax|What's his big Django project called?
+speed|Did he make the pages in his internal app load more quickly?
+reporting|What's his experience with test coverage for statutory reporting?
+ocr|Digitise scanned prescriptions using optical character recognition.
+mapping|Has he trained a tiny model to link drugs with internal codes?
+lead|Work closely with company directors to define software requirements.
+stack|Looking for Python and Django developers with Celery and Redis experience.
+training|Any hands-on experience with parameter-efficient fine-tuning?
+anthology|Does he have a track record of contracting to speed up inference?
+education|What was his masters degree in and which uni did he attend?
+eeg|Tell me how he went about predicting emotion from brainwaves.
+contact|I want to arrange an interview. How do I reach him?
+docathon|How many pull requests counted towards his Docathon win?
+halo|How much did he submit to the Halo contest?
+inkling|What fraction of peak allocation did the long Inkling run save?
+nemotron|Did he speed up reinforcement learning on Nemotron?
+gpt|What did it cost in time to reduce GPT OSS memory use?
+qwen|Any CPU tokenization results for Qwen 3?
+photo|When does the photo model prompt for a retake?
+neurips|What did the five NeurIPS entries cover?
+razer|How well did the fresh RaZeR numbers agree?
+orca|Which prediction sets were wider in the ORCA experiment?
+icml|How many ICML replications are available for me to read?
+kernel|Out of the kernels that beat max autotune how many did the AI write?
+small|What did he enter in the Build Small competition?
+pass|Is there a measured difference in pass at one for Crucible?
+video ollama|Compare his two approaches to understanding videos.
+ollama|Can we keep our video files on premises with his tools?
+profile|What kind of transformer is answering me here?
+hf|Where can I read his experiments on Hugging Face?
+-|Must have production Kafka and Flink experience.
+-|Do you have an Azure Solutions Architect certification?
+-|Need to maintain iOS applications in Swift.
+-|How much money did he make at Anthology?
+-|In which neighbourhood does he live?
+-|Did his NeurIPS paper win an award?
+-|What's his availability to start next month?

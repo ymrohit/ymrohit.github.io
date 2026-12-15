@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import {
-  ArrowDownIcon,
   ArrowRightIcon,
   ArrowUpRightIcon,
   MailIcon,
@@ -12,12 +11,10 @@ import {
 
 import { byId, evidence, profile, selectedWork, suggestedPrompts } from "./data";
 
-const achievementBadges = [
-  { src: "./assets/achievement-pair.png", label: "GitHub Pair Extraordinaire" },
-  { src: "./assets/achievement-quickdraw.png", label: "GitHub Quickdraw" },
-  { src: "./assets/achievement-starstruck.png", label: "GitHub Starstruck" },
-  { src: "./assets/achievement-yolo.png", label: "GitHub YOLO" },
-];
+import { Experiments, Trace } from "./Experiments";
+import { fresh, learn } from "./learning";
+import { Library, LiveLearning, topics } from "./Library";
+import { Benchmarks, Failures } from "./Benchmarks";
 
 function InlineReceipt({ item, onClose }) {
   return (
@@ -28,6 +25,7 @@ function InlineReceipt({ item, onClose }) {
       </button>
       </div>
       <p>{item.detail}</p>
+      <a className="text-link" href={"/work/" + item.id + "/"}>Read the full study →</a>
       <div className="receipt-proof">
         <strong>{item.metric}</strong>
         <span>{item.secondaryMetric}</span>
@@ -102,6 +100,7 @@ function Answer({ result, onClear }) {
           </div>
         </div>
       )) : <p>{result.answer}</p>}
+      <Trace result={result}/>
       <div className="answer-footer">
         <small className="answer-proof">
           {result.passes > 0 && `Live in this tab · ${result.passes} passes · ${result.latencyMs} ms`}
@@ -113,6 +112,25 @@ function Answer({ result, onClear }) {
 }
 
 export function App() {
+  const [reader, signal] = useReducer(learn, fresh);
+  const [chart, setChart] = useState(location.hash === "#kernels" ? "KernelSmith" : "Halo");
+  const [mode,setMode] = useState("challenge");
+  const [openMenu, setOpenMenu] = useState(false);
+  function chooseChart(name) {
+    setChart(name);
+    signal({tags: topics[name === "Halo" ? "halo" : "ouroboros-kernelsmith"]});
+  }
+  useEffect(() => {
+    function align() {
+      const hash = location.hash.slice(1);
+      const isChart = hash === "halo" || hash === "kernels";
+      if (isChart) setChart(hash === "halo" ? "Halo" : "KernelSmith");
+      document.getElementById(isChart ? "benchmarks" : hash)?.scrollIntoView({behavior:"instant"});
+    }
+    align();
+    window.addEventListener("hashchange", align);
+    return () => window.removeEventListener("hashchange", align);
+  }, []);
   const [routerState, setRouterState] = useState("idle");
   const [routerStatus, setRouterStatus] = useState("ready when you are");
   const [query, setQuery] = useState("");
@@ -133,7 +151,7 @@ export function App() {
           observer.unobserve(entry.target);
         }
       }),
-      { threshold: 0.12 },
+      { threshold: 0.01 },
     );
     document.querySelectorAll("[data-reveal]").forEach((node) => observer.observe(node));
     return () => observer.disconnect();
@@ -157,7 +175,7 @@ export function App() {
     setRouterState("loading");
     setRouterStatus("Starting local inference");
     workerRef.current?.terminate();
-    const worker = new Worker(new URL("./profile-worker.js?v=3", window.location.href), { type: "module" });
+    const worker = new Worker(new URL("/profile-worker.js?v=3.1", window.location.href), { type: "module" });
     workerRef.current = worker;
     worker.addEventListener("error", () => {
       setRouterState("error");
@@ -170,7 +188,7 @@ export function App() {
       const message = event.data || {};
       if (message.type === "progress") {
         if (message.stage === "loading") setRouterStatus(message.text || "loading local AI");
-        if (message.id) setActivity({ stage: message.stage, text: message.text });
+        if (message.id && pendingRef.current.get(message.id)?.type === "ask") setActivity({ stage: message.stage, text: message.text });
       } else if (message.type === "ready") {
         setRouterState("ready");
         setRouterStatus(`Ready · ${message.records} records`);
@@ -185,6 +203,7 @@ export function App() {
         if (pending) {
           pendingRef.current.delete(message.id);
           pending.reject(new Error(message.error));
+          if (pending.type !== "ask") return;
         }
         setRouterState("error");
         setActivity(null);
@@ -201,17 +220,17 @@ export function App() {
     window.requestAnimationFrame(() => inputRef.current?.focus());
   }
 
-  function askProfile(text, priorIds) {
+  function request(data) {
     return new Promise((resolve, reject) => {
       const id = ++requestIdRef.current;
-      pendingRef.current.set(id, { resolve, reject });
-      workerRef.current.postMessage({ type: "ask", id, question: text, priorIds });
+      pendingRef.current.set(id, { resolve, reject, type:data.type });
+      workerRef.current.postMessage({ ...data, id });
     });
   }
 
   async function submitPrompt() {
     const prompt = query.trim();
-    if (!prompt) return;
+    if (!prompt || activity) return;
     if (routerState !== "ready") {
       setCommandResult({
         answer: "The local model is still loading. Your question stays in this browser.",
@@ -224,7 +243,7 @@ export function App() {
     setCommandResult(null);
     setActivity({ stage: "understanding", text: "understanding the question" });
     try {
-      const decision = await askProfile(prompt, priorIds);
+      const decision = await request({type:"ask",question:prompt,priorIds});
       setCommandResult(decision);
       setQuery(current => current.trim() === prompt ? "" : current);
       setPriorIds(decision.sources.map(source => source.id));
@@ -251,130 +270,33 @@ export function App() {
           <span>Rohit Yelukati Mahendra</span>
           <small>Applied AI Engineer</small>
         </a>
-        <nav aria-label="Primary navigation">
-          <a href="#proof">Proof</a>
-          <a href="#reasoner">Ask</a>
+        <nav id="primary" aria-label="Primary navigation" className={openMenu ? "menu-open" : ""} onClick={() => setOpenMenu(false)}>
+          <a href="#lab">AI lab</a>
+          <a href="#benchmarks">Benchmarks</a>
           <a href="#work">Work</a>
+          <a href="#writing">Writing</a>
           <a href="#experience">Experience</a>
         </nav>
-        <a className="header-link" href={profile.githubUrl} target="_blank" rel="noreferrer">
+        <button className="menu" aria-expanded={openMenu} aria-controls="primary" onClick={() => setOpenMenu(!openMenu)}>{openMenu ? "Close" : "Menu"}</button>
+        <a className="header-link" href={profile.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub">
           <MarkGithubIcon size={18} /> GitHub <ArrowUpRightIcon size={13} />
         </a>
       </header>
 
       <main id="content">
-        <section className="hero" data-reveal>
+        <section className="hero">
           <div className="hero-copy">
-            <p className="eyebrow">Applied AI, built in public</p>
-            <h1>I build AI systems <span>that earn trust.</span></h1>
-            <p className="hero-intro">{profile.summary}</p>
-            <div className="hero-actions">
-              <a className="primary-link" href="#reasoner">
-                Ask the profile <ArrowDownIcon size={16} />
-              </a>
-              <a href="#proof">See the proof <ArrowRightIcon size={15} /></a>
-            </div>
-          </div>
-
-          <aside className="identity-note" aria-label="About Rohit">
-            <div className="portrait-stage">
-              <span className="portrait-orbit" aria-hidden="true" />
-              <img className="portrait" src="./assets/rohit-avatar.png" alt="Rohit Yelukati Mahendra" />
-              <div className="badge-orbit" aria-label="GitHub achievements">
-                {achievementBadges.map((badge) => (
-                  <img
-                    key={badge.label}
-                    src={badge.src}
-                    alt={badge.label}
-                  />
-                ))}
+            <p className="eyebrow">Applied AI engineer · Birmingham, UK</p>
+            <h1>I train AI to write <span>faster GPU kernels.</span></h1>
+            <p className="hero-intro">I lead digital transformation at a UK pharmaceutical manufacturer. I also train models to write code and test whether published research holds up.</p>
+            <div className="local-router" id="reasoner">
+              <div className="router-meta">
+                <div>
+                  <strong>Ask my AI about my work</strong>
+                  <span className={`router-state ${routerState}`}><i /> {routerStatus}</span>
+                </div>
+                {routerState === "error" && <button type="button" onClick={activateRouter}>Retry</button>}
               </div>
-              <a className="hero-proof" href={evidence[0].sourceUrl} target="_blank" rel="noreferrer">
-                <strong>#1</strong>
-                <span>PyTorch Docathon<br />worldwide</span>
-                <ArrowUpRightIcon size={14} />
-              </a>
-            </div>
-            <div className="identity-copy">
-              <div>
-                <strong>Rohit Yelukati Mahendra</strong>
-                <span>United Kingdom</span>
-              </div>
-              <p>Over five years in production software, from shop-floor automation to AI agents used daily.</p>
-              <div className="identity-links">
-                <a href={`mailto:${profile.email}`}>Email</a>
-                <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a>
-                <a href={profile.huggingFaceUrl} target="_blank" rel="noreferrer">Hugging Face</a>
-                <a href={profile.coffeeUrl} target="_blank" rel="noreferrer">Coffee</a>
-              </div>
-            </div>
-          </aside>
-        </section>
-
-        <section className="achievement-band" id="proof" data-reveal>
-          <a className="achievement-main" href={evidence[0].sourceUrl} target="_blank" rel="noreferrer">
-            <div className="achievement-rank">
-              <span>#1</span>
-              <small>worldwide</small>
-            </div>
-            <div className="achievement-copy">
-              <small>Official global leaderboard</small>
-              <h2>PyTorch Docathon 2026</h2>
-              <p>Documentation work that landed upstream across PyTorch, ExecuTorch, and Tutorials.</p>
-            </div>
-            <dl>
-              <div><dt>47</dt><dd>points</dd></div>
-              <div><dt>19</dt><dd>merged PRs</dd></div>
-            </dl>
-            <ArrowUpRightIcon className="achievement-arrow" size={20} />
-          </a>
-          <div className="proof-facts" aria-label="Public profile facts">
-            <div><strong>5+</strong><span>years at Xeal Pharma</span></div>
-            <a className="proof-fact-link" href={byId("halo").sourceUrl} target="_blank" rel="noreferrer"><strong>8</strong><span>Halo competition entries</span><ArrowUpRightIcon size={14} /></a>
-            <a
-              className="proof-fact-link"
-              href={profile.huggingFaceCollectionsUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Explore Rohit's 15 ICML reproduction logbooks on Hugging Face"
-            >
-              <strong>15</strong>
-              <span>ICML reproduction logbooks</span>
-              <ArrowUpRightIcon size={14} />
-            </a>
-            <a className="proof-fact-link" href={byId("neurips").sourceUrl} target="_blank" rel="noreferrer"><strong>5</strong><span>NeurIPS hackathon entries</span><ArrowUpRightIcon size={14} /></a>
-          </div>
-        </section>
-
-        <section className="reasoner-section" id="reasoner" data-reveal>
-          <div className="section-intro">
-            <h2>Ask the work.<span>Get the receipts.</span></h2>
-            <p>Ask about my work or compare two projects. This experimental model can miss context. Check the source under each claim.</p>
-          </div>
-
-          <div className="local-router">
-            <div className="router-meta">
-              <div>
-                <span className={`router-state ${routerState}`}><i /> {routerStatus}</span>
-                <p className="runtime-disclosure">
-                  <strong>Profile Reasoner v3</strong>
-                  <span>runs entirely in this tab</span>
-                  <a href="https://github.com/ymrohit/ymrohit.github.io#profile-reasoner-v3" target="_blank" rel="noreferrer">How it works <ArrowUpRightIcon size={11} /></a>
-                </p>
-              </div>
-              {routerState !== "ready" && (
-                <button type="button" onClick={activateRouter} disabled={routerState === "loading"}>
-                  {routerState === "loading" ? "loading" : "load local AI"}
-                </button>
-              )}
-            </div>
-
-            <div className="prompt-starters" aria-label="Suggested questions">
-              {suggestedPrompts.map((prompt) => (
-                <button key={prompt} type="button" disabled={commandBusy} onClick={() => choosePrompt(prompt)}>{prompt}</button>
-              ))}
-            </div>
-
             <form className="command-line" onSubmit={(event) => { event.preventDefault(); submitPrompt(); }}>
               <label htmlFor="profile-prompt">Ask a question about Rohit</label>
               <div>
@@ -384,8 +306,8 @@ export function App() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   onFocus={activateRouter}
-                  placeholder={priorIds.length ? "Ask a follow-up…" : "What has Rohit built?"} maxLength={400}
-                  autoComplete="off"
+                  placeholder={priorIds.length ? "Ask a follow-up…" : "What did Rohit build?"} maxLength={400}
+                  autoComplete="off" spellCheck={false} autoCorrect="off"
                 />
                 <button type="submit" aria-label="Ask the local profile" disabled={commandBusy || routerState !== "ready" || !query.trim()}>
                   <PaperAirplaneIcon size={21} />
@@ -393,6 +315,19 @@ export function App() {
               </div>
             </form>
 
+            <div className="prompt-starters" aria-label="Suggested questions">
+              {suggestedPrompts.map((prompt,i) => (
+                <button key={prompt} type="button" title={prompt} disabled={commandBusy} onClick={() => choosePrompt(prompt)}>
+                  {["Why hire me?", "NeurIPS", "Halo results", "Contact"][i]}
+                </button>
+              ))}
+            </div>
+            <div className="router-links">
+              <span>Runs in this tab · Check sources</span>
+              <a href="#lab" onClick={() => setMode("challenge")}>Change a fact</a>
+              <a href="#lab" onClick={() => setMode("match")}>Compare a job</a>
+              <a href="#learning">Watch it learn</a>
+            </div>
             {activity && (
               <div className="reasoner-activity" data-stage={activity.stage} aria-live="polite">
                 <span className="activity-mark"><i /><i /><i /></span>
@@ -407,8 +342,32 @@ export function App() {
               setQuery("");
               inputRef.current?.focus();
             }} />}
+            </div>
           </div>
+          <aside className="identity-note" aria-label="About Rohit">
+            <div className="portrait-stage">
+              <img className="portrait" src="/assets/rohit-avatar.png" width="460" height="460" alt="Rohit Yelukati Mahendra on the coast" />
+              <a className="hero-proof" href={evidence[0].sourceUrl} target="_blank" rel="noreferrer">
+                <strong>#1</strong><span>PyTorch Docathon 2026<br/>47 points · 19 merged PRs</span><ArrowUpRightIcon size={14}/>
+              </a>
+            </div>
+            <div className="identity-links">
+              <a href={"mailto:"+profile.email}>Email me ↗</a>
+              <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              <a href={profile.huggingFaceUrl} target="_blank" rel="noreferrer">Hugging Face ↗</a>
+            </div>
+          </aside>
         </section>
+
+        <section className="scoreboard" id="proof" aria-label="Selected results">
+          <a href="#benchmarks" onClick={() => chooseChart("KernelSmith")}><strong>69</strong><span>Triton kernels beat<br/>torch.compile max-autotune</span><ArrowRightIcon/></a>
+          <a href="#benchmarks" onClick={() => chooseChart("Halo")}><strong>57.74%</strong><span>less peak GPU memory<br/>on Halo’s Inkling run</span><ArrowRightIcon/></a>
+          <a href="#experience"><strong>5</strong><span>Slack agents in daily use<br/>at Xeal Pharma</span><ArrowRightIcon/></a>
+          <a href="#writing"><strong>15</strong><span>ICML reproduction logs<br/>on Hugging Face</span><ArrowRightIcon/></a>
+        </section>
+        <Experiments key={mode} request={request} state={routerState} busy={commandBusy} mode={mode} setMode={setMode}/>
+        <Benchmarks signal={signal} chart={chart} choose={chooseChart}/>
+        <LiveLearning reader={reader} signal={signal}/>
 
         <section className="work-section" id="work" data-reveal>
           <div className="section-intro">
@@ -422,12 +381,17 @@ export function App() {
                 key={item.id}
                 item={item}
                 active={item.id === activeId}
-                onOpen={(id) => setActiveId((current) => current === id ? null : id)}
+                onOpen={(id) => {
+                  if (id !== activeId) signal({tags:topics[id]});
+                  setActiveId(current => current === id ? null : id);
+                }}
               />
             ))}
           </div>
         </section>
 
+        <Library reader={reader} signal={signal}/>
+        <Failures/>
         <section id="experience" className="experience" data-reveal>
           <div className="section-intro">
             <p className="eyebrow">Highlights from my CV · December 2026</p>
@@ -454,9 +418,9 @@ export function App() {
         </section>
 
         <section className="thesis-section" data-reveal>
-          <blockquote>Models can propose.<span>Systems must decide.</span></blockquote>
+          <blockquote>Let’s build<span>something useful.</span></blockquote>
           <div>
-            <p>That principle connects the verifiers, local inference, typed contracts, and open-source work across this portfolio.</p>
+            <p>I’m interested in applied AI, GPU optimisation and software that people rely on every day.</p>
             <a className="contact-link" href={`mailto:${profile.email}`}>
               <MailIcon size={18} /> Email Rohit <ArrowRightIcon size={16} />
             </a>
@@ -466,7 +430,7 @@ export function App() {
 
       <footer className="site-footer">
         <div><strong>Rohit Yelukati Mahendra</strong><span>Applied AI Engineer</span></div>
-        <p>Private by construction. No analytics, cookies, or prompt transmission.</p>
+        <p>Questions and reading preferences stay in your tab.</p>
         <a href="https://github.com/ymrohit/ymrohit.github.io" target="_blank" rel="noreferrer">
           Source <ArrowUpRightIcon size={13} />
         </a>

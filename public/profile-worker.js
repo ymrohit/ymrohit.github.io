@@ -102,13 +102,18 @@ async function load() {
   if (table.length !== vocab.size * WIDTH / 32 * 18 || new Set(docs.map(d => d.id)).size !== docs.length)
     throw Error("Inconsistent model assets");
   post("progress", { stage: "loading", text: "Encoding public evidence" });
+  const inputs = await memory(docs, vocab, encoder, table);
+  state = { vocab, table, docs, encoder, planner, writer, grammar, inputs };
+  post("ready", { records: docs.length });
+}
+
+async function memory(docs, vocab, encoder, table) {
   const names = docs.map(d => wordpiece(vocab, d.title.replace(" · CV", "")));
   const rows = docs.map((d, i) => pad([...names[i], vocab.get("."), ...wordpiece(vocab, d.text)], DOC));
   const dh = await encode(encoder, table, rows, DOC);
   const n = indices(names.map(name => name.length), [docs.length]);
   const d = indices(rows.flatMap(row => [...row]), [docs.length, DOC]);
-  state = { vocab, table, docs, encoder, planner, writer, grammar, inputs: { d, dh, n } };
-  post("ready", { records: docs.length });
+  return { d, dh, n };
 }
 
 // The writer generates function words and pointers to immutable source spans.
@@ -159,11 +164,12 @@ async function realize(doc, previous) {
   return { ...doc, sentence, mode: "generated" };
 }
 
-async function ask({ id, question, priorIds = [] }) {
+async function ask({ id, question, priorIds = [] }, runtime = state) {
   const start = performance.now();
-  const { vocab, table, docs, encoder, planner, inputs } = state;
-  const finish = (answer, sources = [], passes = 0) => post("answered", {
-    id, answer, sources, passes, corpusSize: docs.length, latencyMs: Math.round(performance.now() - start),
+  const { vocab, table, docs, encoder, planner, inputs } = runtime;
+  const trace = [];
+  const finish = (answer, sources = [], passes = 0) => ({
+    id, answer, sources, passes, trace, corpusSize: docs.length, latencyMs: Math.round(performance.now() - start),
   });
   const tokens = wordpiece(vocab, question);
   if (tokens.length > QUERY - 2) return finish("That question is too long for the local model. Try one part at a time.");
@@ -173,7 +179,9 @@ async function ask({ id, question, priorIds = [] }) {
   const qh = await encode(encoder, table, [row], QUERY);
   const prior = tensor(Float32Array.from(docs, d => Number(priorIds.includes(d.id))), [1, docs.length]);
   post("progress", { id, stage: "reasoning", text: "Comparing sources" });
-  const { logits, steps } = await planner.run({ ...inputs, qh, q: indices(row, [1, QUERY]), prior });
+  const q = indices(row, [1, QUERY]);
+  const { logits, steps } = await planner.run({ ...inputs, qh, q, prior });
+  q.dispose();
   const sources = [];
   const slots = docs.length + 1;
   for (let i = 0; i < logits.dims[1]; i++) {
@@ -186,6 +194,13 @@ async function ask({ id, question, priorIds = [] }) {
     sources.push(source);
   }
   const passes = steps.dims[1];
+  // Auxiliary relevance scores from each pass, separate from final pointer decisions.
+  for (let i = 0; i < passes; i++) {
+    const scores = steps.data.subarray(i * docs.length, (i + 1) * docs.length);
+    const best = scores.indexOf(Math.max(...scores));
+    trace.push({ title: docs[best].title, logit: scores[best] });
+  }
+  prior.dispose();
   logits.dispose();
   steps.dispose();
   qh.dispose();
@@ -193,14 +208,54 @@ async function ask({ id, question, priorIds = [] }) {
   post("progress", { id, stage: "writing", text: "Composing the answer" });
   const cited = [];
   for (const doc of sources) cited.push(await realize(doc, cited.at(-1)));
-  finish(cited.map(s => s.sentence).join(" "), cited, passes);
+  return finish(cited.map(s => s.sentence).join(" "), cited, passes);
 }
 
-self.addEventListener("message", async ({ data }) => {
+// Change one numeric span in a disposable copy of the evidence. The original
+// embeddings, history, writer and planner weights are never modified.
+async function challenge({ id, record, question, original, replacement }) {
+  const { docs, vocab, encoder, table } = state;
+  const doc = docs.find(d => d.id === record);
+  const valid = v => typeof v === "string" && /^\d{1,5}(\.\d{1,2})?$/.test(v);
+  if (!doc || !valid(original) || !doc.text.includes(original) ||
+      (replacement !== null && !valid(replacement))) throw Error("Invalid test value");
+  const before = await ask({ question });
+  const changed = replacement === null ? docs.filter(d => d !== doc) :
+    docs.map(d => d !== doc ? d : { ...d, frame: undefined, text: d.text.replace(original, replacement) });
+  const inputs = await memory(changed, vocab, encoder, table);
+  try {
+    const after = await ask({ question }, { ...state, docs: changed, inputs });
+    // A hypothetical result must never inherit a citation to the real claim.
+    return { id, before: before.answer, after: after.answer, used: after.sources.some(s => s.id === record),
+      passes: after.passes, records: changed.length };
+  } finally {
+    Object.values(inputs).forEach(t => t.dispose());
+  }
+}
+
+async function match({ id, lines }) {
+  if (!Array.isArray(lines) || lines.length > 12) throw Error("Too many requirements");
+  const rows = [];
+  for (const question of lines) {
+    const result = await ask({ question });
+    rows.push({ question, sources: result.sources, tooLong: !result.passes });
+  }
+  return { id, rows };
+}
+
+async function handle(data) {
   try {
     if (data.type === "load") await load();
-    if (data.type === "ask") await ask(data);
+    if (data.type === "ask") post("answered", await ask(data));
+    if (data.type === "challenge") post("answered", await challenge(data));
+    if (data.type === "match") post("answered", await match(data));
   } catch (error) {
     post("error", { id: data.id, error: String(error.message || error) });
   }
+}
+
+// Serialise requests so a long experiment cannot overlap another WASM run.
+let pending = Promise.resolve();
+self.addEventListener("message", ({ data }) => {
+  pending = pending.then(() => handle(data));
 });
