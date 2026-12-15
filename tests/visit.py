@@ -1,8 +1,8 @@
-"""Exercise all local demos and deep links on a built site."""
+"""Exercise the local portfolio and deep links on a built site."""
 from playwright.sync_api import sync_playwright
 from probe import url
 from pathlib import Path
-import os
+import json, os
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True, executable_path=os.getenv("CHROME","/usr/bin/google-chrome"))
@@ -23,43 +23,38 @@ with sync_playwright() as pw:
         p.locator(section).first.evaluate('n=>n.scrollIntoView({block:"start"})')
         p.screenshot(path="screenshots/"+name+".png")
 
-    click("Test the model")
-    snap("dialog","lab")
-    for i,(real,edited) in enumerate([("57.74","82.51"),("69","153"),("47","99")]):
-        p.locator(".experiment select").select_option(str(i))
-        p.locator('input[aria-label="Test value"]').fill(edited)
-        click("Run both answers")
-        before,after = [p.locator(".comparison > div").nth(j) for j in range(2)]
-        assert real in before.inner_text()
-        assert edited in after.inner_text(), after.inner_text()
-        p.locator(".experiment .check input").check()
-        click("Run both answers")
-        assert real not in after.inner_text() and edited not in after.inner_text()
-        print(i,"removed:",after.inner_text()[:105])
-    click("Reset experiment")
+    assert not p.locator("textarea, .experiment, .trace").count()
+    for label in ["Test the model", "Compare a job", "Change a fact"]:
+        assert not p.get_by_text(label, exact=True).count()
+    chart = p.locator(".chart-readout")
+    assert "2.038×" in chart.inner_text()
+    p.get_by_role("slider").press("End")
+    assert "1.113×" in chart.inner_text()
+    p.locator("#learning").click()
+    assert p.locator("dialog").is_visible()
+    assert not p.locator("dialog textarea").count()
     click("Close")
-    q = p.locator("#profile-prompt")
-    q.fill("How many points did he score at PyTorch Docathon?")
-    q.press("Enter")
-    assert "47 points" in p.locator(".claim").first.inner_text()
-    p.locator(".trace summary").click()
-    assert p.locator(".trace > div").count()==4 and "NaN" not in p.locator(".trace").inner_text()
-    click("Clear context")
-    p.locator("#experience button").click()
-    ta = p.locator("textarea")
-    ta.fill("Build Django web applications\nMust have production Kafka and Flink experience.\nDo you have an Azure Solutions Architect certification?")
-    click("Find evidence")
-    p.wait_for_selector(".experiment article")
-    assert p.locator(".experiment article").count()==3
-    assert "azure, solutions, architect" in p.locator(".experiment article").nth(2).inner_text()
-    assert "No supporting record" in p.locator(".experiment article").nth(1).inner_text()
-    assert "No direct wording" in p.locator(".experiment article").nth(2).inner_text()
-    click("Clear description")
-    assert not ta.input_value() and not p.locator(".experiment article").count()
-    ta.fill("One line\n"*13)
-    assert p.get_by_role("button",name="Find evidence").is_disabled()
-    click("Clear description")
-    click("Close")
+    expected = {
+        "xeal-ai": ("Python / AI Developer", "April 2023 – present"),
+        "xeal-python": ("Python Developer", "2021 – April 2023"),
+        "anthology": ("ML Engineer: Inference Optimization and GPU Kernels", "October – November 2026"),
+        "hertfordshire": ("Casual Researcher", "2022"),
+    }
+    p.locator('nav a[href="#experience"]').click()
+    p.wait_for_selector('nav a[href="#experience"][aria-current="location"]')
+    assert p.locator(".roles article").evaluate_all("els=>els.map(el=>el.id)") == list(expected)
+    for key, (title, dates) in expected.items():
+        role = p.locator("#" + key)
+        assert role.locator("h4").inner_text() == title
+        assert dates in role.locator(".role-meta").inner_text()
+    assert p.locator("#education .degree").count() == 2
+    for record in json.loads(Path("public/v3/evidence.json").read_text()):
+        if record["url"].startswith("#"):
+            assert p.locator(record["url"]).count() == 1, record["url"]
+    snap("#experience","career")
+    p.locator('nav a[href="#education"]').click()
+    p.wait_for_selector('nav a[href="#education"][aria-current="location"]')
+    p.locator('nav a[href="#work"]').click()
     p.locator("#halo .work-row").click()
     p.locator(".proof select").select_option("1")
     assert "137.8" in p.locator(".proof").inner_text()
@@ -83,7 +78,7 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth<=window.innerWidth")
     assert not errors, errors
     assert not network, network
-    print("No network requests during offline experiments")
+    print("No network requests during offline browsing")
     p.context.set_offline(False)
     for file in Path("dist/client/work").glob("*/index.html"):
         path="work/"+file.parent.name+"/"

@@ -82,6 +82,22 @@ with sync_playwright() as pw:
     ask("Has Rohit deployed Kubernetes clusters at scale?")
     assert not p.locator(".proof").count()
     button("Clear context")
+    p.locator("#learning").click()
+    button("Reset this visit")
+    button("Close")
+    original = p.locator("#xeal-ai dt").all_text_contents()
+    assert original[0] == "AI in daily operations"
+    ask("How did you validate NHS reporting?")
+    assert p.locator('.claim a[href="#xeal-ai"]').count()
+    assert p.locator('.role-summary a[href="#xeal-ai"]').count()
+    changed = p.locator("#xeal-ai dt").all_text_contents()
+    print("Experience before and after reading about NHS reporting", original, changed)
+    assert changed[0] == "Quality and compliance", changed
+    p.locator('.role-summary a').click()
+    p.wait_for_timeout(2450)
+    assert p.locator("#xeal-ai dt").all_text_contents() == changed
+    assert 0 <= p.locator("#xeal-ai").bounding_box()["y"] < 140
+    button("Clear context")
     p.set_viewport_size({"width":390,"height":844})
     p.wait_for_timeout(300)
     focus("#neurips")

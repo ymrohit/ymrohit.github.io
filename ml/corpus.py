@@ -18,9 +18,9 @@ def read():
         key, title, url, body, samples = line.split("|")
         if url[:2] in ("g:", "h:", "n:"):
             url = links[url[0]] + url[2:] + (".html" if url.startswith("h:") else "")
-        if url == "cv":
+        if url == "cv" or url.startswith("cv:"):
             title += " · CV"
-            url = "#experience"
+            url = "#" + (url.partition(":")[2] or "experience")
         assert key not in questions and (url.startswith(("https://", "mailto:", "#")))
         docs.append(dict(id=key, title=title, text=body, url=url))
         if key in annotations:

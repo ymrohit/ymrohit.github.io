@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { ArrowUpRightIcon } from "@primer/octicons-react";
-import { profile } from "./data";
 import { award, career, studies, halo, note, reports } from "./research";
 import operators from "./kernels.json";
 
@@ -8,13 +7,29 @@ function External({href,children,onClick}) {
   return <a href={href} target="_blank" rel="noreferrer" onClick={onClick}>{children} <ArrowUpRightIcon size={13}/></a>;
 }
 
-export function Portrait() {
-  return <div className="identity swap">
-    <img className="portrait" src="/assets/rohit-avatar.png" width="460" height="460" alt="Rohit Yelukati Mahendra on the coast"/>
-    <a className="award" href={award.sourceUrl} target="_blank" rel="noreferrer">
-      <b>#1</b><span>PyTorch Docathon 2026<small>Worldwide · 47 points · 19 merged PRs</small></span>
-      <ArrowUpRightIcon size={19}/>
-    </a>
+export function KernelFeature() {
+  const [index, inspect] = useState(0);
+  const [name,mean,,author] = operators[index];
+  return <div className="kernel-feature swap">
+    <div className="feature-cap"><strong>KernelSmith</strong><small>H200 · 5 runs</small></div>
+    <h2>{operators.length} <em>kernels</em></h2>
+    <p>All beat <code>torch.compile</code> with max-autotune. My model wrote 65. Four came from the seed set.</p>
+    <div className="feature-chart">
+      <div className="chart-axis" aria-hidden="true"><span>2×</span><span>1.5×</span><span>1×</span></div>
+      <div className="plot-field">
+        <div className="kernel-chart" aria-hidden="true">{operators.map(([op,avg],i)=>
+          <i key={op} style={{height:((avg-1)/1.1)*100+"%"}} className={i===index?"chosen":""}/>)}</div>
+        <input type="range" aria-label="Explore kernel speedups" min={0} max={operators.length-1} value={index}
+          aria-valuetext={name+" "+mean+" times baseline"} onChange={e=>inspect(+e.target.value)}
+          onPointerMove={e=>{
+            if (e.pointerType!=="mouse") return;
+            const box=e.currentTarget.getBoundingClientRect();
+            inspect(Math.max(0, Math.min(operators.length-1, Math.floor((e.clientX-box.left)/box.width*operators.length))));
+          }}/>
+      </div>
+    </div>
+    <div className="chart-readout"><div><code>{name}</code><small>{author==="LM"?"Model-written":"Seed kernel"}</small></div><strong>{mean.toFixed(3)}×</strong></div>
+    <a className="study-link" href="/work/ouroboros-kernelsmith/">Read the study <ArrowUpRightIcon size={16}/></a>
   </div>;
 }
 
@@ -68,8 +83,8 @@ function Kernels({onOpen}) {
 
 const visuals = {
   "profile-reasoner": <><h3>33 of 36</h3>
-    <div className="dots" aria-label="33 exact source sets and 7 misses">{Array.from({length:36},(_,i)=><i key={i} className={i<33 ? "hit":""}/>)}</div>
-    <small>Exact source selections · Chrome evaluation</small>
+    <div className="dots" aria-label="33 exact source sets and 3 misses">{Array.from({length:36},(_,i)=><i key={i} className={i<33 ? "hit":""}/>)}</div>
+    <small>Exact source selections · Earlier profile data</small>
     <p>The three planners reuse their transformer blocks four times. They picked the expected sources on 33 of 36 new questions. The previous version scored 32. Both missed a question about my master’s degree.</p>
     <External href="https://github.com/ymrohit/ymrohit.github.io/blob/main/ml/results.json">See the three misses</External></>,
   "crucible-studio": <><h3>+13.3 points</h3>
@@ -79,14 +94,14 @@ const visuals = {
     <p>Staff use them daily at Xeal Pharma. A read-only MCP server gives the agents access to company data.</p>
     <Bars rows={[["Before",10,"5–10 s"],["After",2,"1–2 s"]]} unit="Production page loads · upper end of each range"/>
     <p>I also built Dax, the Django platform behind manufacturing workflows.</p>
-    <a href={"mailto:"+profile.email}>Email Rohit ↗</a></>,
+    <a href="#experience">See both roles at Xeal →</a></>,
   "neurips": <><h3>16 of 16</h3><small>RaZeR perplexities reproduced · A100</small>
     <p>The token-window hashes also matched. In a separate study I found a counterexample to a cycling claim in reinforcement learning.</p></>,
   "docathon-2026": <><h3>#1 worldwide</h3><p>47 points from 19 merged documentation pull requests. I led the PyTorch repository and tied for the ExecuTorch lead.</p></>,
   "studies": <><h3>15 logbooks</h3><p>{studies.description} {studies.detail}</p></>,
 };
 
-export function WorkProof({report,detail,cited,item,plot,onPlot,read,visit,skip,related,focusQuestion,experiment}) {
+export function WorkProof({report,detail,cited,item,plot,onPlot,read,visit,skip,related,focusQuestion}) {
   const study = ![award,career,studies].includes(item);
   return <article className="proof swap" data-study={item.id}>
     <div className="proof-heading"><strong>{item.name}</strong>
@@ -102,7 +117,6 @@ export function WorkProof({report,detail,cited,item,plot,onPlot,read,visit,skip,
     <div className="links primary-links">
       {study && <a href={"/work/"+item.id+"/"}>Full study →</a>}
       {item.sourceUrl && <External href={item.sourceUrl}>{item.linkLabel||"Open collection"}</External>}
-      {item.id==="profile-reasoner" && <button onClick={experiment}>Test this model</button>}
     </div>
     {read && read.url!==report?.url && <div className="connection">
       <div><small>Related reading</small><button onClick={skip}>Another</button></div>

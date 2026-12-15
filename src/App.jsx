@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRightIcon, ArrowUpRightIcon, XIcon } from "@primer/octicons-react";
 import { profile } from "./data";
-import { Experiments, Trace } from "./Experiments";
-import { WorkProof, Portrait } from "./Benchmarks";
-import { catalog, features, projects, career, prompts, passages, library, measurements, misses } from "./research";
+import { Experience, RoleSummary, roles, careerCatalog } from "./Experience";
+import { Identity, Award } from "./Identity";
+import { WorkProof, KernelFeature } from "./Benchmarks";
+import { catalog, features, projects, prompts, passages, library, measurements, misses } from "./research";
 import { fresh, rank, closest, update } from "./learning";
 import { ReadingList } from "./Library";
 import { useAttention } from "./attention";
@@ -27,10 +28,9 @@ function Answer({ result, onClear }) {
           </div>
         </div>
       )) : <p>{result.answer}</p>}
-      <Trace result={result}/>
       <div className="answer-footer">
         <small className="answer-proof">
-          {result.passes > 0 && `${result.passes} passes · ${result.latencyMs} ms`}
+          Based on my public work and CV
         </small>
         <button type="button" onClick={onClear}>Clear context</button>
       </div>
@@ -65,7 +65,7 @@ export function App() {
     setRouterState("loading");
     setRouterStatus("Starting local inference");
     workerRef.current?.terminate();
-    const worker = new Worker(new URL("/profile-worker.js?v=3.2", window.location.href), { type: "module" });
+    const worker = new Worker(new URL("/profile-worker.js?v=3.4", window.location.href), { type: "module" });
     workerRef.current = worker;
     worker.addEventListener("error", () => {
       setRouterState("error");
@@ -105,7 +105,7 @@ export function App() {
         setRouterStatus("local runtime unavailable");
       }
     });
-    worker.postMessage({ type: "load",catalog });
+    worker.postMessage({ type: "load", catalog:[...catalog,...careerCatalog] });
   }
 
   function request(data) {
@@ -116,15 +116,15 @@ export function App() {
     });
   }
 
-const [reader, setReader] = useState(fresh);
+  const [reader, setReader] = useState(fresh);
   const [usedExamples, markExamples] = useState([]);
   const [reading,setReading] = useState(library);
   const [work,setWork] = useState(projects);
+  const [careerOrder,setCareerOrder] = useState([]);
   const [active,preview] = useState(null);
   const [pinned,pin] = useState(null);
   const [plot,choosePlot] = useState(null);
   const [expanded,expand] = useState(null);
-  const [mode,setMode] = useState("challenge");
   const [panel,setPanel] = useState("");
   const [lastQuestion,remember] = useState("");
   const dialog = useRef(null);
@@ -168,7 +168,7 @@ const [reader, setReader] = useState(fresh);
     ask(text);
   }
   const example = !draft && connected && item && closest([samples[0]],vectors,[item.key,...suggestionKeys],.32);
-  const prompt = reader.count || usedExamples.length ? samples[0] : prompts[0];
+  const prompt = samples[0];
 
   function interact(action) {
     const next = update(reader,action,vectors);
@@ -177,6 +177,14 @@ const [reader, setReader] = useState(fresh);
     const section = document.getElementById("writing")?.getBoundingClientRect();
     const onPage = section && section.top<innerHeight && section.bottom>0;
     const clear = action.type==="reset" || action.type==="toggle";
+    const career = document.getElementById("experience")?.getBoundingClientRect();
+    // Keep dates fixed. Only prioritise relevant accomplishments before the section is in view.
+    if (clear) setCareerOrder([]);
+    else if (career?.top >= innerHeight && next.latest) {
+      // Leave unrelated examples in editorial order, including those in other roles.
+      const related = careerCatalog.filter(row=>closest([row],vectors,action.ids,.4));
+      if (related.length) setCareerOrder(rank(related,vectors,next).map(row=>row.key));
+    }
     // Freeze the reading order while it is under someone's eyes.
     if (!onPage || clear || action.type==="answer")
       setReading(rank(library,vectors,next));
@@ -201,7 +209,7 @@ const [reader, setReader] = useState(fresh);
   useAttention(connected && !panel, key=>{
     if (document.activeElement?.closest(".proof") && document.activeElement.matches("select:focus-visible")) return;
     if (small && (expanded || commandResult)) return;
-    show(key);
+    show(careerCatalog.some(row=>row.key===key) ? null : key);
   },key=>{
     if (small && (commandResult || (expanded && expanded!==key))) return;
     interact({type:"dwell",ids:[key]});
@@ -217,14 +225,10 @@ const [reader, setReader] = useState(fresh);
     if (panel) dialog.current?.showModal();
     else dialog.current?.close();
   },[panel]);
-  function tools(mode) {
-    setMode(mode);
-    setPanel("tools");
-  }
   useEffect(()=>{
     function align() {
       let target = location.hash.slice(1);
-      if (target==="lab") return tools("challenge");
+      if (target==="lab") target="reasoner";
       if (target==="learning") return setPanel("preferences");
       if (target==="limits") return setPanel("limits");
       const prior = {halo:"halo",kernels:"ouroboros-kernelsmith",benchmarks:"halo"}[target];
@@ -271,10 +275,12 @@ const [reader, setReader] = useState(fresh);
     }
   }
   const ready = routerState==="ready";
-  const proof = item && <WorkProof key={item.key} report={plot===null && !match ? report : null} detail={detail} cited={cited} item={item} plot={chart} onPlot={i=>{
+  const citation = currentSource && records.find(row=>row.id===currentSource);
+  const position = connected && !current && roles.find(row=>citation?.url==="#"+row.id);
+  const proof = position ? <RoleSummary role={position}/> : item && <WorkProof key={item.key} report={plot===null && !match ? report : null} detail={detail} cited={cited} item={item} plot={chart} onPlot={i=>{
     pin(item.key); choosePlot(i);visit(measurements[i].key);
   }} visit={visit} read={article} skip={()=>interact({type:"skip",ids:[article.key]})}
-    related={ready && !activity && example} focusQuestion={tryExample} experiment={()=>tools("challenge")}/>;
+    related={ready && !activity && example} focusQuestion={tryExample}/>;
   const answered = Boolean(commandResult || activity);
   const controls = <button className="adapt-link" id="learning" onClick={()=>setPanel("preferences")}>
     {reader.enabled ? (vectors===false ? "Static view" : "Adaptive view") : "Adaptation off"} <span aria-hidden="true">↗</span>
@@ -282,21 +288,18 @@ const [reader, setReader] = useState(fresh);
 
   return <>
     <a className="skip-link" href="#content">Skip to content</a>
-    <header className="site-header">
-      <a className="wordmark" href="#content" onClick={()=>show(null)}>Rohit Yelukati Mahendra</a>
-      <nav aria-label="Main"><a href="#work">Work</a><a href="#writing">Writing</a><a href="#experience">Experience</a></nav>
-      <a className="contact" href={"mailto:"+profile.email}>Email me <ArrowUpRightIcon size={15}/></a>
-    </header>
+    <div className="portfolio">
+    <Identity home={()=>{show(null);expand(null);}}/>
+    <div className="reading-space">
     <main id="content">
       <div className="spread">
         <div className="copy">
           <section className={"hero"+(answered?" answered":"")} id="reasoner">
-            <div className="eyebrow">Applied AI engineer <span/> Birmingham, UK</div>
+            <div className="eyebrow">Birmingham, UK <span/> Production AI &amp; GPU systems</div>
             {answered ? <h1 className="question-title">{lastQuestion}</h1> : <>
               <h1>I train AI to write <em>faster GPU kernels.</em></h1>
-              <p className="lead">I build software for pharmaceutical manufacturing at Xeal Pharma. Outside work, I train models and test published research.</p>
+              <p className="lead">I lead digital transformation at <a href="#experience">Xeal Pharma</a>. I built the software that runs the production floor and five AI agents staff use every day.</p>
             </>}
-            {small && !answered && <Portrait/>}
             <div className="local-router">
               <form className="command-line" onSubmit={e=>{e.preventDefault();ask(query,priorIds);}}>
                 <input id="profile-prompt" ref={inputRef} value={query} maxLength={400} autoComplete="off" autoCorrect="off" spellCheck={false}
@@ -310,13 +313,14 @@ const [reader, setReader] = useState(fresh);
               </form>
               {activity && <p role="status">{activity.text}…</p>}
               {commandResult && <Answer result={commandResult} onClear={clear}/>}
-              {draft && !current && item && <p className="preview-note">Related work · {item.name}{match ? " / "+match.text.split(". ")[0] : ""}</p>}
-              {!answered && !query && <div className="prompt-starters"><button key={prompt.key} disabled={!ready} onClick={()=>tryExample(prompt.text)}>Try “{prompt.text}” <ArrowUpRightIcon size={13}/></button></div>}
+              {draft && !current && (position || item) && <p className="preview-note">Related work · {position?.company || item.name}{!position && match ? " / "+match.text.split(". ")[0] : ""}</p>}
+              {!answered && !query && <div className="prompt-starters"><button key={prompt.key} disabled={!ready} onClick={()=>tryExample(prompt.text)}>{prompt.text} <ArrowUpRightIcon size={13}/></button></div>}
               <div className="meta">
-                <span className={"router-state "+routerState}><i/>{ready?"AI runs locally in this tab":routerStatus}</span>
+                <span className={"router-state "+routerState}><i/>{ready?"Local AI · runs in this tab":routerStatus}</span>
                 {routerState==="error" ? <button onClick={activateRouter}>Retry</button> : controls}
               </div>
             </div>
+            {!answered && <Award/>}
             {small && commandResult && !current && proof}
           </section>
 
@@ -342,65 +346,44 @@ const [reader, setReader] = useState(fresh);
             })}</div>
           </section>
           <ReadingList rows={reading} active={current} visit={visit} learned={reading!==library}/>
-          <section id="experience" className="folio">
-            <div className="section-title"><h2>Experience</h2><button className="link" onClick={()=>tools("match")}>Compare a job ↗</button></div>
-          <div className="roles">
-            <article data-observe={career.key}>
-              <small>2021 – present · Birmingham, UK</small>
-              <h3>Xeal Pharma</h3>
-              <p>I joined as a Python developer and became the sole Python and AI developer in 2023. I now lead digital transformation, from requirements with directors to rollout and mentoring.</p>
-              <p>I built the Dax manufacturing platform, reduced page loads from 5–10 seconds to 1–2 seconds and shipped five Slack agents backed by a read-only MCP server. My work also covers PharmaOCR, local clinical tools and a statutory reporting pipeline with 97 tests.</p>
-            </article>
-            <article>
-              <small>October – November 2026 · Contract</small>
-              <h3>Anthology</h3>
-              <p>I proposed and delivered GPU kernel and inference optimization work as a contract ML engineer.</p>
-            </article>
-            <article>
-              <small>2020 – 2022 · Research and education</small>
-              <h3>University of Hertfordshire</h3>
-              <p>I built a cancer image annotation tool as a part-time researcher and earned an MSc in Artificial Intelligence and Robotics. My MSc project explored emotion recognition with EEG signals. I previously earned a BTech in Computer Science and Engineering at Vidya Jyothi Institute of Technology.</p>
-            </article>
-          </div>
-        </section>
-
-</div>
+        </div>
         {!small && <aside className="margin" aria-label="Supporting evidence">
-          {proof || <Portrait/>}
+          {proof || (!answered ? <KernelFeature/> : <Award/>)}
         </aside>}
       </div>
+      <Experience order={careerOrder}/>
     </main>
     <footer>
       <div className="links">
         <a href={profile.githubUrl}>GitHub ↗</a><a href={profile.huggingFaceUrl}>Hugging Face ↗</a>
         <a href={profile.linkedinUrl}>LinkedIn ↗</a><a href={"mailto:"+profile.email}>Email ↗</a>
       </div>
-      <div className="links"><button onClick={()=>tools("challenge")}>Test the model</button>
-        <a href="https://github.com/ymrohit/ymrohit.github.io">Source ↗</a></div>
+      <a href="https://github.com/ymrohit/ymrohit.github.io">Source ↗</a>
     </footer>
+    </div>
+    </div>
     <dialog ref={dialog} aria-labelledby="panel-name" onClose={()=>{
       setPanel("");
-      if (["#learning","#lab","#limits"].includes(location.hash)) history.replaceState(null,"",location.pathname);
+      if (["#learning","#limits"].includes(location.hash)) history.replaceState(null,"",location.pathname);
     }} onClick={e=>{if(e.target===e.currentTarget) setPanel("");}}>
       <div className="sheet">
         <div className="section-title">
-          <h2 id="panel-name">{{preferences:"Adaptive view",limits:"What fell short",tools:"Model experiments"}[panel]}</h2>
+          <h2 id="panel-name">{{preferences:"Adaptive view",limits:"What fell short"}[panel]}</h2>
           <button className="close" aria-label="Close" onClick={()=>setPanel("")}><XIcon size={23}/></button>
         </div>
         {panel==="preferences" && <div id="preferences">
-          <p>As you scroll, the side view follows the work you’re reading. A small model learns from longer pauses, opened projects, article choices and the public records cited in answers.</p>
-          <p>As you type, the local model previews related work. Drafts never update its weights. Submitting a question can reorder projects and writing. It can guess wrong. The model never trains on your text or changes my evidence.</p>
+          <p>As you read, your browser uses the projects you open, articles you visit and public records cited in answers to suggest related work. A longer pause on an item also counts as a signal.</p>
+          <p>As you type, the local model previews related work. Drafts never update its weights. As you explore, the page can prioritise relevant projects, articles and examples within each role. Job titles and dates stay fixed. It can guess wrong. The model never trains on your text or changes my evidence.</p>
           <p>Preferences stay in this tab. Reset, turn off or reload to erase the learned preferences.</p>
           <small>{vectors===false ? "Page matching unavailable" : reader.count+" local "+(reader.count===1?"update":"updates")+" this visit"}</small>
           <div className="controls">
             <button className="solid" onClick={()=>interact({type:"toggle"})}>{reader.enabled?"Turn off":"Turn on"}</button>
             <button className="link" onClick={()=>interact({type:"reset"})}>Reset this visit</button>
           </div>
-          <div className="links"><a href="/work/profile-reasoner/">How the models work →</a><button onClick={()=>tools("challenge")}>Test the model →</button></div>
+          <div className="links"><a href="/work/profile-reasoner/">How the models work →</a></div>
         </div>}
         {panel==="limits" && <div className="failures" id="limits">{misses.map(([title,detail,url])=>
           <details key={title}><summary>{title}</summary><p>{detail}</p><a href={url} target="_blank" rel="noreferrer">Read the evidence ↗</a></details>)}</div>}
-        {panel==="tools" && <Experiments key={mode} request={request} state={routerState} busy={!!activity} mode={mode} setMode={setMode}/>}
       </div>
     </dialog>
   </>;

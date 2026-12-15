@@ -22,7 +22,7 @@ with sync_playwright() as pw:
 
     snap("desktop-v3")
     assert p.locator(".work-item").count() == 7
-    assert p.locator("#experience article").count() == 3
+    assert p.locator("#experience article").count() == 4
     examples = set()
     for i in range(4):
         examples.add(p.locator(".prompt-starters button").inner_text())

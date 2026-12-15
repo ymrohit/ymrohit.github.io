@@ -7,15 +7,15 @@
   },
   {
     "id": "career",
-    "title": "Production engineering at Xeal Pharma · CV",
-    "text": "Rohit has spent over five years at Xeal Pharma in Birmingham. He joined in 2021 and became its sole Python and AI developer in April 2023. In 2026 he became technical lead for digital transformation.",
+    "title": "Xeal Pharma job titles · CV",
+    "text": "Rohit joined Xeal Pharma in Birmingham as Python Developer in 2021. In April 2023 he became the sole Python / AI Developer. Since 2026 he has also been technical lead for digital transformation.",
     "url": "#experience"
   },
   {
     "id": "agents",
     "title": "Production AI agents and MCP · CV",
     "text": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting.",
-    "url": "#experience",
+    "url": "#xeal-ai",
     "frame": {
       "who": "Rohit",
       "action": "shipped",
@@ -28,7 +28,7 @@
     "id": "dax",
     "title": "Dax manufacturing platform · CV",
     "text": "Rohit built Dax, a Django platform that has run production workflows at Xeal Pharma since 2022. It connects QR scans, real-time costing, dashboards and document reprints.",
-    "url": "#experience",
+    "url": "#xeal-python",
     "frame": {
       "who": "Rohit",
       "action": "built",
@@ -40,13 +40,13 @@
     "id": "speed",
     "title": "Production performance · CV",
     "text": "Rohit reduced page loads on Xeal Pharma’s production platform from 5–10 seconds to 1–2 seconds.",
-    "url": "#experience"
+    "url": "#xeal-ai"
   },
   {
     "id": "reporting",
     "title": "Reporting and quality checks · CV",
     "text": "Rohit rebuilt a statutory NHS reporting workflow as a reconciled pipeline covered by 97 tests.",
-    "url": "#experience",
+    "url": "#xeal-ai",
     "frame": {
       "who": "Rohit",
       "action": "rebuilt",
@@ -57,13 +57,13 @@
     "id": "ocr",
     "title": "PharmaOCR · CV",
     "text": "PharmaOCR combines YOLOv8 with custom OCR to split scanned PDFs and make prescription records searchable locally for dispensary staff.",
-    "url": "#experience"
+    "url": "#xeal-ai"
   },
   {
     "id": "mapping",
     "title": "Small-model fine-tuning · CV",
     "text": "Rohit fine-tuned Gemma 3 270M to match pharmaceutical product names to stock codes. His CV reports 99% accuracy on that task.",
-    "url": "#experience",
+    "url": "#xeal-ai",
     "frame": {
       "who": "Rohit",
       "action": "fine-tuned",
@@ -75,7 +75,7 @@
     "id": "clinical",
     "title": "On-premises clinical tools · CV",
     "text": "Rohit built a clinician-support agent for reviewing patient histories and referrals. The data stays on the premises and clinical decisions remain with staff.",
-    "url": "#experience",
+    "url": "#xeal-ai",
     "frame": {
       "who": "Rohit",
       "action": "built",
@@ -87,7 +87,7 @@
     "id": "quality",
     "title": "Regulated software delivery · CV",
     "text": "Rohit built quality software for testing, corrective actions and batch release. He assessed vendors against GxP requirements including Annex 11 and GAMP 5.",
-    "url": "#experience",
+    "url": "#xeal-ai",
     "frame": {
       "who": "Rohit",
       "action": "built",
@@ -97,21 +97,21 @@
   },
   {
     "id": "lead",
-    "title": "Technical leadership · CV",
-    "text": "Rohit works directly with directors on requirements, architecture, deployment and adoption. He also hired and mentors an operations analyst.",
-    "url": "#experience"
+    "title": "Digital transformation leadership · CV",
+    "text": "Since 2026 Rohit has been technical lead for digital transformation at Xeal Pharma. He works directly with directors on requirements, architecture, deployment and adoption. He also hired and mentors an Operations Analyst.",
+    "url": "#xeal-ai"
   },
   {
     "id": "limits",
     "title": "Scope of management experience · CV",
     "text": "The documented leadership experience covers technical ownership and mentoring one analyst. It gives little evidence about managing a large engineering team.",
-    "url": "#experience"
+    "url": "#xeal-ai"
   },
   {
     "id": "stack",
     "title": "Backend engineering · CV",
     "text": "His production stack includes Python, Django, SQL, Celery, Redis, NGINX and Gunicorn. He also works with FastAPI, Docker, React and GitHub Actions.",
-    "url": "#experience"
+    "url": "#xeal-ai"
   },
   {
     "id": "training",
@@ -122,27 +122,20 @@
   {
     "id": "anthology",
     "title": "Anthology contract · CV",
-    "text": "In October and November 2026, Rohit worked under contract as an ML engineer for Anthology. He delivered GPU kernel and inference optimization work through GitHub review.",
-    "url": "#experience",
-    "frame": {
-      "who": "Rohit",
-      "action": "worked",
-      "what": "under contract as an ML engineer for Anthology",
-      "time": "October and November 2026",
-      "tail": "He delivered GPU kernel and inference optimization work through GitHub review."
-    }
+    "text": "From October to November 2026, Rohit was a contract ML Engineer for Inference Optimization and GPU Kernels at Anthology. He proposed and delivered the work through GitHub review.",
+    "url": "#anthology"
   },
   {
     "id": "researcher",
-    "title": "Medical imaging research · CV",
-    "text": "As a part-time researcher at the University of Hertfordshire in 2022, he built a cancer image annotation tool with CNN tumour detection, binary masks and manual correction.",
-    "url": "#experience"
+    "title": "Casual Researcher at Hertfordshire · CV",
+    "text": "Rohit worked part time as a Casual Researcher at the University of Hertfordshire in 2022. He built a cancer image annotation tool with CNN tumour detection, automatic binary masks, manual correction and JSON export.",
+    "url": "#hertfordshire"
   },
   {
     "id": "education",
     "title": "Degrees and universities · CV",
     "text": "Rohit earned an MSc in Artificial Intelligence and Robotics at the University of Hertfordshire in 2022 and a BTech in Computer Science and Engineering at Vidya Jyothi Institute of Technology in 2019.",
-    "url": "#experience",
+    "url": "#education",
     "frame": {
       "who": "Rohit",
       "action": "earned",
@@ -154,7 +147,7 @@
     "id": "eeg",
     "title": "EEG emotion recognition · CV",
     "text": "His MSc project classified emotion from DREAMER EEG signals with random forests. He reported 92% accuracy for valence, 97.5% for arousal and 90% for dominance.",
-    "url": "#experience"
+    "url": "#education"
   },
   {
     "id": "contact",

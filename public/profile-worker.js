@@ -107,7 +107,7 @@ async function load(catalog = []) {
   if (catalog.length) {
     try {
       const vectors = await buildIndex(catalog);
-      self.postMessage({type:"index", vectors, records:docs.map(({title,text,url})=>({title,text,url}))}, Object.values(vectors).map(v => v.buffer));
+      self.postMessage({type:"index", vectors, records:docs.map(({id,title,text,url})=>({id,title,text,url}))}, Object.values(vectors).map(v => v.buffer));
     } catch {
       post("index-error", {});
     }
@@ -202,13 +202,12 @@ async function realize(doc, previous) {
   return { ...doc, sentence, mode: "generated" };
 }
 
-async function ask({ id, question, priorIds = [], type }, runtime = state) {
+async function ask({ id, question, priorIds = [], type }) {
   const start = performance.now();
-  const { vocab, table, docs, encoder, planner, inputs } = runtime;
-  const trace = [];
+  const { vocab, table, docs, encoder, planner, inputs } = state;
   let primary;
   const finish = (answer, sources = [], passes = 0) => ({
-    id, answer, sources, passes, trace, primary, corpusSize: docs.length, latencyMs: Math.round(performance.now() - start),
+    id, answer, sources, passes, primary, corpusSize: docs.length, latencyMs: Math.round(performance.now() - start),
   });
   const tokens = wordpiece(vocab, question);
   if (tokens.length > QUERY - 2) return finish("That question is too long for the local model. Try one part at a time.");
@@ -233,12 +232,6 @@ async function ask({ id, question, priorIds = [], type }, runtime = state) {
     sources.push(source);
   }
   const passes = steps.dims[1];
-  // Auxiliary relevance scores from each pass, separate from final pointer decisions.
-  for (let i = 0; i < passes; i++) {
-    const scores = steps.data.subarray(i * docs.length, (i + 1) * docs.length);
-    const best = scores.indexOf(Math.max(...scores));
-    trace.push({ title: docs[best].title, logit: scores[best] });
-  }
   prior.dispose();
   logits.dispose();
   steps.dispose();
@@ -263,50 +256,16 @@ async function ask({ id, question, priorIds = [], type }, runtime = state) {
   return finish(cited.map(s => s.sentence).join(" "), cited, passes);
 }
 
-// Change one numeric span in a disposable copy of the evidence. The original
-// embeddings, history, writer and planner weights are never modified.
-async function challenge({ id, record, question, original, replacement }) {
-  const { docs, vocab, encoder, table } = state;
-  const doc = docs.find(d => d.id === record);
-  const valid = v => typeof v === "string" && /^\d{1,5}(\.\d{1,2})?$/.test(v);
-  if (!doc || !valid(original) || !doc.text.includes(original) ||
-      (replacement !== null && !valid(replacement))) throw Error("Invalid test value");
-  const before = await ask({ question });
-  const changed = replacement === null ? docs.filter(d => d !== doc) :
-    docs.map(d => d !== doc ? d : { ...d, frame: undefined, text: d.text.replace(original, replacement) });
-  const inputs = await memory(changed, vocab, encoder, table);
-  try {
-    const after = await ask({ question }, { ...state, docs: changed, inputs });
-    // A hypothetical result must never inherit a citation to the real claim.
-    return { id, before: before.answer, after: after.answer, used: after.sources.some(s => s.id === record),
-      passes: after.passes, records: changed.length };
-  } finally {
-    Object.values(inputs).forEach(t => t.dispose());
-  }
-}
-
-async function match({ id, lines }) {
-  if (!Array.isArray(lines) || lines.length > 12) throw Error("Too many requirements");
-  const rows = [];
-  for (const question of lines) {
-    const result = await ask({ question });
-    rows.push({ question, sources: result.sources, tooLong: !result.passes });
-  }
-  return { id, rows };
-}
-
 async function handle(data) {
   try {
     if (data.type === "load") await load(data.catalog);
     if (data.type === "ask" || data.type === "preview") post("answered", await ask(data));
-    if (data.type === "challenge") post("answered", await challenge(data));
-    if (data.type === "match") post("answered", await match(data));
   } catch (error) {
     post("error", { id: data.id, error: String(error.message || error) });
   }
 }
 
-// Serialise requests so a long experiment cannot overlap another WASM run.
+// Keep preview and answer inference serial on the same WASM instance.
 let pending = Promise.resolve();
 self.addEventListener("message", ({ data }) => {
   pending = pending.then(() => handle(data));

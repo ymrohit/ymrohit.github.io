@@ -21,7 +21,7 @@ test("each fact has a distinct key, a source and supported copy fields", async (
   assert.equal(new Set(docs.map(d => d.id)).size, docs.length);
   for (const doc of docs) {
     assert.ok(doc.text && doc.title);
-    assert.match(doc.url, /^(https:\/\/|#experience$|mailto:)/);
+    assert.match(doc.url, /^(https:\/\/|#(?:experience|xeal-ai|xeal-python|anthology|hertfordshire|education)$|mailto:)/);
     for (const span of Object.values(doc.frame || {})) {
       assert.ok(doc.text.includes(span), doc.id);
     }
