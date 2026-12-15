@@ -32,7 +32,7 @@ export function useAttention(enabled, onPreview, onRead) {
       stop();
       settle = setTimeout(() => {
         frame = requestAnimationFrame(() => {
-          const line = innerHeight * .43;
+          const line = innerHeight / 2;
           const rows = [...document.querySelectorAll("[data-observe]")];
           const near = rows.map(el => ({el,box:el.getBoundingClientRect()}))
             .filter(({box}) => box.top <= line+52 && box.bottom > 90)
