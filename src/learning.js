@@ -112,3 +112,41 @@ export function examplesFor(source, records, index, state) {
   }
   return [];
 }
+
+// A format preference can reveal one related passage from the very same
+// cited source. It cannot change the plan, add another URL or enter history.
+export function companion(source,records,index,reader,view) {
+  const key="record/"+source.id;
+  if (!reader.enabled || !source.visual || !index?.[key]) return null;
+  const {method,brief,chart}=view.scores;
+  const score=row=>{
+    const rowKey="record/"+row.id;
+    if (!row.visual || !index[rowKey] || row.id===source.id || row.url!==source.url ||
+        row.visual.figure && row.visual.figure===source.visual.figure ||
+        reader.seen.includes(rowKey)) return -Infinity;
+    const closeness=dot(index[key],index[rowKey]);
+    if (closeness<.38) return -Infinity;
+    const affinity=reader.weights ? dot(reader.weights,index[rowKey]) : 0;
+    const measured=["ratio","fraction","compare","series","stability","range","count"].includes(row.visual.kind);
+    const benefit=method+(measured?chart*.64:0)-Math.max(0,brief);
+    return benefit*(.6+.4*closeness+.14*Math.tanh(affinity));
+  };
+  const [best]=records.map(row=>({row,score:score(row)})).sort((a,b)=>b.score-a.score);
+  return best?.score>.2 ? best.row : null;
+}
+
+// Several records can describe a single experiment. Preserve the rank order
+// while keeping repeated measurements out of the overview. Never deduplicate
+// the citations supplied for an answer.
+export function distinctIllustrations(records) {
+  const seen=new Set();
+  return records.filter(row=>{
+    const v=row.visual;
+    if (!v) return false;
+    const key=JSON.stringify([v.kind,v.labels,v.values]);
+    if (seen.has(key) || v.figure && seen.has(v.figure)) return false;
+    seen.add(key);
+    if (v.figure) seen.add(v.figure);
+    return true;
+  });
+}

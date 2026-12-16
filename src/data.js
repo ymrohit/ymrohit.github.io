@@ -82,7 +82,7 @@ export const evidence = [
     title: "Profile Reasoner v3",
     eyebrow: "ON THIS PAGE",
     summary: "Small recurrent transformers share one language encoder and compare evidence entirely in your browser.",
-    detail: "Each planner reuses a transformer block for four passes. Together they choose up to three sources. A small decoder phrases structured facts or quotes the source. A separate model learns from the examples you explore in this tab.",
+    detail: "You can ask about a result, change subjects and refer back to an earlier answer. The models compare your question with public records and up to eight earlier exchanges. They show up to three sources for each answer.",
     metric: "BROWSER · LOCAL",
     secondaryMetric: "NO API",
     sourceUrl: "https://github.com/ymrohit/ymrohit.github.io/tree/main/ml",
@@ -105,6 +105,7 @@ export const evidence = [
   },
   {
     id: "neurips",
+    chart: "reproductions",
     title: "NeurIPS 2026",
     eyebrow: "ML INTERN HACKATHON",
     summary: "Five agent-assisted reproduction studies, from a repeatable A100 result to a counterexample in reinforcement learning.",

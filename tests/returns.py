@@ -21,7 +21,7 @@ FILES = {
         "memory.bin",
         "related.onnx",
     )
-} | {"/vendor/onnxruntime/ort-wasm-simd-threaded.wasm"}
+} | {"/v3/dialogue.onnx", "/vendor/onnxruntime/ort-wasm-simd-threaded.wasm"}
 LOCAL = urlparse(url).hostname in {"localhost", "127.0.0.1", "::1"}
 
 
@@ -101,7 +101,7 @@ def journey(browser):
     counts = Counter(path for path in requests if path in FILES)
     assert counts == Counter(FILES), counts
     assert not errors, errors
-    print(url, "five navigations", sizes, "total", sum(sizes), "seven public binaries verified")
+    print(url, "five navigations", sizes, "total", sum(sizes), "eight public binaries verified")
     assert 0 < sizes[0] and sum(sizes) < LIMIT
 
     if LOCAL:

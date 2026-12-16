@@ -43,11 +43,16 @@ class Council(nn.Module):
         return torch.stack(logits, 1), torch.stack([r[1] for r in reps]).mean(0)
 
 
-def pack(path):
+def pack(path, *, linear_only=False):
     # Symmetric weight-only quantization. Reconstruct once at ONNX graph initialization.
     net = onnx.load(path)
+    # Non-parameter matrices can include exact indices used by Equal. An
+    # asymmetric index table such as 0..7 must never be rounded to an INT8 grid.
+    linear = {node.input[1] for node in net.graph.node if node.op_type in ("MatMul","Gemm")}
     prefix = []
     for x in list(net.graph.initializer):
+        if linear_only and x.name not in linear:
+            continue
         if x.data_type != onnx.TensorProto.FLOAT or len(x.dims) != 2:
             continue
         values = numpy_helper.to_array(x)

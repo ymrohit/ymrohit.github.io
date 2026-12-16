@@ -1,25 +1,29 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { byId, selectedWork } from "../src/data.js";
+import { escape, studyFigures } from "./study-figures.mjs";
 import { profileHtml } from "./profile.mjs";
 
 // Only aggregate results reach the interactive page. The full per-question
 // evaluation, model hashes and predictions stay in the public source tree.
-const reportName = "field-results.json";
+const reportName = "session-results.json";
 const report = JSON.parse(readFileSync("ml/" + reportName, "utf8"));
 const manifest = JSON.parse(readFileSync("ml/interview-models.json", "utf8"));
+const dialogue = JSON.parse(readFileSync("ml/dialogue-models.json", "utf8"));
 const evidence = JSON.parse(readFileSync("public/v3/evidence.json", "utf8"));
+const coreCount = evidence.filter(row=>!row.extension).length;
+const conversations = new Set(report.current.predictions.map(p=>p.group)).size;
 const {previous: {metrics: before}, current: {metrics: now}} = report;
 const reportUrl = "https://github.com/ymrohit/ymrohit.github.io/blob/main/ml/" + reportName;
 export const interview = {before, now, reportUrl};
 
 const studies = {
   "profile-reasoner": [
-    "Can a portfolio answer questions offline?",
-    `I trained ${manifest.planners.length} small planners in PyTorch. A shared MiniLM encoder turns each question into vectors. Each planner reuses one transformer block four times to compare the question and the last answer with ${evidence.length} public records. Their combined scores select up to three records, or none. A GRU can assemble verified phrases from a record. If its output fails a check, the page quotes the record.`,
-    `I compared two versions of this site in Chrome on ${now.total} questions I set aside from training. The new version matched my complete set of expected sources ${now.exact} times, up from ${before.exact}. Of ${now.supported} answerable questions, it matched ${now.supported_exact} exactly and declined ${now.declined_supported}. It declined ${now.correct_declines} of ${now.unsupported} questions without public evidence. I changed both the models and the records. This measures source selection against one reference per question. It says little about the quality of the writing or the value of recurrence alone.`,
-    "Once the local model is ready, disconnect the network and ask about a project. The answer and charts work offline. External sources need a connection. The project includes my interview questions, both sets of predictions and the code to repeat the comparison.",
+    "Can a portfolio follow a conversation?",
+    `Ask for my strengths, pick the second one and change the subject. A MiniLM encoder represents each question as a vector. An attention model reads up to ${dialogue.window} previous exchanges in the order you saw them. It can select up to three of ${evidence.length} public records, decline the question or consult a more detailed reader. That reader uses ${manifest.planners.length} planners, each reusing a transformer block four times over ${coreCount} core records. A small GRU assembles some answers from checked phrases. The others quote the evidence directly.`,
+    `I compared the previous and current versions in Chrome on ${now.total} questions across ${conversations} conversations I set aside from training. The new version matched the expected sources or declined correctly ${now.exact} times, up from ${before.exact}. It declined ${now.correct_declines} of ${now.unsupported} unsupported requests. Both the models and records changed. I wrote the reference answers, and other choices can be reasonable. The test measures evidence selection. It cannot judge the quality of the prose.`,
+    "Let the model load, disconnect the network and ask about Halo. Follow up about warm throughput. Then go back to your first answer and try a different question. Clear context discards the conversation. External evidence links need a connection.",
     "/#reasoner", "Ask about my work",
-    "A separate logistic regression model learns from the projects you open, articles you pause on and sources you explore. It can change the opening story, the order of projects and the examples within a role. If you ask a question, it can put a relevant source first. The answer model decides which records qualify. A small layout model trained on browser measurements sizes the two columns using text lengths, viewport dimensions and chart elements. Turn off Adaptive view, reset it or reload to clear your preferences. Questions stay in this tab.",
+    "A logistic model learns which subjects you explore. A second model uses recursive least squares to estimate whether you prefer short answers, detailed methods, source links or charts. Opening a reference carries more weight than a pause. The page can reorder examples and give a chart more room on the next answer. The cited set stays fixed. Questions and preferences stay in this tab. Adaptive view lets you turn off or clear preferences. Reloading clears both.",
   ],
   "ouroboros-kernelsmith": [
     "Can a model write faster GPU kernels?",
@@ -65,19 +69,23 @@ const studies = {
   ],
 };
 
-const escape = value => value.replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;");
-
 export function caseHtml(id, template) {
   const item = byId(id);
   const [question, method, limits, replay, target, label, extra] = studies[id];
   const title = escape(item.title + " | Rohit Yelukati Mahendra");
   const links = [{label:item.linkLabel,url:item.sourceUrl},...(item.relatedLinks || [])];
-  if (id === "profile-reasoner") links.push({label:"All interview predictions",url:reportUrl});
+  if (id === "profile-reasoner") links.push(
+    {label:"Every conversation and prediction",url:reportUrl},
+    {label:"Earlier 128 questions",url:reportUrl.replace(reportName,"visit-results.json")},
+    {label:"Earlier 101 questions",url:reportUrl.replace(reportName,"discussion-results.json")},
+    {label:"Interview results",url:reportUrl.replace(reportName,"field-results.json")}
+  );
   const body = [
     '<main class="study"><nav><a href="/">Rohit Yelukati Mahendra</a><a href="/#work">All work ↗</a></nav>',
     '<article><p class="eyebrow">'+escape(item.title)+'</p><h1>'+escape(question)+'</h1>',
     '<p class="study-result">'+escape(item.detail)+'</p>',
     '<h2>Method</h2><p>'+escape(method)+'</p>',
+    studyFigures(item,evidence,interview),
     extra ? '<h2>Learning during a visit</h2><p>'+escape(extra)+'</p>':'',
     '<h2>Limits</h2><p>'+escape(limits)+'</p>',
     '<h2>How to check it</h2><p>'+escape(replay)+'</p>',

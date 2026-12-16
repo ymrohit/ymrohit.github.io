@@ -5,6 +5,7 @@ import { App } from "./App.jsx";
 import "./styles.css";
 import "./portfolio.css";
 import "./evidence.css";
+import "./articles.css";
 import "./print.css";
 
 const root=document.getElementById("root");

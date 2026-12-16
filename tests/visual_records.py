@@ -53,7 +53,7 @@ def run(page):
               await new Promise(requestAnimationFrame);
             }
             if(document.querySelector(".question-title")?.textContent!==q) throw Error("No result for "+q);
-            const els=[...document.querySelectorAll(".claim,.inline-diagram,.diagram,.proof,.finding,.graph-line,.measure,.evidence-stat,.summary-plot,.tally,.chronicle,.tool-list,.honour-results,.steps,.evidence-name,.stability,.operator-readout,.applied-tools a")];
+            const els=[...document.querySelectorAll(".claim,.inline-diagram,.diagram,.proof,.finding,.graph-line,.measure,.evidence-stat,.summary-plot,.tally,.chronicle,.tool-list,.honour-results,.steps,.evidence-name,.stability,.operator-readout,.applied-tools a,.article-figure,.shape-grid,.heatmap,.control-list,.comparison-plot,.shape-readout,.figure-switch,.seed-plot,.layer-checks,.tile-path,.chapters,.batching-view,.loss-chart,.loss-readout,.trial-series,.policy-path,.replication-table,.study-index,.reading-samples,.reading-sample,.sample-findings,.mini-caption,.workload-table,.workload-link,.sample-links")];
             const issues=els.filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>[e.className,e.scrollWidth-e.clientWidth]);
             if(document.documentElement.scrollWidth>innerWidth+1) issues.push(["page",document.documentElement.scrollWidth-innerWidth]);
             if(document.querySelectorAll(".claim").length!==q.split(" ").length) issues.push(["rows",0]);

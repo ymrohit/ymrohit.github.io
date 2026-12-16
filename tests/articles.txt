@@ -1,0 +1,43 @@
+loop|Explain the method from your OUROBOROS article
+controls|Did you ever try to fool the judge?
+ablation|What about the small model training variants?
+softplus|Is there any actual learning or does the model just try lots of times?
+limitsgpu|Can I claim it beats FlashAttention?
+
+kernel|What was the main result for KernelSmith?
+kernelset|Why do I see seventy six in your article?
+firstgrid|What did the first 376 tests show?
+shapes|How about the next grid of results?
+grid|And the baseline was that tuned for each shape?
+firstgrid shapes|Can you put both sets of shape experiments together?
+
+small|What did he do in the Build Small hackathon?
+ablation|Do those ablations suggest a best training method?
+controls|How can we be sure the reward isn't being gamed?
+review|How does the model's referee work?
+loop|What happens after finding a correct fast candidate?
+-|Does he have the same numbers on a Mac?
+
+mistral|Give me the results from the Mistral Small 4 tokenizer
+batching|What exactly did he change in the code?
+ministral|What happened to the time to the first actual update?
+qwen|What's the equivalent tokenizer speed for Qwen?
+hfnoise|Wasn't the first measurement inside the noise?
+gemmatok|Are the improved Gemma tokens the same?
+noise|What made him repeat that test?
+
+nemotron|What did he get on Nemotron?
+scan|Walk me through that Mamba implementation
+grad|Were there any problems with gradient spikes?
+gpt|Why was the GPT OSS job slower?
+sharing|How does the teacher reuse the base weights without changing its own output?
+trade|Do you think that savings in time or cost generalise to us?
+
+inkling|What is the biggest Halo memory result?
+allocation|What's the actual amount freed up?
+tiles|Why not just keep the 256 column decoder?
+parity|But did the resulting parameters change?
+wall|Was training any slower for the 200 step job?
+device|Could I run the whole thing on a gaming card?
+sample|Which aspects of the decoder did you try there?
+-|Can he guarantee maximum performance on my system?

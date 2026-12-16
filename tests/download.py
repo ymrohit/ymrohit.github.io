@@ -51,6 +51,7 @@ def measure(browser, target):
     paths = [f["path"] for f in files]
     for name in [
         "encoder.onnx",
+        "dialogue.onnx",
         "planner.onnx",
         "related.onnx",
         "writer.onnx",

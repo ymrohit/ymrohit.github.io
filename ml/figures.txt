@@ -1,0 +1,53 @@
+inkling|memory|allocation parity wall
+allocation|memory|inkling
+inkshort|short|
+packing|packed|inkling
+tiles|tiles|packing
+parity|parity|inkling
+wall|timing|inkling
+device|decoder|sample
+sample|decoder|device
+gpt|teacher|trade
+sharing|sharing|gpt
+trade|teacher|gpt
+mistral|mistral|batching
+batching|batches|mistral
+ministral|firstStep|
+nemotron|nemotron|grad
+grad|spike|nemotron
+scan|matrix|nemotron
+qwen|qwen|hfnoise
+hfnoise|qwenNoise|qwen
+gemmatok|gemma|noise
+noise|gemmaNoise|gemmatok
+meta|muse|
+kernel|stability|
+trainkernel|learning|loop kernel
+review|judge|controls
+loop|learning|trainkernel
+controls|judge|review
+ablation|seeds|small
+small|seeds|ablation
+evidence|seeds|small
+softplus|overflow|loop
+firstgrid|firstGrid|kernel
+shapes|shapeGrid|kernel
+grid|shapeGrid|shapes
+kernelset|probes|kernel
+limitsgpu|limits|kernel
+neurips|reproductions|publication
+publication|reproductions|neurips
+razer|quantisation|bits
+bits|quantisation|razer
+sharp|curves|rates
+rates|curves|sharp
+bandit|regrets|regret
+regret|regrets|bandit
+orca|widths|lengths
+lengths|widths|orca
+starts|cycle|laps witness
+witness|cycle|starts laps
+laps|cycle|starts witness
+writing|readingIndex|loop kernel trainkernel small ablation inkling allocation parity wall
+halo|experiments|inkling allocation gpt nemotron mistral qwen meta gemmatok trade grad wall
+tokenizers|preProcessing|mistral qwen meta gemmatok batching

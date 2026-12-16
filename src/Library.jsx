@@ -16,7 +16,7 @@ export function ReadingList({ rows, visit, active, learned }) {
       <input aria-label="Search writing" type="search" value={query} placeholder="Search titles" onChange={e=>setQuery(e.target.value)}/>
     </div>}
     <div className="catalog">{items.slice(0,open ? undefined : 4).map(row =>
-      <a key={row.key} data-observe={row.key} className={active===row.key ? "current" : ""}
+      <a key={row.key} data-reading="source" data-observe={row.key} className={active===row.key ? "current" : ""}
         href={row.url} target="_blank" rel="noreferrer" onClick={() => visit(row.key)}>
         <small>{row.group}</small><span>{row.title}</span><ArrowUpRightIcon size={16}/>
       </a>)}</div>

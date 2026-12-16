@@ -1,0 +1,91 @@
+agents kernel lead|Pitch yourself as a new colleague. What do you bring to the table?
+@1.1|Start with the one at the top.
+@1.2|And the next one on that list?
+@1.3|Go over the remaining example
+lead|Where did you take the technical lead?
+limits|How far does your people management actually extend?
+career|Was that the official title you held?
+-|What salary would it take to bring you on board?
+contact|How do I arrange a call with him?
+
+inkling small|We're a four-person business with just one GPU. What in your portfolio applies to us?
+inkling|Concentrate on the Halo work for a second. How big was the reduction?
+packing|Walk me through the technique behind it
+device|How confidently can we apply those numbers to our GPU?
+sample|Which bit was actually benchmarked on the smaller one?
+-|What will our monthly spend be if we do that?
+kernel|Can we change topics to the model-written kernels?
+shapes|Did that speed advantage survive other tensor shapes?
+grid|Were you just getting a benefit from caching?
+
+docathon kernel agents|Three wins that prove this candidate delivers
+@1.3|I'd love more on the third point
+@1.1|How about your first example instead
+@1.2|One left. What was it?
+@1.2 @1.3|The other two excluding the first - can you compare them?
+-|Was there a fourth one?
+
+career|Before anything else tell me what he does at Xeal
+agents|Which AI assistants did he put in front of users?
+adoption|How did he get the business using them?
+scope|Do we know what that did for staff capacity?
+speed|Does he have any measured wins in manufacturing?
+reporting|What did you do for NHS reporting?
+qa|Any experience with unit tests and QA?
+career|Remind me what we started with
+education|On to school. What qualifications does he hold?
+
+kernel|Talk me through KernelSmith results.
+review|Why should an interviewer believe your code was correct?
+trainkernel|What base model were you working with?
+small|Was there also a small-scale version of that?
+-|Do you have results on AMD MI300X?
+kernel|Repeat your reply to the question I opened with.
+review|Bring back question number two
+
+inkling|What changed on Inkling Mini after 200 iterations?
+packing|Why did this take so much less memory?
+tiles|What was the tiling issue?
+parity|How can anyone tell that this still learned the same thing?
+wall|What's the cost in speed though?
+allocation|Forget percentages. How much memory did we free in absolute terms?
+gpt|Did your teacher experiment also save VRAM?
+inkling gpt|Compare those two memory optimisations for me.
+gpt|Which hurt overall job time more?
+
+neurips|Please summarise the NeurIPS work.
+starts|Was there an example where the paper seemed wrong?
+razer|Now the one with the matching hash please
+orca|And how about the ORCA result in particular?
+-|Did he win the NeurIPS hackathon?
+docathon|Was Docathon a win?
+exec|And the ExecuTorch contributions?
+
+agents kernel lead|What are your key strengths as an AI engineer?
+limits|Any weaknesses I should flag to our CTO?
+@1.1 @1.2|Can I hear the first two of those strengths again?
+@1.3|Which original strength is that missing?
+education|Different subject, did you go to university?
+eeg|Give me detail on that final project
+-|What year was Rohit born in?
+
+video ollama|Show me a comparison of your two video projects
+ollama|I can't send recordings offsite. Which product fits the bill?
+video|And where would my data go in the alternative one?
+packages|Which packages are on PyPI?
+
+mapping|What did he achieve fine tuning small models on product data?
+boundary|Does that mean 99 percent on all medical tasks?
+clinical|How much of the decision was left with a person?
+-|Which patients did this involve?
+presentation|What does your site learn from my visits?
+dialogue|Is there a way to get rid of my earlier questions?
+
+training kernel|How suitable are you for a job in machine learning systems?
+stack|What backend technology would you choose from your own experience?
+lead|Tell me about working with teams outside engineering.
+-|Is this person available in six weeks?
+-|Give me the candidate's national insurance number.
+-|Would he need sponsorship for work in Canada?
+-|What KPI does your manager judge you on?
+-|What's the name of the analyst he hired?

@@ -200,6 +200,33 @@ function binaryLoader(fingerprints) {
   };
 }
 
+// Deliver the verified public text independently of the model download.
+// A slow connection must not prevent someone from following a chart link.
+async function evidence() {
+  const docs=await (await asset("evidence.json")).json();
+  if (!docs.length || new Set(docs.map(d=>d.id)).size!==docs.length)
+    throw Error("Inconsistent public records");
+  // Never draw a number after the underlying statement has been replaced.
+  for (const doc of docs) {
+    if (!doc.text.startsWith(doc.excerpt)) delete doc.excerpt;
+    if (!doc.visual?.values?.every(v=>doc.text.toLowerCase().includes(v.toLowerCase()))) {
+      delete doc.visual;
+      delete doc.facet;
+    }
+  }
+  const refs=new Map(docs.map(d=>[d.id,[d.id,d.title,d.text,d.url]]));
+  await Promise.all(docs.filter(d=>d.visual?.figure).map(async d=>{
+    const {figure,requires,signature}=d.visual;
+    const input=JSON.stringify([figure,Array.isArray(requires) && requires.map(id=>refs.get(id))]);
+    const actual=await digest(new TextEncoder().encode(input)).catch(()=>"");
+    if (actual!==signature) delete d.visual.figure;
+    delete d.visual.requires;
+    delete d.visual.signature;
+  }));
+  post("evidence",{records:docs.map(({id,title,text,url,facet,visual,feature})=>({id,title,text,url,facet,visual,feature}))});
+  return docs;
+}
+
 async function load(catalog = [], fingerprints) {
   post("progress", { stage: "loading", text: "Loading the local model" });
   const binary = binaryLoader(fingerprints);
@@ -211,39 +238,36 @@ async function load(catalog = [], fingerprints) {
     const hash = fingerprint ? await digest(bytes) : "";
     return {session:await ort.InferenceSession.create(bytes, options),hash};
   };
-  const [vocabulary, weights, docs, base, plan, language, grammar, projection, snapshot] = await Promise.all([
+  const [vocabulary, weights, docs, base, plan, language, grammar, projection, snapshot, conversation] = await Promise.all([
     asset("vocab.txt").then(r => r.text()),
     binary("v3/words.bin"),
-    asset("evidence.json").then(r => r.json()),
+    evidence(),
     network("encoder.onnx",true), network("planner.onnx"), network("writer.onnx"),
     asset("writer.json").then(r => r.json()),
     network("related.onnx",true).catch(()=>({session:null,hash:""})),
     binary("v3/memory.bin").catch(()=>null),
+    network("dialogue.onnx"),
   ]);
   ort.env.wasm.wasmBinary = undefined;
   const {session:encoder} = base, {session:planner} = plan;
   const {session:writer} = language, {session:related} = projection;
   const vocab = new Map(vocabulary.trimEnd().split(/\r?\n/).map((word, i) => [word, i]));
   const table = new Uint8Array(weights);
-  if (table.length !== vocab.size * WIDTH / 32 * 18 || new Set(docs.map(d => d.id)).size !== docs.length)
+  if (table.length !== vocab.size * WIDTH / 32 * 18)
     throw Error("Inconsistent model assets");
   const key = await memoryKey(vocabulary, table, docs, catalog, [base.hash, projection.hash]).catch(()=>"");
   const cache = await unpack(snapshot,key).catch(()=>null);
   post("progress", {stage:"loading",text:cache ? "Reading public evidence" : "Encoding public evidence"});
   const {inputs, vectors:prepared} = await memory(docs, vocab, encoder, table, catalog, cache);
-  // Never draw a number after the underlying statement has been replaced.
-  for (const doc of docs) {
-    if (!doc.text.startsWith(doc.excerpt)) delete doc.excerpt;
-    if (!doc.visual?.values?.every(v=>doc.text.toLowerCase().includes(v.toLowerCase()))) {
-      delete doc.visual;
-      delete doc.facet;
-    }
-  }
-  state = { vocab, table, docs, encoder, planner, writer, grammar, inputs, related, key };
+  const raw = new Float32Array(docs.length*WIDTH);
+  docs.forEach((_,i)=>raw.set(pool(inputs.dh.data,inputs.d.data.subarray(i*DOC,(i+1)*DOC),i*DOC),i*WIDTH));
+  state = {vocab,table,docs,encoder,planner,writer,grammar,inputs,related,key,
+    dialogue:conversation.session,records:tensor(raw,[docs.length,WIDTH]),
+    core:coreMemory(docs,inputs),turnVectors:new Map()};
   if (catalog.length) {
     try {
       const vectors = prepared || await buildIndex(catalog);
-      self.postMessage({type:"index", vectors, records:docs.map(({id,title,text,url,facet,visual,feature})=>({id,title,text,url,facet,visual,feature}))}, Object.values(vectors).map(v => v.buffer));
+      self.postMessage({type:"index", vectors}, Object.values(vectors).map(v => v.buffer));
     } catch {
       post("index-error", {});
     }
@@ -251,7 +275,7 @@ async function load(catalog = [], fingerprints) {
   post("ready", { records: docs.length });
 }
 
-// Mean-pool only real tokens. Retain no question text or question embeddings.
+// Mean-pool valid tokens, excluding the padded tail.
 function pool(hidden, row, offset) {
   const v = new Float32Array(WIDTH);
   for (let token=0; token<row.length && row[token]; token++) {
@@ -378,9 +402,84 @@ async function realize(doc, previous) {
   return { ...doc, sentence, excerpt, mode: "generated" };
 }
 
-async function ask({ id, question, priorIds = [], type }) {
+// The static set encoder was trained on the original records. The separate
+// conversation model sees *all* records, including the extended study data.
+// Gather by schema so a shuffled or edited file is still valid.
+function coreMemory(docs,inputs) {
+  const rows=docs.flatMap((d,i)=>d.extension ? [] : [i]);
+  if (rows.length===docs.length) return {records:docs,inputs};
+  const subset={};
+  for (const [name,source] of Object.entries(inputs)) {
+    const width=source.data.length/docs.length;
+    const data=new source.data.constructor(width*rows.length);
+    rows.forEach((i,j)=>data.set(source.data.subarray(i*width,(i+1)*width),j*width));
+    subset[name]=new ort.Tensor(source.type,data,[rows.length,...source.dims.slice(1)]);
+  }
+  return {records:rows.map(i=>docs[i]),inputs:subset};
+}
+
+async function original(row,hidden,priorIds) {
+  const {planner,core:{inputs,records}}=state;
+  if (!records.length) return [];
+  const prior=tensor(Float32Array.from(records,d=>priorIds.indexOf(d.id)+1),[1,records.length]);
+  const q=indices(row,[1,row.length]);
+  const sources=[];
+  try {
+    const {logits,steps}=await planner.run({...inputs,qh:hidden,q,prior});
+    try {
+      const slots=records.length+1;
+      for (let i=0;i<logits.dims[1];i++) {
+        const values=logits.data.subarray(i*slots,(i+1)*slots);
+        if (!values.every(Number.isFinite)) throw Error("Non-finite planner output");
+        const pointer=values.indexOf(Math.max(...values));
+        if (pointer===records.length) break;
+        const source=records[pointer];
+        if (!source || sources.includes(source)) throw Error("Invalid evidence pointer");
+        sources.push(source);
+      }
+      return sources;
+    } finally {logits.dispose();steps.dispose();}
+  } finally {q.dispose();prior.dispose();}
+}
+
+// Only compact question vectors survive between submitted turns, in worker RAM.
+// Source positions come back from the visible UI after any personalised ordering.
+const WINDOW=8;
+async function discuss(vector,previous) {
+  const {docs,dialogue,records,turnVectors}=state;
+  const count=docs.length;
+  const turns=new Float32Array(WINDOW);
+  const history=new Float32Array(WINDOW*3*count);
+  const questions=new Float32Array(WINDOW*WIDTH);
+  previous.slice(-WINDOW).reverse().forEach(({id,sources},i)=>{
+    turns[i]=1;
+    const past=turnVectors.get(id);
+    if (past) questions.set(past,i*WIDTH);
+    sources.slice(0,3).forEach((key,slot)=>{
+      const index=docs.findIndex(doc=>doc.id===key);
+      if (index>=0) history[(i*3+slot)*count+index]=1;
+    });
+  });
+  const values={query:tensor(vector,[1,WIDTH]),questions:tensor(questions,[1,WINDOW,WIDTH]),
+    history:tensor(history,[1,WINDOW,3,count]),turns:tensor(turns,[1,WINDOW])};
+  try {
+    const {ranking,choice}=await dialogue.run({...values,records});
+    try {
+      if (!ranking.data.every(Number.isFinite) || !choice.data.every(Number.isFinite))
+        throw Error("Invalid conversation output");
+      // A joint decision between accepting the original plan, declining or
+      // selecting a set of one to three records from the entire memory.
+      const decision=choice.data.indexOf(Math.max(...choice.data));
+      if (decision===0) return null;
+      const ordered=Array.from(docs,(_,i)=>i).sort((a,b)=>ranking.data[b]-ranking.data[a]);
+      return ordered.slice(0,decision-1).map(i=>docs[i]);
+    } finally {ranking.dispose();choice.dispose();}
+  } finally {Object.values(values).forEach(v=>v.dispose());}
+}
+
+async function ask({id,question,priorIds=[],history=[],type}) {
   const start = performance.now();
-  const { vocab, table, docs, encoder, planner, inputs } = state;
+  const {vocab,table,docs,encoder,inputs}=state;
   let primary;
   const finish = (answer, sources = [], passes = 0) => ({
     id, answer, sources, passes, primary, corpusSize: docs.length, latencyMs: Math.round(performance.now() - start),
@@ -392,30 +491,29 @@ async function ask({ id, question, priorIds = [], type }) {
   const row = pad(tokens, length);
   post("progress", { id, stage: "encoding", text: "Reading your question" });
   const qh = await encode(encoder, table, [row], length);
-  const prior = tensor(Float32Array.from(docs, d => priorIds.indexOf(d.id) + 1), [1, docs.length]);
-  post("progress", { id, stage: "reasoning", text: "Comparing sources" });
-  const q = indices(row, [1, length]);
-  const { logits, steps } = await planner.run({ ...inputs, qh, q, prior });
-  q.dispose();
-  const sources = [];
-  const slots = docs.length + 1;
-  for (let i = 0; i < logits.dims[1]; i++) {
-    const values = logits.data.subarray(i * slots, (i + 1) * slots);
-    if (!values.every(Number.isFinite)) throw Error("Non-finite planner output");
-    const pointer = values.indexOf(Math.max(...values));
-    if (pointer === docs.length) break;
-    const source = docs[pointer];
-    if (!source || sources.includes(source)) throw Error("Invalid evidence pointer");
-    sources.push(source);
+  const vector=pool(qh.data,row,0);
+  const previous=history.length?history:priorIds.length?[{sources:priorIds}]:[];
+  post("progress", {id,stage:"reasoning",text:previous.length?"Following the discussion":"Comparing sources"});
+  let sources,passes=0;
+  try {
+    sources=await discuss(vector,previous);
+    // An empty selection is a learned refusal. Only a deliberate deferral
+    // calls the token-level reader, which reuses a block for four passes.
+    if (sources===null) {
+      passes=4;
+      sources=await original(row,qh,priorIds);
+    }
+  } finally { qh.dispose(); }
+  if (type==="ask") {
+    const previousIds=new Set(previous.map(t=>t.id));
+    for (const key of state.turnVectors.keys()) if (!previousIds.has(key)) state.turnVectors.delete(key);
+    state.turnVectors.set(id,vector);
+    while (state.turnVectors.size>WINDOW) state.turnVectors.delete(state.turnVectors.keys().next().value);
   }
-  const passes = steps.dims[1];
-  prior.dispose();
-  logits.dispose();
-  steps.dispose();
   // Choose the most relevant *cited* passage for a companion visual.
   // Never expose query embeddings to the page or update weights from a draft.
   if (sources.length) {
-    const [questionVector, ...items] = await project([pool(qh.data,row,0), ...sources.map(source=>{
+    const [questionVector, ...items] = await project([vector, ...sources.map(source=>{
       const i = docs.indexOf(source) * DOC;
       return pool(inputs.dh.data, inputs.d.data.subarray(i,i+DOC), i);
     })]);
@@ -423,7 +521,6 @@ async function ask({ id, question, priorIds = [], type }) {
     sources.sort((a,b)=>similarity.get(b)-similarity.get(a));
     primary = sources[0].id;
   }
-  qh.dispose();
   if (type === "preview") return { id, primary, supporting:sources.map(s=>s.id) };
   if (!sources.length) return finish("I couldn’t find enough evidence in Rohit’s public profile to answer that.", [], passes);
   post("progress", { id, stage: "writing", text: "Composing the answer" });
@@ -435,6 +532,7 @@ async function ask({ id, question, priorIds = [], type }) {
 async function handle(data) {
   try {
     if (data.type === "load") await load(data.catalog,data.fingerprints);
+    if (data.type==="forget") state?.turnVectors.clear();
     if (data.type === "ask" || data.type === "preview") post("answered", await ask(data));
   } catch (error) {
     post("error", { id: data.id, error: String(error.message || error) });

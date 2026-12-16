@@ -45,6 +45,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   outline-offset: 4px;
 }
 
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; white-space:nowrap; clip-path:inset(50%); border:0; }
 .site-shell { min-height: 100vh; overflow: clip; }
 .skip-link {
   position: fixed;
@@ -69,7 +70,7 @@ button:disabled { opacity:.6; cursor:default; }
 a:hover,button:hover:not(:disabled),summary:hover { color:var(--accent); }
 summary { cursor:pointer; }
 button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
-.eyebrow,.meta,.prompt-starters button,.section-title,.proof-heading,.honour,.links,.controls,.ask-next,footer,.answer-footer,.answer-sources { display:flex; align-items:center; }
+.eyebrow,.meta,.prompt-starters button,.section-title,.proof-heading,.honour,.links,.controls,.ask-next,footer,.answer-footer,.answer-links,.answer-sources { display:flex; align-items:center; }
 .eyebrow,.meta { font-size:.86rem; font-weight:620; color:var(--muted); }
 .eyebrow { gap:.65rem; }
 .eyebrow span { background:#86957c; width:3px; height:3px; border-radius:50%; }
@@ -96,7 +97,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visibl
 .profile-answer { margin-top:1.5rem; }
 .claim { padding:1rem 0; border-top:1px solid var(--line); }
 .claim p { margin:0; font-size:1.06rem; line-height:1.62; overflow-wrap:anywhere; }
-.answer-sources,.answer-footer { font-size:.84rem; flex-wrap:wrap; gap:.5rem 1rem; margin-top:.65rem; color:var(--accent-strong); font-weight:690; }
+.answer-sources { flex-wrap:wrap; gap:.5rem 1rem; }
+.answer-links,.answer-footer { font-size:.84rem; flex-wrap:wrap; gap:.5rem 1rem; margin-top:.65rem; color:var(--accent-strong); font-weight:690; }
 .answer-sources details p { font-size:.87rem; font-weight:510; color:var(--muted); margin-top:.55rem; }
 .answer-footer { justify-content:space-between; }
 .answer-footer small { font-size:.8rem; color:var(--muted); font-weight:550; }

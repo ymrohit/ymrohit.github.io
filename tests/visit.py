@@ -74,7 +74,7 @@ with sync_playwright() as pw:
     results = p.locator(".release-metrics")
     file = results.locator("a").get_attribute("href").split("/")[-1]
     report = json.loads((Path("ml") / file).read_text())
-    for i, column in enumerate(["supported_exact", "correct_declines"]):
+    for i, column in enumerate(["supported_exact", "correct_declines", "followup_exact"]):
         expected_values = [str(report[r]["metrics"][column]) for r in ["previous", "current"]]
         assert (
             results.locator(".comparison-plot").nth(i).locator("b").all_inner_texts()

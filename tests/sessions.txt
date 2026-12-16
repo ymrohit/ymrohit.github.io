@@ -1,0 +1,179 @@
+identity|I've just landed here. Who's Rohit and what's his job?
+career|And what is his formal title at the pharma company?
+education|Which universities did he graduate from?
+-|How many days a week would he be in our office?
+
+agents lead kernel|Where would you say your strengths lie? Give me three examples.
+@1.2|Would you go a bit deeper into number two?
+@1.1|Actually take the first one instead.
+limits|Any areas where you still lack experience as a manager?
+
+agents kernel docathon|Three achievements he's likely to mention in an interview?
+@1.3|Would you mind unpacking the last one?
+@1.1 @1.2|Now show the first and second ones side by side.
+contact|I'd like to reach out about a role. Best way?
+
+career|Can you run through your different positions within Xeal?
+lead|How much leadership responsibility came with that?
+adoption|How did you get the people working there up to speed?
+-|What's the name of your line manager?
+
+stack|If I hired him as a backend developer what tech stack would I be getting?
+training|What's in the toolbox on the ML side?
+@1.1|What did you have down for the first question again?
+-|Do you have five years of paid Scala experience?
+
+reporting speed|What time savings did he deliver in the factory and on reporting?
+@1.1|Take me through point one on its own.
+dax|What's the software he built on the manufacturing side?
+-|Could I log in and take the production system for a spin?
+
+agents|What has he put into Slack that people still use?
+scope|Is there any figure for staff hours saved by those agents?
+quality|Does he understand the rules for software in a regulated environment?
+-|Could you give me an example with a real patient's details?
+
+mapping|Did you train something to recognise the product codes for medicines?
+boundary|Can that accuracy be applied to clinical decisions too?
+clinical|Which of your clinical tools run inside the organisation?
+-|Is any of that cleared by the FDA?
+
+anthology|What sort of contract did Rohit do with Anthology?
+researcher|And his job at Hertfordshire?
+eeg|Could you talk about the research he did into emotion recognition?
+education|What qualifications did he come away with?
+
+agents kernel|Give me two good reasons to bring you in for an interview.
+@1.1|Can we start with your first reason?
+@1.2|Let's get back to the other reason on the original list.
+-|Would he prefer contract or permanent employment?
+
+docathon|How well did you do in the PyTorch documentation contest?
+exec|What did you do specifically for ExecuTorch?
+api|Which part of its API docs was that?
+tutorial|Anything in the introductory neural networks tutorial?
+
+numpy|Has he contributed any changes to NumPy itself?
+autogpt|How about contributions to AutoGPT?
+packages|Has he put out any installable Python packages?
+postcode|What's that postcode library for?
+
+writing|Could I see some of your engineering blog posts?
+loop|Talk me through the idea behind OUROBOROS.
+review|How did you check that generated GPU code was actually correct?
+-|Did the article make any money?
+
+kernel|What sort of speed results did he get with KernelSmith?
+kernelset|How many of those were timed repeatedly rather than just once?
+shapes|Were there combinations where torch.compile was faster?
+limitsgpu|Does that mean your kernels could replace FlashAttention?
+
+trainkernel|How did you train the model for KernelSmith?
+small|What did the Build Small entry involve?
+ablation|Which training variant would you pick after the different seeds?
+controls|Could the model get a better score by fooling the referee?
+
+halo|What did you enter in the White Circle competition?
+inkling|How much VRAM did you free up on the long Inkling run?
+packing|How was that possible without switching to a smaller model?
+parity|How do we know it still learned the same thing?
+
+inkling|Could we go over the memory results for Inkling Mini?
+tiles|Why was it necessary to change the decoder tile size?
+wall|Did the lower memory use cost you any throughput?
+device|Could I run the entire experiment on a 4090 today?
+
+gpt|What did you do for GPT-OSS distillation?
+trade|Was the tradeoff in total runtime worth mentioning?
+inkling|What was the memory drop on Inkling in comparison?
+@1.1|Repeat your answer to my opening question please.
+
+tokenizers|Any work speeding up tokenization for multiple models?
+mistral|What was the improvement for Mistral Small?
+qwen|How did the Qwen3-4B version do?
+-|What would that translate to in annual cloud spend for us?
+
+neurips|Can you give me an overview of the NeurIPS reproduction event?
+publication|Did that go through conference peer review?
+razer|Tell me about the RaZeR submission.
+bits|How repeatable were the perplexity measurements?
+
+sharp|Which experiment studied the sharpness of the loss curve?
+rates|What effect did changing the learning rate have on the peak?
+bandit|What did the GP bandit experiment find?
+regret|Are those regret differences larger than the uncertainty in the measurements?
+
+orca|What did you find in your ORCA reproduction?
+lengths|How did the lengths of the prediction sets compare?
+starts|What did you do for Exploring Starts?
+witness|Can I see the counterexample behind that?
+
+icml|What exactly did Rohit do around ICML?
+selfdistill|Can we look at the self-distillation work in particular?
+-|Did he present a keynote at that conference?
+writing|Where could I read his other technical articles?
+
+crucible|How does Crucible Studio work for code generation?
+pass|How much did that help on the first attempt?
+video|Changing tack, what does OpenSceneSense do with video?
+ollama|Is there also a way of running it locally with Ollama?
+
+profile|What's powering the answers on this portfolio?
+dialogue|How much conversation history is actually available to it?
+style|How does it learn whether I like charts or written detail?
+-|Can you list the names of people who visited last week?
+
+adaptive|How do the suggestions on this page pick up on my interests?
+presentation|Do you make assumptions about what I do for work?
+past|What was different about your earlier profile model?
+-|How many visitors have used the site so far?
+
+agents lead kernel|Pitch your strongest three qualities to a technical hiring panel.
+@1.2|Give me the one you put in the middle again.
+education|Where and what did you study?
+@1.1|Back to the three points in your first answer, what was number one?
+
+docathon kernel agents|What are the three standout results in your career?
+@1.1|Let's dig into the one at the top.
+@1.3|And the one at the bottom of that initial list?
+-|Can you send a signed reference from your employer?
+
+weather|What was Rohit's project for the Microsoft Copilot hackathon?
+pet|What's the story behind his Young Innovator award?
+community|Did he ever help organise a student event?
+mta|Which Microsoft certification did he pass?
+
+identity|In one line, where are you based and what do you work on?
+career|How long have you been with your current employer?
+-|What salary would it take for you to move?
+contact|What's the best contact for a hiring enquiry?
+
+delivery|Has he ever built software for logistics?
+automation|What repetitive email tasks did he automate?
+deployment|How has he handled software deployment?
+qa|And what did he use to check releases for problems?
+
+kernel inkling|Can you show me a GPU speedup and an example of reducing training memory?
+@1.2|Can we stay with the second example?
+@1.1|Show the first one from that pair again.
+-|Can you promise those results on an entirely different GPU?
+
+writing|How can I find your longer writeups on Hugging Face?
+halo|Can you give me a quick overview of your Halo writeup?
+nemotron|Is there anything on how you made Nemotron faster?
+grad|How did you check the gradients were still OK?
+
+training|What frameworks do you use for fine tuning language models?
+mapping|Can I have an example of a Gemma model used at work?
+boundary|Is that number a measure of patient safety?
+-|Would you share the labelled training set with me?
+
+agents kernel lead|Can you sum up your strengths in three points for my interview notes?
+@1.1|Just give me details for the first point.
+@1.2|The second point from the same list please.
+@1.3|And finally the third from that list.
+
+docathon|What's your most impressive competitive result in open source?
+github|Can I have a link to your GitHub account?
+hf|And the profile on Hugging Face?
+-|What's your personal mobile number?

@@ -1,0 +1,159 @@
+agents kernel lead|Give me good reasons to put your CV in my yes pile.
+@1.3|Give me the specific details behind the last of those three reasons.
+education|Can you include his education?
+@1.1|What was the very first point in that pitch?
+
+docathon agents kernel|What three things did Rohit achieve that he is most proud of?
+@1.2|Dig into the one you put in the middle.
+@1.1 @1.3|Bring up the other two projects so we can compare.
+-|Would you accept a technical interview next Monday morning?
+
+career|How has Rohit's role evolved since he started at Xeal?
+lead|Who does he deal with when leading a project?
+limits|Could he lead a 30-person dept?
+-|Do you have the department payroll numbers?
+
+identity|Where is his home base, and what kind of engineer is he?
+agents|Which agents did actual staff use?
+scope|Is there evidence of how many hours that saved those employees?
+-|Show me the most recent thing someone typed into the Slack agent.
+
+stack training|Can I have an overview of the libraries and tools you use from backend to ML?
+@1.1|Give me the first half of that breakdown, as before.
+contact|How do I reach out about a job?
+@1.2|What was the other half of your tech stack?
+
+career researcher anthology|Which jobs on their resume will I see?
+anthology|What was his short-term contract?
+researcher|What was he paid to do for the university?
+-|Per hour, how much did the university pay?
+
+kernel training|We're filling a deep learning systems position. Does your background match that?
+kernel|What sort of measured GPU wins have you had?
+shapes|In your benchmarks where did the compiler come out on top?
+grid|Did you account for an unfair advantage from the cache?
+
+speed reporting agents|Share his most concrete impact on the business where he works today.
+speed|What was the difference in website speed in seconds?
+reporting|How did you confirm the NHS submission?
+-|Open the internal dashboard to view those figures.
+
+agents kernel lead|What strengths does he bring to a technical role?
+@1.2|Fill in the details behind your second pick?
+@1.3|Let's do item three from your original answer too.
+@1.1|Which strength haven't we covered yet?
+
+dax|Which software do they use for manufacturing?
+delivery|Which parts of order delivery did he automate?
+deployment|How did he streamline rolling out new versions?
+-|What's the password for the test environment?
+
+writing|What can I find about his technical writing?
+loop|Explain the kernel learning cycle in the OUROBOROS article.
+review|How do we know the generated solutions were actually right?
+controls|What did he implement to make sure the referee could spot cheats?
+
+halo|What were the different entries in the Halo event?
+inkling|For the one called Inkling how much memory did he cut?
+packing|How did he modify the code to achieve that?
+wall|How did that affect overall speed across the project?
+
+inkling|How did the full Inkling training run go?
+device|Can our team run that on a 24 GB desktop card?
+sample|What test did he run on the RTX card?
+-|Calculate what that would do to next year's spending for my team.
+
+small|What's the summary of the Kernel Mint experiment?
+ablation|How did the methods rank once seed variation was factored in?
+softplus|What were the outcomes of the unfamiliar softplus pattern?
+-|Can you tell me how fast it is on a yet to be released graphics card?
+
+kernel|The kernel number on the home page caught my eye, what did he build?
+kernelset|What's the discrepancy between 76 and 69 in these writeups?
+trainkernel|What was the training process to create the big model?
+small|You tried the same idea with a much smaller model? What happened then?
+
+neurips|Can I hear about NeurIPS hackathon work?
+publication|Those submissions imply a paper was accepted, correct?
+orca|For ORCA, which result contradicted what was anticipated?
+lengths|Can you back that up with an example of actual set lengths?
+
+sharp|Which of his reproductions looked at sharpness?
+rates|How did the peak move as you varied the learning rate?
+razer|Switch to the four-bit reproduction.
+bits|Did the perplexity on another A100 change?
+
+starts|What was wrong with Exploring Starts?
+witness|How can the process get stuck in a smaller cycle?
+laps|What was the frequency of a full lap in those trials?
+-|He earned a cash prize?
+
+profile|What runs behind the answer box I'm typing into?
+dialogue|How far back can it follow this exchange?
+style|How could it tell I would rather see a graph?
+-|What did the person before me ask you?
+
+docathon|What is this worldwide first place on the page?
+exec|Which parts of ExecuTorch did he contribute to?
+numpy|Anything upstream outside PyTorch, say in NumPy?
+docathon|Take me back to the competition we started with.
+
+education|Where did he study, and in what subjects?
+eeg|Can you elaborate on the master's EEG research?
+researcher|What other projects did he do at the same university as a researcher?
+-|Who wrote his recommendation letter?
+
+video|Does he have any experience helping people understand video?
+ollama|What if my organisation requires the footage to stay on our own machine?
+-|Give me his client's raw footage to test it on.
+contact|Where should I direct a business enquiry to?
+
+crucible|What is Crucible Studio doing to improve generated apps?
+pass|What was the change in pass at one?
+review|How were the GPU project programs verified?
+crucible|What's the answer for the app project we started on?
+
+dax stack speed|What real evidence proves your Python backend skills?
+@1.1 @1.2|Can you show me the first two side by side?
+@1.3|What was the one left from the opening list?
+-|What's the minimum day rate for his projects?
+
+ocr|Does his prior work include auto reading prescriptions?
+clinical|What about support for the actual clinical review?
+quality|Which experience shows he can deliver software in a regulated setting?
+-|May I have a real prescription to see how it works?
+
+tokenizers|How did he optimize tokenization for Halo?
+batching|How exactly did batching the documents help?
+mistral|What happened to Mistral Small?
+-|How much does his employer pay for those GPUs?
+
+gpt|What happened with the GPT-OSS memory experiment?
+sharing|How did sharing the teacher work in practice?
+inkling|I'm curious about the Inkling memory results. Can you switch over to them?
+gpt inkling|How did the two memory experiments compare, based on prior results?
+
+agents|What specific AI is in your day job at Xeal?
+adoption|How did he get staff to use the new collaboration tools?
+lead|Did he mentor anyone there?
+-|Which employee was the least receptive to change?
+
+halo small neurips|Has Rohit entered any hackathons?
+@1.3|Take the last project you named and explain it further.
+@1.1|Could I see project 1 again?
+@1.2|Can you pull out the hackathon you haven't gone through yet?
+
+inkling|What evidence is there for reducing Inkling GPU allocation?
+tiles|Why did you have to make the tiles narrower?
+parity|How did you rule out changes to the trained weights?
+allocation|What was the recovered space, in GiB?
+
+identity agents kernel|Can you give me an introduction to this person for a staffing meeting?
+@1.2|What should I know about the second example from the summary?
+limits|What is the biggest gap in his management experience?
+-|What was his final review score?
+
+github|What's his public GitHub profile?
+hf|Where do I find him on Hugging Face instead?
+writing|What has he written there?
+contact|How do I reach you directly?

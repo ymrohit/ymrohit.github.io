@@ -59,6 +59,14 @@ def visit(pw, name):
     assert (
         "57.74%" in text and "3.05%" in text and page.locator(".measure .graph-line").count() == 2
     ), text
+    ask("How did this optimisation work?")
+    page.wait_for_selector('aside [data-figure="packed"]')
+    ask("What did you test on the 4090?")
+    page.wait_for_selector('aside [data-figure="decoder"]')
+    page.get_by_role("button", name="Previous answer").click()
+    page.wait_for_selector('aside [data-figure="packed"]')
+    page.get_by_role("button", name="Next answer").click()
+    page.wait_for_selector('aside [data-figure="decoder"]')
     clear()
     page.set_viewport_size({"width": 390, "height": 844})
     page.wait_for_timeout(300)
@@ -69,6 +77,29 @@ def visit(pw, name):
     page.screenshot(path="screenshots/" + name + "-strengths-mobile.png")
     clear()
     assert "enough evidence" in ask("What is his notice period?")
+    history = page.locator(".answer-footer").get_by_role("link", name="View career history")
+    assert history.get_attribute("href") == "#experience"
+    history.click()
+    page.wait_for_function(
+        """() => location.hash === '#experience'
+        && document.getElementById('experience').getBoundingClientRect().top < innerHeight"""
+    )
+    clear()
+    page.evaluate("location.hash='neurips/curves'")
+    curve = page.locator('[data-chapter="curves"]')
+    curve.get_by_role("button", name="Peak 663").click()
+    slider = curve.get_by_role("slider")
+    assert slider.input_value() == "663"
+    slider.press("ArrowRight")
+    assert slider.input_value() == "664", name
+    page.evaluate("location.hash='kernels/shape-grid'")
+    grid = page.locator('[data-chapter="shapeGrid"]')
+    grid.wait_for()
+    page.wait_for_timeout(440)
+    assert 90 < grid.bounding_box()["y"] < 180, (name, grid.bounding_box())
+    grid.get_by_role("button", name="First 32 kernels").click()
+    assert "376" in grid.inner_text()
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert not errors and not calls, (errors, calls)
     print(name, browser.version, "passed desktop and mobile-width offline interaction")
     browser.close()

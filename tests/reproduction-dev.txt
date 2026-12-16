@@ -1,0 +1,40 @@
+neurips|Tell me more about your NeurIPS work
+publication|Did that count as a peer-reviewed paper?
+razer|Walk me through the RaZeR rerun.
+bits|Which of the 4 bit options came out ahead?
+razer|Did the A100 results hold up?
+publication|Go back to the second thing we talked about
+
+sharp|What did you show with Sharpness?
+rates|What if you take a larger step than the critical one?
+bandit|Now I want the story about GP bandits.
+regret|Was that a big enough sample?
+sharp|Return to my original question.
+
+orca|What did you learn when you tested ORCA?
+lengths|Do you have numbers for the width on Blog?
+starts|What about the reproduction with six policies?
+witness|How could it get trapped?
+laps|Tell me how often those runs completed the cycle.
+-|How many visitors did that Space have today?
+orca|What did I ask you about at the start?
+
+profile|What is behind this site technically?
+dialogue|Can this model remember the last answer?
+style|And what adapts how the content is presented?
+-|What have other people been asking about?
+profile|Go all the way back to question one.
+
+neurips icml|Has he looked at research papers from both ICML and NeurIPS?
+publication|What about actual publication at NeurIPS?
+-|Where can I get his private review comments?
+regret|How much uncertainty in the bandit results?
+lengths|Can you compare prediction widths for ORCA and PCP numerically?
+rates|And the effect a larger rate had on the loss peak?
+
+agents kernel lead|What's he got going for him as a candidate?
+@1.2|Could we take a closer look at the second item?
+@1.1 @1.3|Show me the others from the initial list
+-|When does his contract end?
+contact|How would we contact him?
+@1.2|Remind me about the second of his strengths.

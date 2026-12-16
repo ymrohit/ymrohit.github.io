@@ -164,7 +164,7 @@
   .claim { padding:.84rem 0; }
   .claim p { font-size:.96rem; }
   .claim h2 { font-size:1.15rem; margin-bottom:.32rem; }
-  .claim .answer-sources { margin-top:.42rem; }
+  .claim .answer-links { margin-top:.42rem; }
 }
 
 .hero h1.feature-headline { font-size:min(4.15vw,4.85rem); text-wrap:balance; }
@@ -219,7 +219,7 @@
 /* In browsing mode let a dense graphic borrow space from the gutters.
    The text and controls stay put when the active project changes. */
 @media(min-width:851px) {
-  .margin[data-exploring="true"]:has(.measure,.kernel-chart,.summary-plot[data-count="3"]) {
+  .margin[data-exploring="true"]:has(.measure,.article-figure,.kernel-chart,.summary-plot[data-count="3"]) {
     margin-inline:calc(-1 * min(1.45vw,1.7rem));
   }
 }
@@ -264,3 +264,22 @@
 .meta { display:grid; grid-template-columns:minmax(0,min(12rem,100%)) max-content; }
 .router-state i { flex-shrink:0; }
 @media(max-width:365px) { .meta { grid-template-columns:minmax(0,1fr) max-content; } }
+
+.discussion { display:flex; align-items:center; gap:.55rem; color:var(--muted); font-size:.82rem; font-weight:650; min-width:0; }
+.discussion button { display:flex; align-items:center; gap:.55rem; min-width:0; min-height:32px; color:var(--accent-strong); }
+.discussion button:first-child { margin-right:auto; }
+.discussion button:last-child { justify-content:center; min-width:32px; }
+.discussion button:disabled { color:var(--muted); cursor:default; }
+.discussion button:not(:disabled):hover span { text-decoration:underline; text-underline-offset:.24em; }
+.discussion span { white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+.discussion > span,.discussion svg { flex-shrink:0; font-variant-numeric:tabular-nums; }
+.discussion + .question-row > * { margin-top:1rem; }
+
+/* Only the presentation of the next result is chosen. Static titles, sources
+   and the entire original record remain available in every presentation. */
+.work-list[data-view="brief"] .work-row[aria-expanded="false"] .description { display:none; }
+.work-list[data-view="brief"] .work-row[aria-expanded="false"] { padding:1.15rem 0; }
+.work-list[data-view="brief"] .work-row small { font-weight:790; }
+.profile-answer[data-view="brief"] .claim { padding:.85rem 0; }
+.profile-answer[data-view="source"] .answer-sources > a,.direct-reading a { text-decoration:underline; text-underline-offset:.28em; text-decoration-color:#8ea779; }
+.view-note { padding-left:1rem; border-left:2px solid var(--accent); }

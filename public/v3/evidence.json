@@ -572,7 +572,23 @@
       ],
       "labels": [
         "Entries targeting efficiency"
-      ]
+      ],
+      "figure": "experiments",
+      "requires": [
+        "halo",
+        "inkling",
+        "allocation",
+        "gpt",
+        "nemotron",
+        "mistral",
+        "qwen",
+        "meta",
+        "gemmatok",
+        "trade",
+        "grad",
+        "wall"
+      ],
+      "signature": "e09f10b8131b464763985902eb4d02414414bc1e9992bb42e221299ad8ecf438"
     },
     "feature": {
       "opening": "I optimise how",
@@ -593,7 +609,15 @@
       ],
       "labels": [
         "Less peak GPU allocation · 200 updates"
-      ]
+      ],
+      "figure": "memory",
+      "requires": [
+        "inkling",
+        "allocation",
+        "parity",
+        "wall"
+      ],
+      "signature": "7ec440016b7ba2f6e2535ee379f52d9bc6f20e958b57a4d2f00915593ec9da71"
     },
     "feature": {
       "opening": "I train models with",
@@ -624,7 +648,12 @@
       ],
       "labels": [
         "GiB allocated · 16 updates"
-      ]
+      ],
+      "figure": "short",
+      "requires": [
+        "inkshort"
+      ],
+      "signature": "4d06d94b8a4e49861c3d208d9513fba29ff84e5409e352f871cef9ef9996eb8a"
     }
   },
   {
@@ -650,7 +679,13 @@
       ],
       "labels": [
         "Rated completions per second per GPU"
-      ]
+      ],
+      "figure": "nemotron",
+      "requires": [
+        "nemotron",
+        "grad"
+      ],
+      "signature": "55789ad58a6f61b6cef188fe0141ee35b1abf6982813d27c15325a27340c2701"
     },
     "feature": {
       "opening": "I made GRPO",
@@ -673,7 +708,13 @@
       "labels": [
         "Gradient spike",
         "Retest on a fresh seed"
-      ]
+      ],
+      "figure": "spike",
+      "requires": [
+        "grad",
+        "nemotron"
+      ],
+      "signature": "56e55887db03a52ed61beddf5f4a52cc453a815fb9924d58c0fa8316e8a4a3ce"
     }
   },
   {
@@ -690,7 +731,17 @@
       ],
       "labels": [
         "Raw tokenization gain · four workloads"
-      ]
+      ],
+      "figure": "preProcessing",
+      "requires": [
+        "tokenizers",
+        "mistral",
+        "qwen",
+        "meta",
+        "gemmatok",
+        "batching"
+      ],
+      "signature": "e94270b12781eae3e4aac02f85727bd5824be630d0c8564070e681cfc13391eb"
     },
     "feature": {
       "opening": "I speed up data",
@@ -721,7 +772,13 @@
       ],
       "labels": [
         "Million tokens per second"
-      ]
+      ],
+      "figure": "mistral",
+      "requires": [
+        "mistral",
+        "batching"
+      ],
+      "signature": "2a1d52b95798e203be7b9154ed60ed6e50983ea4d0b9943ce1c617167be1a8bb"
     },
     "feature": {
       "opening": "I cut the wait for",
@@ -742,7 +799,12 @@
       ],
       "labels": [
         "More tokens per second · Spark Open"
-      ]
+      ],
+      "figure": "muse",
+      "requires": [
+        "meta"
+      ],
+      "signature": "42642fee839f2a302bae630a9abcccba2ec11f5728f5df2b1904ea126fd5cb64"
     }
   },
   {
@@ -766,7 +828,13 @@
       ],
       "labels": [
         "Million tokens per second"
-      ]
+      ],
+      "figure": "qwen",
+      "requires": [
+        "qwen",
+        "hfnoise"
+      ],
+      "signature": "406d2e8dd750e62baa7ac09d12364aea33b84c149f716dc62ebb24820e409789"
     }
   },
   {
@@ -791,7 +859,13 @@
       ],
       "labels": [
         "Million tokens per second"
-      ]
+      ],
+      "figure": "gemma",
+      "requires": [
+        "gemmatok",
+        "noise"
+      ],
+      "signature": "5830832ec742531d137a20ace06f2a0fd8097db3eb7857b688d6893b7c6972a4"
     }
   },
   {
@@ -817,7 +891,13 @@
       ],
       "labels": [
         "Peak allocation · GiB"
-      ]
+      ],
+      "figure": "teacher",
+      "requires": [
+        "gpt",
+        "trade"
+      ],
+      "signature": "c2eb730e5a751b84045af8685be0b2921f9cd815e0e4b447edb815a6221be134"
     },
     "feature": {
       "opening": "I made distillation",
@@ -862,7 +942,13 @@
       ],
       "labels": [
         "Hackathon studies"
-      ]
+      ],
+      "figure": "reproductions",
+      "requires": [
+        "neurips",
+        "publication"
+      ],
+      "signature": "3ed313145550bc09749f0995958119050a5df223b5aa523df871d65289e1c72c"
     },
     "feature": {
       "opening": "I check whether",
@@ -883,7 +969,13 @@
       ],
       "labels": [
         "Perplexities matched · A100"
-      ]
+      ],
+      "figure": "quantisation",
+      "requires": [
+        "razer",
+        "bits"
+      ],
+      "signature": "6d247530c2a00e2d8b7d156125ca19042d13b46ed036bc25cb138cee7ddc4b81"
     },
     "feature": {
       "opening": "I rerun the tests",
@@ -905,7 +997,13 @@
       ],
       "labels": [
         "Training steps with loss peaks"
-      ]
+      ],
+      "figure": "curves",
+      "requires": [
+        "sharp",
+        "rates"
+      ],
+      "signature": "02907a84081842da490a9efa87728260200c44d5be92e5dc32de4c55b02e396e"
     }
   },
   {
@@ -921,7 +1019,13 @@
       ],
       "labels": [
         "Synthetic settings"
-      ]
+      ],
+      "figure": "regrets",
+      "requires": [
+        "bandit",
+        "regret"
+      ],
+      "signature": "172b66b019eb2a1ee1a7cdbe43e81095ae4f3f58f826b650aaf2d6ea1d8427db"
     }
   },
   {
@@ -937,7 +1041,13 @@
       ],
       "labels": [
         "Forest fits per dataset"
-      ]
+      ],
+      "figure": "widths",
+      "requires": [
+        "orca",
+        "lengths"
+      ],
+      "signature": "189a203b9507133995d7b7096cd43248f3be0379638d004945dcf02e2416d409"
     }
   },
   {
@@ -954,7 +1064,14 @@
       ],
       "labels": [
         "Independent replay"
-      ]
+      ],
+      "figure": "cycle",
+      "requires": [
+        "starts",
+        "laps",
+        "witness"
+      ],
+      "signature": "33fdec61635e370ac273f0f02a1d3833250c1c4b8efe9174ab984a84e582256f"
     }
   },
   {
@@ -1015,7 +1132,12 @@
       ],
       "labels": [
         "Model-written kernels in the stability set"
-      ]
+      ],
+      "figure": "stability",
+      "requires": [
+        "kernel"
+      ],
+      "signature": "a584a9a4794393d1181a9dfe27abd00f4ee2030edf217237854b6aa32cf0867b"
     },
     "feature": {
       "opening": "I train AI to write",
@@ -1044,7 +1166,14 @@
       ],
       "labels": [
         "Kernels written by the model"
-      ]
+      ],
+      "figure": "learning",
+      "requires": [
+        "trainkernel",
+        "loop",
+        "kernel"
+      ],
+      "signature": "97929309416de6d8eebd2444121450ad39acd7ad401648c670ec82938cf87f63"
     }
   },
   {
@@ -1060,7 +1189,13 @@
       ],
       "labels": [
         "Seeds tested on one RTX 4090"
-      ]
+      ],
+      "figure": "seeds",
+      "requires": [
+        "small",
+        "ablation"
+      ],
+      "signature": "3c8ebf57987d1ed2bf8b3a8a9cdd2086e0fe7223c1c88ae5e3752ebd7aedb41b"
     }
   },
   {
@@ -1518,7 +1653,21 @@
       ],
       "labels": [
         "Hugging Face articles"
-      ]
+      ],
+      "figure": "readingIndex",
+      "requires": [
+        "writing",
+        "loop",
+        "kernel",
+        "trainkernel",
+        "small",
+        "ablation",
+        "inkling",
+        "allocation",
+        "parity",
+        "wall"
+      ],
+      "signature": "0daa7bfd35b0437e85d5f7d309e8da7b1d930a5d73c8efe5a2805002f71543ed"
     }
   },
   {
@@ -1563,6 +1712,879 @@
         "Compile",
         "Test correctness",
         "Measure time"
+      ],
+      "figure": "judge",
+      "requires": [
+        "review",
+        "controls"
+      ],
+      "signature": "e587802f1648203f5797f3f28e3c702b01a68b0526eb950f0a11f84c8be2c627"
+    }
+  },
+  {
+    "id": "packing",
+    "title": "Inkling · packed experts",
+    "text": "Stock Halo expands every frozen expert to BF16 on one GPU. Rohit kept the original NVFP4 and MXFP8 weights packed, decoding one projection at a time. Only the attention adapters needed training.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-inkling.html",
+    "extension": true,
+    "facet": "What changed in memory",
+    "visual": {
+      "kind": "sequence",
+      "values": [
+        "frozen expert",
+        "packed",
+        "one projection"
+      ],
+      "labels": [
+        "Frozen experts",
+        "Packed weights",
+        "Decode on demand"
+      ],
+      "figure": "packed",
+      "requires": [
+        "packing",
+        "inkling"
+      ],
+      "signature": "4a5d9c12f0d47075c096b0ab24949d8dc7c53890f1397903e75e8a742a3846ed"
+    }
+  },
+  {
+    "id": "tiles",
+    "title": "Inkling · decoder design",
+    "text": "Each of Inkling Mini’s 24 down projections spans 1,152 columns. A 256-column tile left a remainder and triggered eager unpacking. Rohit added a 128-column path so nine tiles cover the projection exactly.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-inkling.html",
+    "extension": true,
+    "facet": "Fitting the projection",
+    "visual": {
+      "kind": "series",
+      "values": [
+        "256",
+        "128"
+      ],
+      "labels": [
+        "Old tile",
+        "New tile"
+      ],
+      "title": "Columns per tile",
+      "figure": "tiles",
+      "requires": [
+        "tiles",
+        "packing"
+      ],
+      "signature": "f1576d1f7781972630d1ac3dfce22a8b6f9d1e345b228f86b3b8b64346394fd3"
+    }
+  },
+  {
+    "id": "allocation",
+    "title": "Inkling · peak allocation",
+    "text": "In the long Inkling run, peak allocation fell from 53.63 to 22.66 GiB on a single H200. That freed 30.97 GiB at the peak. The experiment did not measure financial savings.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-inkling.html",
+    "extension": true,
+    "facet": "Memory released at peak",
+    "visual": {
+      "kind": "compare",
+      "values": [
+        "53.63",
+        "22.66"
+      ],
+      "labels": [
+        "GiB allocated · 200 updates"
+      ],
+      "figure": "memory",
+      "requires": [
+        "allocation",
+        "inkling"
+      ],
+      "signature": "4c980e74b7b71569bbaf0a004d605df39234f44ed497388064ba2d1d2b9df49e"
+    }
+  },
+  {
+    "id": "parity",
+    "title": "Inkling · correctness checks",
+    "text": "Rohit ran three matched pairs of 200 updates, with 1,024 attended tokens per update. Inputs and losses agreed. All 240 trained tensors were byte-identical to the baseline in every pair. Accuracy on new tasks remains untested.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-inkling.html",
+    "extension": true,
+    "facet": "Verifying unchanged output",
+    "visual": {
+      "kind": "count",
+      "values": [
+        "three"
+      ],
+      "labels": [
+        "Pairs with all 240 tensors identical"
+      ],
+      "figure": "parity",
+      "requires": [
+        "parity",
+        "inkling"
+      ],
+      "signature": "1f1efb51894edcadf3584db8679a134cf6ae21ec9ed15d02967df68c36dc7588"
+    }
+  },
+  {
+    "id": "wall",
+    "title": "Inkling · time and throughput",
+    "text": "On the longer Inkling workload, warm training throughput fell 3.05% at the paired median. The complete process finished 1.51% sooner. The two measurements cover different parts of the run.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-inkling.html",
+    "extension": true,
+    "facet": "Time versus throughput",
+    "visual": {
+      "kind": "series",
+      "values": [
+        "3.05%",
+        "1.51%"
+      ],
+      "labels": [
+        "Warm rate fell",
+        "Total time fell"
+      ],
+      "title": "Relative change on one H200",
+      "figure": "timing",
+      "requires": [
+        "wall",
+        "inkling"
+      ],
+      "signature": "c94457cea4e17977bcaa5743ee4fb01c68bdede68c068f66f650333f75f4d06f"
+    }
+  },
+  {
+    "id": "device",
+    "title": "Inkling · hardware limits",
+    "text": "The 200-update training run used an H200 and reserved up to 23.14 GiB. On an RTX 4090, Rohit verified only the decoder. Full training on a physical 24 GiB card remains untested. The result cannot predict savings on another workload.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-inkling.html",
+    "extension": true,
+    "facet": "What carries over",
+    "visual": {
+      "kind": "sequence",
+      "values": [
+        "H200",
+        "RTX 4090",
+        "untested"
+      ],
+      "labels": [
+        "H200 training",
+        "4090 decoder",
+        "24 GiB training untested"
+      ],
+      "figure": "decoder",
+      "requires": [
+        "device",
+        "sample"
+      ],
+      "signature": "32b3593e6f59dac5a3cbead06af8ea468d29b306f93b3ec87bc5b744b73a963b"
+    }
+  },
+  {
+    "id": "sample",
+    "title": "Inkling · RTX 4090 decoder",
+    "text": "On an RTX 4090, all 110,592 sampled BF16 values matched the stock converter. The sample covered four full rows from each of 24 down projections. This was a decoder check only.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-inkling.html",
+    "extension": true,
+    "facet": "Checking the decoder on consumer hardware",
+    "visual": {
+      "kind": "number",
+      "values": [
+        "110,592"
+      ],
+      "labels": [
+        "Sampled BF16 values matched"
+      ],
+      "figure": "decoder",
+      "requires": [
+        "sample",
+        "device"
+      ],
+      "signature": "20fa762b49677f55e00e11e7ee384e10b6f86e899b399fe1b3ed462e2007331a"
+    }
+  },
+  {
+    "id": "shapes",
+    "title": "KernelSmith · other workloads",
+    "text": "The compiler won 51 of 440 shape and precision tests across 37 kernels. Of those losses, 46 came at 16,384 × 2,048. A speedup at one shape does not guarantee a win at another.",
+    "url": "https://github.com/ymrohit/ouroboros-kernelsmith/blob/b0e8e49f18e94cea21cdb05a3e298b08240dd2ee/reports/rebench_shapes_v2_qwen3.6-27b.md",
+    "extension": true,
+    "facet": "Where the compiler won",
+    "visual": {
+      "kind": "ratio",
+      "values": [
+        "51",
+        "440"
+      ],
+      "labels": [
+        "Shape and precision tests lost"
+      ],
+      "figure": "shapeGrid",
+      "requires": [
+        "shapes",
+        "kernel"
+      ],
+      "signature": "6a69c7f64439519df66a3fb649079fc71e67fe2e4780267fad5980e38582a617"
+    }
+  },
+  {
+    "id": "grid",
+    "title": "KernelSmith · test design",
+    "text": "Rohit recompiled the max-autotune baseline for every combination of dimensions and precision. All 37 kernels passed a second check with rotating buffers at the main shape to reduce the benefit of warm caches.",
+    "url": "https://github.com/ymrohit/ouroboros-kernelsmith/blob/b0e8e49f18e94cea21cdb05a3e298b08240dd2ee/reports/rebench_shapes_v2_qwen3.6-27b.md",
+    "extension": true,
+    "facet": "Controlling for warm caches",
+    "visual": {
+      "kind": "count",
+      "values": [
+        "37"
+      ],
+      "labels": [
+        "Kernels passed the rotating-buffer check"
+      ],
+      "figure": "shapeGrid",
+      "requires": [
+        "grid",
+        "shapes"
+      ],
+      "signature": "05326c73919ee32da5bfca79d8be3a97d0e141c7642d979dc0a1e0bb82156436"
+    }
+  },
+  {
+    "id": "scope",
+    "title": "Production AI · scope of results · CV",
+    "text": "Five Slack agents are in daily use at Xeal Pharma. The public examples establish adoption and the tasks automated. They do not quantify staff hours saved, return on investment or headcount reductions.",
+    "url": "#xeal-ai",
+    "extension": true,
+    "facet": "What the usage figures show",
+    "visual": {
+      "kind": "count",
+      "values": [
+        "Five"
+      ],
+      "labels": [
+        "Agents in daily use · no published ROI"
+      ]
+    }
+  },
+  {
+    "id": "boundary",
+    "title": "Product matching · scope of accuracy · CV",
+    "text": "The 99% accuracy reported at Xeal applies to matching pharmaceutical product names to stock codes. It does not measure the quality of clinical decisions or performance on a new catalogue.",
+    "url": "#xeal-ai",
+    "extension": true,
+    "facet": "Where the accuracy applies",
+    "visual": {
+      "kind": "fraction",
+      "values": [
+        "99%"
+      ],
+      "labels": [
+        "Name-to-code matching only"
+      ]
+    }
+  },
+  {
+    "id": "evidence",
+    "title": "KernelSmith · hardware transfer",
+    "text": "Kernel Mint tested the kernel-generation approach on one RTX 4090 across three seeds with a smaller model. That supports trying the method on a consumer GPU. Timing still depends on the device and workload.",
+    "url": "https://huggingface.co/blog/YMRohit/ouroboros-kernel-mint",
+    "extension": true,
+    "facet": "A smaller hardware test",
+    "visual": {
+      "kind": "count",
+      "values": [
+        "three"
+      ],
+      "labels": [
+        "Seeds · one RTX 4090"
+      ],
+      "figure": "seeds",
+      "requires": [
+        "evidence",
+        "small"
+      ],
+      "signature": "d81b9eb4ece7812b1ac60cae39460a738a9ff750ccfe73897384b31deb568ddd"
+    }
+  },
+  {
+    "id": "trade",
+    "title": "Halo · budgeting GPU memory",
+    "text": "Sharing the teacher weights reduced peak allocation for GPT-OSS on an H200. The 16-update run took 137.8 seconds, up from 53.8. Fitting a job into memory can come at a cost in time. This test cannot forecast another team’s GPU bill.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-gpt-oss.html",
+    "extension": true,
+    "facet": "A workload that took longer",
+    "visual": {
+      "kind": "compare",
+      "values": [
+        "53.8",
+        "137.8"
+      ],
+      "labels": [
+        "Total seconds · GPT-OSS"
+      ],
+      "figure": "teacher",
+      "requires": [
+        "trade",
+        "gpt"
+      ],
+      "signature": "b5270e96dbbd7404ccef2472f2786a343ffaa7243dbc95c68a0a3029ef4cd61c"
+    }
+  },
+  {
+    "id": "dialogue",
+    "title": "Conversation memory on this site",
+    "text": "The browser can use up to eight earlier exchanges to interpret follow-ups. It keeps them in this tab. Clear context removes the conversation. The reading preferences are separate and can be reset under Adaptive view.",
+    "url": "https://github.com/ymrohit/ymrohit.github.io/tree/main/ml",
+    "extension": true,
+    "facet": "Remembering the discussion",
+    "visual": {
+      "kind": "count",
+      "values": [
+        "eight"
+      ],
+      "labels": [
+        "Previous exchanges available in this tab"
+      ]
+    }
+  },
+  {
+    "id": "presentation",
+    "title": "How this page adapts",
+    "text": "The page learns which topics and formats you explore. It can emphasise outcomes, methods or source links. It never tries to identify your profession. Your browser can reuse public model files across visits.",
+    "url": "https://github.com/ymrohit/ymrohit.github.io/tree/main/src",
+    "extension": true,
+    "facet": "Adapting the presentation",
+    "visual": {
+      "kind": "sequence",
+      "values": [
+        "outcomes",
+        "methods",
+        "source links"
+      ],
+      "labels": [
+        "Outcomes",
+        "Methods",
+        "Source links"
+      ]
+    }
+  },
+  {
+    "id": "loop",
+    "title": "OUROBOROS · the training loop",
+    "text": "The model proposes Triton programs. An independent referee checks them against PyTorch and times the correct ones. A verified winner becomes the next training example. That lets the model learn from its own successes.",
+    "url": "https://huggingface.co/blog/YMRohit/ouroboros",
+    "extension": true,
+    "facet": "How a verifier becomes a teacher",
+    "visual": {
+      "kind": "sequence",
+      "values": [
+        "proposes",
+        "checks",
+        "times",
+        "training"
+      ],
+      "labels": [
+        "Propose",
+        "Verify",
+        "Time",
+        "Learn"
+      ],
+      "figure": "learning",
+      "requires": [
+        "loop",
+        "trainkernel"
+      ],
+      "signature": "d9ea7de1c597b25f4276cf8d0ca59ac706e8d4263b6bf97d8dc979c78404f581"
+    }
+  },
+  {
+    "id": "controls",
+    "title": "Kernel Mint · testing the referee",
+    "text": "Rohit tested the referee itself. Its 30 cases include programs that only handle one shape, reuse a stale result or change the input. Those three controls were rejected on both an RTX 4090 and an H200.",
+    "url": "https://huggingface.co/blog/YMRohit/ouroboros-kernel-mint",
+    "extension": true,
+    "facet": "Checking the judge",
+    "visual": {
+      "kind": "count",
+      "values": [
+        "30"
+      ],
+      "labels": [
+        "Referee test cases on both GPUs"
+      ],
+      "figure": "judge",
+      "requires": [
+        "controls",
+        "review"
+      ],
+      "signature": "91c59761ac6544baa9cc756dce6b6b51497dea5e6b91d5f3f718788dfd601119"
+    }
+  },
+  {
+    "id": "ablation",
+    "title": "Kernel Mint · three seeds",
+    "text": "On one RTX 4090, four training variants ran with three seeds each. All 12 runs beat the compiler on geometric mean speed. The results were too close to rank the training variants reliably. Some individual operations still lost.",
+    "url": "https://huggingface.co/blog/YMRohit/ouroboros-kernel-mint",
+    "extension": true,
+    "facet": "Changing the training recipe",
+    "visual": {
+      "kind": "count",
+      "values": [
+        "12"
+      ],
+      "labels": [
+        "Runs above the compiler on average"
+      ],
+      "figure": "seeds",
+      "requires": [
+        "ablation",
+        "small"
+      ],
+      "signature": "f38619b27cffafeae575846959ea02b604000cdc3ddfd6e4bdd070f28c063f03"
+    }
+  },
+  {
+    "id": "softplus",
+    "title": "OUROBOROS · a new pattern",
+    "text": "On familiar operations, searching several candidates with the referee was already effective. For softplus fusions, learning from verified winners helped the model handle numerical overflow. On the second pass it produced valid kernels for 8 out of 8 cases.",
+    "url": "https://huggingface.co/blog/YMRohit/ouroboros",
+    "extension": true,
+    "facet": "Learning an unfamiliar operation",
+    "visual": {
+      "kind": "ratio",
+      "values": [
+        "8",
+        "8"
+      ],
+      "labels": [
+        "Valid softplus cases on the second pass"
+      ],
+      "figure": "overflow",
+      "requires": [
+        "softplus",
+        "loop"
+      ],
+      "signature": "da11cf7aa8d013ebba00aca25db43a6701c3e82ec064c5904c67a74155d504a2"
+    }
+  },
+  {
+    "id": "limitsgpu",
+    "title": "OUROBOROS · scope",
+    "text": "The speedups cover memory-bound operations fused into a single GPU kernel. The baseline was torch.compile with max-autotune. These tests do not establish a general advantage over cuBLAS, FlashAttention or other vendor libraries.",
+    "url": "https://huggingface.co/blog/YMRohit/ouroboros",
+    "extension": true,
+    "facet": "Where the result applies",
+    "visual": {
+      "kind": "sequence",
+      "values": [
+        "memory-bound",
+        "fused",
+        "torch.compile"
+      ],
+      "labels": [
+        "Memory-bound work",
+        "Fused operators",
+        "Compiler comparison"
+      ],
+      "figure": "limits",
+      "requires": [
+        "limitsgpu",
+        "kernel"
+      ],
+      "signature": "39bcf8c939013daa3ea66d7c8b1ad96ff86985a2a1d82454f0c37c618a685c22"
+    }
+  },
+  {
+    "id": "firstgrid",
+    "title": "KernelSmith · first shape grid",
+    "text": "The first 32 operators averaged 1.4943× the compiler speed on a geometric mean across 376 shape and precision tests. The compiler won 38 tests. A separate report covers the other 37 operators.",
+    "url": "https://github.com/ymrohit/ouroboros-kernelsmith/blob/b0e8e49f18e94cea21cdb05a3e298b08240dd2ee/reports/rebench_shapes_qwen3.6-27b.json",
+    "extension": true,
+    "facet": "Testing other shapes",
+    "visual": {
+      "kind": "ratio",
+      "values": [
+        "38",
+        "376"
+      ],
+      "labels": [
+        "Compiler wins in the first grid"
+      ],
+      "figure": "firstGrid",
+      "requires": [
+        "firstgrid",
+        "kernel"
+      ],
+      "signature": "5cee2e1f64f008bdccf2a2fdd1870b190be070b8f8a0474ae1aaef023ce050eb"
+    }
+  },
+  {
+    "id": "kernelset",
+    "title": "KernelSmith · repeatability",
+    "text": "The 27B experiment reported 76 compiler-beating kernels. Only 69 passed through five repeated measurements. The other seven were single trials on unfamiliar problems, so Rohit reports them separately.",
+    "url": "https://huggingface.co/blog/YMRohit/ouroboros-kernel-mint",
+    "extension": true,
+    "facet": "What was repeated",
+    "visual": {
+      "kind": "ratio",
+      "values": [
+        "69",
+        "76"
+      ],
+      "labels": [
+        "Kernels in the five-run set"
+      ],
+      "figure": "probes",
+      "requires": [
+        "kernelset",
+        "kernel"
+      ],
+      "signature": "b5bb89bed10163e90bbd547b3912d3b04e94ce050d570a91c4640a2b4e1d7c21"
+    }
+  },
+  {
+    "id": "batching",
+    "title": "Halo · batching documents",
+    "text": "Halo called the tokenizer once per document. Rohit batched the calls and wrote the results directly to Arrow. A character limit bounded each Mistral batch. Every launch returned the same 104,641,091 token IDs.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-mistral.html",
+    "extension": true,
+    "facet": "Batching the tokenizer",
+    "visual": {
+      "kind": "sequence",
+      "values": [
+        "document",
+        "batched",
+        "Arrow"
+      ],
+      "labels": [
+        "Documents",
+        "Batched calls",
+        "Arrow"
+      ],
+      "figure": "batches",
+      "requires": [
+        "batching",
+        "mistral"
+      ],
+      "signature": "31b8c406d7d6771686ef4f4b1821b0e6dce91363a5cc9001c28b494f06802be5"
+    }
+  },
+  {
+    "id": "ministral",
+    "title": "Halo · time to first update",
+    "text": "A separate test used the smaller Ministral 3B model. From raw documents to the first completed training update, elapsed time fell from 59.32 to 52.96 seconds. This measured a larger part of the job than tokenization alone.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-mistral.html",
+    "extension": true,
+    "facet": "From text to a training step",
+    "visual": {
+      "kind": "compare",
+      "values": [
+        "59.32",
+        "52.96"
+      ],
+      "labels": [
+        "Seconds to first update · Ministral 3B"
+      ],
+      "figure": "firstStep",
+      "requires": [
+        "ministral"
+      ],
+      "signature": "4d9aecb8b4a4f1b11e40f4f8144e7d867b93da01bff5d9824792127807e72844"
+    }
+  },
+  {
+    "id": "hfnoise",
+    "title": "Halo · repeating Qwen",
+    "text": "The first Qwen comparison showed a 28.81% gain inside a 76.11% noise margin. Rohit repeated the test with six launches per version on a fresh host. The 45.85% gain then cleared the 2.86% margin.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-hf.html",
+    "extension": true,
+    "facet": "Testing a noisy result",
+    "visual": {
+      "kind": "series",
+      "values": [
+        "28.81",
+        "76.11",
+        "45.85",
+        "2.86"
+      ],
+      "labels": [
+        "First gain",
+        "Noise",
+        "Repeat gain",
+        "New noise"
+      ],
+      "title": "Qwen throughput change and timing noise · %",
+      "figure": "qwenNoise",
+      "requires": [
+        "hfnoise",
+        "qwen"
+      ],
+      "signature": "e9b20168ea8f49d309b56dfc6170971c97a58a955eb296c1d856591a37410f47"
+    }
+  },
+  {
+    "id": "noise",
+    "title": "Halo · repeating Gemma",
+    "text": "The first Gemma comparison showed a 41.12% gain inside a 79.88% noise margin. On the planned repeat, throughput improved 37.20% with a 3.24% margin. The full process went from 46.05 to 37.90 seconds.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-gemma.html",
+    "extension": true,
+    "facet": "Retesting the Gemma tokenizer",
+    "visual": {
+      "kind": "compare",
+      "values": [
+        "46.05",
+        "37.90"
+      ],
+      "labels": [
+        "Full process in seconds · Gemma"
+      ],
+      "figure": "gemmaNoise",
+      "requires": [
+        "noise",
+        "gemmatok"
+      ],
+      "signature": "15cba695e41d3ae13bde32f2fa835a4b8ac770bff4fe08e3d9075d3da333965b"
+    }
+  },
+  {
+    "id": "sharing",
+    "title": "Halo · sharing frozen weights",
+    "text": "The student kept its frozen weights. The teacher borrowed identical tensors and rebuilt differing layers using a lossless patch. Keeping its own output head let the teacher make its own predictions while both models fit on one H200.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-gpt-oss.html",
+    "extension": true,
+    "facet": "Removing duplicate weights",
+    "visual": {
+      "kind": "sequence",
+      "values": [
+        "frozen weights",
+        "identical tensors",
+        "lossless patch"
+      ],
+      "labels": [
+        "Frozen weights",
+        "Shared tensors",
+        "Patch differences"
+      ],
+      "figure": "sharing",
+      "requires": [
+        "sharing",
+        "gpt"
+      ],
+      "signature": "7927ec0393ccf58ec3d1f914e81ebff37013262ec7c8d661343b05ba4866242e"
+    }
+  },
+  {
+    "id": "scan",
+    "title": "Halo · the Mamba scan",
+    "text": "Nemotron Lightning has 23 Mamba layers. Halo copied a shared matrix for each head, then applied a different decay. Rohit wrote forward and backward Triton kernels that use the shared matrix directly.",
+    "url": "https://ymrohit-halo-competition-entries.static.hf.space/opt-nemotron.html",
+    "extension": true,
+    "facet": "Removing repeated copies",
+    "visual": {
+      "kind": "sequence",
+      "values": [
+        "shared matrix",
+        "forward",
+        "backward"
+      ],
+      "labels": [
+        "Shared matrix",
+        "Forward pass",
+        "Backward pass"
+      ],
+      "figure": "matrix",
+      "requires": [
+        "scan",
+        "nemotron"
+      ],
+      "signature": "c27079cc6f0cc151a1441bfe1d1d6e2b66a2f064e4bc9a74238ee9a4dc8f6888"
+    }
+  },
+  {
+    "id": "publication",
+    "title": "NeurIPS · submission status",
+    "text": "The five NeurIPS studies are hackathon submissions with code, reports and a public agent trace. Those submissions do not establish conference paper acceptance, peer review or a competition placing.",
+    "url": "https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/neurips26-repro-agent-trace",
+    "extension": true,
+    "facet": "Hackathon submission status",
+    "visual": {
+      "kind": "count",
+      "values": [
+        "five"
+      ],
+      "labels": [
+        "Hackathon studies"
+      ],
+      "figure": "reproductions",
+      "requires": [
+        "publication",
+        "neurips"
+      ],
+      "signature": "b74b30a78590ae6d378f37a8377f8416ed89c4995632eeba42c6993cc4f4b718"
+    }
+  },
+  {
+    "id": "bits",
+    "title": "RaZeR · four-bit results",
+    "text": "RaZeR had lower perplexity than both four-bit alternatives on 3B and 8B models on WikiText-2 and C4. On 3B WikiText-2 it measured 8.103 against 8.10 in the paper. Lower perplexity is better.",
+    "url": "https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/neurips26-repro-razer",
+    "extension": true,
+    "facet": "Four-bit comparison",
+    "visual": {
+      "kind": "number",
+      "values": [
+        "8.103"
+      ],
+      "labels": [
+        "RaZeR perplexity · 3B WikiText-2"
+      ],
+      "figure": "quantisation",
+      "requires": [
+        "bits",
+        "razer"
+      ],
+      "signature": "f895606f3db424afe1a9bc83b2fa3fe020acd30b0b4a5207e51b11461c78257b"
+    }
+  },
+  {
+    "id": "rates",
+    "title": "Sharpness · learning rate",
+    "text": "At the critical learning rate the weights stayed near the minimum. Raising the rate by 1% produced a loss peak at step 1,279. A 2% increase moved the peak to step 663.",
+    "url": "https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/neurips26-repro-sharpness",
+    "extension": true,
+    "facet": "When the loss peaks",
+    "visual": {
+      "kind": "series",
+      "values": [
+        "1,279",
+        "663"
+      ],
+      "labels": [
+        "1% higher",
+        "2% higher"
+      ],
+      "title": "Step of peak loss",
+      "figure": "curves",
+      "requires": [
+        "rates",
+        "sharp"
+      ],
+      "signature": "bba2da71838d3302b8f672e6e8de59a9613f4d8c983caa717b31d1793a5a6972"
+    }
+  },
+  {
+    "id": "regret",
+    "title": "GP Bandits · uncertainty",
+    "text": "Rohit compared the algorithms over 500 seeds in each of three settings. Both Thompson samplers beat PE-GP-UCB by more than three paired standard errors in every setting. Each method made 500 choices per seed.",
+    "url": "https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/neurips26-repro-bandits",
+    "extension": true,
+    "facet": "Replication and uncertainty",
+    "visual": {
+      "kind": "number",
+      "values": [
+        "500"
+      ],
+      "labels": [
+        "Seeds per synthetic setting"
+      ],
+      "figure": "regrets",
+      "requires": [
+        "regret",
+        "bandit"
+      ],
+      "signature": "d28de15ef3a46539e43235de43aef64ef4b83685ef5e32e5728ee37c3db42a15"
+    }
+  },
+  {
+    "id": "lengths",
+    "title": "ORCA · prediction set lengths",
+    "text": "On Blog, ORCA’s mean length was 9.95 against 8.12 for PCP, with both methods covering about 90% of cases. ORCA also produced wider sets on Fb1 and Fb2 under this protocol.",
+    "url": "https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/neurips26-repro-orca",
+    "extension": true,
+    "facet": "Width at similar coverage",
+    "visual": {
+      "kind": "series",
+      "values": [
+        "9.95",
+        "8.12"
+      ],
+      "labels": [
+        "ORCA",
+        "PCP"
+      ],
+      "title": "Mean length on Blog",
+      "figure": "widths",
+      "requires": [
+        "lengths",
+        "orca"
+      ],
+      "signature": "061ffb7b9d9512da478f5411078f7ced8265b98e3d452f96deaf50af292b542d"
+    }
+  },
+  {
+    "id": "witness",
+    "title": "Exploring Starts · counterexample",
+    "text": "With one prior observation and the specified tie choices, four legal starts have probability 4 in 25. That sequence can confine the process to two suboptimal policies, 100 and 101, indefinitely.",
+    "url": "https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/neurips26-repro-exploring-starts",
+    "extension": true,
+    "facet": "The two-policy trap",
+    "visual": {
+      "kind": "terms",
+      "values": [
+        "100",
+        "101"
+      ],
+      "labels": [
+        "Policies in the closed set"
+      ],
+      "figure": "cycle",
+      "requires": [
+        "witness",
+        "starts",
+        "laps"
+      ],
+      "signature": "ceff22c168b2a47a4a7905288a6c4cf21648ce20768cae7ded276c03d676a0ec"
+    }
+  },
+  {
+    "id": "laps",
+    "title": "Exploring Starts · observed cycles",
+    "text": "With one prior observation, 14 of 24 runs completed a six-policy lap. With eight prior observations, all 24 did. Seeing a cycle in a finite experiment cannot prove that it must always occur.",
+    "url": "https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/neurips26-repro-exploring-starts",
+    "extension": true,
+    "facet": "Completing a six-policy lap",
+    "visual": {
+      "kind": "series",
+      "values": [
+        "14",
+        "24"
+      ],
+      "labels": [
+        "One prior",
+        "Eight priors"
+      ],
+      "title": "Runs completing a lap out of 24",
+      "figure": "cycle",
+      "requires": [
+        "laps",
+        "starts",
+        "witness"
+      ],
+      "signature": "e523f84ef3421696ad9db726bb36433ebb37d5211e123a4ce4a66730d1a53c6a"
+    }
+  },
+  {
+    "id": "style",
+    "title": "Local learning · format",
+    "text": "The browser updates a small regression model while you read. It can show shorter summaries, fuller methods, direct sources or larger charts. The page keeps the current answer in place while learning what to emphasise next.",
+    "url": "https://github.com/ymrohit/ymrohit.github.io/blob/main/src/reading.js",
+    "extension": true,
+    "facet": "How the presentation changes",
+    "visual": {
+      "kind": "terms",
+      "values": [
+        "summaries",
+        "methods",
+        "sources",
+        "charts"
+      ],
+      "labels": [
+        "Reading preferences"
       ]
     }
   }

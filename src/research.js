@@ -31,14 +31,14 @@ export const misses = [
   ["Muse Glimmer fell inside the noise", "A tokenizer change that helped Muse Spark Open had no clear benefit on Glimmer. I limited the speedup claim to Spark.", note("meta")],
   ["KernelSmith lost 51 of 440 shape tests", "Across the 37 additional kernels, 46 losses occurred at 16,384 × 2,048. The five-run result only covers the headline shape. Check your own dimensions before choosing a kernel.", reports+"rebench_shapes_v2_qwen3.6-27b.md"],
   ["ORCA returned wider prediction sets", "In my NeurIPS hackathon reproduction, ORCA returned wider sets than PCP at comparable coverage on all three datasets. This comparison is specific to those datasets.", byId("neurips").relatedLinks[3].url],
-  ["The browser model missed two answerable questions", "In a 96-question comparison, the model declined a hiring panel briefing and a follow-up about my location. Five more answers selected a different set of sources from my reference. The published results include each question and both versions’ answers.", "https://github.com/ymrohit/ymrohit.github.io/blob/main/ml/field-results.json"],
+  ["Where the conversation breaks down", "In 36 conversations, the model matched my references on 91 of 108 follow-ups. It missed a question about how much throughput Halo lost. It also returned related facts for two requests it should have declined. The full report includes every answer.", "https://github.com/ymrohit/ymrohit.github.io/blob/main/ml/session-results.json"],
 ];
 
 // Labels and copy are the page content. All semantic comparisons use encoder output.
 export const projects = [
   ["ouroboros-kernelsmith", "KernelSmith", "69 kernels", "I trained a model to write Triton GPU kernels and tested them against torch.compile on an H200."],
   ["halo", "Halo", "57.74% less memory", "I kept frozen weights packed during training and checked that all 240 adapter tensors matched."],
-  ["profile-reasoner", "This website", "In your browser", "I trained small transformers to answer questions from public records. A separate model learns what interests you as you read."],
+  ["profile-reasoner", "This website", "In your browser", "I trained small transformers to answer questions and follow a conversation in this tab. The page learns which topics and formats you explore."],
   ["neurips", "NeurIPS 2026", "5 studies", "I reran published experiments for the ML Intern hackathon and found a counterexample in reinforcement learning."],
   ["crucible-studio", "Crucible Studio", "+13.3 points", "I tested generated code against problems the model couldn’t see, then let it repair its mistakes."],
   ["openscenesense-ollama", "OpenSceneSense Local", "Ollama", "I built a local video analysis pipeline for footage that needs to stay on one machine."],
@@ -89,6 +89,21 @@ export const prompts = [
   "How did you improve training speed for Nemotron?",
   "How did the RaZeR replication go?",
   "Why should I hire Rohit for an applied AI role? Give me two examples.",
+  "What counterexample did you find in Exploring Starts?",
+  "What happened in the GP Bandits study?",
+  "What did you show with Sharpness?",
+  "What happened above the critical learning rate?",
+  "What was the tiling issue with Inkling?",
+  "How did you verify that all 240 adapter tensors matched?",
+  "Was training faster after packing the weights?",
+  "Where did KernelSmith lose?",
+  "Which Kernel Mint training variant worked best?",
+  "Can I run Inkling training on a 4090?",
+  "Has Rohit mentored anyone?",
+  "How many earlier answers can this page remember?",
+  "How does the page learn my reading style?",
+  "Are these accepted NeurIPS papers?",
+  "How did Rohit automate dispatch?",
 ].map(text => ({key:"example/"+text,text}));
 
 export const measurements = halo.map(([name,slug,base,after,unit,headline,detail],i) =>

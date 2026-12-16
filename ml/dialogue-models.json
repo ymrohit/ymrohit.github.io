@@ -1,0 +1,105 @@
+{
+  "members": [
+    {
+      "config": {
+        "width": 144,
+        "depth": 1,
+        "drop": 0.156,
+        "heads": 8
+      },
+      "params": 558394,
+      "rows": 277747,
+      "args": {
+        "name": "list415",
+        "breadth": true,
+        "natural": true,
+        "clean": true,
+        "interview": true,
+        "resolve_sets": false,
+        "indexes": true,
+        "open_world": true,
+        "robust": true,
+        "joint": true,
+        "extended": true,
+        "combine": null,
+        "seed": 415,
+        "dialogues": 907,
+        "width": 144,
+        "depth": 1,
+        "heads": 8,
+        "drop": 0.156,
+        "epochs": 24,
+        "batch": 192,
+        "lr": 0.00148
+      }
+    },
+    {
+      "config": {
+        "width": 128,
+        "depth": 1,
+        "drop": 0.163,
+        "heads": 8
+      },
+      "params": 468490,
+      "rows": 277605,
+      "args": {
+        "name": "list628",
+        "breadth": true,
+        "natural": true,
+        "clean": true,
+        "interview": true,
+        "resolve_sets": false,
+        "indexes": true,
+        "open_world": false,
+        "robust": true,
+        "joint": true,
+        "extended": true,
+        "combine": null,
+        "seed": 628,
+        "dialogues": 419,
+        "width": 128,
+        "depth": 1,
+        "heads": 8,
+        "drop": 0.163,
+        "epochs": 24,
+        "batch": 192,
+        "lr": 0.00153
+      }
+    },
+    {
+      "config": {
+        "width": 128,
+        "depth": 1,
+        "drop": 0.162,
+        "heads": 8
+      },
+      "params": 468490,
+      "rows": 260723,
+      "args": {
+        "name": "voice174",
+        "breadth": true,
+        "natural": true,
+        "clean": true,
+        "interview": true,
+        "resolve_sets": true,
+        "open_world": true,
+        "robust": true,
+        "joint": true,
+        "extended": true,
+        "combine": null,
+        "seed": 174,
+        "dialogues": 907,
+        "width": 128,
+        "depth": 1,
+        "heads": 8,
+        "drop": 0.162,
+        "epochs": 22,
+        "batch": 192,
+        "lr": 0.00146
+      }
+    }
+  ],
+  "sha256": "06d4ae6c75039fcc9ebc06ce94522ef75cc1ec21fa132b233908d02f1a86da17",
+  "bytes": 1775869,
+  "window": 8
+}

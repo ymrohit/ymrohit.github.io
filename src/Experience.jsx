@@ -29,7 +29,7 @@ export function Experience({order,active,evidence}) {
           <h4>{role.title}</h4>
           <p>{role.lead}</p>
           {role.work && <dl>{[...role.work].sort(([a],[b])=>priority(role,a)-priority(role,b)).map(([topic,description]) =>
-            <div key={topic} data-observe={role.id+"/"+topic} className={active===role.id+"/"+topic?"tracking":""}><dt>{topic}</dt><dd>{description}</dd></div>)}</dl>}
+            <div key={topic} data-passage="prose" data-observe={role.id+"/"+topic} className={active===role.id+"/"+topic?"tracking":""}><dt>{topic}</dt><dd>{description}</dd></div>)}</dl>}
         </div>
       </article>)}
     </div>

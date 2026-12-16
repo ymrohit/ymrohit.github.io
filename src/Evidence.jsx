@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { StabilityPlot, sameSample } from "./Operators";
 import { profile } from "./data";
+import { chapterFor } from "./articles";
+import { halo } from "./research";
+import { inkling } from "./measurements.json";
 import { ArrowUpRightIcon, ArrowRightIcon } from "@primer/octicons-react";
 
 // Values are copied from the source. This renderer knows about quantities and
@@ -73,11 +76,33 @@ export function Diagram({visual}) {
 }
 
 function Link({source,children, ...props}) {
-  return <a href={source.url} target={source.url.startsWith("https:")?"_blank":undefined}
+  return <a data-reading="source" href={source.url} target={source.url.startsWith("https:")?"_blank":undefined}
     rel="noreferrer" {...props}>{children}<ArrowUpRightIcon size={14}/></a>;
 }
 
-function Illustration({source,visit}) {
+// Compare like units on a shared zero-based scale. Separate workloads
+// retain their own update counts and source links.
+const peaks={
+  memory:{values:inkling.memory,unit:"Peak GiB · 200 updates"},
+  short:{values:inkling.short,unit:"Peak GiB · 16 updates"},
+  teacher:{values:halo[1].slice(2,4),unit:"Peak GiB · 16 updates"},
+};
+function commonScale(sources) {
+  if (sources.length<2) return null;
+  const rows=sources.map(s=>peaks[s.visual?.figure]);
+  if (rows.every(Boolean))
+    return {rows,scale:Math.max(...rows.flatMap(r=>r.values))};
+  if (sources.every(s=>s.visual?.kind==="compare" && s.visual.labels[0]===sources[0].visual.labels[0])) {
+    const rows=sources.map(s=>({values:s.visual.values,unit:s.visual.labels[0]}));
+    return {rows,scale:Math.max(...rows.flatMap(r=>r.values.map(x=>numeric(x.split("–").at(-1)))))};
+  }
+  return null;
+}
+function Illustration({source,visit,shared,index}) {
+  if (shared) {
+    const {unit,values}=shared.rows[index];
+    return <Comparison labels={["Stock","Tuned"]} values={values.map(v=>typeof v==="number"?v.toFixed(2):v)} unit={unit} scale={shared.scale}/>;
+  }
   if (!source.examples?.length) return <Diagram visual={source.visual}/>;
   return <div className="applied-tools">
     <small>Related work</small>
@@ -88,11 +113,12 @@ function Illustration({source,visit}) {
   </div>;
 }
 
-export function EvidenceSummary({sources,focus,onFocus,preview,role,title,visit}) {
+export function EvidenceSummary({sources,focus,onFocus,preview,role,title,visit,view}) {
+  const shared=commonScale(sources);
   const selected = sources.find(s=>s.id===focus);
   const extra = selected?.excerpt && selected.text.slice(selected.excerpt.length).trim();
   const count = new Set(sources.map(s=>s.url)).size;
-  return <article className={"proof summary-plot swap"+(role?" role-summary":"")} data-count={sources.length}>
+  return <article className={"proof summary-plot swap"+(role?" role-summary":"")} data-view={view?.mode} data-count={sources.length}>
     <div className="proof-heading"><strong>{title || (preview?"Related evidence":sources.length>1?"At a glance":"Supporting evidence")}</strong>
       <small>{count>1 && count===sources.length ? count+" sources" : role?.company || (sources.length>1 ? sources.length+" examples" : sources[0].url.startsWith("#")?"CV":"Public record")}</small>
     </div>
@@ -103,8 +129,9 @@ export function EvidenceSummary({sources,focus,onFocus,preview,role,title,visit}
         {sources.length>1 && <span className="ordinal">{ordinal(i)}</span>}
         <strong>{source.title.replace(" · CV","")}</strong>
       </Link>}</figcaption>
-      <div className="diagram"><Illustration source={source} visit={visit}/></div>
+      <div className="diagram"><Illustration source={source} visit={visit} shared={shared} index={i}/></div>
     </figure>)}
+    {shared && <small className="scale-note">Same scale across separate experiments. Each bar starts at zero.</small>}
     {sources.length>1 && extra && <div className="continuation swap" key={selected.id}>
       <small>{selected.title.replace(" · CV","")}</small>
       <p>{extra}</p>
@@ -115,40 +142,53 @@ export function EvidenceSummary({sources,focus,onFocus,preview,role,title,visit}
   </article>;
 }
 
-function Statement({source,grouped}) {
-  const [full,setFull]=useState(false);
+function Statement({source,grouped,mode}) {
+  const [full,setFull]=useState(mode==="method");
   // For an overview, make the rest of a long passage available in place.
   // Keep qualifications on trade-offs, scope and caveats with the claim.
   const text=source.sentence;
-  const compact=grouped && source.excerpt && text.startsWith(source.excerpt) && source.excerpt.length<text.length;
+  const compact=(grouped || mode==="brief") && source.excerpt && text.startsWith(source.excerpt) && source.excerpt.length<text.length;
   return <p>{compact && !full ? source.excerpt : text}
-    {compact && <button type="button" className="read-more" onClick={()=>setFull(v=>!v)}
+    {compact && <button type="button" className="read-more" data-reading="method" onClick={()=>setFull(v=>!v)}
       aria-label={(full?"Less":"More")+" about "+source.title} aria-expanded={full}>{full?"Less":"More"}</button>}
   </p>;
 }
 
-export function Answer({result,onClear,focus,onFocus,inline,visit}) {
+export function Answer({result,onClear,focus,onFocus,inline,visit,view,figure}) {
   const grouped = result.sources?.length > 1;
-  return <div className="profile-answer" aria-live="polite">
-    {result.sources?.length ? result.sources.map((source,i)=>(
-      <section key={source.id} data-visual={source.visual?.kind} className={"claim"+(focus===source.id?" in-focus":"")} style={{"--order":i}}
+  const shared=inline && commonScale(result.sources || []);
+  return <div className="profile-answer" data-view={view.mode} aria-live="polite">
+    {result.sources?.length ? result.sources.map((source,i)=>{
+      const chapter=chapterFor(source.visual?.figure);
+      return <section key={result.id+"-"+source.id} data-passage="prose" data-visual={source.visual?.kind} className={"claim"+(focus===source.id?" in-focus":"")} style={{"--order":i}}
         onMouseEnter={()=>onFocus(source.id)} onMouseLeave={()=>onFocus(null)}
         onFocus={()=>onFocus(source.id)} onBlur={()=>onFocus(null)}>
-        {grouped && <h2><span className="ordinal">{ordinal(i)}</span>{source.facet || source.title}</h2>}
-        <Statement source={source} grouped={grouped}/>
-        {inline && source.visual && (source.visual.kind!=="terms" || source.examples?.length) && <div className="inline-diagram"><Illustration source={source} visit={visit}/></div>}
-        <div className="answer-sources">
+        {grouped ? <h2><span className="ordinal">{ordinal(i)}</span>{source.facet || source.title}</h2> :
+          <h2 className="sr-only">{source.facet || source.title}</h2>}
+        <Statement key={view.mode} mode={view.mode} source={source} grouped={grouped}/>
+        {inline && source.visual && (figure || source.visual.kind!=="terms" || source.examples?.length) && <div className="inline-diagram" aria-live="off">{figure || <Illustration source={source} visit={visit} shared={shared} index={i}/>}</div>}
+        {source.companion && <div className="companion" data-passage="method">
+          <b>{source.companion.facet || source.companion.title}</b>
+          {view.mode==="chart" && <div className="diagram"><Diagram visual={source.companion.visual}/></div>}
+          <p>{source.companion.text}</p>
+        </div>}
+        <div className="answer-links">
+          <div className="answer-sources">
           {source.url.startsWith("mailto:") ?
             <><Link source={source}>Email Rohit</Link>
               <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRightIcon size={14}/></a></>
             : <Link source={source}>{source.title}</Link>}
           {!grouped && source.mode==="generated" && source.sentence!==source.text &&
-            <details><summary>Original record</summary><p>{source.text}</p></details>}
+            <details><summary data-reading="source">Original record</summary><p>{source.text}</p></details>}
+          </div>
+          {chapter && <span className="read-chapter"><a data-reading="method" href={"#"+chapter.path}
+            aria-label={"Explore the study. "+chapter.title}>{grouped ? "See study" : "Explore the study"} ↓</a></span>}
         </div>
-      </section>
-    )) : <p>{result.answer}</p>}
+      </section>;
+    }) : <p>{result.answer}</p>}
     <div className="answer-footer">
-      <small>{result.sources?.length ? "Based on my public work and CV" : "Only public records are available"}</small>
+      {result.sources?.length ? <small>Based on my public work and CV</small> :
+        <a href="#experience">View career history ↓</a>}
       <button type="button" onClick={onClear}>Clear context</button>
     </div>
   </div>;

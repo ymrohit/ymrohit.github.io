@@ -5,7 +5,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 const binaries = Object.fromEntries([
-  "v3/encoder.onnx", "v3/words.bin", "v3/planner.onnx", "v3/related.onnx",
+  "v3/encoder.onnx", "v3/dialogue.onnx", "v3/words.bin", "v3/planner.onnx", "v3/related.onnx",
   "v3/memory.bin", "v3/writer.onnx", "vendor/onnxruntime/ort-wasm-simd-threaded.wasm",
 ].map(path => {
   const bytes = readFileSync("public/"+path);
@@ -15,6 +15,8 @@ const binaries = Object.fromEntries([
 export default defineConfig({
   define: {
     __INTERVIEW_METRICS__: JSON.stringify(interview),
+    __WORKER_URL__: JSON.stringify("/profile-worker.js?v="+createHash("sha256")
+      .update(readFileSync("public/profile-worker.js")).digest("hex").slice(0,16)),
     __PUBLIC_BINARIES__: JSON.stringify(binaries),
   },
   build: {

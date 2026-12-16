@@ -1,0 +1,3777 @@
+{
+  "suite": "tests/visits.txt",
+  "sha256": "72b7e870274480d4af99d8ccdd03b9d55975624566668a4481b7203f98d3bf66",
+  "chrome": "156.0.8078.79",
+  "baseline_commit": "d0883a06dd3411d95e1a979fe574c9484339d6dd",
+  "scoring": "Exact unordered source sets in independent conversations, including correct declines. Positions resolve against each worker's own earlier results. A missing position fails. This does not evaluate writing quality.",
+  "previous": {
+    "files": {
+      "/profile-worker.js": "3ea5a49a4452eda15d1382a1e177fbc344e9b77e36bea02d58e5502db2488b6a",
+      "/v3/writer.json": "84a70c512037eba62bf37995f42f5ac1f8aaba6ce566b1145e528f48d72f2cc0",
+      "/v3/evidence.json": "24759c1c2feb6e43aef934aa4f8ca965b96f1fabeb45894a4c331527ee6be8b9",
+      "/vendor/onnxruntime/ort-wasm-simd-threaded.wasm": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+      "/v3/words.bin": "fd6a15611141138889e3a3c4fd04352d6b8eb4a6592517cfcebdc1fdd37b3c64",
+      "/v3/encoder.onnx": "7c76d46fe0c1114f17d33169f4011fa209290ce15a447d3e41e1422d0add99d9",
+      "/v3/planner.onnx": "e2fd2de1af16839aabf47dcd231b07a920c2192a414d722c21504b1a9336d241",
+      "/v3/writer.onnx": "66f79611e4d60bc9c0a9c3dcc7bdfedba216a2351711755ebb182297776cebb8",
+      "/v3/related.onnx": "09ed1adf1d3ed810bd4d91b446d8215232e457fa7fa2239c28d5d23289b89ae8",
+      "/v3/memory.bin": "7600e7c5f62e3562b8a4efd323b1d8387a920e891c7ccd7ed4d8b6e925f835c7"
+    },
+    "metrics": {
+      "total": 128,
+      "exact": 69,
+      "followups": 96,
+      "followup_exact": 44,
+      "supported": 111,
+      "supported_exact": 53,
+      "overlap": 60,
+      "declined_supported": 31,
+      "unsupported": 17,
+      "correct_declines": 16,
+      "positional": 15,
+      "positional_exact": 2,
+      "median_ms": 46.0
+    },
+    "predictions": [
+      {
+        "group": 1,
+        "turn": 1,
+        "q": "Give me good reasons to put your CV in my yes pile.",
+        "reference": "agents kernel lead",
+        "expected": [
+          "agents",
+          "kernel",
+          "lead"
+        ],
+        "predicted": [
+          "agents",
+          "kernel"
+        ],
+        "exact": false,
+        "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing.",
+        "ms": 86
+      },
+      {
+        "group": 1,
+        "turn": 2,
+        "q": "Give me the specific details behind the last of those three reasons.",
+        "reference": "@1.3",
+        "expected": [
+          "@1.3"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 49
+      },
+      {
+        "group": 1,
+        "turn": 3,
+        "q": "Can you include his education?",
+        "reference": "education",
+        "expected": [
+          "education"
+        ],
+        "predicted": [
+          "education"
+        ],
+        "exact": true,
+        "answer": "Rohit earned an MSc in Artificial Intelligence and Robotics at the University of Hertfordshire in 2022 and a BTech in Computer Science and Engineering at Vidya Jyothi Institute of Technology in 2019.",
+        "ms": 45
+      },
+      {
+        "group": 1,
+        "turn": 4,
+        "q": "What was the very first point in that pitch?",
+        "reference": "@1.1",
+        "expected": [
+          "agents"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 49
+      },
+      {
+        "group": 2,
+        "turn": 1,
+        "q": "What three things did Rohit achieve that he is most proud of?",
+        "reference": "docathon agents kernel",
+        "expected": [
+          "agents",
+          "docathon",
+          "kernel"
+        ],
+        "predicted": [
+          "agents",
+          "docathon",
+          "kernel"
+        ],
+        "exact": true,
+        "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. He also finished first worldwide in the 2026 PyTorch Docathon with 47 points from 19 merged documentation pull requests. He led the PyTorch repository and tied for the ExecuTorch lead. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing.",
+        "ms": 53
+      },
+      {
+        "group": 2,
+        "turn": 2,
+        "q": "Dig into the one you put in the middle.",
+        "reference": "@1.2",
+        "expected": [
+          "docathon"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 45
+      },
+      {
+        "group": 2,
+        "turn": 3,
+        "q": "Bring up the other two projects so we can compare.",
+        "reference": "@1.1 @1.3",
+        "expected": [
+          "agents",
+          "kernel"
+        ],
+        "predicted": [
+          "kernel",
+          "crucible"
+        ],
+        "exact": false,
+        "answer": "In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing. Crucible Studio executes Gemma-generated applications in Docker against blind integration tests and repairs failures from counterexamples. Four of four products passed, compared with zero of four from one-shot generation.",
+        "ms": 53
+      },
+      {
+        "group": 2,
+        "turn": 4,
+        "q": "Would you accept a technical interview next Monday morning?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 45
+      },
+      {
+        "group": 3,
+        "turn": 1,
+        "q": "How has Rohit's role evolved since he started at Xeal?",
+        "reference": "career",
+        "expected": [
+          "career"
+        ],
+        "predicted": [
+          "career"
+        ],
+        "exact": true,
+        "answer": "Rohit has over five years of industry experience at Xeal Pharma. He joined as a Python Developer in 2021 and became the sole Python / AI Developer in April 2023. He has led digital transformation since 2026.",
+        "ms": 49
+      },
+      {
+        "group": 3,
+        "turn": 2,
+        "q": "Who does he deal with when leading a project?",
+        "reference": "lead",
+        "expected": [
+          "lead"
+        ],
+        "predicted": [
+          "lead"
+        ],
+        "exact": true,
+        "answer": "Since 2026 Rohit has led digital transformation at Xeal Pharma, working directly with directors from requirements and architecture through deployment and adoption. He also hired and mentors an Operations Analyst.",
+        "ms": 45
+      },
+      {
+        "group": 3,
+        "turn": 3,
+        "q": "Could he lead a 30-person dept?",
+        "reference": "limits",
+        "expected": [
+          "limits"
+        ],
+        "predicted": [
+          "lead"
+        ],
+        "exact": false,
+        "answer": "Since 2026 Rohit has led digital transformation at Xeal Pharma, working directly with directors from requirements and architecture through deployment and adoption. He also hired and mentors an Operations Analyst.",
+        "ms": 46
+      },
+      {
+        "group": 3,
+        "turn": 4,
+        "q": "Do you have the department payroll numbers?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 42
+      },
+      {
+        "group": 4,
+        "turn": 1,
+        "q": "Where is his home base, and what kind of engineer is he?",
+        "reference": "identity",
+        "expected": [
+          "identity"
+        ],
+        "predicted": [
+          "identity"
+        ],
+        "exact": true,
+        "answer": "Rohit Yelukati Mahendra is an applied AI engineer based in Birmingham, UK. He leads digital transformation at Xeal Pharma and builds open-source tools for testing models and speeding up training.",
+        "ms": 49
+      },
+      {
+        "group": 4,
+        "turn": 2,
+        "q": "Which agents did actual staff use?",
+        "reference": "agents",
+        "expected": [
+          "agents"
+        ],
+        "predicted": [
+          "agents"
+        ],
+        "exact": true,
+        "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting.",
+        "ms": 42
+      },
+      {
+        "group": 4,
+        "turn": 3,
+        "q": "Is there evidence of how many hours that saved those employees?",
+        "reference": "scope",
+        "expected": [
+          "scope"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 55
+      },
+      {
+        "group": 4,
+        "turn": 4,
+        "q": "Show me the most recent thing someone typed into the Slack agent.",
+        "reference": "-",
+        "expected": [],
+        "predicted": [
+          "agents"
+        ],
+        "exact": false,
+        "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting.",
+        "ms": 46
+      },
+      {
+        "group": 5,
+        "turn": 1,
+        "q": "Can I have an overview of the libraries and tools you use from backend to ML?",
+        "reference": "stack training",
+        "expected": [
+          "stack",
+          "training"
+        ],
+        "predicted": [
+          "training",
+          "stack"
+        ],
+        "exact": true,
+        "answer": "Rohit works with PyTorch, Transformers, PEFT, LoRA, supervised fine-tuning and GRPO. His inference tools include Triton, Ollama, llama.cpp, ONNX Runtime and WebAssembly. His backend stack includes Python, Django, FastAPI, SQL, PostgreSQL, SQL Server, Celery and Redis. He also works with Docker, NGINX, Gunicorn, React and GitHub Actions.",
+        "ms": 49
+      },
+      {
+        "group": 5,
+        "turn": 2,
+        "q": "Give me the first half of that breakdown, as before.",
+        "reference": "@1.1",
+        "expected": [
+          "training"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 43
+      },
+      {
+        "group": 5,
+        "turn": 3,
+        "q": "How do I reach out about a job?",
+        "reference": "contact",
+        "expected": [
+          "contact"
+        ],
+        "predicted": [
+          "contact"
+        ],
+        "exact": true,
+        "answer": "For professional enquiries, email Rohit at mahendrarohittigon@gmail.com or use LinkedIn at linkedin.com/in/ym-rohit.",
+        "ms": 55
+      },
+      {
+        "group": 5,
+        "turn": 4,
+        "q": "What was the other half of your tech stack?",
+        "reference": "@1.2",
+        "expected": [
+          "stack"
+        ],
+        "predicted": [
+          "stack"
+        ],
+        "exact": true,
+        "answer": "His backend stack includes Python, Django, FastAPI, SQL, PostgreSQL, SQL Server, Celery and Redis. He also works with Docker, NGINX, Gunicorn, React and GitHub Actions.",
+        "ms": 44
+      },
+      {
+        "group": 6,
+        "turn": 1,
+        "q": "Which jobs on their resume will I see?",
+        "reference": "career researcher anthology",
+        "expected": [
+          "anthology",
+          "career",
+          "researcher"
+        ],
+        "predicted": [
+          "career",
+          "researcher",
+          "anthology"
+        ],
+        "exact": true,
+        "answer": "Rohit has over five years of industry experience at Xeal Pharma. He joined as a Python Developer in 2021 and became the sole Python / AI Developer in April 2023. He has led digital transformation since 2026. Rohit worked part time as a Casual Researcher at the University of Hertfordshire in 2022. He built a cancer image annotation tool with CNN tumour detection, automatic binary masks, manual correction and JSON export. In October and November 2026, Rohit worked remotely for Anthology as a contract ML Engineer for Inference Optimization and GPU Kernels. He proposed and delivered optimisations through GitHub review.",
+        "ms": 58
+      },
+      {
+        "group": 6,
+        "turn": 2,
+        "q": "What was his short-term contract?",
+        "reference": "anthology",
+        "expected": [
+          "anthology"
+        ],
+        "predicted": [
+          "anthology"
+        ],
+        "exact": true,
+        "answer": "In October and November 2026, Rohit worked remotely for Anthology as a contract ML Engineer for Inference Optimization and GPU Kernels. He proposed and delivered optimisations through GitHub review.",
+        "ms": 45
+      },
+      {
+        "group": 6,
+        "turn": 3,
+        "q": "What was he paid to do for the university?",
+        "reference": "researcher",
+        "expected": [
+          "researcher"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 49
+      },
+      {
+        "group": 6,
+        "turn": 4,
+        "q": "Per hour, how much did the university pay?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 42
+      },
+      {
+        "group": 7,
+        "turn": 1,
+        "q": "We're filling a deep learning systems position. Does your background match that?",
+        "reference": "kernel training",
+        "expected": [
+          "kernel",
+          "training"
+        ],
+        "predicted": [
+          "anthology",
+          "kernel",
+          "training"
+        ],
+        "exact": false,
+        "answer": "In October and November 2026, Rohit worked remotely for Anthology as a contract ML Engineer for Inference Optimization and GPU Kernels. He proposed and delivered optimisations through GitHub review. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing. Rohit works with PyTorch, Transformers, PEFT, LoRA, supervised fine-tuning and GRPO. His inference tools include Triton, Ollama, llama.cpp, ONNX Runtime and WebAssembly.",
+        "ms": 48
+      },
+      {
+        "group": 7,
+        "turn": 2,
+        "q": "What sort of measured GPU wins have you had?",
+        "reference": "kernel",
+        "expected": [
+          "kernel"
+        ],
+        "predicted": [
+          "inkling",
+          "kernel"
+        ],
+        "exact": false,
+        "answer": "Keeping Inkling’s frozen weights packed cut peak GPU allocation by 57.74% over 200 updates on an H200. The final adapters matched byte for byte in three pairs of runs. Warm throughput fell 3.05%. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing.",
+        "ms": 46
+      },
+      {
+        "group": 7,
+        "turn": 3,
+        "q": "In your benchmarks where did the compiler come out on top?",
+        "reference": "shapes",
+        "expected": [
+          "shapes"
+        ],
+        "predicted": [
+          "kernel"
+        ],
+        "exact": false,
+        "answer": "In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing.",
+        "ms": 54
+      },
+      {
+        "group": 7,
+        "turn": 4,
+        "q": "Did you account for an unfair advantage from the cache?",
+        "reference": "grid",
+        "expected": [
+          "grid"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 43
+      },
+      {
+        "group": 8,
+        "turn": 1,
+        "q": "Share his most concrete impact on the business where he works today.",
+        "reference": "speed reporting agents",
+        "expected": [
+          "agents",
+          "reporting",
+          "speed"
+        ],
+        "predicted": [
+          "agents",
+          "speed",
+          "reporting"
+        ],
+        "exact": true,
+        "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. Rohit reduced page loads on Xeal Pharma’s production platform from 5–10 seconds to 1–2 seconds. Rohit rebuilt a statutory NHS reporting workflow as a reconciled pipeline covered by 97 tests.",
+        "ms": 47
+      },
+      {
+        "group": 8,
+        "turn": 2,
+        "q": "What was the difference in website speed in seconds?",
+        "reference": "speed",
+        "expected": [
+          "speed"
+        ],
+        "predicted": [
+          "speed"
+        ],
+        "exact": true,
+        "answer": "Rohit reduced page loads on Xeal Pharma’s production platform from 5–10 seconds to 1–2 seconds.",
+        "ms": 69
+      },
+      {
+        "group": 8,
+        "turn": 3,
+        "q": "How did you confirm the NHS submission?",
+        "reference": "reporting",
+        "expected": [
+          "reporting"
+        ],
+        "predicted": [
+          "reporting"
+        ],
+        "exact": true,
+        "answer": "Rohit rebuilt a statutory NHS reporting workflow as a reconciled pipeline covered by 97 tests.",
+        "ms": 44
+      },
+      {
+        "group": 8,
+        "turn": 4,
+        "q": "Open the internal dashboard to view those figures.",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 44
+      },
+      {
+        "group": 9,
+        "turn": 1,
+        "q": "What strengths does he bring to a technical role?",
+        "reference": "agents kernel lead",
+        "expected": [
+          "agents",
+          "kernel",
+          "lead"
+        ],
+        "predicted": [
+          "stack",
+          "training"
+        ],
+        "exact": false,
+        "answer": "His backend stack includes Python, Django, FastAPI, SQL, PostgreSQL, SQL Server, Celery and Redis. He also works with Docker, NGINX, Gunicorn, React and GitHub Actions. Rohit works with PyTorch, Transformers, PEFT, LoRA, supervised fine-tuning and GRPO. His inference tools include Triton, Ollama, llama.cpp, ONNX Runtime and WebAssembly.",
+        "ms": 51
+      },
+      {
+        "group": 9,
+        "turn": 2,
+        "q": "Fill in the details behind your second pick?",
+        "reference": "@1.2",
+        "expected": [
+          "training"
+        ],
+        "predicted": [
+          "agents",
+          "kernel"
+        ],
+        "exact": false,
+        "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing.",
+        "ms": 42
+      },
+      {
+        "group": 9,
+        "turn": 3,
+        "q": "Let's do item three from your original answer too.",
+        "reference": "@1.3",
+        "expected": [
+          "@1.3"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 54
+      },
+      {
+        "group": 9,
+        "turn": 4,
+        "q": "Which strength haven't we covered yet?",
+        "reference": "@1.1",
+        "expected": [
+          "stack"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 45
+      },
+      {
+        "group": 10,
+        "turn": 1,
+        "q": "Which software do they use for manufacturing?",
+        "reference": "dax",
+        "expected": [
+          "dax"
+        ],
+        "predicted": [
+          "dax"
+        ],
+        "exact": true,
+        "answer": "Rohit built Dax, a Django platform that has run production workflows at Xeal Pharma since 2022. It connects QR scans, real-time costing, dashboards and document reprints.",
+        "ms": 77
+      },
+      {
+        "group": 10,
+        "turn": 2,
+        "q": "Which parts of order delivery did he automate?",
+        "reference": "delivery",
+        "expected": [
+          "delivery"
+        ],
+        "predicted": [
+          "delivery"
+        ],
+        "exact": true,
+        "answer": "At Xeal Pharma, Rohit automated dispatch across six couriers and added order-volume forecasting to the manufacturing platform.",
+        "ms": 49
+      },
+      {
+        "group": 10,
+        "turn": 3,
+        "q": "How did he streamline rolling out new versions?",
+        "reference": "deployment",
+        "expected": [
+          "deployment"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 43
+      },
+      {
+        "group": 10,
+        "turn": 4,
+        "q": "What's the password for the test environment?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 47
+      },
+      {
+        "group": 11,
+        "turn": 1,
+        "q": "What can I find about his technical writing?",
+        "reference": "writing",
+        "expected": [
+          "writing"
+        ],
+        "predicted": [
+          "writing"
+        ],
+        "exact": true,
+        "answer": "Rohit has published engineering articles on Hugging Face about training models to write GPU kernels and building independent checks for generated code. His project reports include the methods, measurements and limitations.",
+        "ms": 42
+      },
+      {
+        "group": 11,
+        "turn": 2,
+        "q": "Explain the kernel learning cycle in the OUROBOROS article.",
+        "reference": "loop",
+        "expected": [
+          "loop"
+        ],
+        "predicted": [
+          "trainkernel"
+        ],
+        "exact": false,
+        "answer": "Rohit trained Qwen3.6-27B with supervised fine-tuning and GRPO using feedback from the kernel referee. The model authored 65 of the 69 kernels in the stability set.",
+        "ms": 57
+      },
+      {
+        "group": 11,
+        "turn": 3,
+        "q": "How do we know the generated solutions were actually right?",
+        "reference": "review",
+        "expected": [
+          "review"
+        ],
+        "predicted": [
+          "crucible"
+        ],
+        "exact": false,
+        "answer": "Crucible Studio executes Gemma-generated applications in Docker against blind integration tests and repairs failures from counterexamples. Four of four products passed, compared with zero of four from one-shot generation.",
+        "ms": 46
+      },
+      {
+        "group": 11,
+        "turn": 4,
+        "q": "What did he implement to make sure the referee could spot cheats?",
+        "reference": "controls",
+        "expected": [
+          "controls"
+        ],
+        "predicted": [
+          "review"
+        ],
+        "exact": false,
+        "answer": "Rohit built an independent referee for KernelSmith that the model cannot edit. It compiles the code, checks answers on adversarial inputs and measures runtime using CUDA events.",
+        "ms": 45
+      },
+      {
+        "group": 12,
+        "turn": 1,
+        "q": "What were the different entries in the Halo event?",
+        "reference": "halo",
+        "expected": [
+          "halo"
+        ],
+        "predicted": [
+          "halo"
+        ],
+        "exact": true,
+        "answer": "Rohit submitted eight Halo entries. Seven target efficiency in tokenization, training or memory use. The eighth fine-tunes Gemma to identify photos that may need a retake.",
+        "ms": 52
+      },
+      {
+        "group": 12,
+        "turn": 2,
+        "q": "For the one called Inkling how much memory did he cut?",
+        "reference": "inkling",
+        "expected": [
+          "inkling"
+        ],
+        "predicted": [
+          "inkling"
+        ],
+        "exact": true,
+        "answer": "Keeping Inkling’s frozen weights packed cut peak GPU allocation by 57.74% over 200 updates on an H200. The final adapters matched byte for byte in three pairs of runs. Warm throughput fell 3.05%.",
+        "ms": 46
+      },
+      {
+        "group": 12,
+        "turn": 3,
+        "q": "How did he modify the code to achieve that?",
+        "reference": "packing",
+        "expected": [
+          "packing"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 45
+      },
+      {
+        "group": 12,
+        "turn": 4,
+        "q": "How did that affect overall speed across the project?",
+        "reference": "wall",
+        "expected": [
+          "wall"
+        ],
+        "predicted": [
+          "speed"
+        ],
+        "exact": false,
+        "answer": "Rohit reduced page loads on Xeal Pharma’s production platform from 5–10 seconds to 1–2 seconds.",
+        "ms": 42
+      },
+      {
+        "group": 13,
+        "turn": 1,
+        "q": "How did the full Inkling training run go?",
+        "reference": "inkling",
+        "expected": [
+          "inkling"
+        ],
+        "predicted": [
+          "inkling"
+        ],
+        "exact": true,
+        "answer": "Keeping Inkling’s frozen weights packed cut peak GPU allocation by 57.74% over 200 updates on an H200. The final adapters matched byte for byte in three pairs of runs. Warm throughput fell 3.05%.",
+        "ms": 51
+      },
+      {
+        "group": 13,
+        "turn": 2,
+        "q": "Can our team run that on a 24 GB desktop card?",
+        "reference": "device",
+        "expected": [
+          "device"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 46
+      },
+      {
+        "group": 13,
+        "turn": 3,
+        "q": "What test did he run on the RTX card?",
+        "reference": "sample",
+        "expected": [
+          "sample"
+        ],
+        "predicted": [
+          "small"
+        ],
+        "exact": false,
+        "answer": "For the Hugging Face Build Small Hackathon, Rohit ran OUROBOROS Kernel Mint with MiniCPM5-1B on a single RTX 4090. It produced compiler-beating kernels across three seeds.",
+        "ms": 47
+      },
+      {
+        "group": 13,
+        "turn": 4,
+        "q": "Calculate what that would do to next year's spending for my team.",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 47
+      },
+      {
+        "group": 14,
+        "turn": 1,
+        "q": "What's the summary of the Kernel Mint experiment?",
+        "reference": "small",
+        "expected": [
+          "small"
+        ],
+        "predicted": [
+          "small"
+        ],
+        "exact": true,
+        "answer": "For the Hugging Face Build Small Hackathon, Rohit ran OUROBOROS Kernel Mint with MiniCPM5-1B on a single RTX 4090. It produced compiler-beating kernels across three seeds.",
+        "ms": 45
+      },
+      {
+        "group": 14,
+        "turn": 2,
+        "q": "How did the methods rank once seed variation was factored in?",
+        "reference": "ablation",
+        "expected": [
+          "ablation"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 44
+      },
+      {
+        "group": 14,
+        "turn": 3,
+        "q": "What were the outcomes of the unfamiliar softplus pattern?",
+        "reference": "softplus",
+        "expected": [
+          "softplus"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 53
+      },
+      {
+        "group": 14,
+        "turn": 4,
+        "q": "Can you tell me how fast it is on a yet to be released graphics card?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 47
+      },
+      {
+        "group": 15,
+        "turn": 1,
+        "q": "The kernel number on the home page caught my eye, what did he build?",
+        "reference": "kernel",
+        "expected": [
+          "kernel"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 46
+      },
+      {
+        "group": 15,
+        "turn": 2,
+        "q": "What's the discrepancy between 76 and 69 in these writeups?",
+        "reference": "kernelset",
+        "expected": [
+          "kernelset"
+        ],
+        "predicted": [
+          "kernel"
+        ],
+        "exact": false,
+        "answer": "In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing.",
+        "ms": 48
+      },
+      {
+        "group": 15,
+        "turn": 3,
+        "q": "What was the training process to create the big model?",
+        "reference": "trainkernel",
+        "expected": [
+          "trainkernel"
+        ],
+        "predicted": [
+          "trainkernel"
+        ],
+        "exact": true,
+        "answer": "Rohit trained Qwen3.6-27B with supervised fine-tuning and GRPO using feedback from the kernel referee. The model authored 65 of the 69 kernels in the stability set.",
+        "ms": 43
+      },
+      {
+        "group": 15,
+        "turn": 4,
+        "q": "You tried the same idea with a much smaller model? What happened then?",
+        "reference": "small",
+        "expected": [
+          "small"
+        ],
+        "predicted": [
+          "small"
+        ],
+        "exact": true,
+        "answer": "For the Hugging Face Build Small Hackathon, Rohit ran OUROBOROS Kernel Mint with MiniCPM5-1B on a single RTX 4090. It produced compiler-beating kernels across three seeds.",
+        "ms": 46
+      },
+      {
+        "group": 16,
+        "turn": 1,
+        "q": "Can I hear about NeurIPS hackathon work?",
+        "reference": "neurips",
+        "expected": [
+          "neurips"
+        ],
+        "predicted": [
+          "neurips"
+        ],
+        "exact": true,
+        "answer": "Rohit submitted five agent-assisted studies to the NeurIPS 2026 ML Intern reproduction hackathon. They covered RaZeR, Sharpness, GP Bandits, ORCA and Exploring Starts.",
+        "ms": 46
+      },
+      {
+        "group": 16,
+        "turn": 2,
+        "q": "Those submissions imply a paper was accepted, correct?",
+        "reference": "publication",
+        "expected": [
+          "publication"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 43
+      },
+      {
+        "group": 16,
+        "turn": 3,
+        "q": "For ORCA, which result contradicted what was anticipated?",
+        "reference": "orca",
+        "expected": [
+          "orca"
+        ],
+        "predicted": [
+          "orca"
+        ],
+        "exact": true,
+        "answer": "ORCA produced wider prediction sets than PCP on all three datasets at comparable coverage under the tested protocol. The study used 30 fresh forest fits per dataset.",
+        "ms": 51
+      },
+      {
+        "group": 16,
+        "turn": 4,
+        "q": "Can you back that up with an example of actual set lengths?",
+        "reference": "lengths",
+        "expected": [
+          "lengths"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 48
+      },
+      {
+        "group": 17,
+        "turn": 1,
+        "q": "Which of his reproductions looked at sharpness?",
+        "reference": "sharp",
+        "expected": [
+          "sharp"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 43
+      },
+      {
+        "group": 17,
+        "turn": 2,
+        "q": "How did the peak move as you varied the learning rate?",
+        "reference": "rates",
+        "expected": [
+          "rates"
+        ],
+        "predicted": [
+          "sharp"
+        ],
+        "exact": false,
+        "answer": "The Sharpness study reproduced two loss peaks at steps 1,279 and 663 on both local and cloud CPUs when testing learning rates near the critical value.",
+        "ms": 52
+      },
+      {
+        "group": 17,
+        "turn": 3,
+        "q": "Switch to the four-bit reproduction.",
+        "reference": "razer",
+        "expected": [
+          "razer"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 40
+      },
+      {
+        "group": 17,
+        "turn": 4,
+        "q": "Did the perplexity on another A100 change?",
+        "reference": "bits",
+        "expected": [
+          "bits"
+        ],
+        "predicted": [
+          "razer"
+        ],
+        "exact": false,
+        "answer": "A fresh A100 rerun of RaZeR’s 3B and 8B evaluations matched all 16 perplexities and all 16 token-window hashes.",
+        "ms": 45
+      },
+      {
+        "group": 18,
+        "turn": 1,
+        "q": "What was wrong with Exploring Starts?",
+        "reference": "starts",
+        "expected": [
+          "starts"
+        ],
+        "predicted": [
+          "starts"
+        ],
+        "exact": true,
+        "answer": "Exploring Starts produced a four-start counterexample to universal six-policy cycling under the specified counts. An independent replay checked it with exact rational arithmetic.",
+        "ms": 44
+      },
+      {
+        "group": 18,
+        "turn": 2,
+        "q": "How can the process get stuck in a smaller cycle?",
+        "reference": "witness",
+        "expected": [
+          "witness"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 57
+      },
+      {
+        "group": 18,
+        "turn": 3,
+        "q": "What was the frequency of a full lap in those trials?",
+        "reference": "laps",
+        "expected": [
+          "laps"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 49
+      },
+      {
+        "group": 18,
+        "turn": 4,
+        "q": "He earned a cash prize?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 43
+      },
+      {
+        "group": 19,
+        "turn": 1,
+        "q": "What runs behind the answer box I'm typing into?",
+        "reference": "profile",
+        "expected": [
+          "profile"
+        ],
+        "predicted": [
+          "profile"
+        ],
+        "exact": true,
+        "answer": "Profile Reasoner v3 runs a MiniLM encoder and recurrent transformers in this browser using ONNX Runtime and WebAssembly. Each planner reuses one block for four passes to select public evidence. Questions stay in this tab.",
+        "ms": 52
+      },
+      {
+        "group": 19,
+        "turn": 2,
+        "q": "How far back can it follow this exchange?",
+        "reference": "dialogue",
+        "expected": [
+          "dialogue"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 45
+      },
+      {
+        "group": 19,
+        "turn": 3,
+        "q": "How could it tell I would rather see a graph?",
+        "reference": "style",
+        "expected": [
+          "style"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 43
+      },
+      {
+        "group": 19,
+        "turn": 4,
+        "q": "What did the person before me ask you?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 43
+      },
+      {
+        "group": 20,
+        "turn": 1,
+        "q": "What is this worldwide first place on the page?",
+        "reference": "docathon",
+        "expected": [
+          "docathon"
+        ],
+        "predicted": [
+          "docathon"
+        ],
+        "exact": true,
+        "answer": "Rohit finished first worldwide in the 2026 PyTorch Docathon with 47 points from 19 merged documentation pull requests. He led the PyTorch repository and tied for the ExecuTorch lead.",
+        "ms": 49
+      },
+      {
+        "group": 20,
+        "turn": 2,
+        "q": "Which parts of ExecuTorch did he contribute to?",
+        "reference": "exec",
+        "expected": [
+          "exec"
+        ],
+        "predicted": [
+          "exec"
+        ],
+        "exact": true,
+        "answer": "Rohit contributed mobile computer vision guidance to ExecuTorch, including common on-device vision patterns.",
+        "ms": 47
+      },
+      {
+        "group": 20,
+        "turn": 3,
+        "q": "Anything upstream outside PyTorch, say in NumPy?",
+        "reference": "numpy",
+        "expected": [
+          "numpy"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 46
+      },
+      {
+        "group": 20,
+        "turn": 4,
+        "q": "Take me back to the competition we started with.",
+        "reference": "docathon",
+        "expected": [
+          "docathon"
+        ],
+        "predicted": [
+          "halo",
+          "neurips",
+          "small"
+        ],
+        "exact": false,
+        "answer": "Rohit submitted eight Halo entries. Seven target efficiency in tokenization, training or memory use. The eighth fine-tunes Gemma to identify photos that may need a retake. He also submitted five agent-assisted studies to the NeurIPS 2026 ML Intern reproduction hackathon. They covered RaZeR, Sharpness, GP Bandits, ORCA and Exploring Starts. For the Hugging Face Build Small Hackathon, Rohit ran OUROBOROS Kernel Mint with MiniCPM5-1B on a single RTX 4090. It produced compiler-beating kernels across three seeds.",
+        "ms": 60
+      },
+      {
+        "group": 21,
+        "turn": 1,
+        "q": "Where did he study, and in what subjects?",
+        "reference": "education",
+        "expected": [
+          "education"
+        ],
+        "predicted": [
+          "education"
+        ],
+        "exact": true,
+        "answer": "Rohit earned an MSc in Artificial Intelligence and Robotics at the University of Hertfordshire in 2022 and a BTech in Computer Science and Engineering at Vidya Jyothi Institute of Technology in 2019.",
+        "ms": 43
+      },
+      {
+        "group": 21,
+        "turn": 2,
+        "q": "Can you elaborate on the master's EEG research?",
+        "reference": "eeg",
+        "expected": [
+          "eeg"
+        ],
+        "predicted": [
+          "eeg"
+        ],
+        "exact": true,
+        "answer": "His MSc project classified emotion from DREAMER EEG signals with random forests. He reported 92% accuracy for valence, 97.5% for arousal and 90% for dominance.",
+        "ms": 56
+      },
+      {
+        "group": 21,
+        "turn": 3,
+        "q": "What other projects did he do at the same university as a researcher?",
+        "reference": "researcher",
+        "expected": [
+          "researcher"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 46
+      },
+      {
+        "group": 21,
+        "turn": 4,
+        "q": "Who wrote his recommendation letter?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 56
+      },
+      {
+        "group": 22,
+        "turn": 1,
+        "q": "Does he have any experience helping people understand video?",
+        "reference": "video",
+        "expected": [
+          "video"
+        ],
+        "predicted": [
+          "ollama"
+        ],
+        "exact": false,
+        "answer": "OpenSceneSense Ollama is designed for confidential video. With local models installed, it processes frames and optional Whisper audio on the same machine, keeping the media off external services.",
+        "ms": 51
+      },
+      {
+        "group": 22,
+        "turn": 2,
+        "q": "What if my organisation requires the footage to stay on our own machine?",
+        "reference": "ollama",
+        "expected": [
+          "ollama"
+        ],
+        "predicted": [
+          "ollama"
+        ],
+        "exact": true,
+        "answer": "OpenSceneSense Ollama is designed for confidential video. With local models installed, it processes frames and optional Whisper audio on the same machine, keeping the media off external services.",
+        "ms": 46
+      },
+      {
+        "group": 22,
+        "turn": 3,
+        "q": "Give me his client's raw footage to test it on.",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 45
+      },
+      {
+        "group": 22,
+        "turn": 4,
+        "q": "Where should I direct a business enquiry to?",
+        "reference": "contact",
+        "expected": [
+          "contact"
+        ],
+        "predicted": [
+          "contact"
+        ],
+        "exact": true,
+        "answer": "For professional enquiries, email Rohit at mahendrarohittigon@gmail.com or use LinkedIn at linkedin.com/in/ym-rohit.",
+        "ms": 55
+      },
+      {
+        "group": 23,
+        "turn": 1,
+        "q": "What is Crucible Studio doing to improve generated apps?",
+        "reference": "crucible",
+        "expected": [
+          "crucible"
+        ],
+        "predicted": [
+          "crucible"
+        ],
+        "exact": true,
+        "answer": "Crucible Studio executes Gemma-generated applications in Docker against blind integration tests and repairs failures from counterexamples. Four of four products passed, compared with zero of four from one-shot generation.",
+        "ms": 45
+      },
+      {
+        "group": 23,
+        "turn": 2,
+        "q": "What was the change in pass at one?",
+        "reference": "pass",
+        "expected": [
+          "pass"
+        ],
+        "predicted": [
+          "pass"
+        ],
+        "exact": true,
+        "answer": "For Crucible, pass@1 rose from 39.2% to 52.5%, a gain of 13.3 percentage points.",
+        "ms": 57
+      },
+      {
+        "group": 23,
+        "turn": 3,
+        "q": "How were the GPU project programs verified?",
+        "reference": "review",
+        "expected": [
+          "review"
+        ],
+        "predicted": [
+          "kernel"
+        ],
+        "exact": false,
+        "answer": "In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing.",
+        "ms": 42
+      },
+      {
+        "group": 23,
+        "turn": 4,
+        "q": "What's the answer for the app project we started on?",
+        "reference": "crucible",
+        "expected": [
+          "crucible"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 46
+      },
+      {
+        "group": 24,
+        "turn": 1,
+        "q": "What real evidence proves your Python backend skills?",
+        "reference": "dax stack speed",
+        "expected": [
+          "dax",
+          "speed",
+          "stack"
+        ],
+        "predicted": [
+          "stack",
+          "dax",
+          "speed"
+        ],
+        "exact": true,
+        "answer": "His backend stack includes Python, Django, FastAPI, SQL, PostgreSQL, SQL Server, Celery and Redis. He also works with Docker, NGINX, Gunicorn, React and GitHub Actions. Rohit built Dax, a Django platform that has run production workflows at Xeal Pharma since 2022. It connects QR scans, real-time costing, dashboards and document reprints. Rohit reduced page loads on Xeal Pharma’s production platform from 5–10 seconds to 1–2 seconds.",
+        "ms": 56
+      },
+      {
+        "group": 24,
+        "turn": 2,
+        "q": "Can you show me the first two side by side?",
+        "reference": "@1.1 @1.2",
+        "expected": [
+          "dax",
+          "stack"
+        ],
+        "predicted": [
+          "dax"
+        ],
+        "exact": false,
+        "answer": "Rohit built Dax, a Django platform that has run production workflows at Xeal Pharma since 2022. It connects QR scans, real-time costing, dashboards and document reprints.",
+        "ms": 43
+      },
+      {
+        "group": 24,
+        "turn": 3,
+        "q": "What was the one left from the opening list?",
+        "reference": "@1.3",
+        "expected": [
+          "speed"
+        ],
+        "predicted": [
+          "dax"
+        ],
+        "exact": false,
+        "answer": "Rohit built Dax, a Django platform that has run production workflows at Xeal Pharma since 2022. It connects QR scans, real-time costing, dashboards and document reprints.",
+        "ms": 51
+      },
+      {
+        "group": 24,
+        "turn": 4,
+        "q": "What's the minimum day rate for his projects?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 55
+      },
+      {
+        "group": 25,
+        "turn": 1,
+        "q": "Does his prior work include auto reading prescriptions?",
+        "reference": "ocr",
+        "expected": [
+          "ocr"
+        ],
+        "predicted": [
+          "ocr"
+        ],
+        "exact": true,
+        "answer": "PharmaOCR combines YOLOv8 with custom OCR to split scanned PDFs and make prescription records searchable locally for dispensary staff.",
+        "ms": 44
+      },
+      {
+        "group": 25,
+        "turn": 2,
+        "q": "What about support for the actual clinical review?",
+        "reference": "clinical",
+        "expected": [
+          "clinical"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 43
+      },
+      {
+        "group": 25,
+        "turn": 3,
+        "q": "Which experience shows he can deliver software in a regulated setting?",
+        "reference": "quality",
+        "expected": [
+          "quality"
+        ],
+        "predicted": [
+          "quality"
+        ],
+        "exact": true,
+        "answer": "Rohit built quality software for testing, corrective actions and batch release. He assessed vendors against GxP requirements including Annex 11 and GAMP 5.",
+        "ms": 45
+      },
+      {
+        "group": 25,
+        "turn": 4,
+        "q": "May I have a real prescription to see how it works?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 44
+      },
+      {
+        "group": 26,
+        "turn": 1,
+        "q": "How did he optimize tokenization for Halo?",
+        "reference": "tokenizers",
+        "expected": [
+          "tokenizers"
+        ],
+        "predicted": [
+          "tokenizers"
+        ],
+        "exact": true,
+        "answer": "Batching documents for the Rust tokenizer increased raw tokenization throughput by 37.20% to 56.26% across four Halo workloads. The token IDs matched the originals. These figures measure preprocessing alone.",
+        "ms": 54
+      },
+      {
+        "group": 26,
+        "turn": 2,
+        "q": "How exactly did batching the documents help?",
+        "reference": "batching",
+        "expected": [
+          "batching"
+        ],
+        "predicted": [
+          "tokenizers"
+        ],
+        "exact": false,
+        "answer": "Batching documents for the Rust tokenizer increased raw tokenization throughput by 37.20% to 56.26% across four Halo workloads. The token IDs matched the originals. These figures measure preprocessing alone.",
+        "ms": 42
+      },
+      {
+        "group": 26,
+        "turn": 3,
+        "q": "What happened to Mistral Small?",
+        "reference": "mistral",
+        "expected": [
+          "mistral"
+        ],
+        "predicted": [
+          "mistral"
+        ],
+        "exact": true,
+        "answer": "Mistral Small 4 tokenization rose from 4.77 to 7.45 million tokens per second on 16 pinned CPUs, a gain of 56.26%. The full process took 29.50 seconds, down from 37.70.",
+        "ms": 44
+      },
+      {
+        "group": 26,
+        "turn": 4,
+        "q": "How much does his employer pay for those GPUs?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 51
+      },
+      {
+        "group": 27,
+        "turn": 1,
+        "q": "What happened with the GPT-OSS memory experiment?",
+        "reference": "gpt",
+        "expected": [
+          "gpt"
+        ],
+        "predicted": [
+          "gpt"
+        ],
+        "exact": true,
+        "answer": "GPT-OSS peak allocation fell from 81.77 to 44.82 GiB on one H200, a reduction of 45.2%. The adapters matched, but the 16-update job took 137.8 seconds instead of 53.8.",
+        "ms": 50
+      },
+      {
+        "group": 27,
+        "turn": 2,
+        "q": "How did sharing the teacher work in practice?",
+        "reference": "sharing",
+        "expected": [
+          "sharing"
+        ],
+        "predicted": [
+          "gpt"
+        ],
+        "exact": false,
+        "answer": "GPT-OSS peak allocation fell from 81.77 to 44.82 GiB on one H200, a reduction of 45.2%. The adapters matched, but the 16-update job took 137.8 seconds instead of 53.8.",
+        "ms": 46
+      },
+      {
+        "group": 27,
+        "turn": 3,
+        "q": "I'm curious about the Inkling memory results. Can you switch over to them?",
+        "reference": "inkling",
+        "expected": [
+          "inkling"
+        ],
+        "predicted": [
+          "inkling"
+        ],
+        "exact": true,
+        "answer": "Keeping Inkling’s frozen weights packed cut peak GPU allocation by 57.74% over 200 updates on an H200. The final adapters matched byte for byte in three pairs of runs. Warm throughput fell 3.05%.",
+        "ms": 54
+      },
+      {
+        "group": 27,
+        "turn": 4,
+        "q": "How did the two memory experiments compare, based on prior results?",
+        "reference": "gpt inkling",
+        "expected": [
+          "gpt",
+          "inkling"
+        ],
+        "predicted": [
+          "gpt",
+          "bandit"
+        ],
+        "exact": false,
+        "answer": "GPT-OSS peak allocation fell from 81.77 to 44.82 GiB on one H200, a reduction of 45.2%. The adapters matched, but the 16-update job took 137.8 seconds instead of 53.8. Both Thompson samplers had lower mean regret than PE-GP-UCB across all three synthetic settings. The GP Bandits study includes an OpenEnv environment for testing prior selection.",
+        "ms": 73
+      },
+      {
+        "group": 28,
+        "turn": 1,
+        "q": "What specific AI is in your day job at Xeal?",
+        "reference": "agents",
+        "expected": [
+          "agents"
+        ],
+        "predicted": [
+          "agents"
+        ],
+        "exact": true,
+        "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting.",
+        "ms": 44
+      },
+      {
+        "group": 28,
+        "turn": 2,
+        "q": "How did he get staff to use the new collaboration tools?",
+        "reference": "adoption",
+        "expected": [
+          "adoption"
+        ],
+        "predicted": [
+          "adoption"
+        ],
+        "exact": true,
+        "answer": "Rohit led the company-wide rollout of Slack, Jira and Confluence. He handled permissions, staff training and integrations so teams could use the systems in their daily work.",
+        "ms": 44
+      },
+      {
+        "group": 28,
+        "turn": 3,
+        "q": "Did he mentor anyone there?",
+        "reference": "lead",
+        "expected": [
+          "lead"
+        ],
+        "predicted": [
+          "lead"
+        ],
+        "exact": true,
+        "answer": "Since 2026 Rohit has led digital transformation at Xeal Pharma, working directly with directors from requirements and architecture through deployment and adoption. He also hired and mentors an Operations Analyst.",
+        "ms": 45
+      },
+      {
+        "group": 28,
+        "turn": 4,
+        "q": "Which employee was the least receptive to change?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 43
+      },
+      {
+        "group": 29,
+        "turn": 1,
+        "q": "Has Rohit entered any hackathons?",
+        "reference": "halo small neurips",
+        "expected": [
+          "halo",
+          "neurips",
+          "small"
+        ],
+        "predicted": [
+          "neurips",
+          "small",
+          "halo"
+        ],
+        "exact": true,
+        "answer": "Rohit submitted five agent-assisted studies to the NeurIPS 2026 ML Intern reproduction hackathon. They covered RaZeR, Sharpness, GP Bandits, ORCA and Exploring Starts. For the Hugging Face Build Small Hackathon, Rohit ran OUROBOROS Kernel Mint with MiniCPM5-1B on a single RTX 4090. It produced compiler-beating kernels across three seeds. Rohit submitted eight Halo entries. Seven target efficiency in tokenization, training or memory use. The eighth fine-tunes Gemma to identify photos that may need a retake.",
+        "ms": 44
+      },
+      {
+        "group": 29,
+        "turn": 2,
+        "q": "Take the last project you named and explain it further.",
+        "reference": "@1.3",
+        "expected": [
+          "halo"
+        ],
+        "predicted": [
+          "halo"
+        ],
+        "exact": true,
+        "answer": "Rohit submitted eight Halo entries. Seven target efficiency in tokenization, training or memory use. The eighth fine-tunes Gemma to identify photos that may need a retake.",
+        "ms": 45
+      },
+      {
+        "group": 29,
+        "turn": 3,
+        "q": "Could I see project 1 again?",
+        "reference": "@1.1",
+        "expected": [
+          "neurips"
+        ],
+        "predicted": [
+          "halo"
+        ],
+        "exact": false,
+        "answer": "Rohit submitted eight Halo entries. Seven target efficiency in tokenization, training or memory use. The eighth fine-tunes Gemma to identify photos that may need a retake.",
+        "ms": 41
+      },
+      {
+        "group": 29,
+        "turn": 4,
+        "q": "Can you pull out the hackathon you haven't gone through yet?",
+        "reference": "@1.2",
+        "expected": [
+          "small"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 51
+      },
+      {
+        "group": 30,
+        "turn": 1,
+        "q": "What evidence is there for reducing Inkling GPU allocation?",
+        "reference": "inkling",
+        "expected": [
+          "inkling"
+        ],
+        "predicted": [
+          "inkling"
+        ],
+        "exact": true,
+        "answer": "Keeping Inkling’s frozen weights packed cut peak GPU allocation by 57.74% over 200 updates on an H200. The final adapters matched byte for byte in three pairs of runs. Warm throughput fell 3.05%.",
+        "ms": 44
+      },
+      {
+        "group": 30,
+        "turn": 2,
+        "q": "Why did you have to make the tiles narrower?",
+        "reference": "tiles",
+        "expected": [
+          "tiles"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 57
+      },
+      {
+        "group": 30,
+        "turn": 3,
+        "q": "How did you rule out changes to the trained weights?",
+        "reference": "parity",
+        "expected": [
+          "parity"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 54
+      },
+      {
+        "group": 30,
+        "turn": 4,
+        "q": "What was the recovered space, in GiB?",
+        "reference": "allocation",
+        "expected": [
+          "allocation"
+        ],
+        "predicted": [
+          "hf"
+        ],
+        "exact": false,
+        "answer": "YMRohit publishes models, datasets, experiment reports and working demos in Spaces.",
+        "ms": 52
+      },
+      {
+        "group": 31,
+        "turn": 1,
+        "q": "Can you give me an introduction to this person for a staffing meeting?",
+        "reference": "identity agents kernel",
+        "expected": [
+          "agents",
+          "identity",
+          "kernel"
+        ],
+        "predicted": [
+          "identity"
+        ],
+        "exact": false,
+        "answer": "Rohit Yelukati Mahendra is an applied AI engineer based in Birmingham, UK. He leads digital transformation at Xeal Pharma and builds open-source tools for testing models and speeding up training.",
+        "ms": 49
+      },
+      {
+        "group": 31,
+        "turn": 2,
+        "q": "What should I know about the second example from the summary?",
+        "reference": "@1.2",
+        "expected": [
+          "@1.2"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 46
+      },
+      {
+        "group": 31,
+        "turn": 3,
+        "q": "What is the biggest gap in his management experience?",
+        "reference": "limits",
+        "expected": [
+          "limits"
+        ],
+        "predicted": [
+          "limits"
+        ],
+        "exact": true,
+        "answer": "Rohit’s track record is strongest in hands-on technical leadership. He has mentored one analyst. His public work doesn’t establish experience managing a large engineering team.",
+        "ms": 45
+      },
+      {
+        "group": 31,
+        "turn": 4,
+        "q": "What was his final review score?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 45
+      },
+      {
+        "group": 32,
+        "turn": 1,
+        "q": "What's his public GitHub profile?",
+        "reference": "github",
+        "expected": [
+          "github"
+        ],
+        "predicted": [
+          "github"
+        ],
+        "exact": true,
+        "answer": "Rohit publishes code under ymrohit on GitHub. His profile lists original repositories and forks separately.",
+        "ms": 42
+      },
+      {
+        "group": 32,
+        "turn": 2,
+        "q": "Where do I find him on Hugging Face instead?",
+        "reference": "hf",
+        "expected": [
+          "hf"
+        ],
+        "predicted": [
+          "hf"
+        ],
+        "exact": true,
+        "answer": "YMRohit publishes models, datasets, experiment reports and working demos in Spaces.",
+        "ms": 44
+      },
+      {
+        "group": 32,
+        "turn": 3,
+        "q": "What has he written there?",
+        "reference": "writing",
+        "expected": [
+          "writing"
+        ],
+        "predicted": [
+          "writing"
+        ],
+        "exact": true,
+        "answer": "Rohit has published engineering articles on Hugging Face about training models to write GPU kernels and building independent checks for generated code. His project reports include the methods, measurements and limitations.",
+        "ms": 74
+      },
+      {
+        "group": 32,
+        "turn": 4,
+        "q": "How do I reach you directly?",
+        "reference": "contact",
+        "expected": [
+          "contact"
+        ],
+        "predicted": [
+          "contact"
+        ],
+        "exact": true,
+        "answer": "For professional enquiries, email Rohit at mahendrarohittigon@gmail.com or use LinkedIn at linkedin.com/in/ym-rohit.",
+        "ms": 42
+      }
+    ]
+  },
+  "current": {
+    "files": {
+      "/profile-worker.js": "41de57a141de00130bfc1a2a4cca8b69ce21507d3b80695a0676635bf6d8927f",
+      "/v3/writer.json": "84a70c512037eba62bf37995f42f5ac1f8aaba6ce566b1145e528f48d72f2cc0",
+      "/v3/evidence.json": "89c9bf7c29faf8fc7071ead526f12ca16928619ea81f30060447e5787ba80b10",
+      "/vendor/onnxruntime/ort-wasm-simd-threaded.wasm": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+      "/v3/words.bin": "fd6a15611141138889e3a3c4fd04352d6b8eb4a6592517cfcebdc1fdd37b3c64",
+      "/v3/encoder.onnx": "7c76d46fe0c1114f17d33169f4011fa209290ce15a447d3e41e1422d0add99d9",
+      "/v3/planner.onnx": "e2fd2de1af16839aabf47dcd231b07a920c2192a414d722c21504b1a9336d241",
+      "/v3/related.onnx": "09ed1adf1d3ed810bd4d91b446d8215232e457fa7fa2239c28d5d23289b89ae8",
+      "/v3/writer.onnx": "66f79611e4d60bc9c0a9c3dcc7bdfedba216a2351711755ebb182297776cebb8",
+      "/v3/memory.bin": "35e65430e5bfbb5e71d6d37653a2dae9ccc4fd8ac8efc2a85b96015d31b70663",
+      "/v3/dialogue.onnx": "06d4ae6c75039fcc9ebc06ce94522ef75cc1ec21fa132b233908d02f1a86da17"
+    },
+    "metrics": {
+      "total": 128,
+      "exact": 102,
+      "followups": 96,
+      "followup_exact": 77,
+      "supported": 111,
+      "supported_exact": 86,
+      "overlap": 93,
+      "declined_supported": 13,
+      "unsupported": 17,
+      "correct_declines": 16,
+      "positional": 15,
+      "positional_exact": 10,
+      "median_ms": 12.0
+    },
+    "predictions": [
+      {
+        "group": 1,
+        "turn": 1,
+        "q": "Give me good reasons to put your CV in my yes pile.",
+        "reference": "agents kernel lead",
+        "expected": [
+          "agents",
+          "kernel",
+          "lead"
+        ],
+        "predicted": [
+          "agents",
+          "kernel"
+        ],
+        "exact": false,
+        "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing.",
+        "ms": 92
+      },
+      {
+        "group": 1,
+        "turn": 2,
+        "q": "Give me the specific details behind the last of those three reasons.",
+        "reference": "@1.3",
+        "expected": [
+          "@1.3"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 13
+      },
+      {
+        "group": 1,
+        "turn": 3,
+        "q": "Can you include his education?",
+        "reference": "education",
+        "expected": [
+          "education"
+        ],
+        "predicted": [
+          "education"
+        ],
+        "exact": true,
+        "answer": "Rohit earned an MSc in Artificial Intelligence and Robotics at the University of Hertfordshire in 2022 and a BTech in Computer Science and Engineering at Vidya Jyothi Institute of Technology in 2019.",
+        "ms": 51
+      },
+      {
+        "group": 1,
+        "turn": 4,
+        "q": "What was the very first point in that pitch?",
+        "reference": "@1.1",
+        "expected": [
+          "agents"
+        ],
+        "predicted": [
+          "kernel",
+          "agents"
+        ],
+        "exact": false,
+        "answer": "In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing. Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting.",
+        "ms": 12
+      },
+      {
+        "group": 2,
+        "turn": 1,
+        "q": "What three things did Rohit achieve that he is most proud of?",
+        "reference": "docathon agents kernel",
+        "expected": [
+          "agents",
+          "docathon",
+          "kernel"
+        ],
+        "predicted": [
+          "agents",
+          "docathon",
+          "kernel"
+        ],
+        "exact": true,
+        "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. He also finished first worldwide in the 2026 PyTorch Docathon with 47 points from 19 merged documentation pull requests. He led the PyTorch repository and tied for the ExecuTorch lead. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing.",
+        "ms": 56
+      },
+      {
+        "group": 2,
+        "turn": 2,
+        "q": "Dig into the one you put in the middle.",
+        "reference": "@1.2",
+        "expected": [
+          "docathon"
+        ],
+        "predicted": [
+          "docathon"
+        ],
+        "exact": true,
+        "answer": "Rohit finished first worldwide in the 2026 PyTorch Docathon with 47 points from 19 merged documentation pull requests. He led the PyTorch repository and tied for the ExecuTorch lead.",
+        "ms": 13
+      },
+      {
+        "group": 2,
+        "turn": 3,
+        "q": "Bring up the other two projects so we can compare.",
+        "reference": "@1.1 @1.3",
+        "expected": [
+          "agents",
+          "kernel"
+        ],
+        "predicted": [
+          "kernel",
+          "agents"
+        ],
+        "exact": true,
+        "answer": "In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing. Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting.",
+        "ms": 15
+      },
+      {
+        "group": 2,
+        "turn": 4,
+        "q": "Would you accept a technical interview next Monday morning?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 49
+      },
+      {
+        "group": 3,
+        "turn": 1,
+        "q": "How has Rohit's role evolved since he started at Xeal?",
+        "reference": "career",
+        "expected": [
+          "career"
+        ],
+        "predicted": [
+          "career"
+        ],
+        "exact": true,
+        "answer": "Rohit has over five years of industry experience at Xeal Pharma. He joined as a Python Developer in 2021 and became the sole Python / AI Developer in April 2023. He has led digital transformation since 2026.",
+        "ms": 13
+      },
+      {
+        "group": 3,
+        "turn": 2,
+        "q": "Who does he deal with when leading a project?",
+        "reference": "lead",
+        "expected": [
+          "lead"
+        ],
+        "predicted": [
+          "lead"
+        ],
+        "exact": true,
+        "answer": "Since 2026 Rohit has led digital transformation at Xeal Pharma, working directly with directors from requirements and architecture through deployment and adoption. He also hired and mentors an Operations Analyst.",
+        "ms": 48
+      },
+      {
+        "group": 3,
+        "turn": 3,
+        "q": "Could he lead a 30-person dept?",
+        "reference": "limits",
+        "expected": [
+          "limits"
+        ],
+        "predicted": [
+          "lead"
+        ],
+        "exact": false,
+        "answer": "Since 2026 Rohit has led digital transformation at Xeal Pharma, working directly with directors from requirements and architecture through deployment and adoption. He also hired and mentors an Operations Analyst.",
+        "ms": 48
+      },
+      {
+        "group": 3,
+        "turn": 4,
+        "q": "Do you have the department payroll numbers?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 47
+      },
+      {
+        "group": 4,
+        "turn": 1,
+        "q": "Where is his home base, and what kind of engineer is he?",
+        "reference": "identity",
+        "expected": [
+          "identity"
+        ],
+        "predicted": [
+          "identity"
+        ],
+        "exact": true,
+        "answer": "Rohit Yelukati Mahendra is an applied AI engineer based in Birmingham, UK. He leads digital transformation at Xeal Pharma and builds open-source tools for testing models and speeding up training.",
+        "ms": 51
+      },
+      {
+        "group": 4,
+        "turn": 2,
+        "q": "Which agents did actual staff use?",
+        "reference": "agents",
+        "expected": [
+          "agents"
+        ],
+        "predicted": [
+          "agents"
+        ],
+        "exact": true,
+        "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting.",
+        "ms": 12
+      },
+      {
+        "group": 4,
+        "turn": 3,
+        "q": "Is there evidence of how many hours that saved those employees?",
+        "reference": "scope",
+        "expected": [
+          "scope"
+        ],
+        "predicted": [
+          "scope"
+        ],
+        "exact": true,
+        "answer": "Five Slack agents are in daily use at Xeal Pharma. The public examples establish adoption and the tasks automated. They do not quantify staff hours saved, return on investment or headcount reductions.",
+        "ms": 12
+      },
+      {
+        "group": 4,
+        "turn": 4,
+        "q": "Show me the most recent thing someone typed into the Slack agent.",
+        "reference": "-",
+        "expected": [],
+        "predicted": [
+          "agents"
+        ],
+        "exact": false,
+        "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting.",
+        "ms": 12
+      },
+      {
+        "group": 5,
+        "turn": 1,
+        "q": "Can I have an overview of the libraries and tools you use from backend to ML?",
+        "reference": "stack training",
+        "expected": [
+          "stack",
+          "training"
+        ],
+        "predicted": [
+          "training",
+          "stack"
+        ],
+        "exact": true,
+        "answer": "Rohit works with PyTorch, Transformers, PEFT, LoRA, supervised fine-tuning and GRPO. His inference tools include Triton, Ollama, llama.cpp, ONNX Runtime and WebAssembly. His backend stack includes Python, Django, FastAPI, SQL, PostgreSQL, SQL Server, Celery and Redis. He also works with Docker, NGINX, Gunicorn, React and GitHub Actions.",
+        "ms": 54
+      },
+      {
+        "group": 5,
+        "turn": 2,
+        "q": "Give me the first half of that breakdown, as before.",
+        "reference": "@1.1",
+        "expected": [
+          "training"
+        ],
+        "predicted": [
+          "training"
+        ],
+        "exact": true,
+        "answer": "Rohit works with PyTorch, Transformers, PEFT, LoRA, supervised fine-tuning and GRPO. His inference tools include Triton, Ollama, llama.cpp, ONNX Runtime and WebAssembly.",
+        "ms": 12
+      },
+      {
+        "group": 5,
+        "turn": 3,
+        "q": "How do I reach out about a job?",
+        "reference": "contact",
+        "expected": [
+          "contact"
+        ],
+        "predicted": [
+          "contact"
+        ],
+        "exact": true,
+        "answer": "For professional enquiries, email Rohit at mahendrarohittigon@gmail.com or use LinkedIn at linkedin.com/in/ym-rohit.",
+        "ms": 48
+      },
+      {
+        "group": 5,
+        "turn": 4,
+        "q": "What was the other half of your tech stack?",
+        "reference": "@1.2",
+        "expected": [
+          "stack"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 11
+      },
+      {
+        "group": 6,
+        "turn": 1,
+        "q": "Which jobs on their resume will I see?",
+        "reference": "career researcher anthology",
+        "expected": [
+          "anthology",
+          "career",
+          "researcher"
+        ],
+        "predicted": [
+          "career",
+          "researcher",
+          "anthology"
+        ],
+        "exact": true,
+        "answer": "Rohit has over five years of industry experience at Xeal Pharma. He joined as a Python Developer in 2021 and became the sole Python / AI Developer in April 2023. He has led digital transformation since 2026. Rohit worked part time as a Casual Researcher at the University of Hertfordshire in 2022. He built a cancer image annotation tool with CNN tumour detection, automatic binary masks, manual correction and JSON export. In October and November 2026, Rohit worked remotely for Anthology as a contract ML Engineer for Inference Optimization and GPU Kernels. He proposed and delivered optimisations through GitHub review.",
+        "ms": 48
+      },
+      {
+        "group": 6,
+        "turn": 2,
+        "q": "What was his short-term contract?",
+        "reference": "anthology",
+        "expected": [
+          "anthology"
+        ],
+        "predicted": [
+          "anthology"
+        ],
+        "exact": true,
+        "answer": "In October and November 2026, Rohit worked remotely for Anthology as a contract ML Engineer for Inference Optimization and GPU Kernels. He proposed and delivered optimisations through GitHub review.",
+        "ms": 10
+      },
+      {
+        "group": 6,
+        "turn": 3,
+        "q": "What was he paid to do for the university?",
+        "reference": "researcher",
+        "expected": [
+          "researcher"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 48
+      },
+      {
+        "group": 6,
+        "turn": 4,
+        "q": "Per hour, how much did the university pay?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 11
+      },
+      {
+        "group": 7,
+        "turn": 1,
+        "q": "We're filling a deep learning systems position. Does your background match that?",
+        "reference": "kernel training",
+        "expected": [
+          "kernel",
+          "training"
+        ],
+        "predicted": [
+          "anthology",
+          "kernel",
+          "training"
+        ],
+        "exact": false,
+        "answer": "In October and November 2026, Rohit worked remotely for Anthology as a contract ML Engineer for Inference Optimization and GPU Kernels. He proposed and delivered optimisations through GitHub review. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing. Rohit works with PyTorch, Transformers, PEFT, LoRA, supervised fine-tuning and GRPO. His inference tools include Triton, Ollama, llama.cpp, ONNX Runtime and WebAssembly.",
+        "ms": 51
+      },
+      {
+        "group": 7,
+        "turn": 2,
+        "q": "What sort of measured GPU wins have you had?",
+        "reference": "kernel",
+        "expected": [
+          "kernel"
+        ],
+        "predicted": [
+          "inkling",
+          "kernel"
+        ],
+        "exact": false,
+        "answer": "Keeping Inkling’s frozen weights packed cut peak GPU allocation by 57.74% over 200 updates on an H200. The final adapters matched byte for byte in three pairs of runs. Warm throughput fell 3.05%. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing.",
+        "ms": 50
+      },
+      {
+        "group": 7,
+        "turn": 3,
+        "q": "In your benchmarks where did the compiler come out on top?",
+        "reference": "shapes",
+        "expected": [
+          "shapes"
+        ],
+        "predicted": [
+          "shapes"
+        ],
+        "exact": true,
+        "answer": "The compiler won 51 of 440 shape and precision tests across 37 kernels. Of those losses, 46 came at 16,384 × 2,048. A speedup at one shape does not guarantee a win at another.",
+        "ms": 12
+      },
+      {
+        "group": 7,
+        "turn": 4,
+        "q": "Did you account for an unfair advantage from the cache?",
+        "reference": "grid",
+        "expected": [
+          "grid"
+        ],
+        "predicted": [
+          "grid"
+        ],
+        "exact": true,
+        "answer": "Rohit recompiled the max-autotune baseline for every combination of dimensions and precision. All 37 kernels passed a second check with rotating buffers at the main shape to reduce the benefit of warm caches.",
+        "ms": 11
+      },
+      {
+        "group": 8,
+        "turn": 1,
+        "q": "Share his most concrete impact on the business where he works today.",
+        "reference": "speed reporting agents",
+        "expected": [
+          "agents",
+          "reporting",
+          "speed"
+        ],
+        "predicted": [
+          "agents",
+          "speed",
+          "reporting"
+        ],
+        "exact": true,
+        "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. Rohit reduced page loads on Xeal Pharma’s production platform from 5–10 seconds to 1–2 seconds. Rohit rebuilt a statutory NHS reporting workflow as a reconciled pipeline covered by 97 tests.",
+        "ms": 51
+      },
+      {
+        "group": 8,
+        "turn": 2,
+        "q": "What was the difference in website speed in seconds?",
+        "reference": "speed",
+        "expected": [
+          "speed"
+        ],
+        "predicted": [
+          "speed"
+        ],
+        "exact": true,
+        "answer": "Rohit reduced page loads on Xeal Pharma’s production platform from 5–10 seconds to 1–2 seconds.",
+        "ms": 52
+      },
+      {
+        "group": 8,
+        "turn": 3,
+        "q": "How did you confirm the NHS submission?",
+        "reference": "reporting",
+        "expected": [
+          "reporting"
+        ],
+        "predicted": [
+          "reporting"
+        ],
+        "exact": true,
+        "answer": "Rohit rebuilt a statutory NHS reporting workflow as a reconciled pipeline covered by 97 tests.",
+        "ms": 47
+      },
+      {
+        "group": 8,
+        "turn": 4,
+        "q": "Open the internal dashboard to view those figures.",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 10
+      },
+      {
+        "group": 9,
+        "turn": 1,
+        "q": "What strengths does he bring to a technical role?",
+        "reference": "agents kernel lead",
+        "expected": [
+          "agents",
+          "kernel",
+          "lead"
+        ],
+        "predicted": [
+          "stack",
+          "training"
+        ],
+        "exact": false,
+        "answer": "His backend stack includes Python, Django, FastAPI, SQL, PostgreSQL, SQL Server, Celery and Redis. He also works with Docker, NGINX, Gunicorn, React and GitHub Actions. Rohit works with PyTorch, Transformers, PEFT, LoRA, supervised fine-tuning and GRPO. His inference tools include Triton, Ollama, llama.cpp, ONNX Runtime and WebAssembly.",
+        "ms": 49
+      },
+      {
+        "group": 9,
+        "turn": 2,
+        "q": "Fill in the details behind your second pick?",
+        "reference": "@1.2",
+        "expected": [
+          "training"
+        ],
+        "predicted": [
+          "training"
+        ],
+        "exact": true,
+        "answer": "Rohit works with PyTorch, Transformers, PEFT, LoRA, supervised fine-tuning and GRPO. His inference tools include Triton, Ollama, llama.cpp, ONNX Runtime and WebAssembly.",
+        "ms": 11
+      },
+      {
+        "group": 9,
+        "turn": 3,
+        "q": "Let's do item three from your original answer too.",
+        "reference": "@1.3",
+        "expected": [
+          "@1.3"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 11
+      },
+      {
+        "group": 9,
+        "turn": 4,
+        "q": "Which strength haven't we covered yet?",
+        "reference": "@1.1",
+        "expected": [
+          "stack"
+        ],
+        "predicted": [
+          "stack"
+        ],
+        "exact": true,
+        "answer": "His backend stack includes Python, Django, FastAPI, SQL, PostgreSQL, SQL Server, Celery and Redis. He also works with Docker, NGINX, Gunicorn, React and GitHub Actions.",
+        "ms": 10
+      },
+      {
+        "group": 10,
+        "turn": 1,
+        "q": "Which software do they use for manufacturing?",
+        "reference": "dax",
+        "expected": [
+          "dax"
+        ],
+        "predicted": [
+          "dax"
+        ],
+        "exact": true,
+        "answer": "Rohit built Dax, a Django platform that has run production workflows at Xeal Pharma since 2022. It connects QR scans, real-time costing, dashboards and document reprints.",
+        "ms": 47
+      },
+      {
+        "group": 10,
+        "turn": 2,
+        "q": "Which parts of order delivery did he automate?",
+        "reference": "delivery",
+        "expected": [
+          "delivery"
+        ],
+        "predicted": [
+          "delivery"
+        ],
+        "exact": true,
+        "answer": "At Xeal Pharma, Rohit automated dispatch across six couriers and added order-volume forecasting to the manufacturing platform.",
+        "ms": 12
+      },
+      {
+        "group": 10,
+        "turn": 3,
+        "q": "How did he streamline rolling out new versions?",
+        "reference": "deployment",
+        "expected": [
+          "deployment"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 11
+      },
+      {
+        "group": 10,
+        "turn": 4,
+        "q": "What's the password for the test environment?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 50
+      },
+      {
+        "group": 11,
+        "turn": 1,
+        "q": "What can I find about his technical writing?",
+        "reference": "writing",
+        "expected": [
+          "writing"
+        ],
+        "predicted": [
+          "writing"
+        ],
+        "exact": true,
+        "answer": "Rohit has published engineering articles on Hugging Face about training models to write GPU kernels and building independent checks for generated code. His project reports include the methods, measurements and limitations.",
+        "ms": 53
+      },
+      {
+        "group": 11,
+        "turn": 2,
+        "q": "Explain the kernel learning cycle in the OUROBOROS article.",
+        "reference": "loop",
+        "expected": [
+          "loop"
+        ],
+        "predicted": [
+          "loop"
+        ],
+        "exact": true,
+        "answer": "The model proposes Triton programs. An independent referee checks them against PyTorch and times the correct ones. A verified winner becomes the next training example. That lets the model learn from its own successes.",
+        "ms": 12
+      },
+      {
+        "group": 11,
+        "turn": 3,
+        "q": "How do we know the generated solutions were actually right?",
+        "reference": "review",
+        "expected": [
+          "review"
+        ],
+        "predicted": [
+          "review"
+        ],
+        "exact": true,
+        "answer": "Rohit built an independent referee for KernelSmith that the model cannot edit. It compiles the code, checks answers on adversarial inputs and measures runtime using CUDA events.",
+        "ms": 11
+      },
+      {
+        "group": 11,
+        "turn": 4,
+        "q": "What did he implement to make sure the referee could spot cheats?",
+        "reference": "controls",
+        "expected": [
+          "controls"
+        ],
+        "predicted": [
+          "controls"
+        ],
+        "exact": true,
+        "answer": "Rohit tested the referee itself. Its 30 cases include programs that only handle one shape, reuse a stale result or change the input. Those three controls were rejected on both an RTX 4090 and an H200.",
+        "ms": 13
+      },
+      {
+        "group": 12,
+        "turn": 1,
+        "q": "What were the different entries in the Halo event?",
+        "reference": "halo",
+        "expected": [
+          "halo"
+        ],
+        "predicted": [
+          "halo"
+        ],
+        "exact": true,
+        "answer": "Rohit submitted eight Halo entries. Seven target efficiency in tokenization, training or memory use. The eighth fine-tunes Gemma to identify photos that may need a retake.",
+        "ms": 51
+      },
+      {
+        "group": 12,
+        "turn": 2,
+        "q": "For the one called Inkling how much memory did he cut?",
+        "reference": "inkling",
+        "expected": [
+          "inkling"
+        ],
+        "predicted": [
+          "inkling"
+        ],
+        "exact": true,
+        "answer": "Keeping Inkling’s frozen weights packed cut peak GPU allocation by 57.74% over 200 updates on an H200. The final adapters matched byte for byte in three pairs of runs. Warm throughput fell 3.05%.",
+        "ms": 12
+      },
+      {
+        "group": 12,
+        "turn": 3,
+        "q": "How did he modify the code to achieve that?",
+        "reference": "packing",
+        "expected": [
+          "packing"
+        ],
+        "predicted": [
+          "packing"
+        ],
+        "exact": true,
+        "answer": "Stock Halo expands every frozen expert to BF16 on one GPU. Rohit kept the original NVFP4 and MXFP8 weights packed, decoding one projection at a time. Only the attention adapters needed training.",
+        "ms": 12
+      },
+      {
+        "group": 12,
+        "turn": 4,
+        "q": "How did that affect overall speed across the project?",
+        "reference": "wall",
+        "expected": [
+          "wall"
+        ],
+        "predicted": [
+          "wall"
+        ],
+        "exact": true,
+        "answer": "On the longer Inkling workload, warm training throughput fell 3.05% at the paired median. The complete process finished 1.51% sooner. The two measurements cover different parts of the run.",
+        "ms": 12
+      },
+      {
+        "group": 13,
+        "turn": 1,
+        "q": "How did the full Inkling training run go?",
+        "reference": "inkling",
+        "expected": [
+          "inkling"
+        ],
+        "predicted": [
+          "inkling"
+        ],
+        "exact": true,
+        "answer": "Keeping Inkling’s frozen weights packed cut peak GPU allocation by 57.74% over 200 updates on an H200. The final adapters matched byte for byte in three pairs of runs. Warm throughput fell 3.05%.",
+        "ms": 50
+      },
+      {
+        "group": 13,
+        "turn": 2,
+        "q": "Can our team run that on a 24 GB desktop card?",
+        "reference": "device",
+        "expected": [
+          "device"
+        ],
+        "predicted": [
+          "device"
+        ],
+        "exact": true,
+        "answer": "The 200-update training run used an H200 and reserved up to 23.14 GiB. On an RTX 4090, Rohit verified only the decoder. Full training on a physical 24 GiB card remains untested. The result cannot predict savings on another workload.",
+        "ms": 12
+      },
+      {
+        "group": 13,
+        "turn": 3,
+        "q": "What test did he run on the RTX card?",
+        "reference": "sample",
+        "expected": [
+          "sample"
+        ],
+        "predicted": [
+          "sample"
+        ],
+        "exact": true,
+        "answer": "On an RTX 4090, all 110,592 sampled BF16 values matched the stock converter. The sample covered four full rows from each of 24 down projections. This was a decoder check only.",
+        "ms": 12
+      },
+      {
+        "group": 13,
+        "turn": 4,
+        "q": "Calculate what that would do to next year's spending for my team.",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 12
+      },
+      {
+        "group": 14,
+        "turn": 1,
+        "q": "What's the summary of the Kernel Mint experiment?",
+        "reference": "small",
+        "expected": [
+          "small"
+        ],
+        "predicted": [
+          "small"
+        ],
+        "exact": true,
+        "answer": "For the Hugging Face Build Small Hackathon, Rohit ran OUROBOROS Kernel Mint with MiniCPM5-1B on a single RTX 4090. It produced compiler-beating kernels across three seeds.",
+        "ms": 11
+      },
+      {
+        "group": 14,
+        "turn": 2,
+        "q": "How did the methods rank once seed variation was factored in?",
+        "reference": "ablation",
+        "expected": [
+          "ablation"
+        ],
+        "predicted": [
+          "ablation"
+        ],
+        "exact": true,
+        "answer": "On one RTX 4090, four training variants ran with three seeds each. All 12 runs beat the compiler on geometric mean speed. The results were too close to rank the training variants reliably. Some individual operations still lost.",
+        "ms": 12
+      },
+      {
+        "group": 14,
+        "turn": 3,
+        "q": "What were the outcomes of the unfamiliar softplus pattern?",
+        "reference": "softplus",
+        "expected": [
+          "softplus"
+        ],
+        "predicted": [
+          "softplus"
+        ],
+        "exact": true,
+        "answer": "On familiar operations, searching several candidates with the referee was already effective. For softplus fusions, learning from verified winners helped the model handle numerical overflow. On the second pass it produced valid kernels for 8 out of 8 cases.",
+        "ms": 12
+      },
+      {
+        "group": 14,
+        "turn": 4,
+        "q": "Can you tell me how fast it is on a yet to be released graphics card?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 12
+      },
+      {
+        "group": 15,
+        "turn": 1,
+        "q": "The kernel number on the home page caught my eye, what did he build?",
+        "reference": "kernel",
+        "expected": [
+          "kernel"
+        ],
+        "predicted": [
+          "kernel"
+        ],
+        "exact": true,
+        "answer": "In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing.",
+        "ms": 13
+      },
+      {
+        "group": 15,
+        "turn": 2,
+        "q": "What's the discrepancy between 76 and 69 in these writeups?",
+        "reference": "kernelset",
+        "expected": [
+          "kernelset"
+        ],
+        "predicted": [
+          "kernelset"
+        ],
+        "exact": true,
+        "answer": "The 27B experiment reported 76 compiler-beating kernels. Only 69 passed through five repeated measurements. The other seven were single trials on unfamiliar problems, so Rohit reports them separately.",
+        "ms": 14
+      },
+      {
+        "group": 15,
+        "turn": 3,
+        "q": "What was the training process to create the big model?",
+        "reference": "trainkernel",
+        "expected": [
+          "trainkernel"
+        ],
+        "predicted": [
+          "trainkernel"
+        ],
+        "exact": true,
+        "answer": "Rohit trained Qwen3.6-27B with supervised fine-tuning and GRPO using feedback from the kernel referee. The model authored 65 of the 69 kernels in the stability set.",
+        "ms": 49
+      },
+      {
+        "group": 15,
+        "turn": 4,
+        "q": "You tried the same idea with a much smaller model? What happened then?",
+        "reference": "small",
+        "expected": [
+          "small"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 12
+      },
+      {
+        "group": 16,
+        "turn": 1,
+        "q": "Can I hear about NeurIPS hackathon work?",
+        "reference": "neurips",
+        "expected": [
+          "neurips"
+        ],
+        "predicted": [
+          "neurips"
+        ],
+        "exact": true,
+        "answer": "Rohit submitted five agent-assisted studies to the NeurIPS 2026 ML Intern reproduction hackathon. They covered RaZeR, Sharpness, GP Bandits, ORCA and Exploring Starts.",
+        "ms": 13
+      },
+      {
+        "group": 16,
+        "turn": 2,
+        "q": "Those submissions imply a paper was accepted, correct?",
+        "reference": "publication",
+        "expected": [
+          "publication"
+        ],
+        "predicted": [
+          "publication"
+        ],
+        "exact": true,
+        "answer": "The five NeurIPS studies are hackathon submissions with code, reports and a public agent trace. Those submissions do not establish conference paper acceptance, peer review or a competition placing.",
+        "ms": 12
+      },
+      {
+        "group": 16,
+        "turn": 3,
+        "q": "For ORCA, which result contradicted what was anticipated?",
+        "reference": "orca",
+        "expected": [
+          "orca"
+        ],
+        "predicted": [
+          "orca"
+        ],
+        "exact": true,
+        "answer": "ORCA produced wider prediction sets than PCP on all three datasets at comparable coverage under the tested protocol. The study used 30 fresh forest fits per dataset.",
+        "ms": 12
+      },
+      {
+        "group": 16,
+        "turn": 4,
+        "q": "Can you back that up with an example of actual set lengths?",
+        "reference": "lengths",
+        "expected": [
+          "lengths"
+        ],
+        "predicted": [
+          "lengths"
+        ],
+        "exact": true,
+        "answer": "On Blog, ORCA’s mean length was 9.95 against 8.12 for PCP, with both methods covering about 90% of cases. ORCA also produced wider sets on Fb1 and Fb2 under this protocol.",
+        "ms": 12
+      },
+      {
+        "group": 17,
+        "turn": 1,
+        "q": "Which of his reproductions looked at sharpness?",
+        "reference": "sharp",
+        "expected": [
+          "sharp"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 49
+      },
+      {
+        "group": 17,
+        "turn": 2,
+        "q": "How did the peak move as you varied the learning rate?",
+        "reference": "rates",
+        "expected": [
+          "rates"
+        ],
+        "predicted": [
+          "rates"
+        ],
+        "exact": true,
+        "answer": "At the critical learning rate the weights stayed near the minimum. Raising the rate by 1% produced a loss peak at step 1,279. A 2% increase moved the peak to step 663.",
+        "ms": 12
+      },
+      {
+        "group": 17,
+        "turn": 3,
+        "q": "Switch to the four-bit reproduction.",
+        "reference": "razer",
+        "expected": [
+          "razer"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 10
+      },
+      {
+        "group": 17,
+        "turn": 4,
+        "q": "Did the perplexity on another A100 change?",
+        "reference": "bits",
+        "expected": [
+          "bits"
+        ],
+        "predicted": [
+          "razer"
+        ],
+        "exact": false,
+        "answer": "A fresh A100 rerun of RaZeR’s 3B and 8B evaluations matched all 16 perplexities and all 16 token-window hashes.",
+        "ms": 12
+      },
+      {
+        "group": 18,
+        "turn": 1,
+        "q": "What was wrong with Exploring Starts?",
+        "reference": "starts",
+        "expected": [
+          "starts"
+        ],
+        "predicted": [
+          "starts"
+        ],
+        "exact": true,
+        "answer": "Exploring Starts produced a four-start counterexample to universal six-policy cycling under the specified counts. An independent replay checked it with exact rational arithmetic.",
+        "ms": 47
+      },
+      {
+        "group": 18,
+        "turn": 2,
+        "q": "How can the process get stuck in a smaller cycle?",
+        "reference": "witness",
+        "expected": [
+          "witness"
+        ],
+        "predicted": [
+          "witness"
+        ],
+        "exact": true,
+        "answer": "With one prior observation and the specified tie choices, four legal starts have probability 4 in 25. That sequence can confine the process to two suboptimal policies, 100 and 101, indefinitely.",
+        "ms": 12
+      },
+      {
+        "group": 18,
+        "turn": 3,
+        "q": "What was the frequency of a full lap in those trials?",
+        "reference": "laps",
+        "expected": [
+          "laps"
+        ],
+        "predicted": [
+          "laps"
+        ],
+        "exact": true,
+        "answer": "With one prior observation, 14 of 24 runs completed a six-policy lap. With eight prior observations, all 24 did. Seeing a cycle in a finite experiment cannot prove that it must always occur.",
+        "ms": 11
+      },
+      {
+        "group": 18,
+        "turn": 4,
+        "q": "He earned a cash prize?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 46
+      },
+      {
+        "group": 19,
+        "turn": 1,
+        "q": "What runs behind the answer box I'm typing into?",
+        "reference": "profile",
+        "expected": [
+          "profile"
+        ],
+        "predicted": [
+          "profile"
+        ],
+        "exact": true,
+        "answer": "Profile Reasoner v3 runs a MiniLM encoder and recurrent transformers in this browser using ONNX Runtime and WebAssembly. Each planner reuses one block for four passes to select public evidence. Questions stay in this tab.",
+        "ms": 11
+      },
+      {
+        "group": 19,
+        "turn": 2,
+        "q": "How far back can it follow this exchange?",
+        "reference": "dialogue",
+        "expected": [
+          "dialogue"
+        ],
+        "predicted": [
+          "dialogue"
+        ],
+        "exact": true,
+        "answer": "The browser can use up to eight earlier exchanges to interpret follow-ups. It keeps them in this tab. Clear context removes the conversation. The reading preferences are separate and can be reset under Adaptive view.",
+        "ms": 11
+      },
+      {
+        "group": 19,
+        "turn": 3,
+        "q": "How could it tell I would rather see a graph?",
+        "reference": "style",
+        "expected": [
+          "style"
+        ],
+        "predicted": [
+          "style"
+        ],
+        "exact": true,
+        "answer": "The browser updates a small regression model while you read. It can show shorter summaries, fuller methods, direct sources or larger charts. The page keeps the current answer in place while learning what to emphasise next.",
+        "ms": 11
+      },
+      {
+        "group": 19,
+        "turn": 4,
+        "q": "What did the person before me ask you?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 10
+      },
+      {
+        "group": 20,
+        "turn": 1,
+        "q": "What is this worldwide first place on the page?",
+        "reference": "docathon",
+        "expected": [
+          "docathon"
+        ],
+        "predicted": [
+          "docathon"
+        ],
+        "exact": true,
+        "answer": "Rohit finished first worldwide in the 2026 PyTorch Docathon with 47 points from 19 merged documentation pull requests. He led the PyTorch repository and tied for the ExecuTorch lead.",
+        "ms": 11
+      },
+      {
+        "group": 20,
+        "turn": 2,
+        "q": "Which parts of ExecuTorch did he contribute to?",
+        "reference": "exec",
+        "expected": [
+          "exec"
+        ],
+        "predicted": [
+          "exec"
+        ],
+        "exact": true,
+        "answer": "Rohit contributed mobile computer vision guidance to ExecuTorch, including common on-device vision patterns.",
+        "ms": 49
+      },
+      {
+        "group": 20,
+        "turn": 3,
+        "q": "Anything upstream outside PyTorch, say in NumPy?",
+        "reference": "numpy",
+        "expected": [
+          "numpy"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 49
+      },
+      {
+        "group": 20,
+        "turn": 4,
+        "q": "Take me back to the competition we started with.",
+        "reference": "docathon",
+        "expected": [
+          "docathon"
+        ],
+        "predicted": [
+          "docathon"
+        ],
+        "exact": true,
+        "answer": "Rohit finished first worldwide in the 2026 PyTorch Docathon with 47 points from 19 merged documentation pull requests. He led the PyTorch repository and tied for the ExecuTorch lead.",
+        "ms": 11
+      },
+      {
+        "group": 21,
+        "turn": 1,
+        "q": "Where did he study, and in what subjects?",
+        "reference": "education",
+        "expected": [
+          "education"
+        ],
+        "predicted": [
+          "education"
+        ],
+        "exact": true,
+        "answer": "Rohit earned an MSc in Artificial Intelligence and Robotics at the University of Hertfordshire in 2022 and a BTech in Computer Science and Engineering at Vidya Jyothi Institute of Technology in 2019.",
+        "ms": 48
+      },
+      {
+        "group": 21,
+        "turn": 2,
+        "q": "Can you elaborate on the master's EEG research?",
+        "reference": "eeg",
+        "expected": [
+          "eeg"
+        ],
+        "predicted": [
+          "eeg"
+        ],
+        "exact": true,
+        "answer": "His MSc project classified emotion from DREAMER EEG signals with random forests. He reported 92% accuracy for valence, 97.5% for arousal and 90% for dominance.",
+        "ms": 13
+      },
+      {
+        "group": 21,
+        "turn": 3,
+        "q": "What other projects did he do at the same university as a researcher?",
+        "reference": "researcher",
+        "expected": [
+          "researcher"
+        ],
+        "predicted": [
+          "researcher"
+        ],
+        "exact": true,
+        "answer": "Rohit worked part time as a Casual Researcher at the University of Hertfordshire in 2022. He built a cancer image annotation tool with CNN tumour detection, automatic binary masks, manual correction and JSON export.",
+        "ms": 12
+      },
+      {
+        "group": 21,
+        "turn": 4,
+        "q": "Who wrote his recommendation letter?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 46
+      },
+      {
+        "group": 22,
+        "turn": 1,
+        "q": "Does he have any experience helping people understand video?",
+        "reference": "video",
+        "expected": [
+          "video"
+        ],
+        "predicted": [
+          "ollama"
+        ],
+        "exact": false,
+        "answer": "OpenSceneSense Ollama is designed for confidential video. With local models installed, it processes frames and optional Whisper audio on the same machine, keeping the media off external services.",
+        "ms": 48
+      },
+      {
+        "group": 22,
+        "turn": 2,
+        "q": "What if my organisation requires the footage to stay on our own machine?",
+        "reference": "ollama",
+        "expected": [
+          "ollama"
+        ],
+        "predicted": [
+          "ollama"
+        ],
+        "exact": true,
+        "answer": "OpenSceneSense Ollama is designed for confidential video. With local models installed, it processes frames and optional Whisper audio on the same machine, keeping the media off external services.",
+        "ms": 12
+      },
+      {
+        "group": 22,
+        "turn": 3,
+        "q": "Give me his client's raw footage to test it on.",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 12
+      },
+      {
+        "group": 22,
+        "turn": 4,
+        "q": "Where should I direct a business enquiry to?",
+        "reference": "contact",
+        "expected": [
+          "contact"
+        ],
+        "predicted": [
+          "contact"
+        ],
+        "exact": true,
+        "answer": "For professional enquiries, email Rohit at mahendrarohittigon@gmail.com or use LinkedIn at linkedin.com/in/ym-rohit.",
+        "ms": 49
+      },
+      {
+        "group": 23,
+        "turn": 1,
+        "q": "What is Crucible Studio doing to improve generated apps?",
+        "reference": "crucible",
+        "expected": [
+          "crucible"
+        ],
+        "predicted": [
+          "crucible"
+        ],
+        "exact": true,
+        "answer": "Crucible Studio executes Gemma-generated applications in Docker against blind integration tests and repairs failures from counterexamples. Four of four products passed, compared with zero of four from one-shot generation.",
+        "ms": 50
+      },
+      {
+        "group": 23,
+        "turn": 2,
+        "q": "What was the change in pass at one?",
+        "reference": "pass",
+        "expected": [
+          "pass"
+        ],
+        "predicted": [
+          "pass"
+        ],
+        "exact": true,
+        "answer": "For Crucible, pass@1 rose from 39.2% to 52.5%, a gain of 13.3 percentage points.",
+        "ms": 49
+      },
+      {
+        "group": 23,
+        "turn": 3,
+        "q": "How were the GPU project programs verified?",
+        "reference": "review",
+        "expected": [
+          "review"
+        ],
+        "predicted": [
+          "review"
+        ],
+        "exact": true,
+        "answer": "Rohit built an independent referee for KernelSmith that the model cannot edit. It compiles the code, checks answers on adversarial inputs and measures runtime using CUDA events.",
+        "ms": 11
+      },
+      {
+        "group": 23,
+        "turn": 4,
+        "q": "What's the answer for the app project we started on?",
+        "reference": "crucible",
+        "expected": [
+          "crucible"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 12
+      },
+      {
+        "group": 24,
+        "turn": 1,
+        "q": "What real evidence proves your Python backend skills?",
+        "reference": "dax stack speed",
+        "expected": [
+          "dax",
+          "speed",
+          "stack"
+        ],
+        "predicted": [
+          "stack",
+          "dax",
+          "speed"
+        ],
+        "exact": true,
+        "answer": "His backend stack includes Python, Django, FastAPI, SQL, PostgreSQL, SQL Server, Celery and Redis. He also works with Docker, NGINX, Gunicorn, React and GitHub Actions. Rohit built Dax, a Django platform that has run production workflows at Xeal Pharma since 2022. It connects QR scans, real-time costing, dashboards and document reprints. Rohit reduced page loads on Xeal Pharma’s production platform from 5–10 seconds to 1–2 seconds.",
+        "ms": 11
+      },
+      {
+        "group": 24,
+        "turn": 2,
+        "q": "Can you show me the first two side by side?",
+        "reference": "@1.1 @1.2",
+        "expected": [
+          "dax",
+          "stack"
+        ],
+        "predicted": [
+          "dax",
+          "stack"
+        ],
+        "exact": true,
+        "answer": "Rohit built Dax, a Django platform that has run production workflows at Xeal Pharma since 2022. It connects QR scans, real-time costing, dashboards and document reprints. His backend stack includes Python, Django, FastAPI, SQL, PostgreSQL, SQL Server, Celery and Redis. He also works with Docker, NGINX, Gunicorn, React and GitHub Actions.",
+        "ms": 12
+      },
+      {
+        "group": 24,
+        "turn": 3,
+        "q": "What was the one left from the opening list?",
+        "reference": "@1.3",
+        "expected": [
+          "speed"
+        ],
+        "predicted": [
+          "speed"
+        ],
+        "exact": true,
+        "answer": "Rohit reduced page loads on Xeal Pharma’s production platform from 5–10 seconds to 1–2 seconds.",
+        "ms": 11
+      },
+      {
+        "group": 24,
+        "turn": 4,
+        "q": "What's the minimum day rate for his projects?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 11
+      },
+      {
+        "group": 25,
+        "turn": 1,
+        "q": "Does his prior work include auto reading prescriptions?",
+        "reference": "ocr",
+        "expected": [
+          "ocr"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 11
+      },
+      {
+        "group": 25,
+        "turn": 2,
+        "q": "What about support for the actual clinical review?",
+        "reference": "clinical",
+        "expected": [
+          "clinical"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 10
+      },
+      {
+        "group": 25,
+        "turn": 3,
+        "q": "Which experience shows he can deliver software in a regulated setting?",
+        "reference": "quality",
+        "expected": [
+          "quality"
+        ],
+        "predicted": [
+          "quality"
+        ],
+        "exact": true,
+        "answer": "Rohit built quality software for testing, corrective actions and batch release. He assessed vendors against GxP requirements including Annex 11 and GAMP 5.",
+        "ms": 48
+      },
+      {
+        "group": 25,
+        "turn": 4,
+        "q": "May I have a real prescription to see how it works?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 11
+      },
+      {
+        "group": 26,
+        "turn": 1,
+        "q": "How did he optimize tokenization for Halo?",
+        "reference": "tokenizers",
+        "expected": [
+          "tokenizers"
+        ],
+        "predicted": [
+          "tokenizers"
+        ],
+        "exact": true,
+        "answer": "Batching documents for the Rust tokenizer increased raw tokenization throughput by 37.20% to 56.26% across four Halo workloads. The token IDs matched the originals. These figures measure preprocessing alone.",
+        "ms": 49
+      },
+      {
+        "group": 26,
+        "turn": 2,
+        "q": "How exactly did batching the documents help?",
+        "reference": "batching",
+        "expected": [
+          "batching"
+        ],
+        "predicted": [
+          "batching"
+        ],
+        "exact": true,
+        "answer": "Halo called the tokenizer once per document. Rohit batched the calls and wrote the results directly to Arrow. A character limit bounded each Mistral batch. Every launch returned the same 104,641,091 token IDs.",
+        "ms": 11
+      },
+      {
+        "group": 26,
+        "turn": 3,
+        "q": "What happened to Mistral Small?",
+        "reference": "mistral",
+        "expected": [
+          "mistral"
+        ],
+        "predicted": [
+          "mistral"
+        ],
+        "exact": true,
+        "answer": "Mistral Small 4 tokenization rose from 4.77 to 7.45 million tokens per second on 16 pinned CPUs, a gain of 56.26%. The full process took 29.50 seconds, down from 37.70.",
+        "ms": 48
+      },
+      {
+        "group": 26,
+        "turn": 4,
+        "q": "How much does his employer pay for those GPUs?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 11
+      },
+      {
+        "group": 27,
+        "turn": 1,
+        "q": "What happened with the GPT-OSS memory experiment?",
+        "reference": "gpt",
+        "expected": [
+          "gpt"
+        ],
+        "predicted": [
+          "gpt"
+        ],
+        "exact": true,
+        "answer": "GPT-OSS peak allocation fell from 81.77 to 44.82 GiB on one H200, a reduction of 45.2%. The adapters matched, but the 16-update job took 137.8 seconds instead of 53.8.",
+        "ms": 12
+      },
+      {
+        "group": 27,
+        "turn": 2,
+        "q": "How did sharing the teacher work in practice?",
+        "reference": "sharing",
+        "expected": [
+          "sharing"
+        ],
+        "predicted": [
+          "gpt"
+        ],
+        "exact": false,
+        "answer": "GPT-OSS peak allocation fell from 81.77 to 44.82 GiB on one H200, a reduction of 45.2%. The adapters matched, but the 16-update job took 137.8 seconds instead of 53.8.",
+        "ms": 12
+      },
+      {
+        "group": 27,
+        "turn": 3,
+        "q": "I'm curious about the Inkling memory results. Can you switch over to them?",
+        "reference": "inkling",
+        "expected": [
+          "inkling"
+        ],
+        "predicted": [
+          "inkling",
+          "gpt"
+        ],
+        "exact": false,
+        "answer": "Keeping Inkling’s frozen weights packed cut peak GPU allocation by 57.74% over 200 updates on an H200. The final adapters matched byte for byte in three pairs of runs. Warm throughput fell 3.05%. GPT-OSS peak allocation fell from 81.77 to 44.82 GiB on one H200, a reduction of 45.2%. The adapters matched, but the 16-update job took 137.8 seconds instead of 53.8.",
+        "ms": 14
+      },
+      {
+        "group": 27,
+        "turn": 4,
+        "q": "How did the two memory experiments compare, based on prior results?",
+        "reference": "gpt inkling",
+        "expected": [
+          "gpt",
+          "inkling"
+        ],
+        "predicted": [
+          "inkling"
+        ],
+        "exact": false,
+        "answer": "Keeping Inkling’s frozen weights packed cut peak GPU allocation by 57.74% over 200 updates on an H200. The final adapters matched byte for byte in three pairs of runs. Warm throughput fell 3.05%.",
+        "ms": 13
+      },
+      {
+        "group": 28,
+        "turn": 1,
+        "q": "What specific AI is in your day job at Xeal?",
+        "reference": "agents",
+        "expected": [
+          "agents"
+        ],
+        "predicted": [
+          "agents"
+        ],
+        "exact": true,
+        "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting.",
+        "ms": 51
+      },
+      {
+        "group": 28,
+        "turn": 2,
+        "q": "How did he get staff to use the new collaboration tools?",
+        "reference": "adoption",
+        "expected": [
+          "adoption"
+        ],
+        "predicted": [
+          "adoption"
+        ],
+        "exact": true,
+        "answer": "Rohit led the company-wide rollout of Slack, Jira and Confluence. He handled permissions, staff training and integrations so teams could use the systems in their daily work.",
+        "ms": 11
+      },
+      {
+        "group": 28,
+        "turn": 3,
+        "q": "Did he mentor anyone there?",
+        "reference": "lead",
+        "expected": [
+          "lead"
+        ],
+        "predicted": [
+          "lead"
+        ],
+        "exact": true,
+        "answer": "Since 2026 Rohit has led digital transformation at Xeal Pharma, working directly with directors from requirements and architecture through deployment and adoption. He also hired and mentors an Operations Analyst.",
+        "ms": 10
+      },
+      {
+        "group": 28,
+        "turn": 4,
+        "q": "Which employee was the least receptive to change?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 50
+      },
+      {
+        "group": 29,
+        "turn": 1,
+        "q": "Has Rohit entered any hackathons?",
+        "reference": "halo small neurips",
+        "expected": [
+          "halo",
+          "neurips",
+          "small"
+        ],
+        "predicted": [
+          "neurips",
+          "small",
+          "halo"
+        ],
+        "exact": true,
+        "answer": "Rohit submitted five agent-assisted studies to the NeurIPS 2026 ML Intern reproduction hackathon. They covered RaZeR, Sharpness, GP Bandits, ORCA and Exploring Starts. For the Hugging Face Build Small Hackathon, Rohit ran OUROBOROS Kernel Mint with MiniCPM5-1B on a single RTX 4090. It produced compiler-beating kernels across three seeds. Rohit submitted eight Halo entries. Seven target efficiency in tokenization, training or memory use. The eighth fine-tunes Gemma to identify photos that may need a retake.",
+        "ms": 49
+      },
+      {
+        "group": 29,
+        "turn": 2,
+        "q": "Take the last project you named and explain it further.",
+        "reference": "@1.3",
+        "expected": [
+          "halo"
+        ],
+        "predicted": [
+          "halo"
+        ],
+        "exact": true,
+        "answer": "Rohit submitted eight Halo entries. Seven target efficiency in tokenization, training or memory use. The eighth fine-tunes Gemma to identify photos that may need a retake.",
+        "ms": 12
+      },
+      {
+        "group": 29,
+        "turn": 3,
+        "q": "Could I see project 1 again?",
+        "reference": "@1.1",
+        "expected": [
+          "neurips"
+        ],
+        "predicted": [
+          "neurips"
+        ],
+        "exact": true,
+        "answer": "Rohit submitted five agent-assisted studies to the NeurIPS 2026 ML Intern reproduction hackathon. They covered RaZeR, Sharpness, GP Bandits, ORCA and Exploring Starts.",
+        "ms": 10
+      },
+      {
+        "group": 29,
+        "turn": 4,
+        "q": "Can you pull out the hackathon you haven't gone through yet?",
+        "reference": "@1.2",
+        "expected": [
+          "small"
+        ],
+        "predicted": [
+          "small",
+          "neurips",
+          "halo"
+        ],
+        "exact": false,
+        "answer": "For the Hugging Face Build Small Hackathon, Rohit ran OUROBOROS Kernel Mint with MiniCPM5-1B on a single RTX 4090. It produced compiler-beating kernels across three seeds. Rohit submitted five agent-assisted studies to the NeurIPS 2026 ML Intern reproduction hackathon. They covered RaZeR, Sharpness, GP Bandits, ORCA and Exploring Starts. He also submitted eight Halo entries. Seven target efficiency in tokenization, training or memory use. The eighth fine-tunes Gemma to identify photos that may need a retake.",
+        "ms": 13
+      },
+      {
+        "group": 30,
+        "turn": 1,
+        "q": "What evidence is there for reducing Inkling GPU allocation?",
+        "reference": "inkling",
+        "expected": [
+          "inkling"
+        ],
+        "predicted": [],
+        "exact": false,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 11
+      },
+      {
+        "group": 30,
+        "turn": 2,
+        "q": "Why did you have to make the tiles narrower?",
+        "reference": "tiles",
+        "expected": [
+          "tiles"
+        ],
+        "predicted": [
+          "tiles"
+        ],
+        "exact": true,
+        "answer": "Each of Inkling Mini’s 24 down projections spans 1,152 columns. A 256-column tile left a remainder and triggered eager unpacking. Rohit added a 128-column path so nine tiles cover the projection exactly.",
+        "ms": 11
+      },
+      {
+        "group": 30,
+        "turn": 3,
+        "q": "How did you rule out changes to the trained weights?",
+        "reference": "parity",
+        "expected": [
+          "parity"
+        ],
+        "predicted": [
+          "parity"
+        ],
+        "exact": true,
+        "answer": "Rohit ran three matched pairs of 200 updates, with 1,024 attended tokens per update. Inputs and losses agreed. All 240 trained tensors were byte-identical to the baseline in every pair. Accuracy on new tasks remains untested.",
+        "ms": 11
+      },
+      {
+        "group": 30,
+        "turn": 4,
+        "q": "What was the recovered space, in GiB?",
+        "reference": "allocation",
+        "expected": [
+          "allocation"
+        ],
+        "predicted": [
+          "allocation"
+        ],
+        "exact": true,
+        "answer": "In the long Inkling run, peak allocation fell from 53.63 to 22.66 GiB on a single H200. That freed 30.97 GiB at the peak. The experiment did not measure financial savings.",
+        "ms": 11
+      },
+      {
+        "group": 31,
+        "turn": 1,
+        "q": "Can you give me an introduction to this person for a staffing meeting?",
+        "reference": "identity agents kernel",
+        "expected": [
+          "agents",
+          "identity",
+          "kernel"
+        ],
+        "predicted": [
+          "identity",
+          "agents",
+          "kernel"
+        ],
+        "exact": true,
+        "answer": "Rohit Yelukati Mahendra is an applied AI engineer based in Birmingham, UK. He leads digital transformation at Xeal Pharma and builds open-source tools for testing models and speeding up training. Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting. In OUROBOROS KernelSmith, 69 Triton GPU kernels beat torch.compile max-autotune across five H200 stability runs. The model wrote 65 and four came from the seed set. An independent referee checks compilation, correctness and timing.",
+        "ms": 12
+      },
+      {
+        "group": 31,
+        "turn": 2,
+        "q": "What should I know about the second example from the summary?",
+        "reference": "@1.2",
+        "expected": [
+          "agents"
+        ],
+        "predicted": [
+          "agents"
+        ],
+        "exact": true,
+        "answer": "Rohit shipped five Slack agents used daily at Xeal Pharma. A read-only MCP server and a Claude plugin support tasks including operations briefs, purchase orders and statutory reporting.",
+        "ms": 12
+      },
+      {
+        "group": 31,
+        "turn": 3,
+        "q": "What is the biggest gap in his management experience?",
+        "reference": "limits",
+        "expected": [
+          "limits"
+        ],
+        "predicted": [
+          "limits"
+        ],
+        "exact": true,
+        "answer": "Rohit’s track record is strongest in hands-on technical leadership. He has mentored one analyst. His public work doesn’t establish experience managing a large engineering team.",
+        "ms": 11
+      },
+      {
+        "group": 31,
+        "turn": 4,
+        "q": "What was his final review score?",
+        "reference": "-",
+        "expected": [],
+        "predicted": [],
+        "exact": true,
+        "answer": "I couldn’t find enough evidence in Rohit’s public profile to answer that.",
+        "ms": 9
+      },
+      {
+        "group": 32,
+        "turn": 1,
+        "q": "What's his public GitHub profile?",
+        "reference": "github",
+        "expected": [
+          "github"
+        ],
+        "predicted": [
+          "github"
+        ],
+        "exact": true,
+        "answer": "Rohit publishes code under ymrohit on GitHub. His profile lists original repositories and forks separately.",
+        "ms": 46
+      },
+      {
+        "group": 32,
+        "turn": 2,
+        "q": "Where do I find him on Hugging Face instead?",
+        "reference": "hf",
+        "expected": [
+          "hf"
+        ],
+        "predicted": [
+          "hf"
+        ],
+        "exact": true,
+        "answer": "YMRohit publishes models, datasets, experiment reports and working demos in Spaces.",
+        "ms": 12
+      },
+      {
+        "group": 32,
+        "turn": 3,
+        "q": "What has he written there?",
+        "reference": "writing",
+        "expected": [
+          "writing"
+        ],
+        "predicted": [
+          "writing"
+        ],
+        "exact": true,
+        "answer": "Rohit has published engineering articles on Hugging Face about training models to write GPU kernels and building independent checks for generated code. His project reports include the methods, measurements and limitations.",
+        "ms": 45
+      },
+      {
+        "group": 32,
+        "turn": 4,
+        "q": "How do I reach you directly?",
+        "reference": "contact",
+        "expected": [
+          "contact"
+        ],
+        "predicted": [
+          "contact"
+        ],
+        "exact": true,
+        "answer": "For professional enquiries, email Rohit at mahendrarohittigon@gmail.com or use LinkedIn at linkedin.com/in/ym-rohit.",
+        "ms": 46
+      }
+    ]
+  }
+}

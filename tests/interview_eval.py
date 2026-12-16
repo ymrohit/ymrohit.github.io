@@ -31,7 +31,7 @@ assets = {
     "writer": "v3/writer.onnx",
     "grammar": "v3/writer.json",
 }
-extra = {"related": "v3/related.onnx", "memory": "v3/memory.bin"}
+extra = {"related": "v3/related.onnx", "memory": "v3/memory.bin", "dialogue": "v3/dialogue.onnx"}
 
 
 def stats(rows):

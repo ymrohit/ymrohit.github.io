@@ -1,18 +1,44 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { geometry } from "./geometry";
 import { panelShare } from "./layout";
-import { ArrowRightIcon, ArrowUpRightIcon, XIcon } from "@primer/octicons-react";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, XIcon } from "@primer/octicons-react";
 import { profile } from "./data";
 import { Experience } from "./Experience";
 import { roles, careerCatalog } from "./career";
 import { Identity, Award } from "./Identity";
 import { WorkProof, KernelFeature } from "./Benchmarks";
 import { catalog, features, projects, prompts, passages, library, measurements, misses } from "./research";
-import { fresh, rank, closest, update, prioritise, examplesFor } from "./learning";
+import { fresh, rank, closest, update, prioritise, examplesFor, companion, distinctIllustrations } from "./learning";
 import { ReadingList } from "./Library";
 import { useAttention } from "./attention";
+import { useFormat } from "./format";
+import { standard } from "./reading";
+import { ArticleFigure, hasChart } from "./ArticleFigure";
+import { collections, readingList } from "./ReadingSamples";
+import { chapterAt, chapterFor, chaptersFor, openingCandidates, owner, workloads } from "./articles";
+import { Chapters } from "./Chapters";
+import { KernelPreview } from "./Operators";
 
 import { Answer, EvidenceSummary } from "./Evidence";
+
+// The index is navigation back to a cited study. It never contributes a
+// source to an unanswered question or a pointer to the next exchange.
+function PreviousStudy({answer,records}) {
+  if (answer?.sources?.length !== 1) return null;
+  const figure=answer.sources[0].visual?.figure;
+  if (!chapterFor(figure)) return null;
+  const study=projects.find(item=>item.id===owner(figure));
+  const available=chaptersFor(study,records);
+  if (!available.length) return null;
+  return <nav className="previous-study" aria-label={"Continue reading "+study.name}>
+    <div className="proof-heading"><strong>{study.name}</strong><small>From your previous answer</small></div>
+    <div className="study-index">
+      {available.map(([id,title])=><a key={id} href={"#"+chapterFor(id).path} data-reading="method">
+        <span>{title}</span><ArrowRightIcon size={16}/>
+      </a>)}
+    </div>
+  </nav>;
+}
 
 export function App() {
   const [routerState, setRouterState] = useState("idle");
@@ -23,12 +49,27 @@ export function App() {
   const [vectors, index] = useState(null);
   const [records, setRecords] = useState([]);
   const [activity, setActivity] = useState(null);
-  const [commandResult, setCommandResult] = useState(null);
-  const [priorIds, setPriorIds] = useState([]);
+  // Only the most recent eight exchanges are retained. Moving back then
+  // asking a new question discards the abandoned branch in both contexts.
+  const [{turns,cursor},setDiscussion] = useState({turns:[],cursor:-1});
+  const [failure,setFailure] = useState(null);
+  const commandResult = failure || turns[cursor];
+  const lastQuestion = commandResult?.question || "";
+  const previous = useMemo(()=>{
+    const history = turns.slice(0,cursor+1).map(({id,sources})=>{
+      const entries=sources.length===1 && sources[0].readingOrder;
+      const shown=entries?.length && entries.every(row=>row.id) ? entries : sources;
+      return {id,sources:shown.map(s=>s.id)};
+    });
+    return {history,priorIds:history.at(-1)?.sources || []};
+  },[turns,cursor]);
   const workerRef = useRef(null);
   const pendingRef = useRef(new Map());
   const requestIdRef = useRef(0);
   const inputRef = useRef(null);
+  const alignAnswer=useRef(false);
+  const anchorProject=useRef(null);
+  const [destination,navigate]=useState(null);
 
   useEffect(() => {
     activateRouter();
@@ -67,7 +108,7 @@ export function App() {
     workerRef.current?.terminate();
     let worker;
     try {
-      worker = new Worker(new URL("/profile-worker.js?v=3.7", window.location.href), { type: "module" });
+      worker = new Worker(new URL(__WORKER_URL__, window.location.href), { type: "module" });
     } catch {
       stopRouter();
       return;
@@ -86,9 +127,11 @@ export function App() {
           setLoadingPercent(message.percent ?? null);
         }
         if (message.id && pendingRef.current.get(message.id)?.type === "ask") setActivity({ stage: message.stage, text: message.text });
+      } else if (message.type==="evidence") {
+        setRecords(message.records);
       } else if (message.type === "index") {
         index(message.vectors);
-        setRecords(message.records);
+        if (message.records) setRecords(message.records);
       } else if (message.type === "index-error") {
         index(false);
       } else if (message.type === "ready") {
@@ -149,8 +192,10 @@ export function App() {
   const [pinned,pin] = useState(null);
   const [plot,choosePlot] = useState(null);
   const [expanded,expand] = useState(null);
+  const [chapter,selectChapter]=useState(null);
+  const [seriesView, setSeriesView]=useState(standard);
+  const chapters=useMemo(()=>chaptersFor(projects.find(row=>row.key===expanded),records),[expanded,records]);
   const [panel,setPanel] = useState("");
-  const [lastQuestion,remember] = useState("");
   const dialog = useRef(null);
   const [small,resize] = useState(false);
   const [draft, setDraft] = useState(null);
@@ -158,6 +203,12 @@ export function App() {
   const currentSource = draft?.primary || commandResult?.primary;
   const answerKeys = currentSource ? ["record/"+currentSource] : [];
   const connected = Boolean(reader.enabled && vectors);
+  const format = useFormat(connected && !panel);
+  const [projectView, setProjectView] = useState(standard);
+  const [workView, setWorkView] = useState(standard);
+  const answerView = connected && commandResult?.view || standard;
+  const previousStudy = !failure && !activity && !draft && cursor>0 && !commandResult?.sources?.length &&
+    <PreviousStudy answer={turns[cursor-1]} records={records}/>;
   useEffect(()=>{
     let cancelled = false;
     if (activity) return;
@@ -167,12 +218,12 @@ export function App() {
     }
     const timer = setTimeout(async()=>{
       try {
-        const result = await request({type:"preview",question:query.trim(),priorIds});
+        const result = await request({type:"preview",question:query.trim(),...previous});
         if (!cancelled) setDraft(result.primary ? result : null);
       } catch { if (!cancelled) setDraft(null); }
     },350);
     return ()=>{ cancelled=true; clearTimeout(timer); };
-  },[connected,panel,query,activity,routerState,priorIds,queued]);
+  },[connected,panel,query,activity,routerState,previous,queued]);
   const current = pinned || active;
   const context = current ? [current] : answerKeys;
   const automatic = connected && context.length ? closest(passages,vectors,context,.43) : null;
@@ -186,17 +237,23 @@ export function App() {
     m.anchors.every(value=>citation.text.includes(value)) &&
     (citation.visual.kind!=="compare" || m.pair.every((value,i)=>citation.visual.values[i]===value)));
   const measured = current && measurements.find(m=>m.url===library.find(row=>row.key===current)?.url);
-  const match = linked || measured;
+  // An article can have both a chart of the result and a separate
+  // explanation of its method. Preserve access to the workload selector.
+  const companionPlot=citation?.visual?.figure && measurements.find(m=>m.url===citation.url);
+  const match = linked || measured || companionPlot;
   const report = library.find(row=>row.key===current) ||
     (automatic?.url && (!citation || automatic.url===citation.url) ? automatic : null);
+  const graphic = citation?.visual?.figure;
+  const graphicStudy = features.find(row=>row.id===owner(graphic));
   const relatedStudy = citation && features.find(row=>row.sourceUrl===citation.url || row.evidenceUrl===citation.url);
   const matchingReport = citation && library.find(row=>row.url===citation.url);
-  const item = manual || features.find(row=>row.id===match?.owner) || relatedStudy ||
+  const item = manual || graphicStudy || features.find(row=>row.id===match?.owner) || relatedStudy ||
     features.find(row=>row.id===(matchingReport?.study || report?.study || automatic?.owner));
   const options = item && measurements.filter(m=>m.owner===item.id);
   const suggestedPlot = connected && options?.length && reader.weights ? rank(options,vectors,reader)[0] : null;
-  const chart = plot ?? match?.i ?? suggestedPlot?.i ?? 0;
-  const detail = report && records.find(row=>row.url===report.url);
+  const chart = plot ?? match?.i ?? (expanded===current && chapters.length ? 0 : suggestedPlot?.i) ?? 0;
+  const details = report ? records.filter(row=>row.url===report.url) : [];
+  const detail = details.find(row=>hasChart(row.visual?.figure) && !collections[row.visual.figure]) || details[0];
   const cited = !draft && citation?.url===measurements[chart].url;
   const suggestionKeys = plot!==null && options?.length ? [measurements[plot].key] :
     !context.length && spotlight && !commandResult ? [spotlight.key] : context;
@@ -224,15 +281,31 @@ export function App() {
     const above = leadBox && leadBox.bottom < (innerWidth<=1220 ? 90 : 0);
     // Pick a new lead story while it is out of view, never under the pointer.
     // The content stays editorial. The visitor model decides what is relevant.
-    if (clear) feature(null);
+    if (clear) {
+      feature(null);format.reset();setProjectView(standard);setWorkView(standard);setSeriesView(standard);
+      setDiscussion(old=>({...old,turns:old.turns.map(t=>({...t,view:standard,sources:t.sources.map(s=>({...s,companion:null}))}))}));
+    }
     else if (above && next.latest && !commandResult) {
-      const candidates = records.filter(r=>r.feature).map(record=>({record,key:"record/"+record.id}));
+      const candidates=openingCandidates(records);
       const [lead] = prioritise(candidates,vectors,next,.36);
       if (lead) {
         const peers = records.filter(row=>row.url===lead.record.url && row!==lead.record && row.visual)
           .map(record=>({record,key:"record/"+record.id}));
-        const related = rank(peers,vectors,next,[lead.key]).slice(0,2);
-        feature({...lead,peers:related.map(p=>p.record)});
+        const related=rank(peers,vectors,next,[lead.key]).map(p=>p.record);
+        const illustrations=distinctIllustrations([lead.record,...related]).slice(0,3);
+        // A feature may cover a whole study. Among its published figures,
+        // bring back the experiment the visitor spent time on, even when
+        // its report has a different URL from the project overview.
+        const original=lead.record.visual?.figure;
+        const project=owner(original) || projects.find(p=>p.sourceUrl===lead.record.url)?.id;
+        const study=projects.find(p=>p.id===project);
+        const [opening]=chaptersFor(study,records);
+        const general=!original || original===opening?.[0];
+        const viewed=study && general ? records
+          .filter(r=>r.visual?.figure && owner(r.visual.figure)===project && next.seen.includes("record/"+r.id))
+          .map(record=>({key:"record/"+record.id,record})) : [];
+        const figure=rank(viewed,vectors,next)[0]?.record.visual.figure || original;
+        feature({...lead,illustrations,figure,study});
       }
     }
     const career = document.getElementById("experience")?.getBoundingClientRect();
@@ -251,6 +324,7 @@ export function App() {
         const ranked = rank(projects,vectors,next);
         const selected = clear ? null : closest(passages,vectors,action.primary ? [action.primary] : action.ids||[],.43);
         const first = ranked.find(row=>row.id===selected?.owner);
+        setWorkView(clear ? standard : format.view);
         setWork(first ? [first,...ranked.filter(row=>row!==first)] : ranked);
       }
     }
@@ -260,20 +334,29 @@ export function App() {
   }
   const visit = key=>interact({type:"open", ids:[key]});
   function show(key) {
-    if (key!==current) choosePlot(null);
+    if (key!==current) { choosePlot(null);setProjectView(format.view); }
     preview(key);
     pin(null);
   }
   useAttention(connected && !panel, key=>{
-    if (document.activeElement?.closest(".proof") && document.activeElement.matches("select:focus-visible")) return;
-    if (small && expanded) return;
+    if (document.activeElement?.closest(".proof") && document.activeElement.matches(":focus-visible")) return;
+    if (expanded) {
+      const area=document.querySelector('.work-row[aria-expanded="true"]')?.parentElement.getBoundingClientRect();
+      if (small || key===expanded || area && area.top<=innerHeight*.46 && area.bottom>innerHeight*.36) {
+        if (current!==expanded) { pin(expanded);setProjectView(seriesView); }
+        return;
+      }
+    }
     if (key && scrollY<30 && (draft || commandResult) && document.activeElement===inputRef.current) return;
     const roleKey = careerCatalog.find(row=>row.key===key)?.key;
     followRole(roleKey || null);
     show(roleKey ? null : key);
-  },key=>{
-    if (small && expanded && expanded!==key) return;
-    interact({type:"dwell",ids:[key]});
+  },(key,chapter,type="dwell")=>{
+    // Keep a phone study open while learning from later sections as well.
+    // A long pause can be more specific than the project. Learn from the
+    // verified records behind this figure, with no query or topic mapping.
+    const ids=chapter && records.filter(r=>r.visual?.figure===chapter).map(r=>"record/"+r.id);
+    interact({type,ids:ids?.length ? ids : [key]});
   });
 
   useLayoutEffect(()=>{
@@ -292,34 +375,86 @@ export function App() {
   useEffect(()=>{
     function align() {
       let target = location.hash.slice(1);
+      const chapter=chapterAt(target);
+      navigate(null);
       if (target==="lab") target="reasoner";
       if (target==="learning") return setPanel("preferences");
       if (target==="limits") return setPanel("limits");
-      const prior = {halo:"halo",kernels:"ouroboros-kernelsmith",benchmarks:"halo"}[target];
+      const prior = chapter?.project || {halo:"halo",kernels:"ouroboros-kernelsmith",benchmarks:"halo",neurips:"neurips"}[target];
       if (typeof prior==="string") {
         const key = "work/"+prior;
-        pin(key); expand(key);
-        target = prior;
+        pin(key); expand(key);selectChapter(chapter?.figure || null);choosePlot(null);
+        navigate(chapter || {project:prior,path:target});
+        return;
       }
-      document.getElementById(target)?.scrollIntoView({behavior:"instant",block:typeof prior==="string" ? "center" : "start"});
+      document.getElementById(target)?.scrollIntoView({behavior:"instant",block:"start"});
+    }
+    // A previously visited chapter can be closed. Activating the same
+    // fragment again must reopen it even though the URL has not changed.
+    function reopen(event) {
+      const link=event.target.closest("a");
+      if (event.defaultPrevented || !link || !link.closest(".read-chapter,.study-index") ||
+          event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+          link.hash!==location.hash) return;
+      event.preventDefault();
+      align();
     }
     align();
+    document.addEventListener("click",reopen);
     window.addEventListener("hashchange",align);
-    return ()=>window.removeEventListener("hashchange",align);
+    return ()=>{
+      document.removeEventListener("click",reopen);
+      window.removeEventListener("hashchange",align);
+    };
   },[]);
-  async function ask(text,history=[]) {
+  // A direct study link can arrive before the signed records are ready.
+  // Position it once, after the inline/side-by-side layout has settled.
+  useLayoutEffect(()=>{
+    if (!destination) return;
+    const cancel=()=>navigate(null);
+    const events=["wheel","pointerdown","keydown"];
+    for(const key of events) window.addEventListener(key,cancel,{once:true,passive:true});
+    let frame;
+    if (!destination.figure || chapters.some(([id])=>id===destination.figure)) {
+      frame=requestAnimationFrame(()=>{
+        const project=document.getElementById(destination.project);
+        const first=small && destination.figure && destination.figure===chapters[0]?.[0];
+        // On phones the opening graphic sits above the first paragraph.
+        const el=!destination.figure ? project : first ? project?.querySelector(".proof") :
+          document.getElementById(destination.path);
+        if (!el || location.hash!=="#"+destination.path) return cancel();
+        const rect=el.getBoundingClientRect();
+        const marker=Math.max(innerHeight*.43,185);
+        const top=small ? document.querySelector(".identity-nav").getBoundingClientRect().bottom+12 :
+          Math.max(70,marker-(destination.figure ? Math.min(105,rect.height/2) : 132));
+        window.scrollBy({top:rect.top-top,behavior:"instant"});
+        if (document.documentElement.dataset.input==="keys") {
+          const focus=el.querySelector(".chapter-link, .work-row, select, input, a, button");
+          focus?.focus({preventScroll:true});
+        }
+        selectChapter(destination.figure || null);
+        pin("work/"+destination.project);
+        cancel();
+      });
+    }
+    return ()=>{
+      cancelAnimationFrame(frame);
+      for(const key of events) window.removeEventListener(key,cancel);
+    };
+  },[destination,chapters,small]);
+  async function ask(text) {
     const question=text.trim();
     if (!question || activity || routerState==="error") return;
     if (routerState!=="ready") {
       setQuery(question);
-      setQueued({question,history});
+      setQueued({question});
       return;
     }
     if (small) inputRef.current?.blur();
     let failed=false;
     setActivity({text:"Reading your question"});
     try {
-      const result = await request({type:"ask", question, priorIds:history});
+      const result = await request({type:"ask", question, ...previous});
       // For multi-source answers use this visit to order the same supported
       // set once. A reader's behaviour cannot add claims or move them mid-read.
       if (connected && reader.weights && result.sources.length>1) {
@@ -331,48 +466,87 @@ export function App() {
       // Freeze examples with the submitted answer. Later reading can inform
       // the next answer, without moving links beneath this one.
       result.sources=result.sources.map(source=>({
-        ...source, examples:examplesFor(source,records,vectors,reader)
+        ...source, examples:examplesFor(source,records,vectors,reader),
+        readingOrder:result.sources.length===1 && source.visual?.figure==="readingIndex" ? readingList(records,vectors,reader) : null,
+        companion:result.sources.length===1 ? companion(source,records,vectors,reader,format.view) : null
       }));
       const ids = result.sources.map(s=>s.id);
-      setPriorIds(ids);
-      setCommandResult(result);
+      // New observations are applied on navigation, never midway through a claim.
+      const branch=[...turns.slice(0,cursor+1),{...result,question,view:format.view}].slice(-8);
+      setFailure(null);
+      setDiscussion({turns:branch,cursor:branch.length-1});
       if (ids.length && reader.enabled) interact({type:"answer",primary:"record/"+result.primary,ids:ids.map(id=>"record/"+id)});
     } catch {
       failed=true;
-      setPriorIds([]);
-      setCommandResult({answer:"The local model stopped. Retry below or browse my work and experience.",sources:[]});
+      setFailure({question,answer:"The local model stopped. Retry below or browse my work and experience.",sources:[]});
     } finally {
       // Commit the new question, answer and graphics together. Keep the
       // previous panel in place until the worker has actually replied.
-      setActivity(null);setDraft(null);highlight(null);remember(question);
+      setActivity(null);setDraft(null);highlight(null);
       setQuery(failed ? question : "");expand(null);pin(null);preview(null);choosePlot(null);followRole(null);
-      document.getElementById("content").scrollIntoView({behavior:"instant"});
+      alignAnswer.current=true;
     }
   }
+  // Wait for the new copy and its companion to be committed before moving.
+  // This also clears any scroll caused by the phone's on-screen keyboard.
+  useLayoutEffect(()=>{
+    if (alignAnswer.current) {
+      alignAnswer.current=false;
+      window.scrollTo({top:0,behavior:"instant"});
+    }
+  },[commandResult]);
+  useLayoutEffect(()=>{
+    const start=anchorProject.current;
+    anchorProject.current=null;
+    if (!expanded || start===null) return;
+    const node=document.querySelector('.work-row[aria-expanded="true"]');
+    if (!node) return;
+    const header=document.querySelector(".identity-nav");
+    const edge=innerWidth<=1220 ? header.getBoundingClientRect().bottom+18 : 38;
+    // An inline chart needs the space below its heading. Keep the heading
+    // in place on desktop, where the evidence sits in a separate column.
+    const next=small ? edge-10 : Math.max(edge,Math.min(start,innerHeight-node.offsetHeight-100));
+    const currentTop=node.getBoundingClientRect().top;
+    const delta=currentTop-next;
+    const follow=small && delta>90 && Math.abs(currentTop-start)<6 &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (Math.abs(delta)>2) window.scrollBy({top:delta,behavior:follow?"smooth":"instant"});
+  },[expanded,small]);
+
   // Let someone send their first question while the local assets arrive.
   // Editing the field cancels the pending submission.
   useEffect(()=>{
     if (!queued || routerState!=="ready") return;
     setQueued(null);
-    ask(queued.question,queued.history);
+    ask(queued.question);
   },[queued,routerState]);
+  function revisit(position) {
+    if (activity || !turns[position]) return;
+    alignAnswer.current=true;
+    setFailure(null);setDiscussion({turns,cursor:position});
+    setDraft(null);setQueued(null);highlight(null);
+    show(null);expand(null);choosePlot(null);followRole(null);
+  }
   function clear(focusInput=true) {
     if (activity) return;
-    setCommandResult(null);setPriorIds([]);remember("");setQuery("");highlight(null);setDraft(null);expand(null);
+    alignAnswer.current=true;
+    workerRef.current?.postMessage({type:"forget"});
+    setDiscussion({turns:[],cursor:-1});setFailure(null);setQuery("");highlight(null);setDraft(null);expand(null);
     show(null);setQueued(null);
     if (focusInput) inputRef.current?.focus();
   }
-  function openProject(key) {
+  function openProject(key,node) {
     if (expanded===key) {
       expand(null);pin(null);preview(null);choosePlot(null);
     } else {
-      expand(key);pin(key);choosePlot(null);visit(key);
+      anchorProject.current=node.getBoundingClientRect().top;
+      setSeriesView(format.view);setProjectView(format.view);selectChapter(null);expand(key);pin(key);choosePlot(null);visit(key);
     }
   }
   const ready = routerState==="ready";
   const position = citation && roles.find(role=>citation.url==="#"+role.id);
   const reportEvidence = matchingReport || report;
-  const hasStudy = !!(linked || projects.includes(relatedStudy) || reportEvidence?.url && reportEvidence.url===citation?.url);
+  const hasStudy = !!(graphicStudy || linked || projects.includes(relatedStudy) || reportEvidence?.url && reportEvidence.url===citation?.url);
   // Only records from a project's published sources can be shown as its
   // findings. Rank within those sources using the learned visit representation.
   const urls = item && new Set([item.sourceUrl,item.evidenceUrl,
@@ -382,10 +556,23 @@ export function App() {
   const finding = citation || detail || findings[0];
   const summary = sources.length>1 || (citation && !hasStudy);
   const showSources = Boolean(summary);
+  const inSeries = Boolean(expanded && current===expanded && chapters.length && (item?.chart!=="workloads" || chart===0));
+  const proofView = inSeries ? seriesView : current ? projectView : answerView;
+  const step = inSeries ? Math.max(0,chapters.findIndex(([id])=>id===chapter)) : 0;
+  const candidateGraphic = graphic || detail?.visual?.figure;
+  // The opening Halo and KernelSmith charts already have interactive views.
+  // The first available paragraph can change when its source is revised.
+  const activeFigure = inSeries && chapters[small?0:step][0];
+  const seriesGraphic = activeFigure && activeFigure!=="memory" && activeFigure!=="stability" ? activeFigure : null;
+  const plate = seriesGraphic || (candidateGraphic && hasChart(candidateGraphic) && !(match && workloads[chart]===candidateGraphic)
+    ? candidateGraphic : item?.chart==="reproductions" && !citation && !report && records.some(d=>d.visual?.figure===item.chart) ? item.chart : null);
+  const mobileFigure=commandResult?.sources?.length===1 &&
+    (answerView.mode!=="brief" || commandResult.sources[0].readingOrder) && commandResult.sources[0].visual?.figure;
   const proof = showSources ? <EvidenceSummary key={sources.map(s=>s.id).join(",")}
-    sources={sources} visit={visit} preview={!!draft} focus={focus} onFocus={highlight} role={sources.length===1 && position}/>
-    : item && !summary && <WorkProof key={item.key} report={plot===null && !match ? reportEvidence : null} finding={finding} question={!!citation} matched={!!linked} cited={cited} item={item} plot={chart} onPlot={i=>{
-      pin(item.key); choosePlot(i);visit(measurements[i].key);
+    view={proofView} sources={sources} visit={visit} preview={!!draft} focus={focus} onFocus={highlight} role={sources.length===1 && position}/>
+    : item && !summary && <WorkProof key={item.key} records={records} view={proofView} plate={plate}
+      sequence={inSeries ? [small ? 1 : step+1,chapters.length] : null} report={plot===null && !match ? reportEvidence : null} finding={finding} question={!!citation} matched={!!linked} cited={cited} item={item} plot={chart} onPlot={i=>{
+      pin(item.key);selectChapter(null);choosePlot(i);visit(measurements[i].key);
     }} visit={visit} read={article} skip={()=>interact({type:"skip",ids:[article.key]})}
       related={ready && !activity && example} focusQuestion={tryExample}/>;
   const answered = Boolean(commandResult);
@@ -402,8 +589,10 @@ export function App() {
     const node=spread.current;
     const fit=()=>{
       if (node.querySelector('[data-exploring="true"]')) return;
-      const fraction=panelShare(geometry(node));
-      if (fraction===null) return;
+      const base=panelShare(geometry(node));
+      if (base===null) return;
+      const emphasis=commandResult.view?.scores.chart || 0;
+      const fraction=Math.min(.53,base+Math.max(0,emphasis)*.06);
       node.style.setProperty("--copy-share",(1-fraction)+"fr");
       node.style.setProperty("--panel-share",fraction+"fr");
     };
@@ -417,8 +606,17 @@ export function App() {
   },[commandResult,small]);
   const featured = connected && spotlight?.record;
   const story = featured?.feature;
-  const featureProof = !featured || features.find(f=>f.sourceUrl===featured.url)?.chart==="operators" ?
-    <KernelFeature/> : <EvidenceSummary sources={[featured,...spotlight.peers]} title="Featured work"
+  const illustration=featured && spotlight.figure;
+  const leadChapter=chapterFor(illustration);
+  const resume=leadChapter && <span className="read-chapter">
+    <a href={"#"+leadChapter.path} data-reading="method">{leadChapter.title} ↓</a>
+  </span>;
+  const featureProof = !featured || illustration==="stability" ? <KernelFeature/> :
+    illustration && hasChart(illustration) && spotlight.study ? <article className="proof feature-proof swap" key={illustration}>
+      <div className="proof-heading"><strong>{spotlight.study.name}</strong><small>Recorded results</small></div>
+      <ArticleFigure figure={illustration} source={featured} records={records}/>
+      {resume && <div className="links">{resume}</div>}
+    </article> : <EvidenceSummary sources={spotlight.illustrations} title="Featured work"
       role={roles.find(role=>featured.url==="#"+role.id)} onFocus={highlight} focus={focus}/>;
   const controls = <button className="adapt-link" id="learning" onClick={()=>setPanel("preferences")}>
     {reader.enabled ? (vectors===false ? "Static view" : "Adaptive view") : "Adaptation off"} <span aria-hidden="true">↗</span>
@@ -433,20 +631,28 @@ export function App() {
       <div className="spread" ref={spread}>
         <div className="copy">
           <section className={"hero"+(answered?" answered":"")} id="reasoner" onPointerEnter={()=>{if (!small && current) show(null);}}>
-            <div className="eyebrow">Birmingham, UK <span/> Production AI &amp; GPU systems</div>
+            {turns.length>1 && !failure ? <nav className="discussion" aria-label="Recent answers">
+              <button type="button" aria-label="Previous answer" title={turns[cursor-1]?.question}
+                disabled={!cursor || !!activity} onClick={()=>revisit(cursor-1)}><ArrowLeftIcon size={16}/>
+                <span>{turns[cursor-1]?.question || "First answer"}</span></button>
+              <span aria-live="polite">{cursor+1} / {turns.length}</span>
+              <button type="button" aria-label="Next answer" title={turns[cursor+1]?.question}
+                disabled={cursor+1===turns.length || !!activity} onClick={()=>revisit(cursor+1)}><ArrowRightIcon size={16}/></button>
+            </nav> : <div className="eyebrow">Birmingham, UK <span/> Production AI &amp; GPU systems</div>}
             {answered ? <div className="question-row"><h1 className="question-title" data-long={lastQuestion.length>90}>{lastQuestion}</h1>
               {commandResult && <button type="button" onClick={clear} aria-label="Return to overview" title="Return to overview"><XIcon size={21}/></button>}
             </div> : <>
               {story ? <>
                 <h1 className="feature-headline" data-feature={featured.id}>{story.opening} <em>{story.emphasis}</em></h1>
                 <p className="lead">{story.intro} <a className="story-link" href={featured.url} target={featured.url.startsWith("https:") ? "_blank" : undefined} rel="noreferrer">Source ↗</a></p>
+                {small && resume && <div className="resume-study">{resume}</div>}
               </> : <>
                 <h1>I train AI to write <em>faster GPU kernels.</em></h1>
                 <p className="lead">I lead digital transformation at <a href="#experience">Xeal Pharma</a>. I built the software that runs the production floor and five AI agents staff use every day.</p>
               </>}
             </>}
             <div className="local-router">
-              <form className="command-line" aria-busy={!!activity} onSubmit={e=>{e.preventDefault();ask(query,priorIds);}}>
+              <form className="command-line" aria-busy={!!activity} onSubmit={e=>{e.preventDefault();ask(query);}}>
                 <input id="profile-prompt" ref={inputRef} value={query} readOnly={!!activity} maxLength={400} autoComplete="off" autoCorrect="off" spellCheck={false}
                   aria-label="Ask about Rohit’s work" onChange={e=>{
                     setQueued(null);
@@ -454,13 +660,14 @@ export function App() {
                     if (!e.target.value.trim()) setDraft(null);
                     preview(null);pin(null);choosePlot(null);expand(null);
                   }}
-                  placeholder={priorIds.length ? "Ask a follow-up…" : "Ask about my work…"}/>
+                  placeholder={previous.history.length ? "Ask a follow-up…" : "Ask about my work…"}/>
                 <button aria-label="Ask the local profile" disabled={routerState==="error" || !!queued || !!activity || !query.trim()}><ArrowRightIcon size={21}/></button>
               </form>
               {queued && <p className="queued" role="status">{routerState==="error"
                 ? "The local AI couldn’t start. Retry to answer, or edit to cancel."
                 : "I’ll answer when the local model is ready. Edit to cancel."}</p>}
-              {commandResult && <Answer result={commandResult} onClear={clear} visit={visit} inline={small} focus={focus} onFocus={highlight}/>}
+              {commandResult && <Answer result={commandResult} view={answerView}
+                figure={mobileFigure && hasChart(mobileFigure) && <ArticleFigure figure={mobileFigure} records={records} source={commandResult.sources[0]}/>} onClear={clear} visit={visit} inline={small} focus={focus} onFocus={highlight}/>}
               {draft && citation && <p className="preview-note">Related work · {sources.length>1 ? sources.map(s=>s.title.replace(" · CV","")).join(" / ") : citation.title.replace(" · CV","")}</p>}
               {!answered && !query && <div className="prompt-starters"><button key={prompt.key} disabled={routerState==="error"} onClick={()=>tryExample(prompt.text)}>{prompt.text} <ArrowUpRightIcon size={13}/></button></div>}
               <div className="meta">
@@ -471,27 +678,40 @@ export function App() {
                 {routerState==="error" ? <button onClick={activateRouter}>Retry</button> : controls}
               </div>
             </div>
+            {small && previousStudy}
             {!answered && <Award/>}
           </section>
 
           <section className="folio" id="work">
             <div className="section-title"><h2>Selected work</h2><button className="link" onClick={()=>setPanel("limits")}>What fell short ↗</button></div>
-            <div className="work-list">{work.map(row=>{
+            <div className="work-list" data-view={workView.mode}>{work.map(row=>{
               const open=expanded===row.key;
               return <article key={row.id} className={"work-item"+(row===item?" current":"")} data-observe={row.key} data-evidence-id={row.id} id={row.id}>
-                <button type="button" className="work-row" onClick={()=>openProject(row.key)} aria-expanded={open}>
+                <button type="button" className="work-row" data-passage="prose" onClick={e=>openProject(row.key,e.currentTarget)} aria-expanded={open}>
                   <span><strong>{row.name}</strong><small>{row.result}</small><span className="read-arrow">{open?"−":"↗"}</span></span>
+                  {row.chart==="operators" && !open && <KernelPreview/>}
                   <span className="description">{row.description}</span>
                 </button>
+                {!open && workView.mode==="source" && <div className="inline-receipt direct-reading">
+                  <a data-reading="source" href={row.sourceUrl} target="_blank" rel="noreferrer">{row.linkLabel} ↗</a>
+                  <a data-reading="method" href={"/work/"+row.id+"/"}>Full study →</a>
+                </div>}
                 {small && !open && <div className="mobile-recommend">
                   {current===row.key && reader.recent[0]===row.key && connected && (article ?
                     <a href={article.url} target="_blank" rel="noreferrer" onClick={()=>visit(article.key)}>Read · {article.title} ↗</a>
                     : example ? <button onClick={()=>tryExample(example.text)}>Ask · {example.text} →</button> : null)}
                 </div>}
-                {open && (small ? proof : <div className="inline-receipt">
+                {open && small && proof}
+                {open && chapters.length>0 && (row.chart!=="workloads" || plot===null || plot===0) &&
+                  <Chapters project={row.key} rows={chapters} inline={small} view={seriesView}
+                    current={chapters[step]?.[0]} onSelect={id=>{
+                      if (current!==expanded) pin(expanded);
+                      selectChapter(id);
+                    }}/>}
+                {open && (!small || inSeries) && <div className="inline-receipt">
                   <a href={"/work/"+row.id+"/"}>Read the full study →</a>
-                  <a href={row.sourceUrl} target="_blank" rel="noreferrer">{row.linkLabel} ↗</a>
-                </div>)}
+                  <a href={row.sourceUrl} data-reading="source" target="_blank" rel="noreferrer">{row.linkLabel} ↗</a>
+                </div>}
               </article>;
             })}</div>
           </section>
@@ -500,6 +720,7 @@ export function App() {
         {!small && <aside className="margin" aria-label="Supporting evidence" data-exploring={!!(current || draft)}>
           {proof || (!answered ? featureProof : !activity && (commandResult?.sources?.length ? <Award/> : <div className="reach-out swap"><h2>Ask me directly</h2><p>For details outside the public record, you can reach me by email or on LinkedIn.</p>
             <div className="links"><a href={"mailto:"+profile.email}>Email me ↗</a><a href={profile.linkedinUrl}>LinkedIn ↗</a></div>
+            {previousStudy}
           </div>))}
         </aside>}
       </div>
@@ -527,10 +748,14 @@ export function App() {
           <button className="close" aria-label="Close" onClick={()=>setPanel("")}><XIcon size={23}/></button>
         </div>
         {panel==="preferences" && <div id="preferences">
-          <p>Open a project or pause on an article and you may see related work first. The opening story, examples within a role and order of sources can change. Job titles, dates and facts stay fixed.</p>
-          <p>Typing previews evidence. The page learns from the public records you explore and the sources in your answers. It never trains on your words.</p>
-          <p>Questions and preferences stay in this tab. Reset, turn off or reload to clear preferences. Your browser can keep the public model files for faster return visits.</p>
-          <small>{vectors===false ? "Page matching unavailable" : reader.count+" local "+(reader.count===1?"update":"updates")+" this visit"}</small>
+          <p>Pause on a project and related work can move up the page. Skimming, opening details, exploring charts and following sources can also change how the next answer looks.</p>
+          <p>Questions stay in this tab. The model can refer to eight earlier exchanges. Clear context removes them. Typing previews evidence without training the page on your words.</p>
+          <p>Preferences stay in memory. Reset, turn off or reload to clear them. Your browser can cache public model files.</p>
+          {connected && format.view.mode!=="balanced" && <p className="view-note">
+            {{brief:"Shorter summaries put the results first.",method:"More of the method appears alongside the results.",
+              source:"Original sources appear closer to the results.",chart:"Interactive figures take priority when measurements are available."}[format.view.mode]}
+          </p>}
+          <small>{vectors===false ? "Page matching unavailable" : (reader.count+format.count)+" local "+(reader.count+format.count===1?"update":"updates")+" this visit"}</small>
           <div className="controls">
             <button className="solid" onClick={()=>interact({type:"toggle"})}>{reader.enabled?"Turn off":"Turn on"}</button>
             <button className="link" onClick={()=>interact({type:"reset"})}>Reset this visit</button>

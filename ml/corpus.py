@@ -1,6 +1,6 @@
 """Create replaceable cited claims and separate supervision. Only claims ship to visitors."""
 
-import json, pathlib, re
+import hashlib, json, pathlib, re
 
 root = pathlib.Path(__file__).resolve().parents[1]
 links = {
@@ -10,18 +10,24 @@ links = {
 }
 
 
+def source(title, url):
+    if url[:2] in ("g:", "h:", "n:"):
+        url = links[url[0]] + url[2:] + (".html" if url.startswith("h:") else "")
+    if url == "cv" or url.startswith("cv:"):
+        title += " · CV"
+        url = "#" + (url.partition(":")[2] or "experience")
+    assert url.startswith(("https://", "mailto:", "#"))
+    return title, url
+
+
 def read():
     annotations = json.loads((root / "ml/spans.json").read_text())
     docs = []
     questions = {}
     for line in (root / "ml/claims.txt").read_text().splitlines():
         key, title, url, body, samples = line.split("|")
-        if url[:2] in ("g:", "h:", "n:"):
-            url = links[url[0]] + url[2:] + (".html" if url.startswith("h:") else "")
-        if url == "cv" or url.startswith("cv:"):
-            title += " · CV"
-            url = "#" + (url.partition(":")[2] or "experience")
-        assert key not in questions and (url.startswith(("https://", "mailto:", "#")))
+        title, url = source(title, url)
+        assert key not in questions
         docs.append(dict(id=key, title=title, text=body, url=url))
         if key in annotations:
             frame = annotations[key]
@@ -37,9 +43,16 @@ def read():
 def presentation(docs):
     # Optional rendering hints live with cited facts, never with query examples.
     # Scores and document keys come from the planner, not from these labels.
+    fields = (root / "ml/presentation.txt").read_text().splitlines()
+    for row in (root / "ml/study-notes.txt").read_text().splitlines():
+        key, title, url, text, chart = row.split("|", 4)
+        title, url = source(title, url)
+        docs.append(dict(id=key, title=title, text=text, url=url, extension=True))
+        fields.append(key + "|" + chart)
     lookup = {d["id"]: d for d in docs}
+    assert len(lookup) == len(docs)
     seen = set()
-    for line in (root / "ml/presentation.txt").read_text().splitlines():
+    for line in fields:
         key, facet, kind, anchors, labels, *title = line.split("|")
         assert key not in seen
         seen.add(key)
@@ -57,6 +70,17 @@ def presentation(docs):
         doc["visual"] = dict(kind=kind, values=values, labels=re.split(r"(?<! )/(?! )", labels))
         if title:
             doc["visual"]["title"] = title[0]
+    assert seen == set(lookup)
+    # Figures may derive from several records. Bind to their complete cited
+    # contents so swapping or removing one cannot leave stale plot data.
+    for line in (root / "ml/figures.txt").read_text().splitlines():
+        key, figure, other = line.split("|")
+        ids = [key] + other.split()
+        refs = [[lookup[k][f] for f in ("id", "title", "text", "url")] for k in ids]
+        packed = json.dumps([figure, refs], ensure_ascii=False, separators=(",", ":"))
+        lookup[key]["visual"].update(
+            figure=figure, requires=ids, signature=hashlib.sha256(packed.encode()).hexdigest()
+        )
     for line in (root / "ml/features.txt").read_text().splitlines():
         key, opening, emphasis, intro = line.split("|")
         lookup[key]["feature"] = dict(opening=opening, emphasis=emphasis, intro=intro)
