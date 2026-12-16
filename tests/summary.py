@@ -8,6 +8,12 @@ import shutil
 import subprocess
 
 
+def check_contact(page):
+    link = page.locator('.paper-contact a[href^="mailto:"]')
+    assert link.count() == 1 and link.is_visible()
+    assert link.get_attribute("href") == "mailto:" + link.inner_text().strip()
+
+
 def check(page, label):
     path = Path(".training") / (label + ".pdf")
     path.parent.mkdir(exist_ok=True)
@@ -57,11 +63,16 @@ with sync_playwright() as pw:
     assert p.locator(".paper-project a").count() == 7
     assert p.locator("#writing a").count() >= 2
     assert not any("/v3/" in src for src in responses)
+    check_contact(p)
     check(p, "nojs-a4")
     p.set_viewport_size({"width": 320, "height": 820})
     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
     p.locator("#halo a").click()
     assert p.locator(".study").count() == 1
+    p.goto(url.rstrip("/") + "/cv/")
+    check_contact(p)
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    check(p, "cv-nojs-a4")
     p.close()
     p = browser.new_page(viewport={"width": 1430, "height": 900}, reduced_motion="reduce")
     p.add_init_script("""

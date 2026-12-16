@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { fresh, update, rank, closest, unit, prioritise, examplesFor } from "../src/learning.js";
-import { byId, selectedWork } from "../src/data.js";
+import { cvHtml, summary } from "../scripts/profile.mjs";
+import { byId, profile, selectedWork } from "../src/data.js";
 import { caseHtml, interview } from "../scripts/studies.mjs";
 import { panelShare } from "../src/layout.js";
 
@@ -39,6 +40,16 @@ test("reading pauses get less weight, never repeat in a row and opt-out clears m
   assert.equal(update(off,{ids:["x"]},index),off);
   assert.deepEqual(update(off,{type:"toggle"}),fresh());
   assert.deepEqual(rank(library,index,off,["y"]),library);
+});
+
+test("the static CV keeps exactly one public mail link usable without a decoding script",async()=>{
+  const records=JSON.parse(await readFile("public/v3/evidence.json","utf8"));
+  const html=cvHtml(await readFile("index.html","utf8"),records);
+  const mail='<a href="mailto:'+profile.email+'">'+profile.email+'</a>';
+  assert.equal(html.split("<!--email_off-->").length,2);
+  assert.ok(html.includes("<!--email_off-->"+mail+"<!--/email_off-->"));
+  assert.ok(!html.includes("<script"));
+  assert.ok(!summary(records).includes("email_off"));
 });
 
 test("every study renders without a script and has a unique canonical URL",async () => {

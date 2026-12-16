@@ -6,13 +6,17 @@ const escape = value => value.replaceAll("&","&amp;").replaceAll('"',"&quot;").r
 const link = (url,text) => '<a href="'+escape(url)+'">'+escape(text)+'</a>';
 
 // Use the same public-only HTML for native print and script-free browsing.
-export function summary(records) {
+export function summary(records,{standalone=false}={}) {
+  // The static CV must open an email client without Cloudflare's decode script.
+  // Scope the exception to the contact already printed on the public PDF.
+  const email=link("mailto:"+profile.email,profile.email);
+  const contact=standalone ? "<!--email_off-->"+email+"<!--/email_off-->" : email;
   const tools = id=>escape(records.find(row=>row.id===id).visual.values.join(", "));
   const award = byId("docathon-2026");
   return [
     '<main id="content" class="paper">',
     '<header><div><h1>'+escape(profile.name)+'</h1><p>Applied AI Engineer · '+escape(roles[0].place)+'</p></div>',
-    '<div class="paper-contact">'+link("https://ymrohit.com/","ymrohit.com")+link("mailto:"+profile.email,profile.email)+'</div></header>',
+    '<div class="paper-contact">'+link("https://ymrohit.com/","ymrohit.com")+contact+'</div></header>',
     '<div class="paper-award">'+link(award.sourceUrl,award.title+" · "+award.summary)+'</div>',
     '<div class="paper-skills"><p><b>AI and inference</b> · '+tools("training")+'</p><p><b>Software</b> · '+tools("stack")+'</p></div>',
     '<section id="experience"><h2>Experience</h2>',
@@ -50,5 +54,5 @@ export function cvHtml(template,records) {
     .replace(/(property="og:title" content=")[^"]*/, "$1Rohit Yelukati Mahendra | CV")
     .replace(/(description" content=")[^"]*/g,"$1Applied AI Engineer based in Birmingham, UK. Experience, education, selected work and contact links.")
     .replace('href="https://ymrohit.com/"','href="https://ymrohit.com/cv/"')
-    .replace('<div id="root"></div>',()=>toolbar+summary(records));
+    .replace('<div id="root"></div>',()=>toolbar+summary(records,{standalone:true}));
 }
