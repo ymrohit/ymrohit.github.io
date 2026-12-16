@@ -22,7 +22,13 @@ function Reproductions({records=[]}) {
         <span>{title.split(" · ")[0]}</span><ArrowRightIcon size={16}/>
       </a>)}
     </div>
-    <small>Follow an experiment to compare the claim with the result.</small>
+    {available.has("curves") && <a className="peak-preview" href={"#"+chapterPath("neurips","curves")} data-reading="chart">
+      <strong>When did training become unstable? <ArrowRightIcon size={15}/></strong>
+      {results.peaks.map((step,i)=><span key={step}>
+        <span>+{i+1}%</span><i aria-hidden="true" style={{"--end":step/2000}}/><b>Step {stepText(step)}</b>
+      </span>)}
+      <small>At 2% above the reference learning rate, the error peaked {stepText(results.peaks[0]-results.peaks[1])} steps earlier than at 1% above it. Both machines reproduced the timing.</small>
+    </a>}
     <Record href={overview[4]}>Published agent trace</Record>
   </>;
 }
@@ -68,7 +74,7 @@ function Curves() {
   const description=lossRows.map(({multiplier,values})=>multiplier+" times critical, loss "+lossText(values[step])).join(". ");
   return <>
     <h3>Step <em>{stepText(step)}</em></h3>
-    <p>Sharpness · Normalised loss at three learning rates</p>
+    <p>Sharpness · A higher learning rate means bigger updates. The spike in error arrived {stepText(results.peaks[0]-results.peaks[1])} steps earlier at +2% than at +1%.</p>
     <div className="loss-chart">
       <svg viewBox="0 0 352 165" aria-hidden="true">
         {[0,.0005,.001].map(y=><g key={y}>
@@ -101,7 +107,7 @@ function Curves() {
             onClick={()=>inspect(peak)}>Peak {stepText(peak)}</button> : <span>Stable</span>}
         </div>)}
     </div>
-    <small>Move across the curve or choose a peak. The reference rate is the critical learning rate.</small>
+    <small>Each line shows normalised loss over 2,000 steps. Both CPUs reproduced the same peak steps. Choose a peak to inspect the readings.</small>
     <TableSource slug="sharpness" file="curves.csv">All 6,003 readings</TableSource>
   </>;
 }

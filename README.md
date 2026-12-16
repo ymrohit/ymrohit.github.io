@@ -2,7 +2,9 @@
 
 [ymrohit.com](https://ymrohit.com/) is my portfolio and a working example of small neural models running in a browser. It brings together production engineering at Xeal Pharma, [PyTorch Docathon 2026](https://docs.pytorch.org/docs/docathons/docathon-leaderboard-2026.html), [open source](https://github.com/ymrohit) and my [writing and research](https://ymrohit.com/#writing).
 
-Ask “What are your biggest achievements?” and then “Could you expand on the second example?” The second question refers to the order you saw. Move back to an earlier answer and ask something else to continue from there. Ask “Can I read your articles?” to see the original work alongside visual summaries of three experiments. Follow up with a question about one of them by number. Or skip the question field entirely. The reading order, examples and emphasis can change as you explore.
+Start with [three results](https://ymrohit.com/) or open the [one-page CV](https://ymrohit.com/rohit-yelukati-mahendra-cv.pdf). Both work before the model loads. The CV is built from the public [career summary](https://ymrohit.com/cv/). A comparison on the opening screen lets you replay the wait for a production page to open before and after an engineering change.
+
+Try “What are your biggest achievements?” Then open a numbered result or ask “Why does that matter?” You can switch to a plain explanation, follow a citation or return to a previous answer with Back. Ask “Can I read your articles?” to see the source material behind the visual studies. The page learns from what you open and the level of detail you choose.
 
 ## Three experiments you can inspect
 
@@ -18,33 +20,50 @@ Scroll through an open study to follow the adjacent figure. On narrow screens th
 
 ## Can the portfolio follow a conversation?
 
-I ran the [previous release](https://github.com/ymrohit/ymrohit.github.io/tree/d0883a06dd3411d95e1a979fe574c9484339d6dd) and this version in headless Chrome 156.0.8078.79 against the same [36 conversations](tests/sessions.txt). The [complete comparison](ml/session-results.json) includes both sets of answers, the source selections, timings, reference sets and SHA-256 fingerprints.
+I ran the [previous release](https://github.com/ymrohit/ymrohit.github.io/tree/05560602e73a4241d2d4b663b53363706ce22d41) and this version in headless Chrome 156.0.8078.79 against the same [36 conversations](tests/sessions.txt). The [complete comparison](ml/session-results.json) includes both sets of answers, the source selections, timings, reference sets and SHA-256 fingerprints.
 
 | Measure | Previous | Current |
 | --- | ---: | ---: |
-| Exact source sets or correct declines | 97/144 | 122/144 |
-| Follow-up matches | 64/108 | 91/108 |
-| Numbered references | 6/18 | 15/18 |
-| Exact sources for answerable questions | 81/127 | 107/127 |
-| Answerable questions declined | 28/127 | 11/127 |
-| Unsupported questions declined | 16/17 | 15/17 |
-| Median response time after loading | 43 ms | 12 ms |
+| Exact source sets or correct declines | 122/144 | 142/144 |
+| Follow-up matches | 91/108 | 106/108 |
+| Numbered references | 15/18 | 16/18 |
+| Exact sources for answerable questions | 107/127 | 125/127 |
+| Answerable questions declined | 11/127 | 0/127 |
+| Unsupported questions declined | 15/17 | 17/17 |
+| Median response time after loading | 13 ms | 21 ms |
 
 For each turn I compared the complete unordered set of selected records with one reference set. An unsupported request required an empty selection. A position such as `@1.2` means the second record in that version's first answer. A missing position counts as a miss. Each worker used its own previous predictions, with no correction between turns. The comparison runs before optional presentation reordering. Separate [answer](tests/readers.py) and [article tests](tests/reading_list.py) check that follow-ups respect the personalised order on screen. After a reading list appears, the page passes the three displayed references to the next turn.
 
-The biggest improvement was on follow-ups. Of the 22 remaining misses, 11 were declines on questions with evidence. For example, the model missed the throughput cost of packing Inkling’s weights. The [paired timings](https://ymrohit.com/#halo/timing) show why that cost matters. It also selected related facts on two unsupported requests. The previous release declined one more of the 17 unsupported requests. Some disagreements concern which record is most useful. A question about GPU speed and memory got a Nemotron and an Inkling result, while my labels specified KernelSmith and Inkling.
+The two misses were both references to a position. Asking for the last item in the original list returned the Slack assistants instead of the Docathon result. Asking for the first result in a pair returned both. Opening a numbered result directly uses the displayed item, even while the model loads.
 
-These are constructed examples with one reference set per question. They come from development of this portfolio, with no visitor logs. I used earlier checks to spot gaps and a local MiniCPM model to help vary the wording of practice questions. I wrote this 144-question set separately after training and checked it against training, development and prior test prompts. I chose the model combination on development examples and browser journeys before scoring this set. The [training audit](ml/dialogue_release.py) checks for exact prompt overlap after normalising case and punctuation. Similar wording and related subjects occur in training. Both the models and the public evidence changed. These tests measure source selection against my references. They cannot rate the writing, establish the truth of a résumé claim or predict what a recruiter will think. Latencies are from one desktop with one WASM thread. Phone-width checks cover layout and interactions.
+The other comparisons use the same baseline and scoring rule.
 
-The [128-question conversation set](ml/visit-results.json), [101-question dialogue set](ml/discussion-results.json), [96-question interview set](ml/field-results.json) and [72-question set](ml/interview-results.json) now serve as regression checks. This version matched 102/128, 87/101, 87/96 and 68/72 respectively. The release being replaced scored 69/128, 56/101, 89/96 and 70/72. The older interview reports retain their original, earlier baseline commit. The [first interview comparison](ml/interview-initial.json), [earlier v3 results](ml/results-v3.json) and [past follow-up set](ml/results-v3-1.json) are retained for context.
+| Scripted check | Previous | Current |
+| --- | ---: | ---: |
+| [Conversation tasks](ml/visit-results.json) | 102/128 | 122/128 |
+| [Dialogue tasks](ml/discussion-results.json) | 87/101 | 99/101 |
+| [Interview questions](ml/field-results.json) | 87/96 | 95/96 |
+| [Recruiter questions](ml/interview-results.json) | 68/72 | 72/72 |
+
+Across the five sets, the worker kept the 466 previous matches and added 64, reaching 530/541. It declined all 80 unsupported prompts. These are regression tests I used to develop the site. Some tasks have several defensible answers. The [conversation audit](ml/dialogue_release.py) and [compact model audit](ml/visitor_release.py) check for exact overlap with the relevant test files after normalising case and punctuation. Training covers similar questions. I also used a local MiniCPM model to vary wording. The five scores describe source selection on these examples. They cannot measure visitor satisfaction, writing quality or the truth of a résumé claim. The website collects no visitor questions for training.
+
+Latency is from one desktop running WebAssembly with one thread after loading. It excludes the network wait, page rendering and time a person spends reading. [Cold-load tests](tests/arrivals.py) use separate, fresh phone-sized Chrome sessions and an 80 ms delay on a single shared link. They charge uncompressed bytes and submit the question two seconds after navigation. The clock for the answer starts on submission.
+
+| Cold link | Correct by deadline | Median for the 19 early answers | Longest early answer |
+| --- | ---: | ---: | ---: |
+| 5 Mbps | 19/20 in 3 seconds | 1,508 ms | 1,531 ms |
+| 10 Mbps | 19/20 in 2 seconds | 29 ms | 30 ms |
+
+The compact reader deferred the request for unpublished report timings on both links. I counted both deferrals as misses. Feedback on submission appeared within 14 ms in this run. These are local simulations on a desktop CPU. Real hardware, network contention and how soon somebody asks a question will affect the result.
 
 ## What runs in a tab
 
-1. The [worker](public/profile-worker.js) reads [108 replaceable records](public/v3/evidence.json) with source URLs, public text and presentation metadata. The [career history](src/career.js) separates both Xeal appointments, the other roles and education. Source documents, private project files and training prompts stay out of the client.
-2. A frozen [MiniLM-L6-v2 encoder](public/v3/NOTICE.txt) uses int8 linear weights, a blockwise 4-bit word table and 384-dimensional vectors. A [projection](ml/related.py) learns which public passages are related. The worker verifies a [half-precision snapshot](ml/snapshot.py) of public token states and vectors. It can recompute them if the file is missing, damaged or stale.
-3. I trained [3 attention models](ml/dialogue-models.json) and combined them in one quantised ONNX graph. They see the question, current record vectors and up to eight earlier exchanges, including the actual order of cited records. The [conversation network](ml/dialogue.py) learns whether to name one to three sources, decline or defer to the token reader. Training [mixes](ml/discussion_data.py) topic changes, comparisons, numbered references, corrections, refusals, masked evidence and new temporary records. The browser has no question lookup table or project-specific keyword router.
-4. The token reader uses [eight planners](ml/interview-models.json) over 72 core records. Each [planner](ml/model.py) reuses a 128-wide transformer block four times. They compare individual tokens, title and previous selection and can stop without citing anything. A [26,473-parameter GRU](ml/writer.py) can assemble 26 structured records from approved spans and connecting words. The worker checks field coverage, copied spans and direction of change. Other records and failed checks use the evidence verbatim. Headings, excerpts and chart explanations are edited content.
-5. A [logistic model](src/learning.js) learns which subjects to bring forward. A [recursive least squares model](src/reading.js) learns a preference for shorter answers, technical detail, direct sources or charts. It updates from [local interactions](src/format.js), with reading time treated as weak evidence. A [layout network](src/layout.js) trained on [browser measurements](ml/measure_layout.py) sizes the text and graphics. Preferences affect the next presentation. They cannot change dates, underlying measurements or which evidence qualified for a submitted answer.
+1. The [worker](public/profile-worker.js) reads [108 replaceable public records](public/v3/evidence.json). A record can carry a reviewed explanation, example and reason the result matters. A digest binds each reading to its source text and URL. Editing or withdrawing the record invalidates the old reading. The two Xeal appointments, research post, ML contract and degrees are separate in the [career history](src/career.js).
+2. The [quick reader](public/first-reader.js) runs native JavaScript while WebAssembly loads. Three subword encoders independently score questions against the current records. A convolutional tagger proposes boundaries between two questions, and a sparse classifier recognises some requests to reread the last result. Uncertain cases wait for full inference. The compact binary and inference script together fit in 750 kB. The page, worker, vocabulary and sources are additional downloads.
+3. A frozen [MiniLM-L6-v2 encoder](public/v3/NOTICE.txt) uses int8 linear weights, a blockwise 4-bit word table and 384-dimensional vectors. A [projection](ml/related.py) learns which passages are related. The worker verifies a [snapshot](ml/snapshot.py) of public token states and vectors. It can recompute them if the file is missing, damaged or stale.
+4. The [conversation graph](ml/dialogue-models.json) contains two groups of three attention models. They consider the question, public records and up to eight previous exchanges, including the actual order of cited items. The second group can revise a selection when the scores are sufficiently separated. The [training](ml/discussion_data.py) includes comparisons, corrections, older references, topic changes, masked evidence and temporary records. An independent [classifier](ml/response_mode.py) assesses scope and distinguishes clarification, evidence, examples, technical details and navigation. A second, spelling-aware retriever can recover a missed topic. Optional spelling suggestions leave the original input intact.
+5. For harder selections the token reader uses [eight planners](ml/interview-models.json) over 72 core records. Each [planner](ml/model.py) reuses a 128-wide transformer block four times. A [26,473-parameter GRU](ml/writer.py) can assemble 26 structured records from approved spans and connecting words. The worker checks field coverage, quoted text and direction of change. It can fall back to the original record. The plain explanations, source descriptions, chart narratives and opening highlights are editorial.
+6. A [logistic model](src/learning.js) learns which subjects to bring forward. [Recursive least squares](src/reading.js) estimates preferences for summaries, technical detail, sources and charts. A [kernel regressor](src/depth.js) lets explicit requests for a reading style influence closely related results. Choices fade as you read. A [layout network](src/layout.js) trained on browser measurements sizes the columns. Personalisation can reorder examples while preserving the selected evidence and the order of explicit subquestions.
 
 If a follow-up has no supporting evidence, the page can show links back to the immediately preceding study. Those links are labelled separately and stay out of the answer history.
 
@@ -52,7 +71,7 @@ Questions and preferences stay in memory in the current tab. The only on-page le
 
 ## Run the checks
 
-Node 24 builds the static React page, seven studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. The measured build is 41.95 MB in decimal units. The ordinary home page loads a subset of the files. The build fingerprints eight public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. Blocked storage, interrupted loads and missing snapshots are covered by browser tests.
+Node 24 builds the static React page, seven studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. For this build the complete site occupies 47,654,674 bytes. One local cold navigation used 25 requests and 47,027,727 decoded body bytes. The build fingerprints eleven public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. Blocked storage, interrupted loads and missing snapshots are covered by browser tests.
 
 ```sh
 npm ci
@@ -73,11 +92,16 @@ python tests/interview_eval.py
 python tests/interview_eval.py --regression
 for check in counterfactual transfer snapshot offline visit readers adaptive \
     browser_v3 engines interface visual_records first_paint recovery summary \
-    download returns timeline reading_paths reading_list starters stories study_pages cold_study
+    download returns timeline reading_paths reading_list starters stories study_pages cold_study \
+    entry delayed comparisons conversation_modes choices reviewed
 do
     python "tests/$check.py" || exit 1
 done
+mkdir -p .training
+python tests/arrivals.py --save .training/cold-visits.json
 ```
+
+[First visits](tests/entry.py) cover a stalled or blocked model, direct results, browser history and recovery. [Delayed answers](tests/delayed.py) exercise focus, position and scrolling. [Conversation tasks](tests/conversation_modes.py) check actions, facts, references and refusals. [Reading choices](tests/choices.py) compares deliberate choices on the same page with adaptation on and off. [Source changes](tests/reviewed.py) test revised text, links and removed records. These scripts use simulated visitors.
 
 To repeat the conversation comparison, serve the previous release from a second checkout at port 4291. The same Chrome version must run both sides.
 
@@ -106,6 +130,10 @@ python ml/dialogue_release.py --retrain
 
 The last two commands build candidates under `.training/`. To verify packaging from existing checkpoints, run `python ml/dialogue_release.py --repack`. [Encoder export](ml/encoder.py) and [writer training](ml/writer.py) are separate.
 
-Update [claims](ml/claims.txt), [spans](ml/spans.json), [research notes](ml/study-notes.txt), [display metadata](ml/presentation.txt), [figure dependencies](ml/figures.txt) and [opening stories](ml/features.txt) together. Run `python ml/corpus.py` to regenerate public evidence. The [measurement extractor](scripts/measurements.py) and [reproduction extractor](scripts/reproductions.py) check the hashes of their public inputs. Each accepts `--directory` for local copies and `--out` to compare a newly generated file with the checked-in data.
+The [visitor model audit](ml/visitor_release.py) trains or repacks three early encoders, three spelling-aware encoders, term and greeting classifiers, a clause tagger, an immediate follow-up classifier, and the full set of task and scope classifiers. The export writes candidate files under `.training/first/`. Run `python ml/visitor_release.py --retrain` for a new training run, or `python ml/visitor_release.py --repack` with the existing checkpoints. Repacking verifies all three binaries against the checkout. Device and training library changes can affect a fresh fit. The spelling frequency table is generated by `python ml/spelling.py`.
+
+The [public CV](scripts/public-cv.mjs) is a separate printable subset with a content fingerprint. After editing it, run `python scripts/render_cv.py` to generate the single-page PDF in offline Chrome. The build checks the PDF and source hashes. Only public career highlights belong in that file.
+
+Update [reviewed readings](ml/reading-notes.txt), [claims](ml/claims.txt), [spans](ml/spans.json), [research notes](ml/study-notes.txt), [display metadata](ml/presentation.txt), [figure dependencies](ml/figures.txt) and [opening stories](ml/features.txt) together. Run `python ml/corpus.py` to regenerate public evidence. The [measurement extractor](scripts/measurements.py) and [reproduction extractor](scripts/reproductions.py) check the hashes of their public inputs. Each accepts `--directory` for local copies and `--out` to compare a newly generated file with the checked-in data.
 
 After changing the evidence, catalogue text, encoder or projection, rebuild the local preview, run `python ml/snapshot.py` against it and build again. Fit the layout separately with `python ml/measure_layout.py` and `python ml/layout.py --output src/layout.json`. Rebuild and check with `python ml/measure_layout.py --check`. Use a fresh reserve before reporting performance on a new release.

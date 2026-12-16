@@ -5,7 +5,8 @@ import { ArrowUpRightIcon } from "@primer/octicons-react";
 import { projects, halo, note, reports, companionMeasurements } from "./research";
 import { Diagram, Comparison } from "./Evidence";
 import operators from "./kernels.json";
-import { OperatorField, sameSample } from "./Operators";
+import { InklingResult } from "./Inkling";
+import { OperatorField, sameSample, KernelOrigin } from "./Operators";
 
 function External({href,children,onClick}) {
   return <a data-reading="source" href={href} target="_blank" rel="noreferrer" onClick={onClick}>{children} <ArrowUpRightIcon size={13}/></a>;
@@ -37,12 +38,12 @@ function Halo({plot,onPlot,cited,view}) {
   const companion = companionMeasurements[slug];
   return <>
     <Experiment plot={plot} onPlot={onPlot}/>
-    <div key={slug} className="measure swap">
+    {plot===0 ? <InklingResult/> : <div key={slug} className="measure swap">
       <h3>{headline}</h3>
       <Comparison labels={["Stock","Tuned"]} values={[base.toFixed(2),after.toFixed(2)]} unit={unit}/>
       {companion && <Comparison labels={["Stock","Tuned"]} {...companion}/>}
-    </div>
-    {!cited && <p>{detail}</p>}
+    </div>}
+    {!cited && plot!==0 && <p>{detail}</p>}
     <details key={view.mode} open={view.mode==="source" || undefined}><summary data-reading="replay">Measurement and replay</summary><div className="links"><External href={note(slug)}>Measurement</External>
       <External href={"https://github.com/ymrohit/halo/blob/halo-"+branch+"/competition/SUBMISSION.md"}>{plot ? "Replay command" : "16-update replay"}</External></div></details>
   </>;
@@ -57,16 +58,17 @@ function Kernels({onOpen,view}) {
       {operators.map(([op],j)=><option value={j} key={op}>{op}</option>)}
     </select>
     <h3>{mean.toFixed(4)}× <em>on H200</em></h3>
+    <KernelOrigin index={n} onPick={select}/>
     <div className="kernel-chart" data-reading="chart" aria-hidden="true" onClick={e=>{
       const box=e.currentTarget.getBoundingClientRect();
       select(Math.max(0,Math.min(operators.length-1,Math.floor((e.clientX-box.left)/box.width*operators.length))));
     }}>
-      {operators.map(([op,avg],j)=><i key={op} title={op+" · "+avg+"×"} style={{"--i":j,height:(avg-1)*92+"%"}} className={n===j ? "chosen":""}/>)}
+      {operators.map(([op,avg,,origin],j)=><i key={op} data-origin={origin} title={op+" · "+avg+"×"} style={{"--i":j,height:(avg-1)*92+"%"}} className={n===j ? "chosen":""}/>)}
     </div>
-    <small>1× baseline · torch.compile max-autotune</small>
-    <p>65 model-written kernels and four seeds passed the five-run stability check. Across a separate shape test, the compiler won 51 of 440 comparisons.</p>
+    <small>Each bar shows the gain over the PyTorch compiler at 1×. The number is the mean of five runs.</small>
+    <p>All 69 beat the compiler at the tested size. When I varied the input size for the later 37, the compiler won 51 of 440 tests.</p>
     <details key={view.mode} open={view.mode==="method" || undefined}><summary data-reading="method">Five runs · {author==="LM" ? "model-written" : "seed"}</summary>
-      <p>{name} ran at {runs.map(v=>v.toFixed(4)+"×").join(", ")}. The mean minus one population standard deviation had to exceed 1×.</p>
+      <p>{name} ran at {runs.map(v=>v.toFixed(4)+"×").join(", ")}. The mean minus one population standard deviation had to beat torch.compile with max-autotune at 1×.</p>
     </details>
     <div className="links"><External href={reports+"rebench_stability_v2.json"}>All 345 measurements</External>
       <External href={reports+"rebench_shapes_v2_qwen3.6-27b.md"}>Shape tests</External></div>
@@ -83,7 +85,7 @@ function Evaluation() {
       unit={"Correct declines · "+now.unsupported+" unsupported questions"} scale={now.unsupported}/>
     <Comparison labels={["Previous","Current"]} values={[String(before.followup_exact),String(now.followup_exact)]}
       unit={"Exact matches · "+now.followups+" follow-ups"} scale={now.followups}/>
-    <small>I checked both versions in Chrome against my own reference sets. This measures evidence selection. Both the models and records changed.</small>
+    <small>I compared both versions on the same scripted conversations in Chrome. These scores measure which sources the model chose. Visitor ratings are separate.</small>
     <External href={reportUrl}>See every prediction</External>
   </div>;
 }

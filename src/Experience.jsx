@@ -8,13 +8,32 @@ function Highlights({items}) {
     <div key={label}><b>{value}</b><span>{label}</span></div>)}</div>;
 }
 
-export function Experience({order,active,evidence}) {
+export function CareerLinks() {
+  return <article className="proof career-overview swap">
+    <div className="proof-heading"><strong>Career at a glance</strong></div>
+    <ol>
+      {roles.map(({id,company,title,dates})=><li key={id}>
+        <a href={"#"+id} data-reading="source">
+          <small>{dates}</small>
+          <b>{title}</b>
+          <span>{company} ↓</span>
+        </a>
+      </li>)}
+    </ol>
+    <a href="#education" className="education-link">
+      <b>Education ↓</b>
+      {education.map(({degree})=><span key={degree}>{degree}</span>)}
+    </a>
+  </article>;
+}
+
+export function Experience({order,active,evidence,hasAnswer}) {
   function priority(role, topic) {
     const index = order.indexOf(role.id+"/"+topic);
     return index < 0 ? order.length : index;
   }
   return <section id="experience" className="experience">
-    <div className="section-title"><h2>Experience</h2><a className="link" href="#content">Ask about my work ↑</a></div>
+    <div className="section-title"><h2>Experience</h2><a className="link" href="#content" aria-live="polite">{hasAnswer ? "Read your answer ↑" : "Ask about my work ↑"}</a></div>
     <div className="roles">
       {roles.map(role => <article id={role.id} key={role.id}>
         <div className="role-meta">

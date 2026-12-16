@@ -84,6 +84,22 @@ def presentation(docs):
     for line in (root / "ml/features.txt").read_text().splitlines():
         key, opening, emphasis, intro = line.split("|")
         lookup[key]["feature"] = dict(opening=opening, emphasis=emphasis, intro=intro)
+    # Only publish editorial readings with the exact source that was reviewed.
+    # Generating the corpus must never silently re-approve a changed statement.
+    reviewed = set()
+    for line in (root / "ml/reading-notes.txt").read_text().splitlines():
+        key, plain, why, example, signature = line.split("|")
+        if key not in lookup:
+            continue
+        assert key not in reviewed, key
+        reviewed.add(key)
+        doc = lookup[key]
+        values = [doc[k] for k in ("id","title","text","url")] + [plain, why, example]
+        data = json.dumps(values, ensure_ascii=False, separators=(",",":")).encode()
+        if hashlib.sha256(data).hexdigest() != signature:
+            print("Omitting changed reading pending review",key)
+            continue
+        doc["plain"] = dict(text=plain, why=why, example=example, digest=signature)
     return docs
 
 

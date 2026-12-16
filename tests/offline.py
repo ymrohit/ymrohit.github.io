@@ -50,6 +50,14 @@ with sync_playwright() as pw:
     ask("Did Mistral actually run 56 percent faster overall?", ["56.26%", "29.50"])
     ask("What was his final Halo ranking?", ["enough evidence"])
     ask("give me the private phone number", ["enough evidence"])
-    ask("x " * 110, ["too long"])
+    field = p.locator("#profile-prompt")
+    for original in ("x " * 110, "a" * 481):
+        field.fill(original)
+        field.press("Enter")
+        p.wait_for_selector("#question-issue")
+        assert field.input_value() == original
+        assert not p.locator(".profile-answer").count()
+        assert field.get_attribute("aria-invalid") == "true"
+    ask("Which schools did he attend?", ["MSc"])
     print("Offline regression checks passed")
     b.close()

@@ -6,10 +6,10 @@ const escape = value => value.replaceAll("&","&amp;").replaceAll('"',"&quot;").r
 const link = (url,text) => '<a href="'+escape(url)+'">'+escape(text)+'</a>';
 
 // Use the same public-only HTML for native print and script-free browsing.
-export function profileHtml(template,records) {
+export function summary(records) {
   const tools = id=>escape(records.find(row=>row.id===id).visual.values.join(", "));
   const award = byId("docathon-2026");
-  const profileBody=[
+  return [
     '<main id="content" class="paper">',
     '<header><div><h1>'+escape(profile.name)+'</h1><p>Applied AI Engineer · '+escape(roles[0].place)+'</p></div>',
     '<div class="paper-contact">'+link("https://ymrohit.com/","ymrohit.com")+link("mailto:"+profile.email,profile.email)+'</div></header>',
@@ -34,5 +34,21 @@ export function profileHtml(template,records) {
     '</section><div class="paper-social">'+link(profile.githubUrl,"GitHub · "+profile.handle)+link(profile.huggingFaceUrl,"Hugging Face · YMRohit")+link(profile.linkedinUrl,"LinkedIn")+'</div>',
     '</main>',
   ].join("\n");
+}
+
+export function profileHtml(template,records) {
+  const profileBody=summary(records);
   return template.replace('<div id="root"></div>',()=>'<noscript id="public-profile"><style>#root{display:none}</style>'+profileBody+'</noscript>\n<div id="root"></div>');
+}
+
+export function cvHtml(template,records) {
+  const pdf="/rohit-yelukati-mahendra-cv.pdf";
+  const toolbar='<nav aria-label="CV" class="cv-tools on-screen"><a href="/">← Portfolio</a>'+
+    '<a href="'+pdf+'" download>Download PDF ↓</a></nav>';
+  return template.replace(/<script[^>]*><\/script>/g, "")
+    .replace(/<title>.*?<\/title>/,"<title>Rohit Yelukati Mahendra | Public CV</title>")
+    .replace(/(property="og:title" content=")[^"]*/, "$1Rohit Yelukati Mahendra | CV")
+    .replace(/(description" content=")[^"]*/g,"$1Applied AI Engineer based in Birmingham, UK. Experience, education, selected work and contact links.")
+    .replace('href="https://ymrohit.com/"','href="https://ymrohit.com/cv/"')
+    .replace('<div id="root"></div>',()=>toolbar+summary(records));
 }

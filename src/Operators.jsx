@@ -2,6 +2,16 @@ import { useState } from "react";
 import operators from "./kernels.json";
 
 const authored = operators.filter(([, , , author])=>author==="LM").length;
+export function KernelOrigin({index,onPick}) {
+  return <div className="origin-key" role="group" aria-label="Explore by author">
+    {[["LM",authored,"AI-written"],["seed",operators.length-authored,"starting examples"]].map(([key,total,label])=>
+      <button key={key} type="button" data-reading="chart" aria-pressed={operators[index][3]===key}
+        onClick={()=>onPick(operators.findIndex(op=>op[3]===key))}>
+        <span aria-hidden="true" data-origin={key}/>{total} {label}
+      </button>)}
+  </div>;
+}
+
 export function sameSample(visual) {
   return visual?.kind==="stability" && Number(visual.values[1])===operators.length &&
     Number(visual.values[0])===authored;
@@ -24,8 +34,8 @@ export function KernelPreview() {
 export function OperatorField({index,inspect}) {
   const [name,mean,,author] = operators[index];
   return <div className="plot-field">
-    <div className="kernel-chart" aria-hidden="true">{operators.map(([op,avg],i)=>
-      <i key={op} style={{"--i":i,height:((avg-1)/1.1)*100+"%"}} className={i===index?"chosen":""}/>)}</div>
+    <div className="kernel-chart" aria-hidden="true">{operators.map(([op,avg,,origin],i)=>
+      <i data-origin={origin} key={op} style={{"--i":i,height:((avg-1)/1.1)*100+"%"}} className={i===index?"chosen":""}/>)}</div>
     <input type="range" data-reading="chart" aria-label="Explore kernel speedups" min={0} max={operators.length-1} value={index}
       aria-valuetext={name+" "+mean+" times baseline, "+(author==="LM"?"model-written":"seed kernel")}
       onChange={e=>inspect(+e.target.value)}

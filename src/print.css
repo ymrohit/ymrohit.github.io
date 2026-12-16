@@ -1,3 +1,11 @@
+.cv-tools {
+  max-width:830px; margin:0 auto; padding:1rem 1.5rem;
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  border-bottom:1px solid var(--line); font-size:.95rem; font-weight:720;
+}
+.cv-tools a { display:inline-flex; align-items:center; min-height:44px; }
+.cv-tools a:last-child { color:var(--accent-strong); }
+@media (hover:hover) and (pointer:fine) { .cv-tools a:hover { text-decoration:underline; } }
 .paper { max-width:830px; margin:0 auto; padding:3rem 1.5rem; font-size:1rem; line-height:1.56; overflow-wrap:anywhere; }
 .paper h1,.paper h2,.paper h3,.paper p { margin:0; }
 .paper h1 { font-size:clamp(2rem,5vw,2.8rem); line-height:1.05; letter-spacing:-.06em; margin-bottom:.25rem; }
@@ -34,7 +42,7 @@
   :root { background:white; }
   .paper-skills { font-size:.9em; }
   body { min-width:0; min-height:0; background:white; }
-  body:has(> .paper) #root,.paper .on-screen { display:none; }
+  body:has(> .paper) #root, .cv-tools, .paper .on-screen { display:none; }
   .paper { max-width:none; margin:0; padding:0; font-size:9.6pt; line-height:1.37; }
   .paper h1 { font-size:24pt; }
   .paper h2 { font-size:14pt; margin:1em 0 .47em; }

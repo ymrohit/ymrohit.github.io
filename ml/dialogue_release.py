@@ -79,6 +79,7 @@ def audit(manifest, graph):
             config.get("interview", False),
             config.get("resolve_sets", False),
             config.get("indexes", False),
+            config.get("visitor", False),
         )
         assert len(rows) == member["rows"]
         if config["open_world"]:
@@ -120,7 +121,8 @@ def replay(manifest, retrain):
                 command.append(str(val))
         subprocess.run(command, check=True)
     subprocess.run(
-        [sys.executable, "ml/train_discussion.py", "replay", "--combine", *names], check=True
+        [sys.executable, "ml/train_discussion.py", "replay", "--refinement-at",
+         str(manifest.get("refinement_at",0)), "--combine", *names], check=True
     )
     artifact = WORK / "replay.onnx"
     same = hashlib.sha256(artifact.read_bytes()).hexdigest() == manifest["sha256"]

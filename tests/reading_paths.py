@@ -101,7 +101,7 @@ def run(browser):
     assert p.locator(".claim .companion").count() == 1
     assert len(p.locator(".answer-sources>a").all_text_contents()) == 1
     reset()
-    p.locator(".kernel-feature input").press("End")
+    p.locator(".wait-feature input").press("End")
     assert sorted(ask()) == baseline
     check("chart")
     reset()

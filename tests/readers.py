@@ -66,7 +66,7 @@ def reader(browser, interests):
     assert "0 local updates" in page.locator("#preferences").inner_text()
     page.get_by_role("button", name="Close", exact=True).click()
     page.wait_for_timeout(250)
-    assert page.locator("h1").inner_text() == original and page.locator(".kernel-feature").count()
+    assert page.locator("h1").inner_text() == original and page.locator(".wait-feature").count()
     assert not calls and not errors, (calls, errors)
     result = (headline, starter, suggestion, sources)
     print(result)

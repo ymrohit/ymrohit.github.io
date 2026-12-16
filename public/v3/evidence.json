@@ -14,6 +14,12 @@
       "labels": [
         "Professional base"
       ]
+    },
+    "plain": {
+      "text": "Rohit Yelukati Mahendra is an AI engineer in Birmingham, UK. He builds software for people at Xeal Pharma and shares tools that check AI systems and help train them faster.",
+      "why": "He works on both sides of an AI product. He builds the tools people use and tests the models behind them.",
+      "example": "At Xeal Pharma he leads changes to the software people work with. His open-source work also covers training speed and model testing.",
+      "digest": "2cfb3c6b22dafe757f4cc4010086c34996e8db099decd6c12109dc4a6c820dcc"
     }
   },
   {
@@ -34,6 +40,12 @@
         "Python / AI Developer",
         "Leads digital transformation"
       ]
+    },
+    "plain": {
+      "text": "Rohit has worked at Xeal Pharma for over five years. He started as a Python Developer in 2021. In April 2023 he became the sole Python / AI Developer. He has led the company’s digital transformation since 2026.",
+      "why": "His responsibilities grew from writing software to leading how the business adopts it. His job title is Python / AI Developer.",
+      "example": "The change in April 2023 was a new role. Leading digital transformation in 2026 was an added responsibility.",
+      "digest": "d85d21217ebb317e9b047c11b5707c90f7233e2aeb5025805130fa66ee8126aa"
     }
   },
   {
@@ -63,6 +75,12 @@
       "opening": "I build AI agents",
       "emphasis": "for daily work.",
       "intro": "I lead digital transformation at Xeal Pharma. Operations staff use the agents for tasks like processing orders and preparing reports."
+    },
+    "plain": {
+      "text": "An AI agent is a software assistant that can carry out a task. Rohit built five that staff use every day in Slack, their work chat at Xeal Pharma.",
+      "why": "Staff can get help with office tasks where they already talk to each other. They use the assistants daily. There’s no published figure for hours saved.",
+      "example": "One task is preparing a brief on operations. Other tasks include purchase orders and reports the business is required to submit.",
+      "digest": "fac573f8baad7431d578837d567c9412a6dd2a52dc4d5c7caac7843ac7dc979d"
     }
   },
   {
@@ -91,6 +109,12 @@
       "opening": "I build software",
       "emphasis": "for the shop floor.",
       "intro": "I designed Dax at Xeal Pharma. Staff use QR scans to take orders through manufacturing, from pricing to document reprints."
+    },
+    "plain": {
+      "text": "Dax is the software Rohit built to run work on Xeal Pharma’s production floor. Since 2022, staff have used it to scan QR codes, check costs and reprint documents.",
+      "why": "Production staff can track work and see its cost in the same system. It has supported live manufacturing since 2022.",
+      "example": "A worker can scan a QR code to move an order along. The same system shows costs as they change and handles reprints.",
+      "digest": "e811441da2868ee8260817ad5e256bcc04674cf016bb935f2cd8daf60487028b"
     }
   },
   {
@@ -113,6 +137,12 @@
       "opening": "I made the factory",
       "emphasis": "software faster.",
       "intro": "At Xeal Pharma I brought production page loads down to a couple of seconds on the system I built for the shop floor."
+    },
+    "plain": {
+      "text": "Staff at Xeal Pharma used to wait 5 to 10 seconds for a production page to open. After Rohit’s changes, they waited 1 to 2 seconds.",
+      "why": "People using these pages get back to work sooner after each click. The measurements cover page loads. They don’t establish a total number of hours saved.",
+      "example": "Even the upper end of the new range, 2 seconds, is shorter than the lower end of the old range, 5 seconds.",
+      "digest": "a331ed4ce5796e56aaebff6b230ee64db3b56d4c0d2bbe32b7a19023ae998ac1"
     }
   },
   {
@@ -139,6 +169,12 @@
       "opening": "I make automated",
       "emphasis": "reports auditable.",
       "intro": "At Xeal Pharma I rebuilt the NHS Specials return so a team can reconcile the figures and run checks before filing."
+    },
+    "plain": {
+      "text": "Rohit rebuilt the process for preparing a required NHS report. The new process checks that the figures agree and has 97 tests.",
+      "why": "When the reporting code changes, the tests give the team a way to catch errors. The record gives no figure for reporting time saved.",
+      "example": "The reporting process checks that its figures match. Rohit covered the workflow with 97 tests.",
+      "digest": "3d241101c4bc151767ed9b8c3e2c42b995289ff5ca6b1a1517ac046e008a3872"
     }
   },
   {
@@ -159,6 +195,12 @@
         "Text extraction",
         "Local search"
       ]
+    },
+    "plain": {
+      "text": "Rohit built PharmaOCR to turn scans into searchable prescription records. It reads the text and separates documents on the dispensary’s own systems.",
+      "why": "Dispensary staff can search the text in a scan while keeping the processing local.",
+      "example": "A PDF can contain scans of several records. The tool separates the pages and reads the words so staff can search them.",
+      "digest": "7c9870d308fd7c91948c4a2f0d651f01302c946aa3aa8e4fa57cdfd66958aa3c"
     }
   },
   {
@@ -186,6 +228,12 @@
       "opening": "I train small models",
       "emphasis": "for real workflows.",
       "intro": "At Xeal Pharma I fine-tuned Gemma to match product names to stock codes. The figure here measures that specific task."
+    },
+    "plain": {
+      "text": "Rohit taught a small AI model to match medicine names to the codes used for stock. His CV reports 99% accuracy on this one task.",
+      "why": "A name on a product can be matched to an inventory entry. The 99% figure applies only to this matching task.",
+      "example": "The input is a pharmaceutical product name. The answer the model is trained to give is the corresponding stock code.",
+      "digest": "c98b421085f251b77bc76201566d129e1e41745daacb00b372cb7fb76619ece0"
     }
   },
   {
@@ -217,6 +265,12 @@
       "opening": "I build tools for",
       "emphasis": "clinical teams.",
       "intro": "I built an on-site assistant to help staff review patient histories and referrals. Staff make the clinical decisions."
+    },
+    "plain": {
+      "text": "Rohit built a tool that helps clinical staff review histories and referrals. The information stays on site. Staff make the clinical decisions.",
+      "why": "The tool helps people review records while keeping the information on the premises and responsibility with the clinical team.",
+      "example": "A clinician can review referral information with the tool and still make the decision themselves.",
+      "digest": "65196295038eb7dcfbed08ba6489230e9698709ba8a07e0722edb9eb53be4eab"
     }
   },
   {
@@ -241,6 +295,12 @@
       "labels": [
         "Compliance requirements"
       ]
+    },
+    "plain": {
+      "text": "Rohit built software to record tests, handle problems and check batches before release. He also reviewed suppliers against rules for pharmaceutical software.",
+      "why": "People responsible for quality can track a problem and the steps taken to correct it. A supplier assessment is separate from certification.",
+      "example": "He assessed suppliers against Annex 11 and GAMP 5, two references used when reviewing computer systems in regulated work.",
+      "digest": "f8279ae1097fcdc988499fdd4a87301c8e5d87946cf9678d83af503dcae9c834"
     }
   },
   {
@@ -268,6 +328,12 @@
       "opening": "I lead technical",
       "emphasis": "delivery at Xeal.",
       "intro": "I work with directors to define requirements and stay involved through architecture, deployment and adoption. I also mentor an Operations Analyst."
+    },
+    "plain": {
+      "text": "Rohit works directly with Xeal Pharma’s directors to decide what to build, design it and help staff put it to use. He also hired and mentors an Operations Analyst.",
+      "why": "He takes responsibility for getting software used after it is built. His direct people-management example is hiring and mentoring one analyst.",
+      "example": "He works with directors from the first requirements through design, deployment and adoption. He has led this work since 2026.",
+      "digest": "b184377b4e2100cec222884fd271cc589778040f65d59f15858c3589c0c8d22d"
     }
   },
   {
@@ -284,6 +350,12 @@
       "labels": [
         "Analyst mentored · larger teams unconfirmed"
       ]
+    },
+    "plain": {
+      "text": "Rohit has led technical work and mentored one analyst. His public record doesn’t show that he has managed a large engineering team.",
+      "why": "For a role leading a large team, the scale of his management experience is worth discussing in an interview.",
+      "example": "The concrete mentoring example is one analyst. The broader leadership evidence comes from delivering technical projects.",
+      "digest": "634845eeeb98398204f34531400f5fc593c8247c27be449d594c8ebc97494742"
     }
   },
   {
@@ -312,6 +384,12 @@
       "labels": [
         "Software and delivery"
       ]
+    },
+    "plain": {
+      "text": "Rohit builds the parts of a web app that process requests and store data. He uses Python, Django, FastAPI and SQL, and works with React on the part users see.",
+      "why": "His experience spans the visible app, the service behind it, stored data and the work of releasing software.",
+      "example": "Django and FastAPI handle web requests. PostgreSQL and SQL Server store data. Celery and Redis support jobs that can run in the background.",
+      "digest": "cb1f3c279403ee1017d7da9ff9aa50b2a167fe78006f72c891c0cf1ce7ce07a2"
     }
   },
   {
@@ -337,6 +415,12 @@
       "labels": [
         "ML tools and techniques"
       ]
+    },
+    "plain": {
+      "text": "Rohit trains AI models and works on making them run efficiently. He uses PyTorch and Transformers to train them, and tools including Triton and ONNX Runtime to run them.",
+      "why": "He can work on what a model learns and how the finished model runs. Those are separate engineering tasks.",
+      "example": "LoRA lets him adjust a small part of a model during training. ONNX Runtime runs trained models and can work inside a browser.",
+      "digest": "20e55c3825ff3f1fa1de5c853852a73e949301385dd6ce5267c3ae4bef4a1f28"
     }
   },
   {
@@ -356,6 +440,12 @@
         "Contract began",
         "Contract ended"
       ]
+    },
+    "plain": {
+      "text": "In October and November 2026, Rohit worked remotely for Anthology as a contract ML Engineer. His job was to improve the code graphics processors use to run AI models.",
+      "why": "The contract involved proposing changes, implementing them and getting the code reviewed. No client performance figures are published here.",
+      "example": "He proposed optimisations for running models, implemented approved changes and submitted them for review on GitHub.",
+      "digest": "027cc47a922bbb1a534e92029e40f3e90767e35a25b02cf1b3ed9bd0ebc89b00"
     }
   },
   {
@@ -379,6 +469,12 @@
         "Manual review",
         "JSON export"
       ]
+    },
+    "plain": {
+      "text": "In 2022 Rohit worked part time as a Casual Researcher at the University of Hertfordshire. He built a tool to mark possible tumour areas on images so researchers could correct and save the outlines.",
+      "why": "Researchers could start from a suggested outline, edit it and export their corrected work. This was a research annotation tool.",
+      "example": "The software marked an area on an image. A researcher could adjust it by hand and export the coordinates.",
+      "digest": "651148ce18f6bad8d9e5e206e178a4eef775334447acce30216f5734fdf39c84"
     }
   },
   {
@@ -403,6 +499,12 @@
         "BTech · Computer Science and Engineering",
         "MSc · Artificial Intelligence and Robotics"
       ]
+    },
+    "plain": {
+      "text": "Rohit earned a bachelor’s degree in Computer Science and Engineering at Vidya Jyothi Institute of Technology in 2019, then a master’s in Artificial Intelligence and Robotics at the University of Hertfordshire in 2022.",
+      "why": "His first degree covered computing and engineering. His later degree specialised in AI and robotics.",
+      "example": "His 2022 qualification was an MSc in Artificial Intelligence and Robotics. His 2019 qualification was a BTech in Computer Science and Engineering.",
+      "digest": "4bd70aee99eca75f0be5c0807877ca8a2b997f0902defdf14c921da71cc16185"
     }
   },
   {
@@ -424,6 +526,12 @@
         "Dominance"
       ],
       "title": "Reported accuracy"
+    },
+    "plain": {
+      "text": "For his master’s project, Rohit used recordings of brain activity to classify three aspects of emotion. His reported accuracy ranged from 90% to 97.5% across those three tasks on the DREAMER dataset.",
+      "why": "It shows how results can differ across three labels on the same dataset. These are project results on recorded data.",
+      "example": "His reported scores were 92% for how pleasant a feeling was, 97.5% for its intensity and 90% for the sense of control.",
+      "digest": "164f22da6d8d52244e3aaf2c738b69b8c3384c8dcb1a1e678d9bbc34227a6449"
     }
   },
   {
@@ -440,6 +548,12 @@
       "labels": [
         "Email Rohit"
       ]
+    },
+    "plain": {
+      "text": "You can reach Rohit by email or through LinkedIn for professional enquiries.",
+      "why": "The email and LinkedIn links take you directly to Rohit. The question box stays in your browser.",
+      "example": "To discuss a role or an interview, use the email link or open his LinkedIn profile.",
+      "digest": "176ef04b2cf3f461bf03a9a216eaf82354896d891a41b93b797e5b130adf2f8f"
     }
   },
   {
@@ -472,6 +586,12 @@
       "opening": "I write docs for",
       "emphasis": "PyTorch users.",
       "intro": "I improved the Neural Networks tutorial and added mobile vision guidance to ExecuTorch. My contributions took first place in the PyTorch Docathon."
+    },
+    "plain": {
+      "text": "A Docathon is a competition to improve software guides. Rohit came first worldwide in the 2026 PyTorch Docathon. Maintainers accepted 19 of his proposed changes, earning him 47 points.",
+      "why": "The people maintaining PyTorch accepted the changes into the project. Readers of the official documentation can use the updated material.",
+      "example": "On the official leaderboard he led the PyTorch repository and shared first place for ExecuTorch. Overall he finished first worldwide.",
+      "digest": "fc5ea0c308c950129247acf93089272c52e39e6413a61b9e210688b1aa958401"
     }
   },
   {
@@ -494,6 +614,12 @@
       "labels": [
         "Documentation"
       ]
+    },
+    "plain": {
+      "text": "ExecuTorch helps AI models run on devices such as phones. Rohit wrote guidance on using it for tasks that involve images.",
+      "why": "Developers working on mobile apps have guidance on how to run image tasks on the device.",
+      "example": "The documentation describes common ways to run image models directly on mobile devices.",
+      "digest": "211be0c25d7bfe46998915f960c67ba8f0ed95ce6d7a0e3e06677ce613f64e47"
     }
   },
   {
@@ -511,6 +637,12 @@
       "labels": [
         "API reference"
       ]
+    },
+    "plain": {
+      "text": "Rohit updated the ExecuTorch reference guide to list more of the functions programmers can call.",
+      "why": "Developers can look up the available software extensions in the official reference.",
+      "example": "He added extension functions to the reference for the part of ExecuTorch that runs a model.",
+      "digest": "25ea5894a8080074e8e0f71845d44c7213a73241f90ce54dba3112eeb0970db0"
     }
   },
   {
@@ -528,6 +660,12 @@
       "labels": [
         "Tutorial examples"
       ]
+    },
+    "plain": {
+      "text": "Rohit updated the code examples in PyTorch’s official guide to neural networks.",
+      "why": "People learning PyTorch can see current ways to write the code in the tutorial.",
+      "example": "His contribution was to the examples in the official Neural Networks tutorial.",
+      "digest": "5efdf793884fa6d82a888eff8ca7fb7717be3853d458c6af499f3031d4219c25"
     }
   },
   {
@@ -550,6 +688,12 @@
       "labels": [
         "Proposed fix"
       ]
+    },
+    "plain": {
+      "text": "Rohit proposed a change to NumPy, a tool for working with numbers in Python. It protects the original values when a program copies part of a list over another part of the same list.",
+      "why": "When the two parts overlap, writing one value too soon can destroy a value the next step still needs. The record describes a proposed fix.",
+      "example": "Imagine shifting a row of numbers one place to the right. Each original number needs to survive long enough to be copied.",
+      "digest": "7a8339fb24d34784da6d6622c7c42884cbb606302ef5925e4bd4e2e46dd65a42"
     }
   },
   {
@@ -594,6 +738,12 @@
       "opening": "I optimise how",
       "emphasis": "models train.",
       "intro": "For White Circle Halo I worked on memory use, training throughput and tokenization. I checked the results against the original runs."
+    },
+    "plain": {
+      "text": "Halo is a competition. Rohit submitted eight projects. Seven looked for ways to prepare data or train AI with less time or memory. One taught a model to flag photos that may need a retake.",
+      "why": "The entries explore different costs of running AI. A result for reading text, for example, only measures that part of the process.",
+      "example": "Seven entries tackled efficiency. In the eighth, a model called Gemma learned to warn when a photo might need another attempt.",
+      "digest": "9021eb244898f02a04415eabb9d9a304f299d1dfc896f28418c8f4d4405b8d8d"
     }
   },
   {
@@ -623,6 +773,12 @@
       "opening": "I train models with",
       "emphasis": "less GPU memory.",
       "intro": "I kept the frozen weights in Inkling Mini packed. The final adapters matched byte for byte, with a small drop in training throughput."
+    },
+    "plain": {
+      "text": "Rohit kept the fixed parts of the Inkling model in a compact form. Over 200 training steps on an H200 graphics processor, peak memory use fell 57.74%. The learned changes matched exactly. Once training was underway it processed 3.05% less work per second.",
+      "why": "It left more memory free on the graphics processor while producing the same learned changes in three pairs of tests. The trade-off was 3.05% lower processing speed once training warmed up.",
+      "example": "He trained Inkling twice under matching conditions, then compared the files containing what it learned. They matched byte for byte in each of three pairs of runs.",
+      "digest": "07b6423fca66c42c52e88aa4e24fdaa47fbfaf85d4921d87b547ba2df6a3866b"
     }
   },
   {
@@ -654,6 +810,12 @@
         "inkshort"
       ],
       "signature": "4d06d94b8a4e49861c3d208d9513fba29ff84e5409e352f871cef9ef9996eb8a"
+    },
+    "plain": {
+      "text": "In a short test of 16 training steps, Inkling Mini’s peak memory use fell from 51.06 to 20.23 GiB on one H200 graphics processor. That’s a 60.38% reduction.",
+      "why": "This shows what could fit in memory during a short run. The longer experiment has its own result.",
+      "example": "The short test used one H200 and stopped after 16 updates. The highest allocation recorded in the compact version was 20.23 GiB.",
+      "digest": "0461d70dbe0644be230d5a3183e4ce6c95441df52bd5c2c2445da92a4377eb0b"
     }
   },
   {
@@ -691,6 +853,12 @@
       "opening": "I made GRPO",
       "emphasis": "training faster.",
       "intro": "I replaced repeated matrix copies in Nemotron’s Mamba scan with two Triton kernels, then checked the speed gain on a fresh seed."
+    },
+    "plain": {
+      "text": "Rohit changed two pieces of code so Nemotron copied less data while training. Each graphics processor handled 5.51 scored answers per second, up from 5.00.",
+      "why": "Training processed 10.20% more scored answers per second on each of eight H200 processors. The result applies to that training setup.",
+      "example": "The change removed repeated copies of tables of numbers in a calculation called the Mamba scan.",
+      "digest": "3e93d4d101b14738598ba1d603fb75903118ce1e5e3d01da57791ee3660499cc"
     }
   },
   {
@@ -715,6 +883,12 @@
         "nemotron"
       ],
       "signature": "56e55887db03a52ed61beddf5f4a52cc453a815fb9924d58c0fa8316e8a4a3ce"
+    },
+    "plain": {
+      "text": "A number used to update Nemotron during training suddenly jumped in two runs. Starting again with different random conditions kept the speed gain without the jump.",
+      "why": "It was worth repeating the test. A separate form of training produced different learned changes, so speed alone didn’t establish equivalent results.",
+      "example": "When the starting random numbers changed, the speed gain remained and the jump disappeared.",
+      "digest": "49f0a179b7ac4d0ff12c6a3bc756e026c340f4b9dec417724c77b5ce502772a0"
     }
   },
   {
@@ -747,6 +921,12 @@
       "opening": "I speed up data",
       "emphasis": "preparation for AI.",
       "intro": "I batched documents for a Rust tokenizer across four Halo workloads. The output tokens stayed identical. The gains measure preprocessing alone."
+    },
+    "plain": {
+      "text": "A tokenizer turns text into numbered pieces an AI can read. Processing documents in groups made this step 37.20% to 56.26% faster in four Halo tests. The numbers produced were identical.",
+      "why": "The same input reached the model with less work spent preparing it. These percentages measure text preparation alone.",
+      "example": "Rohit checked the output numbers against the original process. They matched across the four workloads.",
+      "digest": "2a68a6af047c5c4f927bde61b78f7c985accd2b7df62e3cf8419da2741d7763e"
     }
   },
   {
@@ -784,6 +964,12 @@
       "opening": "I cut the wait for",
       "emphasis": "tokenization.",
       "intro": "I batched documents for Mistral Small 4. Faster tokenization also brought down the time for the full process."
+    },
+    "plain": {
+      "text": "In the Mistral Small 4 test, the computer prepared 7.45 million pieces of text per second, up from 4.77 million. The complete process took 29.50 seconds instead of 37.70.",
+      "why": "The text processing step got 56.26% faster. The full process saved 8.20 seconds because it included other work as well.",
+      "example": "With the same 16 CPU cores assigned to the job, Rohit timed both the text conversion and the complete process.",
+      "digest": "ee917e4eda73e5c167acfa7cd15b7c36e6249e9cf69288dc5c41971a3f91d1ba"
     }
   },
   {
@@ -805,6 +991,12 @@
         "meta"
       ],
       "signature": "42642fee839f2a302bae630a9abcccba2ec11f5728f5df2b1904ea126fd5cb64"
+    },
+    "plain": {
+      "text": "In the Muse Spark Open test, the program turned text into model input 53.30% faster. In a second test with Muse Glimmer, the difference was too small to separate from normal variation.",
+      "why": "The same change helped one workload clearly. The measurements on the other were inconclusive.",
+      "example": "Spark Open processed 6.48 million pieces of text per second. The Glimmer result stayed within timing noise.",
+      "digest": "93fcd3a07c94076fe5d949265db9bdcff41fd3ca095bbb16ef6087e9b98205bd"
     }
   },
   {
@@ -835,6 +1027,12 @@
         "hfnoise"
       ],
       "signature": "406d2e8dd750e62baa7ac09d12364aea33b84c149f716dc62ebb24820e409789"
+    },
+    "plain": {
+      "text": "For Qwen3-4B, the program prepared 5.66 million pieces of text per second, up from 3.88 million. That was a 45.85% gain.",
+      "why": "Rohit started each version six times on a fresh machine to check the difference across launches. This measures text preparation.",
+      "example": "He compared six launches of the original version with six of the updated one.",
+      "digest": "0686a43f5c14f7d7b9151577b13ba88f48d68285a8ff255d17bc02da5a84c22f"
     }
   },
   {
@@ -866,6 +1064,12 @@
         "noise"
       ],
       "signature": "5830832ec742531d137a20ace06f2a0fd8097db3eb7857b688d6893b7c6972a4"
+    },
+    "plain": {
+      "text": "The Gemma test processed 4.91 million pieces of text per second, up from 3.58 million. All 103,527,061 input numbers matched the original.",
+      "why": "The text conversion step got 37.20% faster without changing the numbered pieces the model would read.",
+      "example": "Rohit compared all 103,527,061 output numbers with the original version and found no differences.",
+      "digest": "8bd585e976c1b5edd3e80995e7af7e32cc7633a87a7ef4c5002fb1162621fc77"
     }
   },
   {
@@ -903,6 +1107,12 @@
       "opening": "I made distillation",
       "emphasis": "fit in less memory.",
       "intro": "Sharing the GPT-OSS teacher’s weights saved GPU memory. The trade-off was a longer training run."
+    },
+    "plain": {
+      "text": "Sharing one copy of the teaching model’s fixed data cut peak memory by 45.2% on an H200. The same 16 training steps took 137.8 seconds instead of 53.8.",
+      "why": "There is a clear cost to the memory saving. The model learned the same changes, but this version took more than twice as long.",
+      "example": "The highest memory use fell from 81.77 to 44.82 GiB while the time for the job grew by 84 seconds.",
+      "digest": "f21af2a2cc87228f387d47022747d29206affc4bf0cf6530e184190941f91a87"
     }
   },
   {
@@ -920,6 +1130,12 @@
       "labels": [
         "Correct warnings at a fixed alert budget"
       ]
+    },
+    "plain": {
+      "text": "Rohit trained Gemma to flag photos that might need another attempt. At the same 848 alerts, correct warnings rose from 253 to 518 on a set of 4,267 photos.",
+      "why": "More of the warnings were useful without sending more of them. The study didn’t check whether people went on to take better photos.",
+      "example": "Training the model a second time gave 496 correct warnings. The first run had 518 and the original system had 253.",
+      "digest": "f0c6734cae13678e23fb072b4df668597d4ac6edf7ce48bf749e730e40b42fef"
     }
   },
   {
@@ -954,6 +1170,12 @@
       "opening": "I check whether",
       "emphasis": "research holds up.",
       "intro": "For the NeurIPS ML Intern hackathon I reran published work, recorded the process and released the code and reports."
+    },
+    "plain": {
+      "text": "In the NeurIPS 2026 ML Intern hackathon, Rohit used AI assistants to check whether results from five research papers could be repeated. He submitted five studies.",
+      "why": "The work gives readers a way to check which results hold up when someone else runs the experiments. These were hackathon submissions.",
+      "example": "He worked on RaZeR, Sharpness, GP Bandits, ORCA and Exploring Starts. Each study investigated a claim from existing research.",
+      "digest": "df57732fc4cb6ce3bf48d9c90ab8713713876ddffd71937c47ba78b857c940c7"
     }
   },
   {
@@ -981,6 +1203,12 @@
       "opening": "I rerun the tests",
       "emphasis": "behind ML papers.",
       "intro": "For the NeurIPS hackathon I tested RaZeR on a fresh A100. I checked both the perplexities and the exact windows of tokens."
+    },
+    "plain": {
+      "text": "Rohit reran the RaZeR tests on an A100 graphics processor. All 16 prediction scores matched and the checks showed that the models saw the same pieces of text.",
+      "why": "He checked both the result and what went into the test. That makes it easier to tell whether the comparison used the same data.",
+      "example": "He checked the two model sizes, 3B and 8B. The recorded signatures of all 16 text windows matched.",
+      "digest": "2e684878f69e994f1dc604aa2f57457d62439a352bea8fed68f4d6f051ede0e3"
     }
   },
   {
@@ -1004,6 +1232,12 @@
         "rates"
       ],
       "signature": "02907a84081842da490a9efa87728260200c44d5be92e5dc32de4c55b02e396e"
+    },
+    "plain": {
+      "text": "Rohit tested what happens when a model changes how much it learns at each step. The error rose sharply at steps 1,279 and 663 in the two tests. He saw the same peaks on local and cloud computers.",
+      "why": "The timing of the spikes held up across two computing environments. It shows how a small change near a threshold can affect training.",
+      "example": "He repeated both tests on local and cloud CPUs. The spikes appeared at the same two steps.",
+      "digest": "1ae23fc56c5030a0760cdc0944a7224fbbdf6890afc9d8b81ecb6f7601202368"
     }
   },
   {
@@ -1026,6 +1260,12 @@
         "regret"
       ],
       "signature": "172b66b019eb2a1ee1a7cdbe43e81095ae4f3f58f826b650aaf2d6ea1d8427db"
+    },
+    "plain": {
+      "text": "This study tested ways to choose what to try next when the best option is unknown. Both versions of Thompson sampling lost less potential reward on average than the comparison method in all three simulated settings.",
+      "why": "It shows how different choices about exploration affect results under the tested conditions. These settings were simulated.",
+      "example": "He compared both Thompson samplers with PE-GP-UCB in three settings and supplied an environment to try different starting assumptions.",
+      "digest": "f67f22f622ffb6dcaaffe8f30c94be36ea9caeebfee4ec62d6d1a9ec0bd720cf"
     }
   },
   {
@@ -1048,6 +1288,12 @@
         "lengths"
       ],
       "signature": "189a203b9507133995d7b7096cd43248f3be0379638d004945dcf02e2416d409"
+    },
+    "plain": {
+      "text": "The study compared ways to give a range of possible predictions. ORCA needed a wider range than PCP to cover a similar share of the right answers on all three datasets.",
+      "why": "A wider range leaves more possibilities open. If two methods cover the answer equally often, a narrower range can be more useful.",
+      "example": "The test trained 30 fresh groups of decision trees on each dataset before comparing the ranges.",
+      "digest": "38b68763b72a46dd9a4747545d5335076de00591e74f5708efa8d14db3d917e7"
     }
   },
   {
@@ -1072,6 +1318,12 @@
         "witness"
       ],
       "signature": "33fdec61635e370ac273f0f02a1d3833250c1c4b8efe9174ab984a84e582256f"
+    },
+    "plain": {
+      "text": "Rohit found a case where a learning process did not repeat the same six choices as expected. A separate calculation checked the result using exact fractions.",
+      "why": "One valid exception is enough to challenge a claim that the pattern always happens under those conditions.",
+      "example": "The counterexample used four starting points. An independent replay used fractions to rule out rounding as the explanation.",
+      "digest": "0850757c9815ff16c5146d6c863f4c52295e874354a419bfc11950bac39ec845"
     }
   },
   {
@@ -1099,6 +1351,12 @@
       "opening": "I make research",
       "emphasis": "easier to check.",
       "intro": "My ICML reproduction logbooks pair each claim with its execution logs. They show which checks passed and what remains open."
+    },
+    "plain": {
+      "text": "Rohit published 15 notebooks on attempts to repeat results from ICML research using AI assistants. They record the claim, what ran and what was still uncertain.",
+      "why": "Readers can inspect the steps behind a result and see where the evidence ran out.",
+      "example": "Each logbook keeps the run logs alongside the original claim and the outcome of the checks.",
+      "digest": "24fbc8626ad381213c386a8be03317618a055e80d3f8ba9ae1e7363982f5ba4a"
     }
   },
   {
@@ -1115,6 +1373,12 @@
       "labels": [
         "Checks passed for claim 3"
       ]
+    },
+    "plain": {
+      "text": "For ICML paper 22249, Rohit checked a claim about a model learning from itself. The third claim passed five checks in a 2,700-row experiment. Other claims remained open.",
+      "why": "The results support one specific claim under the tested conditions. The remaining claims still need evidence.",
+      "example": "He ran the experiment on an L4 graphics processor using high-precision arithmetic. The five checks were set before the experiment.",
+      "digest": "0347835b1a473426f19dd0ad2e4393181de11a16ca4e64c9d621c65c2298096c"
     }
   },
   {
@@ -1143,6 +1407,12 @@
       "opening": "I train AI to write",
       "emphasis": "faster GPU kernels.",
       "intro": "I lead digital transformation at Xeal Pharma. I built the software that runs the production floor and five AI agents staff use every day."
+    },
+    "plain": {
+      "text": "A GPU is a graphics processor. A kernel is a small program it runs. Rohit trained AI to write faster ones, then used a separate checker to test the answers and the speed. Of 69 faster programs in the H200 tests, the model wrote 65. Four were starting examples.",
+      "why": "Faster programs can shorten part of an AI calculation. The checker rejects wrong answers before counting a speed gain. These results cover the tested programs and hardware.",
+      "example": "KernelSmith’s model wrote 65 of the 69 programs that beat the PyTorch compiler in five H200 runs. The other four came from the starting set.",
+      "digest": "ea0bece65e023676dbeca79b530a0d7bf727ff05eb023a17929d63725f7973fd"
     }
   },
   {
@@ -1174,6 +1444,12 @@
         "kernel"
       ],
       "signature": "97929309416de6d8eebd2444121450ad39acd7ad401648c670ec82938cf87f63"
+    },
+    "plain": {
+      "text": "Rohit showed a model called Qwen examples of graphics processor code. He then trained it using scores from a separate checker. The model wrote 65 of the 69 programs in the repeat tests.",
+      "why": "A separate program checks the proposed code. That gives the model feedback about whether a change actually works.",
+      "example": "First he trained Qwen3.6-27B on examples. Then he used the checker’s feedback to guide further training.",
+      "digest": "80c4eeda69cddc3e48afa139327b984d029dcfbfae4372811780781702bfd609"
     }
   },
   {
@@ -1196,6 +1472,12 @@
         "ablation"
       ],
       "signature": "3c8ebf57987d1ed2bf8b3a8a9cdd2086e0fe7223c1c88ae5e3752ebd7aedb41b"
+    },
+    "plain": {
+      "text": "Rohit ran a smaller version of his AI coding experiment on a single RTX 4090 graphics card for the Hugging Face Build Small Hackathon. In three tests with different starting conditions, it produced code faster than the compiler’s version.",
+      "why": "A small model on one desktop graphics card could improve code in these tests. The result is specific to the tasks and hardware used.",
+      "example": "He ran Kernel Mint with MiniCPM5-1B on one RTX 4090 and repeated the experiment with three different random starting points.",
+      "digest": "7cc9be4289ea7de1f4fa8f57596a4316408be8d1d530bf279d77a1de27c53314"
     }
   },
   {
@@ -1218,6 +1500,12 @@
       "opening": "I use failing tests",
       "emphasis": "to improve AI code.",
       "intro": "In Crucible Studio, Gemma writes an application and a separate test checks it in Docker. The model uses failures to repair its work."
+    },
+    "plain": {
+      "text": "Crucible Studio runs apps written by an AI, checks them with tests the model hasn’t seen, and uses failures to help it try again. All four apps passed after repair. None passed on the first attempt alone.",
+      "why": "Running the apps exposed problems that the first generated versions missed. Four apps are a small test set.",
+      "example": "A test shows the model a case where its app fails. It then gets a chance to repair the app and run the checks again.",
+      "digest": "8102864c5fba3b49289607ed9584c36b049b74c72f836e066243f2f3c2e2bd73"
     }
   },
   {
@@ -1247,6 +1535,12 @@
       "opening": "I test the code",
       "emphasis": "that models write.",
       "intro": "I gave Gemma blind coding problems, ran its answers and used failing cases to guide repairs. I compared the first-pass results across three seeds."
+    },
+    "plain": {
+      "text": "On 40 coding problems, Gemma’s chance of solving a problem on its first try rose from 39.2% to 52.5% with Crucible. The test used three different starting conditions.",
+      "why": "The gain was 13.3 percentage points on these medium and hard problems. About half still failed on the first try.",
+      "example": "For each problem the test scored the first answer. It repeated that process across three random starting points.",
+      "digest": "c8517b47de756518642186334f44c3035840a77b932dea235378aa77c0b11b9d"
     }
   },
   {
@@ -1272,6 +1566,12 @@
       "opening": "I turn video into",
       "emphasis": "searchable events.",
       "intro": "I built OpenSceneSense to select frames locally and return timestamped events as structured data using a managed vision service."
+    },
+    "plain": {
+      "text": "OpenSceneSense picks images from a video on your computer, then sends selected images to an external AI service. It returns a list of scenes and events with times.",
+      "why": "The result can be read by other software, and interrupted work can resume. Selected images leave the machine in this version.",
+      "example": "It can identify an event and put its time into a structured file. That lets another program find the matching part of the video.",
+      "digest": "4783839a8eb654fa592d1ed9667bb7c23f0fce1bcf88d3bbf1c1754901d568bd"
     }
   },
   {
@@ -1297,6 +1597,12 @@
       "opening": "I analyse video",
       "emphasis": "on one device.",
       "intro": "I built a local edition of OpenSceneSense for footage that needs to stay on the same machine. It can also transcribe audio with Whisper."
+    },
+    "plain": {
+      "text": "The local version of OpenSceneSense uses AI installed on the same computer as the video. It can also process sound there, without sending the media to an outside service.",
+      "why": "This gives people working with confidential footage a way to keep the media on their own machine. The local models must be installed first.",
+      "example": "With the models installed, the computer processes video frames locally and can use Whisper to handle the audio on the same machine.",
+      "digest": "fd96605705f1231b609881b54d03109906ec9c437964d45f81e341367b269e71"
     }
   },
   {
@@ -1320,6 +1626,12 @@
       "labels": [
         "Available on PyPI"
       ]
+    },
+    "plain": {
+      "text": "Rohit has released three reusable Python tools on PyPI, a public package directory. Two analyse video and one looks up UK postcodes.",
+      "why": "Other developers can install these tools in their Python projects.",
+      "example": "The three published package names are openscenesense, openscenesense-ollama and ukpostcodeio.",
+      "digest": "0f40aa21c0d05e8202e0d4076ce9d508d2e9b9f5be1742491ca36a1fb647586f"
     }
   },
   {
@@ -1337,6 +1649,12 @@
       "labels": [
         "Postcode lookups"
       ]
+    },
+    "plain": {
+      "text": "UKPostCodeIO is a tool Rohit wrote so Python programs can look up UK postcodes.",
+      "why": "Developers can add postcode lookup to a Python project using the library.",
+      "example": "A Python application can use UKPostCodeIO when it needs to look up a UK postcode.",
+      "digest": "4e105fbea1f9ccf886bc0bc461a02031370a7293e1295cd021b215d542328531"
     }
   },
   {
@@ -1359,6 +1677,12 @@
       "labels": [
         "Merged AutoGPT pull requests"
       ]
+    },
+    "plain": {
+      "text": "In 2024 Rohit added tools to AutoGPT for creating images with Flux through the Replicate service. The project accepted two of his code changes.",
+      "why": "The work became part of a project maintained by others. The accepted changes are public.",
+      "example": "The changes let someone using AutoGPT add a step that calls Flux to generate an image.",
+      "digest": "efae40296ac49edbf8c0c56c29b486556ce7e9cb2a886b061184093014afb474"
     }
   },
   {
@@ -1381,6 +1705,12 @@
       "labels": [
         "Microsoft Copilot hackathon"
       ]
+    },
+    "plain": {
+      "text": "Rohit used GitHub Copilot to build Weather Copilot for the TechGig Microsoft Copilot hackathon. It’s a weather tool that runs in a terminal.",
+      "why": "It’s an example of building a small application with an AI coding assistant under hackathon conditions.",
+      "example": "The user interacts with the weather tool by typing commands into a terminal.",
+      "digest": "373f41fdf166bbd59414a2c9212eb98ab2adbfdb3167312a99d70fc22215ccb9"
     }
   },
   {
@@ -1399,6 +1729,12 @@
         "T-Hub Young Innovator",
         "IEEE IACC presentation"
       ]
+    },
+    "plain": {
+      "text": "Rohit received T-Hub Young Innovator recognition for Pet Me in 2017. He presented it at IEEE IACC the following year.",
+      "why": "It’s an early example of his project work receiving recognition and being presented to an outside audience.",
+      "example": "The recognition came in 2017. The presentation took place in 2018.",
+      "digest": "fa1cb3cad15cbf9912718d309e7d0f2f1f73818a731dc52e109ad0ef4c5dceb9"
     }
   },
   {
@@ -1415,6 +1751,12 @@
       "labels": [
         "MTA Database Fundamentals"
       ]
+    },
+    "plain": {
+      "text": "Rohit earned Microsoft’s Database Fundamentals certificate in 2018.",
+      "why": "It documents his early training in the basics of databases.",
+      "example": "The qualification was the Microsoft Technology Associate certificate in Database Fundamentals.",
+      "digest": "f4673135d26becf0d2a557ef7006e1d7b052b5507becb8ff2a9decc6e8c19aed"
     }
   },
   {
@@ -1434,6 +1776,12 @@
       "labels": [
         "Early projects"
       ]
+    },
+    "plain": {
+      "text": "Rohit’s early projects included a smart car and three prototypes called Find My Grocery, Treasure Scan and Pet Me. They covered connected devices, mobile apps and software that reads images.",
+      "why": "He experimented with several ways software could interact with the physical world. These were prototypes.",
+      "example": "The smart car was one of his early connected-device projects.",
+      "digest": "57eb1b7cc26f3132ab119c956c06f9786e8c545c691263e3cee7d11937aa65ec"
     }
   },
   {
@@ -1450,6 +1798,12 @@
       "labels": [
         "Infotsav · Hyderabad"
       ]
+    },
+    "plain": {
+      "text": "In 2019 Rohit coordinated entries for national hackathon qualifying rounds as Infotsav’s zonal executive in Hyderabad.",
+      "why": "It’s an example of helping other people take part in a competition.",
+      "example": "His responsibility in Hyderabad was to coordinate participation in the national qualifiers.",
+      "digest": "707c75e18930f397f82eb9e599bd25c0617e633d21fd2eda592d5eebfde5f7d8"
     }
   },
   {
@@ -1472,6 +1826,12 @@
       "labels": [
         "Assessment tools"
       ]
+    },
+    "plain": {
+      "text": "Rohit built SentinelEval to repeat tests on AI language models. He also built KairoScan to organise findings from web assessments into reports.",
+      "why": "One tool lets people run comparable checks on models. The other helps people review findings consistently.",
+      "example": "SentinelEval is the tool for testing language models. KairoScan produces structured assessment reports.",
+      "digest": "66e4a17aa40b01d54527c707d9b13dab6c00d4629322a2529ffd2070b650d04e"
     }
   },
   {
@@ -1497,6 +1857,12 @@
       "opening": "I run neural models",
       "emphasis": "in your browser.",
       "intro": "I trained the models on this site to choose evidence about my work. Your questions stay on this device, even when you ask follow-ups."
+    },
+    "plain": {
+      "text": "The AI on this page runs in your browser. It reads your question, compares it with public records and picks material to show you. Your question stays in this tab.",
+      "why": "You can explore the evidence without sending your questions to a chat service. The site can only answer from the public material available here.",
+      "example": "For questions passed to the deeper planner, it runs the same part of a neural network four times to choose the supporting records.",
+      "digest": "2ad506145c8a2e2ef5b96084f82134b5c6b617f5b54592a5fd4d4653eca9cd8b"
     }
   },
   {
@@ -1513,6 +1879,12 @@
       "labels": [
         "Public records · earlier version"
       ]
+    },
+    "plain": {
+      "text": "In August 2026 an earlier version used a neural network to pick from 98 records. Rules then turned its choices into sentences.",
+      "why": "It shows how the project started by separating the choice of evidence from the wording of an answer.",
+      "example": "That version used a learned planner for selection and a set of rules for the final wording.",
+      "digest": "0434dfcb107f63de6ab7e7106f75242840c7193b0c8faafebb30b300368f1c2a"
     }
   },
   {
@@ -1529,6 +1901,12 @@
       "labels": [
         "GitHub"
       ]
+    },
+    "plain": {
+      "text": "Rohit’s GitHub name is ymrohit. His profile separates projects he created from copies he made of other projects.",
+      "why": "You can check who started a project before judging Rohit’s contribution.",
+      "example": "A project marked as a fork began as a copy of another repository. His original work is listed separately.",
+      "digest": "85c615f5964c7376dce2f3de2d749b18b0f815f2ede8e1f9033ee17ca963127c"
     }
   },
   {
@@ -1550,6 +1928,12 @@
       "labels": [
         "Hugging Face"
       ]
+    },
+    "plain": {
+      "text": "Rohit shares models, data, reports and demos on Hugging Face as YMRohit. Its Spaces section hosts projects visitors can try.",
+      "why": "Readers can move from a written result to the material behind it or try a working demo.",
+      "example": "Open the Spaces section of his profile for demos, or the models and datasets sections for published files.",
+      "digest": "b73da1b449e4859ee0d593369fcddd2e50097457857c86ca2669d7ad64436677"
     }
   },
   {
@@ -1569,6 +1953,12 @@
       "labels": [
         "Company-wide rollout"
       ]
+    },
+    "plain": {
+      "text": "Rohit introduced Slack, Jira and Confluence across Xeal Pharma. He set up access, connected tools and trained staff to use them.",
+      "why": "The work included getting people ready to use the software, from permissions to hands-on training.",
+      "example": "He set up who could access the tools, connected them with other systems and trained staff.",
+      "digest": "86e60770b018f4df2c8791a2bc378b2dcd843cbac8738a30dc107a26bb107610"
     }
   },
   {
@@ -1585,6 +1975,12 @@
       "labels": [
         "Couriers connected"
       ]
+    },
+    "plain": {
+      "text": "Rohit automated dispatch with six couriers at Xeal Pharma. He also added a way to estimate how many orders to expect.",
+      "why": "The tools help with two everyday decisions, sending orders out and planning for the volume ahead.",
+      "example": "The manufacturing platform can forecast order volume. The dispatch automation covers six couriers.",
+      "digest": "7b8db229d3893c45693a2b0a3cc6915ac02ac77a30f06adab66aa2acb0e5b1a6"
     }
   },
   {
@@ -1602,6 +1998,12 @@
       "labels": [
         "Operations workflows"
       ]
+    },
+    "plain": {
+      "text": "Rohit built tools that turn emails into organised data. He also made it possible for staff to ask questions about production data in everyday language.",
+      "why": "Staff can ask about operations without having to write the database query themselves.",
+      "example": "His reporting tool uses a language model to help turn a staff member’s question into a database query.",
+      "digest": "7c8664e02517b50ce98150db67d77d92d3db88d38ea1b55f38b17c52a5bb4934"
     }
   },
   {
@@ -1618,6 +2020,12 @@
       "labels": [
         "Deployment time"
       ]
+    },
+    "plain": {
+      "text": "Rohit made it possible to release a software update in under two minutes with two commands. He also built a tool that matches payslips to employees and prepares email drafts for review.",
+      "why": "The release process is short and repeatable. The payroll tool leaves the final email check to a person.",
+      "example": "For payroll, the software matches each payslip to an employee and prepares a draft that a person can check before sending.",
+      "digest": "35c4ddf2a2713a5b06eaa7e8b7968e616545f3d8e03bb31185e986e2f877c5da"
     }
   },
   {
@@ -1636,6 +2044,12 @@
       "labels": [
         "Testing tools"
       ]
+    },
+    "plain": {
+      "text": "Rohit tests software in a browser and with many different inputs. He also runs AI-written code separately to see whether the answers are right.",
+      "why": "A program can look convincing and still fail when run. Independent checks can expose those errors.",
+      "example": "He uses Playwright to exercise browser interactions and Hypothesis to generate different cases for software tests.",
+      "digest": "decd8c82881788113a629e1914d96632e92b0ec294fd01eeb08ff1ab5b2e6980"
     }
   },
   {
@@ -1668,6 +2082,12 @@
         "wall"
       ],
       "signature": "0daa7bfd35b0437e85d5f7d309e8da7b1d930a5d73c8efe5a2805002f71543ed"
+    },
+    "plain": {
+      "text": "Rohit writes on Hugging Face about teaching AI to write faster graphics processor code and checking whether it works. His reports explain what he tried, measured and couldn’t establish.",
+      "why": "Readers can check the testing method and its limits alongside the headline result.",
+      "example": "His OUROBOROS article explains how a separate checker tests code an AI model proposes.",
+      "digest": "03421788ba913695bdece3edea467efc5c4858cff747368d6e248a31aaab923d"
     }
   },
   {
@@ -1693,6 +2113,12 @@
       "opening": "I build pages that",
       "emphasis": "learn as you read.",
       "intro": "Your browser uses your reading to prioritise relevant projects and examples. Reloading clears what it learned about this visit."
+    },
+    "plain": {
+      "text": "When you pause on a project or open its sources, this page learns which examples might be useful next. It keeps that preference in this tab. Reloading clears it.",
+      "why": "You can see more relevant examples without filling in preferences. Open Adaptive view to pause or reset what the page has learned.",
+      "example": "Spending time with a study can bring related work and reading forward. A reload starts a fresh visit.",
+      "digest": "a3bbacc3d5da4adc444d5cca865a36421e631192a7a6fcb3d62b60949dc20cea"
     }
   },
   {
@@ -1719,6 +2145,12 @@
         "controls"
       ],
       "signature": "e587802f1648203f5797f3f28e3c702b01a68b0526eb950f0a11f84c8be2c627"
+    },
+    "plain": {
+      "text": "Rohit built a checker that the AI can’t edit. It tries to run the proposed code, checks the answers on difficult inputs and times it on the graphics processor.",
+      "why": "The model has to pass a separate test before a speed gain counts. It can’t change the checker to give itself a higher score.",
+      "example": "The checker tests inputs chosen to expose mistakes and uses the graphics processor’s own timing events to measure the code.",
+      "digest": "adec5b0ad300f630680cc9c9911e7e63e2544e92bcae6c04b9a3cd7e2776f5f3"
     }
   },
   {
@@ -1746,6 +2178,12 @@
         "inkling"
       ],
       "signature": "4a5d9c12f0d47075c096b0ab24949d8dc7c53890f1397903e75e8a742a3846ed"
+    },
+    "plain": {
+      "text": "The usual version expands all the fixed model data in memory. Rohit kept it compressed and opened one part at a time. Only small add-on layers had to learn.",
+      "why": "The graphics card can avoid holding every large, expanded copy at once. Opening the data during training costs some processing time.",
+      "example": "Each time the model needs one calculation, the program opens the data for that part and leaves the rest packed.",
+      "digest": "128c2002e76fb932134df82a3a59b6d20abb37f6501000c5580ff1e80f1e6c8b"
     }
   },
   {
@@ -1772,6 +2210,12 @@
         "packing"
       ],
       "signature": "f1576d1f7781972630d1ac3dfce22a8b6f9d1e345b228f86b3b8b64346394fd3"
+    },
+    "plain": {
+      "text": "Inkling’s data comes in rows of 1,152 columns. Groups of 256 don’t divide that evenly, so the old code expanded more data. Rohit added groups of 128 that fit exactly.",
+      "why": "A small change in group size avoided an expensive fallback for all 24 of these calculations.",
+      "example": "Nine groups of 128 cover all 1,152 columns. Four groups of 256 leave 128 columns over.",
+      "digest": "b6a1dad71ddef11be4188814cf60b90f8a92537adcd5e085206788e46a2937d3"
     }
   },
   {
@@ -1796,6 +2240,12 @@
         "inkling"
       ],
       "signature": "4c980e74b7b71569bbaf0a004d605df39234f44ed497388064ba2d1d2b9df49e"
+    },
+    "plain": {
+      "text": "Peak memory use is the most memory a job needs at any one moment. In the long Inkling test on one H200, it fell from 53.63 to 22.66 GiB.",
+      "why": "At the busiest point, the graphics processor needed 30.97 GiB less memory. The test didn’t measure any change in cost.",
+      "example": "The original run reached 53.63 GiB. The new one peaked at 22.66 GiB, a difference of 30.97 GiB.",
+      "digest": "4ca4d9b4a610dd2b2dbb4ca4a0eb8dc0d3b09cbc51d5ce9660c8fc6fb7fa1b47"
     }
   },
   {
@@ -1819,6 +2269,12 @@
         "inkling"
       ],
       "signature": "1f1efb51894edcadf3584db8679a134cf6ae21ec9ed15d02967df68c36dc7588"
+    },
+    "plain": {
+      "text": "Rohit ran the original and changed versions side by side in three pairs of tests. Each ran for 200 updates. Every one of the 240 pieces the model learned matched exactly.",
+      "why": "The memory change preserved what the model learned during these runs. How well it performs on new tasks remains untested.",
+      "example": "In each pair, the two versions got matching inputs, recorded matching errors and saved identical learned values down to the last byte.",
+      "digest": "a27470cb6c5183fa6c2b9fdfcd85285c30c8ceafa55f2907d8da83c7420bb03a"
     }
   },
   {
@@ -1845,6 +2301,12 @@
         "inkling"
       ],
       "signature": "c94457cea4e17977bcaa5743ee4fb01c68bdede68c068f66f650333f75f4d06f"
+    },
+    "plain": {
+      "text": "Once Inkling was up and running it did 3.05% less work per second. From start to finish, the whole process ended 1.51% sooner.",
+      "why": "The two measures answer different questions. One measures speed during training. The other includes the time before and after that part.",
+      "example": "Timing only the warmed-up part showed a slowdown. Timing the entire run showed a small saving.",
+      "digest": "72a68f774ba39bc6fcc113e2c901842312c2ef173e7ff9712ecfa83f18d820cb"
     }
   },
   {
@@ -1872,6 +2334,12 @@
         "sample"
       ],
       "signature": "32b3593e6f59dac5a3cbead06af8ea468d29b306f93b3ec87bc5b744b73a963b"
+    },
+    "plain": {
+      "text": "Rohit ran all 200 training steps on an H200 graphics processor. It reserved up to 23.14 GiB. On the smaller RTX 4090 he checked only the code that unpacks the model.",
+      "why": "The memory figure makes a smaller card worth testing. Full training on a physical 24 GiB card remains untested.",
+      "example": "The RTX 4090 ran a check of the unpacking code. The H200 ran the entire training job.",
+      "digest": "d4097d339771ec22baa8a94c02294ffc69aa59ca847a544eee13e50465910858"
     }
   },
   {
@@ -1895,6 +2363,12 @@
         "device"
       ],
       "signature": "20fa762b49677f55e00e11e7ee384e10b6f86e899b399fe1b3ed462e2007331a"
+    },
+    "plain": {
+      "text": "Rohit checked how the RTX 4090 unpacked the model’s compressed numbers. All 110,592 numbers in his sample matched the original converter.",
+      "why": "The sample checks the unpacking step on this card. It gives no result for a full training run there.",
+      "example": "He sampled four rows from each of 24 calculations and compared the 110,592 values one by one.",
+      "digest": "37dac6e8f03130166d162ab820447d09dd586cdd521d8da5a74a547255ec551b"
     }
   },
   {
@@ -1919,6 +2393,12 @@
         "kernel"
       ],
       "signature": "6a69c7f64439519df66a3fb649079fc71e67fe2e4780267fad5980e38582a617"
+    },
+    "plain": {
+      "text": "Rohit changed the size of the inputs and how precisely the numbers were stored. In this group of 37 programs, the standard compiler won 51 of 440 tests.",
+      "why": "An improvement at one input size can disappear at another. A team should check its own sizes before relying on these results.",
+      "example": "At just one size, 16,384 by 2,048, the compiler won 46 of the 51 cases where it came out ahead.",
+      "digest": "b74246d675dcc60aeb26f053bebe3194eef488b175912c04b993a40e9d0c05b6"
     }
   },
   {
@@ -1942,6 +2422,12 @@
         "shapes"
       ],
       "signature": "05326c73919ee32da5bfca79d8be3a97d0e141c7642d979dc0a1e0bb82156436"
+    },
+    "plain": {
+      "text": "For each size and number format, Rohit let the comparison software optimise its code again. He then reran 37 programs while changing where the input data was held.",
+      "why": "Changing the data location reduces the advantage of using a copy already close to the processor. It makes the timing comparison tougher.",
+      "example": "At the main input size, all 37 programs passed the second check with their input stored in rotating memory locations.",
+      "digest": "4ee34bd9ab51fc5a0bb42264eca6b32bf35df0d7af2aba98c835b8a4174f2f97"
     }
   },
   {
@@ -1959,6 +2445,12 @@
       "labels": [
         "Agents in daily use · no published ROI"
       ]
+    },
+    "plain": {
+      "text": "Staff at Xeal Pharma use five Slack assistants every day. Their use is documented. No total for staff time saved, money saved or changes in staffing is published here.",
+      "why": "Daily use shows people adopted the tools. A financial estimate would need separate measurements.",
+      "example": "The verified count is five assistants in daily use. It can’t tell us the number of hours they save.",
+      "digest": "98a638a6acfe74242c1525b28170128a11202eeccf0a21f8040152647d8627fc"
     }
   },
   {
@@ -1976,6 +2468,12 @@
       "labels": [
         "Name-to-code matching only"
       ]
+    },
+    "plain": {
+      "text": "The 99% score covers one job, matching medicine names to stock codes. It doesn’t tell us how well a model makes clinical decisions or handles a different product list.",
+      "why": "It’s evidence for a specific inventory task. A new catalogue would need its own test.",
+      "example": "The test checked a stock code against a product name. It did not ask the model to make a clinical decision.",
+      "digest": "89266203eceb5eb24129ad367e11d6cfa2b31a9f577857b39eba290cc44aa0c9"
     }
   },
   {
@@ -1999,6 +2497,12 @@
         "small"
       ],
       "signature": "d81b9eb4ece7812b1ac60cae39460a738a9ff750ccfe73897384b31deb568ddd"
+    },
+    "plain": {
+      "text": "Rohit tried the same code-writing method with a smaller AI model on one RTX 4090. He repeated it with three different starting points.",
+      "why": "The method has been tried on a desktop graphics processor. Its speed will depend on the device and the job.",
+      "example": "Kernel Mint used one 4090 for three runs with different starting random numbers.",
+      "digest": "2c38b01b3de7d95cfbe6646c17e062884bba6c03d37af51fdc68bbdfee410e93"
     }
   },
   {
@@ -2023,6 +2527,12 @@
         "gpt"
       ],
       "signature": "b5270e96dbbd7404ccef2472f2786a343ffaa7243dbc95c68a0a3029ef4cd61c"
+    },
+    "plain": {
+      "text": "The GPT-OSS test needed less memory after the models shared some data. The 16 steps took 137.8 seconds instead of 53.8.",
+      "why": "Saving memory can make a job fit on the card while costing more time. This experiment can’t predict another team’s bill.",
+      "example": "The same number of updates took 84 seconds longer on the H200 after the change.",
+      "digest": "31adcd32eaa6bd57ba282accdedf75f9cd08682c3fe738198f79e1966f4e0928"
     }
   },
   {
@@ -2040,6 +2550,12 @@
       "labels": [
         "Previous exchanges available in this tab"
       ]
+    },
+    "plain": {
+      "text": "The page can use the last eight exchanges to follow what you mean. They stay in this tab. Use Clear context to remove the conversation.",
+      "why": "You can refer to an earlier result without typing its name again. Reading preferences are separate, and you can reset them in Adaptive view.",
+      "example": "When several examples are on screen, you can ask about the second one. Clear context removes that reference.",
+      "digest": "49b5de320c49663f8a8fe1f439112444888c3d5ea11217d5035c0e392d2045d7"
     }
   },
   {
@@ -2061,6 +2577,12 @@
         "Methods",
         "Source links"
       ]
+    },
+    "plain": {
+      "text": "The page learns what you read and how you like to read it. It may put the result, the method or a source link closer to the start. It doesn’t try to guess your job.",
+      "why": "Different readers can get to the part they care about sooner. Your browser can keep the public model files for faster repeat visits.",
+      "example": "Someone who keeps opening original sources may see direct links earlier on the next answer.",
+      "digest": "e84874935c0e4340c8d64aa02ab52e9c12de098a118c7f0ae476a2501469071c"
     }
   },
   {
@@ -2090,6 +2612,12 @@
         "trainkernel"
       ],
       "signature": "d9ea7de1c597b25f4276cf8d0ca59ac706e8d4263b6bf97d8dc979c78404f581"
+    },
+    "plain": {
+      "text": "The AI proposes a program. A separate checker compares its answers with PyTorch and times it if it works. A faster, correct program becomes an example for the next round of training.",
+      "why": "The model can learn from code that passed a real test. Its own opinion of the code doesn’t decide what counts as a success.",
+      "example": "If a proposal gives the wrong numbers, it fails the check. A correct one that beats the comparison can become teaching material.",
+      "digest": "62685917dbda851ec98d2b3b80ee2f2918beb077ba59248bc3f6f4145e97bbd8"
     }
   },
   {
@@ -2113,6 +2641,12 @@
         "review"
       ],
       "signature": "91c59761ac6544baa9cc756dce6b6b51497dea5e6b91d5f3f718788dfd601119"
+    },
+    "plain": {
+      "text": "Rohit gave the checker 30 test cases, including programs that return an old answer, change the input or work at only one size. It caught those three tricks on both graphics processors.",
+      "why": "A speed result is easier to trust when the test itself has been challenged. These checks cover the cases tried.",
+      "example": "A program that reused an earlier answer failed on both the RTX 4090 and the H200.",
+      "digest": "d4317d9af22c507db39525d9e7226301a85fda1afbd02dd8a021ee7f87db3641"
     }
   },
   {
@@ -2136,6 +2670,12 @@
         "small"
       ],
       "signature": "f38619b27cffafeae575846959ea02b604000cdc3ddfd6e4bdd070f28c063f03"
+    },
+    "plain": {
+      "text": "Rohit tried four ways of training the model, each with three different starting points on one RTX 4090. All 12 beat the compiler on average, though some individual programs lost.",
+      "why": "The runs showed a repeated overall advantage. The four approaches were too close to call one the best.",
+      "example": "Each approach had three runs. A run could beat the compiler on the combined score even if one operation was slower.",
+      "digest": "e56b858ca6e889df60a6881c09db5321eef28247fe8d4fff05dd6f68eaaf3ad1"
     }
   },
   {
@@ -2160,6 +2700,12 @@
         "loop"
       ],
       "signature": "da11cf7aa8d013ebba00aca25db43a6701c3e82ec064c5904c67a74155d504a2"
+    },
+    "plain": {
+      "text": "On a new kind of calculation, some numbers became too large for the program to handle. Learning from earlier verified solutions helped the model produce working code in all eight cases on the second pass.",
+      "why": "Trying several solutions already helped with familiar tasks. The new cases showed where learning from an earlier success could help too.",
+      "example": "The test combined a calculation called softplus with other operations. The second round gave valid programs for 8 of 8 cases.",
+      "digest": "8a4b76b56efeb6a5ead1dfe8b4637ef03cb5f70eeae256f8b6bdf278baeba05d"
     }
   },
   {
@@ -2187,6 +2733,12 @@
         "kernel"
       ],
       "signature": "39bcf8c939013daa3ea66d7c8b1ad96ff86985a2a1d82454f0c37c618a685c22"
+    },
+    "plain": {
+      "text": "The tests covered programs that combine several steps and spend much of their time moving data. The comparison was against PyTorch’s compiler with automatic tuning.",
+      "why": "These measurements don’t establish that the programs beat specialist libraries or work better on every kind of task.",
+      "example": "The comparison used torch.compile with max-autotune. It doesn’t establish a win over cuBLAS or FlashAttention.",
+      "digest": "df8819159f85eb20de0444d1cff03b75196e981254d991cd5363a07fd57149f6"
     }
   },
   {
@@ -2211,6 +2763,12 @@
         "kernel"
       ],
       "signature": "5cee2e1f64f008bdccf2a2fdd1870b190be070b8f8a0474ae1aaef023ce050eb"
+    },
+    "plain": {
+      "text": "Rohit tested the first 32 programs with different input sizes and number formats. Across 376 tests, their combined speed was 1.4943 times the compiler’s. The compiler won 38 tests.",
+      "why": "That average shows the overall result while the 38 losses show it depends on the workload. A separate study covers the other 37 programs.",
+      "example": "The comparison used a geometric mean, which combines speed ratios. The 376 tests here cover only the first 32 programs.",
+      "digest": "d097b2221c3afc47dc1cf486ddb8a12d54ea762f51966bf7dd1a474e56af7fda"
     }
   },
   {
@@ -2235,6 +2793,12 @@
         "kernel"
       ],
       "signature": "b5bb89bed10163e90bbd547b3912d3b04e94ce050d570a91c4640a2b4e1d7c21"
+    },
+    "plain": {
+      "text": "The larger model’s experiment found 76 programs faster than the compiler. Rohit measured 69 of them five times each. The remaining seven had one trial on unfamiliar problems.",
+      "why": "Repeated measurements give a better sense of whether the speed holds up. The seven single trials are reported separately.",
+      "example": "The main comparison shows the 69 programs measured five times. Counting the seven one-off tests brings the wider total to 76.",
+      "digest": "7a0d0e674b5029bf9f8249d3a9c46377c8a076d8636ea38b92a942aec4b90546"
     }
   },
   {
@@ -2262,6 +2826,12 @@
         "mistral"
       ],
       "signature": "31b8c406d7d6771686ef4f4b1821b0e6dce91363a5cc9001c28b494f06802be5"
+    },
+    "plain": {
+      "text": "The old code turned text into numbers one document at a time. Rohit grouped documents, capped each group by character count and wrote the output directly to storage.",
+      "why": "Grouping work reduced the number of separate calls. Every Mistral run produced the same 104,641,091 input numbers.",
+      "example": "The code sends a group of documents to the converter together, then writes the numbers directly to an Arrow file.",
+      "digest": "5bc839af3e61322765b6a0c39f7f6291d227043a22ef6555e9424e3b49194c87"
     }
   },
   {
@@ -2285,6 +2855,12 @@
         "ministral"
       ],
       "signature": "4d9aecb8b4a4f1b11e40f4f8144e7d867b93da01bff5d9824792127807e72844"
+    },
+    "plain": {
+      "text": "In a separate test with Ministral 3B, the time from raw documents to the first training step fell from 59.32 seconds to 52.96 seconds.",
+      "why": "This measures how soon the model finished its first update, including more than just preparing the text.",
+      "example": "The complete wait for the first update was 6.36 seconds shorter in this test.",
+      "digest": "73da2c99b4d676128a58c42a5f0e86698cf7e5e7cc9e05ea577d9959578354aa"
     }
   },
   {
@@ -2315,6 +2891,12 @@
         "qwen"
       ],
       "signature": "e9b20168ea8f49d309b56dfc6170971c97a58a955eb296c1d856591a37410f47"
+    },
+    "plain": {
+      "text": "The first Qwen timing varied so much that Rohit couldn’t draw a conclusion. On a fresh machine, six launches per version showed a 45.85% gain with a 2.86% margin.",
+      "why": "Repeating the test made it possible to distinguish the speed improvement from normal timing variation.",
+      "example": "The first apparent gain was 28.81% with a 76.11% noise margin. The repeat had a much smaller margin.",
+      "digest": "bbc427f8580d91531eaa8f3df1b4d0947ae259da8249271724d6804dc919617d"
     }
   },
   {
@@ -2339,6 +2921,12 @@
         "gemmatok"
       ],
       "signature": "15cba695e41d3ae13bde32f2fa835a4b8ac770bff4fe08e3d9075d3da333965b"
+    },
+    "plain": {
+      "text": "The first Gemma timings varied too much to trust the apparent gain. On the repeat, text processing got 37.20% faster with a 3.24% margin. The full process went from 46.05 to 37.90 seconds.",
+      "why": "A single fast run can be misleading. The repeat gave a clearer result and a separate measurement for the whole process.",
+      "example": "In the first comparison the apparent gain was 41.12%, smaller than the 79.88% noise margin.",
+      "digest": "db2fed11b61b6c2045c0e54baf1996df484d4e057978bdd30153e90051e6b67c"
     }
   },
   {
@@ -2366,6 +2954,12 @@
         "gpt"
       ],
       "signature": "7927ec0393ccf58ec3d1f914e81ebff37013262ec7c8d661343b05ba4866242e"
+    },
+    "plain": {
+      "text": "Two models shared the parts of their data that were identical. A small set of exact differences rebuilt the parts that changed. Each model kept the part it used to make predictions.",
+      "why": "Both models could fit on one H200 while the teaching model could still make its own predictions.",
+      "example": "When the teacher needed a different layer, the program rebuilt it from the shared values and a record of the differences.",
+      "digest": "689594a5304d11e7fc811e13632d381f9e51bed92bad0862a782e4eb76866696"
     }
   },
   {
@@ -2393,6 +2987,12 @@
         "nemotron"
       ],
       "signature": "c27079cc6f0cc151a1441bfe1d1d6e2b66a2f064e4bc9a74238ee9a4dc8f6888"
+    },
+    "plain": {
+      "text": "In Nemotron, several calculations needed the same table of numbers. The old code copied it repeatedly. Rohit wrote two small programs so they could read the shared table directly.",
+      "why": "The change removed repeated copying from a calculation used across 23 layers of the model.",
+      "example": "One program handles the calculation while the model makes predictions. The other handles the return pass as it learns.",
+      "digest": "afae4dfc3f1a6a306f59b9232fd9b8774ad77cab483822d2a82c54012ea7f92a"
     }
   },
   {
@@ -2416,6 +3016,12 @@
         "neurips"
       ],
       "signature": "b74b30a78590ae6d378f37a8377f8416ed89c4995632eeba42c6993cc4f4b718"
+    },
+    "plain": {
+      "text": "These were five entries in the NeurIPS ML Intern reproduction hackathon. Rohit shared the code, reports and a record of the AI assistant’s work. There is no claim of conference paper acceptance or a competition placing.",
+      "why": "The public evidence lets readers check the submissions. It doesn’t establish a peer-reviewed conference publication or a prize.",
+      "example": "The public record contains the experiment reports and the steps the assistant took to produce them.",
+      "digest": "a972b9d5a8b2a0059f586461b5d77a9bce7ce91c37ac999f5c1ecd7796dd26ab"
     }
   },
   {
@@ -2439,6 +3045,12 @@
         "razer"
       ],
       "signature": "f895606f3db424afe1a9bc83b2fa3fe020acd30b0b4a5207e51b11461c78257b"
+    },
+    "plain": {
+      "text": "RaZeR made better predictions than both other four-bit methods in these tests. The score measures how surprised a language model is by the next piece of text. Lower is better.",
+      "why": "The comparison held for both model sizes and both text collections tested. One rerun was especially close to the paper’s result.",
+      "example": "For the 3B model on WikiText-2, the score was 8.103. The original paper reported 8.10.",
+      "digest": "6c9d78992da4a9780fbeb7822fa66cec00c1527cc0d5e5b836cbf92ff604de9b"
     }
   },
   {
@@ -2465,6 +3077,12 @@
         "sharp"
       ],
       "signature": "bba2da71838d3302b8f672e6e8de59a9613f4d8c983caa717b31d1793a5a6972"
+    },
+    "plain": {
+      "text": "The learning rate controls the size of each change as a model learns. Raising it 1% above the critical rate led to an error spike at step 1,279. A 2% increase moved the spike to step 663.",
+      "why": "A small change in this setting moved the error spike much earlier in training. A short run could miss the later spike.",
+      "example": "At the critical rate the model stayed near the low point. At 2% above it, the error peaked 616 steps earlier than it did at 1% above.",
+      "digest": "90dfa6af1609d24eb3bccc3141a834b260ae0557e2c0d2841c6b305575f15fb6"
     }
   },
   {
@@ -2488,6 +3106,12 @@
         "bandit"
       ],
       "signature": "d28de15ef3a46539e43235de43aef64ef4b83685ef5e32e5728ee37c3db42a15"
+    },
+    "plain": {
+      "text": "Rohit tried 500 random starting points in each of three settings. Each method made 500 choices per start. Both Thompson methods lost less potential reward than the comparison method in all three settings.",
+      "why": "The differences were larger than the uncertainty measured across the paired runs. The comparison is limited to the three settings tested.",
+      "example": "In each setting, the gap between each Thompson method and PE-GP-UCB exceeded three times the estimated standard error of the paired difference.",
+      "digest": "d3274be7fb8d77ea9d6210c8b67a429a9e8ade060948eb9066dd93fdf769c431"
     }
   },
   {
@@ -2514,6 +3138,12 @@
         "orca"
       ],
       "signature": "061ffb7b9d9512da478f5411078f7ced8265b98e3d452f96deaf50af292b542d"
+    },
+    "plain": {
+      "text": "Both methods covered the right answer about 90% of the time on the Blog data. ORCA’s range averaged 9.95 units wide. PCP’s averaged 8.12.",
+      "why": "At a similar chance of covering the answer, PCP gave a narrower range on this test. That leaves less uncertainty about where the answer lies.",
+      "example": "ORCA’s ranges were also wider on the other two datasets, Fb1 and Fb2, under the same test procedure.",
+      "digest": "3edbfba176fcc3920aa07f68c4a1a3df5b51f0c27cea3017cc22dce311840beb"
     }
   },
   {
@@ -2539,6 +3169,12 @@
         "laps"
       ],
       "signature": "ceff22c168b2a47a4a7905288a6c4cf21648ce20768cae7ded276c03d676a0ec"
+    },
+    "plain": {
+      "text": "With one prior observation and the specified rules for ties, a sequence of four starting points can keep the process switching between two inferior strategies indefinitely.",
+      "why": "This shows how a process can miss the expected six-strategy cycle even when all four starts are allowed.",
+      "example": "The four starts have a probability of 4 in 25 under these conditions. The two strategies are labelled 100 and 101.",
+      "digest": "ca95f97d0ef5f14a69670093152653ff0a4da5a6c6c33798006302e1bb65f80b"
     }
   },
   {
@@ -2566,6 +3202,12 @@
         "witness"
       ],
       "signature": "e523f84ef3421696ad9db726bb36433ebb37d5211e123a4ce4a66730d1a53c6a"
+    },
+    "plain": {
+      "text": "With one earlier observation, 14 of 24 trials completed the six-strategy cycle. With eight earlier observations, all 24 did.",
+      "why": "The starting information changed how often the cycle appeared. Even seeing it in every trial can’t prove it always happens.",
+      "example": "Ten runs missed the cycle when given one prior observation. None of the 24 missed it with eight.",
+      "digest": "6688147f27f6b99d5f3306d6aa87023cc25523940cfd34c62e4f3422945d76e0"
     }
   },
   {
@@ -2586,6 +3228,12 @@
       "labels": [
         "Reading preferences"
       ]
+    },
+    "plain": {
+      "text": "A small model in this browser learns from how you read. It can make the next answer shorter, show more of the method, move sources closer or give a chart more room.",
+      "why": "You can keep reading the current answer while the page learns what to emphasise next.",
+      "example": "If you keep opening the methods, the next answer may show more detail up front.",
+      "digest": "8c470006a97a546dc1f2db74270ad5ffcfbf0ece29c39f95f1d66814f837d439"
     }
   }
 ]

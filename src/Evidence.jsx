@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { StabilityPlot, sameSample } from "./Operators";
+import { CvLink } from "./Identity";
 import { profile } from "./data";
 import { chapterFor } from "./articles";
 import { halo } from "./research";
@@ -154,20 +155,89 @@ function Statement({source,grouped,mode}) {
   </p>;
 }
 
-export function Answer({result,onClear,focus,onFocus,inline,visit,view,figure}) {
+// A simpler reading keeps the same reference. Use only the parts of its
+// visual that can be read directly, without the benchmark controls or code.
+export function PlainEvidence({source}) {
+  const {visual,plain}=source;
+  const count=Number(visual?.values?.[1]);
+  const model=Number(visual?.values?.[0]);
+  const section=source.mode==="why" ? "example" : "why";
+  return <article className="proof plain-proof swap">
+    <div className="proof-heading"><strong>{source.title.replace(" · CV","")}</strong></div>
+    {sameSample(visual) ? <figure className="simple-count">
+      <div><b>{model}</b> of the {count} faster programs came from the AI.</div>
+      <Tally total={count} filled={model}/>
+      <figcaption>The other {count-model} were starting examples.</figcaption>
+    </figure> : ["count","honour","ratio","compare","timeline","fraction"].includes(visual?.kind) &&
+      <div className="diagram"><Diagram visual={visual}/></div>}
+    <h3>{section==="why" ? "Why it matters" : "An example"}</h3>
+    <p>{plain[section]}</p>
+    <div className="links"><Link source={source}>{source.url.startsWith("#") ? "View CV entry" : "Check the source"}</Link></div>
+  </article>;
+}
+
+function NextStep({result,onEdit,onPrevious,onResults}) {
+  const {action,suggestion}=result;
+  const guide={
+    start:onResults ? "Start with three results from my day job, open-source work and AI research." : "Start with my work or open my one-page CV.",
+    cv:"My one-page CV covers four roles, both degrees and selected public work.",
+    experience:"My work history is below, with each job title, dates and what I delivered.",
+    back:onPrevious ? "You can return to your last answer." : "There’s no earlier answer in this visit.",
+    reset:"Use Clear context to remove recent questions and answers from this tab."
+  };
+  return <div className="next-step">
+    <p>{guide[action] || result.answer}</p>
+    {suggestion && !guide[action] && <button className="try-spelling" onClick={()=>onEdit(suggestion)}>
+      Edit this wording <span>{suggestion}</span></button>}
+    <div className="links">
+      {onPrevious && action==="back" && <button onClick={onPrevious}>Previous answer</button>}
+      {action==="experience" && <a href="#experience">View my work history <ArrowRightIcon size={15}/></a>}
+      {!onResults && action==="start" && <a href="#work">Selected work <ArrowRightIcon size={15}/></a>}
+      {onResults && action!=="cv" && action!=="experience" && action!=="reset" &&
+        <button type="button" onClick={onResults}>See three results <ArrowRightIcon size={15}/></button>}
+      {action!=="reset" && <CvLink/>}
+      {action==="cv" && <a href="/cv/">Read the HTML version <ArrowRightIcon size={15}/></a>}
+      {!guide[action] && <a href={"mailto:"+profile.email}>Ask Rohit <ArrowUpRightIcon size={14}/></a>}
+    </div>
+  </div>;
+}
+
+const labels={plain:"In plain English",why:"Why it matters",example:"An example"};
+export function Answer({result,onClear,focus,onFocus,inline,visit,view,figure,onOpen,onEdit,onDepth,onResults,onPrevious}) {
+  const [shown,show]=useState({});
   const grouped = result.sources?.length > 1;
   const shared=inline && commonScale(result.sources || []);
   return <div className="profile-answer" data-view={view.mode} aria-live="polite">
+    {result.action==="start" && result.sources?.length>0 &&
+      <p className="tour-intro">Start with these three results. Open one to see the evidence, or ask a follow-up.</p>}
     {result.sources?.length ? result.sources.map((source,i)=>{
       const chapter=chapterFor(source.visual?.figure);
+      const reading=labels[source.mode];
+      const simple=source.mode==="plain";
+      const plot=inline && !reading && source.visual && (figure || source.visual.kind!=="terms" || !!source.examples?.length) &&
+        <div className="inline-diagram" aria-live="off">{figure || <Illustration source={source} visit={visit} shared={shared} index={i}/>}</div>;
+      const fold=!!plot && grouped && !shared && view.mode!=="chart";
+      const expanded=!!shown[source.id];
       return <section key={result.id+"-"+source.id} data-passage="prose" data-visual={source.visual?.kind} className={"claim"+(focus===source.id?" in-focus":"")} style={{"--order":i}}
         onMouseEnter={()=>onFocus(source.id)} onMouseLeave={()=>onFocus(null)}
         onFocus={()=>onFocus(source.id)} onBlur={()=>onFocus(null)}>
-        {grouped ? <h2><span className="ordinal">{ordinal(i)}</span>{source.facet || source.title}</h2> :
-          <h2 className="sr-only">{source.facet || source.title}</h2>}
+        {grouped ? <h2><button className="open-result" onClick={()=>onOpen(source)}>
+          <span className="ordinal">{ordinal(i)}</span>{source.facet || source.title}<ArrowRightIcon size={16}/>
+        </button></h2> : <h2 className="sr-only">{source.facet || source.title}</h2>}
+        {reading && <small className="simpler-label">{reading}</small>}
+        {(result.action==="proof" || result.inherited==="proof") && <small className="simpler-label">
+          {source.url.startsWith("#") ? "From my CV · self-reported" : "From the published source"}</small>}
         <Statement key={view.mode} mode={view.mode} source={source} grouped={grouped}/>
-        {inline && source.visual && (figure || source.visual.kind!=="terms" || source.examples?.length) && <div className="inline-diagram" aria-live="off">{figure || <Illustration source={source} visit={visit} shared={shared} index={i}/>}</div>}
-        {source.companion && <div className="companion" data-passage="method">
+        {!grouped && source.plain && <details className="simpler" onToggle={event=>{
+          if (event.target.open) onDepth([source.id],simple ? "method" : "plain");
+        }}>
+          <summary>{simple ? "See the original wording" : "In plain English"}</summary>
+          <p>{simple ? source.text : source.plain.text}</p>
+        </details>}
+        {!grouped && source.plain && ["why","example"].includes(result.inherited) &&
+          <div className="companion"><b>{labels[result.inherited]}</b><p>{source.plain[result.inherited]}</p></div>}
+        {!fold && plot}
+        {!reading && !result.inherited && source.companion && <div className="companion" data-passage="method">
           <b>{source.companion.facet || source.companion.title}</b>
           {view.mode==="chart" && <div className="diagram"><Diagram visual={source.companion.visual}/></div>}
           <p>{source.companion.text}</p>
@@ -177,17 +247,24 @@ export function Answer({result,onClear,focus,onFocus,inline,visit,view,figure}) 
           {source.url.startsWith("mailto:") ?
             <><Link source={source}>Email Rohit</Link>
               <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRightIcon size={14}/></a></>
-            : <Link source={source}>{source.title}</Link>}
+            : <Link source={source} onClick={()=>onDepth([source.id],"proof")}>{source.title}</Link>}
           {!grouped && source.mode==="generated" && source.sentence!==source.text &&
             <details><summary data-reading="source">Original record</summary><p>{source.text}</p></details>}
           </div>
+          {fold && <button type="button" className="show-figure" data-reading="chart"
+            aria-expanded={expanded} aria-controls={"figure-"+i}
+            onClick={()=>show(old=>({...old,[source.id]:!expanded}))}>
+            {expanded?"Hide figure":"View figure"} <span aria-hidden="true">{expanded?"−":"+"}</span>
+            <span className="sr-only"> for {source.facet || source.title}</span>
+          </button>}
           {chapter && <span className="read-chapter"><a data-reading="method" href={"#"+chapter.path}
             aria-label={"Explore the study. "+chapter.title}>{grouped ? "See study" : "Explore the study"} ↓</a></span>}
         </div>
+        {fold && <div id={"figure-"+i} hidden={!expanded}>{plot}</div>}
       </section>;
-    }) : <p>{result.answer}</p>}
+    }) : <NextStep result={result} onEdit={onEdit} onPrevious={onPrevious} onResults={onResults}/>}
     <div className="answer-footer">
-      {result.sources?.length ? <small>Based on my public work and CV</small> :
+      {result.sources?.length || result.action==="experience" ? <small>Based on my public work and CV</small> :
         <a href="#experience">View career history ↓</a>}
       <button type="button" onClick={onClear}>Clear context</button>
     </div>

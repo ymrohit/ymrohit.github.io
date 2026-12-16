@@ -6,7 +6,7 @@
   "scripts": {
     "prepare:runtime": "node scripts/copy-ort-assets.mjs",
     "dev": "npm run prepare:runtime && vite",
-    "build": "npm run prepare:runtime && vite build && node scripts/prerender.mjs && node scripts/prepare-sites-build.mjs && node --test tests/payload.test.mjs",
+    "build": "node scripts/public-cv.mjs && npm run prepare:runtime && vite build && node scripts/prerender.mjs && node scripts/prepare-sites-build.mjs && node --test tests/payload.test.mjs",
     "preview": "vite preview",
     "test:sites": "node --test tests/sites-worker.test.mjs"
   },

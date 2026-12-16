@@ -49,7 +49,8 @@ with sync_playwright() as pw:
     button("Close")
     focus("#halo")
     p.wait_for_timeout(2400)
-    assert read()==initial and not p.locator(".proof").count()
+    assert read()==initial and p.locator(".margin .wait-feature").count()==1
+    assert not p.locator(".proof:not(.wait-feature)").count()
     p.locator("#halo .work-row").click()
     assert study()=="halo"
     p.locator("#learning").click()

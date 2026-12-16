@@ -50,6 +50,10 @@ def measure(browser, target):
             files[-1]["sha256"] = hashlib.sha256(body).hexdigest()
     paths = [f["path"] for f in files]
     for name in [
+        "first.bin",
+        "letters.bin",
+        "spelling.json",
+        "requests.bin",
         "encoder.onnx",
         "dialogue.onnx",
         "planner.onnx",

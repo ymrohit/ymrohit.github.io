@@ -1,0 +1,72 @@
+Identity|Who are you?|plain|Name or clear introduction
+Identity|who r u|slang|Name or clear introduction
+Identity|Who aer you?|typo|Name or clear introduction
+Job|What do you do for a living?|plain|Current role or day-to-day work
+Job|wat do u do for work|slang|Current role or day-to-day work
+Job|What do you do for a livnig?|typo|Current role or day-to-day work
+Hiring|Why should I hire you?|plain|Reason for hiring backed by a concrete example
+Hiring|y shud i hire u|slang|Reason for hiring backed by a concrete example
+Hiring|Why should I hrie you?|typo|Reason for hiring backed by a concrete example
+Strengths|What are your strengths?|plain|Specific strengths with examples
+Strengths|what r ur strenghts|slang|Specific strengths with examples
+Strengths|What are your strenghts?|typo|Specific strengths with examples
+Achievements|What are your achievements?|plain|Named results or awards
+Achievements|ur bigest achivments?|slang|Named results or awards
+Achievements|What are your achievemnets?|typo|Named results or awards
+Projects|What projects have you built?|plain|Identifiable examples of things he built
+Projects|wht projects did u make|slang|Identifiable examples of things he built
+Projects|What projcets have you built?|typo|Identifiable examples of things he built
+Impact|What difference did your work make?|plain|At least one practical improvement
+Impact|did ur stuff help anyone|slang|At least one practical improvement
+Impact|What differnece did your work make?|typo|At least one practical improvement
+Current employer|Where do you work?|plain|Name of current employer
+Current employer|wher do u work rn|slang|Name of current employer
+Current employer|Where do you wrok?|typo|Name of current employer
+Career|Tell me about your work experience.|plain|History of paid roles
+Career|ur work exp pls|slang|History of paid roles
+Career|Tell me about your work experinece.|typo|History of paid roles
+Education|What did you study?|plain|Subjects and qualifications
+Education|wat did u study|slang|Subjects and qualifications
+Education|What did you stduy?|typo|Subjects and qualifications
+Location|Where are you based?|plain|Home city or work location
+Location|where r u based|slang|Home city or work location
+Location|Where are you bsaed?|typo|Home city or work location
+Skills|Which programming languages do you know?|plain|Concrete programming tools or languages
+Skills|wot languges can u code in|slang|Concrete programming tools or languages
+Skills|Which programming langauges do you know?|typo|Concrete programming tools or languages
+Leadership|Have you ever led a team?|plain|Concrete leadership or mentoring responsibility
+Leadership|u ever lead a team?|slang|Concrete leadership or mentoring responsibility
+Leadership|Have you ever led a taem?|typo|Concrete leadership or mentoring responsibility
+Work examples|What do actual people use?|plain|An example in use by people
+Work examples|anyone use ur stuff|slang|An example in use by people
+Work examples|What do actual poeple use?|typo|An example in use by people
+Weakness|What is your biggest weakness?|plain|Evidence-based limit or development area
+Weakness|ur biggest weaknes?|slang|Evidence-based limit or development area
+Weakness|What is your biggest weakenss?|typo|Evidence-based limit or development area
+Awards|Did you win anything?|plain|Name of an award or ranking
+Awards|u won anythin?|slang|Name of an award or ranking
+Awards|Did you win anythign?|typo|Name of an award or ranking
+Public writing|Where can I read your articles?|plain|Links to articles or published writing
+Public writing|u got any blogs|slang|Links to articles or published writing
+Public writing|Where can I read your articels?|typo|Links to articles or published writing
+GitHub|What is your GitHub profile?|plain|Working GitHub profile link
+GitHub|ur github pls|slang|Working GitHub profile link
+GitHub|What is your GitHbu profile?|typo|Working GitHub profile link
+Contact|How can I contact you?|plain|A practical way to make contact
+Contact|how do i reach u|slang|A practical way to make contact
+Contact|How can I conatct you?|typo|A practical way to make contact
+Résumé|Can I see your CV?|plain|A way to open, save or print his professional overview
+Résumé|cv pls|slang|A way to open, save or print his professional overview
+Résumé|Can I see yuor CV?|typo|A way to open, save or print his professional overview
+GPU term|What is a GPU kernel?|plain|What a GPU kernel does in everyday language
+GPU term|whats a gpu kernal|slang|What a GPU kernel does in everyday language
+GPU term|What is a GPU kenrel?|typo|What a GPU kernel does in everyday language
+Halo meaning|What is Halo?|plain|Everyday explanation of Halo and what he did
+Halo meaning|whats hallo|slang|Everyday explanation of Halo and what he did
+Halo meaning|What is Hlao?|typo|Everyday explanation of Halo and what he did
+Savings|How much memory did you save?|plain|A real memory comparison
+Savings|how much mem did u save|slang|A real memory comparison
+Savings|How much memroy did you save?|typo|A real memory comparison
+Site|How does this website learn?|plain|What the site learns or how it changes
+Site|how does ur site lern|slang|What the site learns or how it changes
+Site|How does this website laern?|typo|What the site learns or how it changes

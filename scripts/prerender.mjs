@@ -3,12 +3,14 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
+import opening from "./highlights.mjs";
 import { createServer } from "vite";
 
 const file="dist/client/index.html";
 const template=await readFile(file,"utf8");
 const server=await createServer({
   configFile:false,
+  define:{__OPENING_RECORDS__:opening},
   appType:"custom",
   esbuild:{jsx:"automatic"},
   optimizeDeps:{noDiscovery:true},

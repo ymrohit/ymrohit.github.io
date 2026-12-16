@@ -25,6 +25,7 @@ def curriculum(
     interview=False,
     resolve_sets=False,
     indexes=False,
+    visitor=False,
 ):
     rng = random.Random(seed)
     pick = rng.choice
@@ -34,6 +35,9 @@ def curriculum(
     rows = []
     groups = []
     reserves = set()
+    if visitor:
+        from first_reader import reserved
+        reserves.update(reserved())
     for name in ("discussions", "field", "recruiters", "visits"):
         for line in (ROOT / "tests" / (name + ".txt")).read_text().splitlines():
             if line:
@@ -1319,6 +1323,9 @@ def curriculum(
             # Single-fact lookups keep the option to defer to the token reader.
             assert joint
             rows = [(q, t[1:] if t[0] == "=" and len(t) > 2 else t, hist) for q, t, hist in rows]
+    if visitor:
+        from visitor_dialogue import extend
+        extend(rng, keys, groups, past, turn, add, varied)
     print(
         "Curriculum",
         len(rows),
@@ -1344,6 +1351,7 @@ def prepare(
     interview=False,
     resolve_sets=False,
     indexes=False,
+    visitor=False,
 ):
     items = curriculum(
         seed,
@@ -1357,6 +1365,7 @@ def prepare(
         interview,
         resolve_sets,
         indexes,
+        visitor,
     )
     docs = json.loads((OUT / "evidence.json").read_text())
     text = {q for q, t, h in items}

@@ -1,0 +1,20 @@
+identity|So who is Rohit and where's home for work?
+career|can you run me through your roles at xeal
+education|which degrees did he get and from where
+contact|What's the best way I can invite him for an interview?
+docathon kernel agents|give me the high points of his career so far
+agents kernel lead|What is this guy especially good at?
+agents|does anyone actually use the AI he's built at work
+speed|How much quicker did the pages load after your changes?
+lead|has he led any people or projects yet
+docathon|what was his placing in the pytorch doc contest
+kernel|Tell me the main idea behind KernelSmith
+inkling|How much less memory was needed for Inkling in Halo?
+neurips|what did he work on in the NeurIPS hackathon
+writing|Can I read any articles by him?
+cv|can i get a pdf of his cv please
+stack|what backend languages and frameworks are in his toolkit
+researcher|did he do any university research jobs
+-|Got any numbers for time saved on reports?
+github|where can i see his github account
+halo|what kind of work did you do for White Circle Halo?

@@ -14,6 +14,8 @@ with sync_playwright() as pw:
     p.set_default_timeout(10000)
     held, errors, requests = [], [], []
     p.route("**/v3/planner.onnx", lambda r: held.append(r))
+    # Force the complete reader path. The smaller reader has a separate race check.
+    p.route("**/v3/first.bin", lambda r: r.abort())
     p.on("pageerror", lambda e: errors.append(str(e)))
     p.add_init_script("""
         window.animations=[];
@@ -31,6 +33,7 @@ with sync_playwright() as pw:
     before = p.locator("aside").bounding_box()["width"]
     assert len(held) == 1
     held[0].fulfill(path=Path("public/v3/planner.onnx"), content_type="application/octet-stream")
+    p.wait_for_selector(".router-state.ready", timeout=60000)
     p.wait_for_selector(".claim", timeout=60000)
     p.context.set_offline(True)
     p.on("request", lambda req: requests.append(req.url))

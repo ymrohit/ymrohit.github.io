@@ -17,6 +17,12 @@ test("the release uses the same models, public corpus and worker as the browser 
   const paths = {
     worker:"profile-worker.js", planner:"v3/planner.onnx", corpus:"v3/evidence.json",
     encoder:"v3/encoder.onnx", table:"v3/words.bin", vocab:"v3/vocab.txt", writer:"v3/writer.onnx",
+    firstReader:"first-reader.js",
+    spelling:"spelling.js",
+    first:"v3/first.bin",
+    letters:"v3/letters.bin",
+    request:"v3/requests.bin",
+    frequencies:"v3/spelling.json",
     grammar:"v3/writer.json", related:"v3/related.onnx", memory:"v3/memory.bin", dialogue:"v3/dialogue.onnx"
   };
   for (const [key,path] of Object.entries(paths)) {

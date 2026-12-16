@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRightIcon, MailIcon } from "@primer/octicons-react";
+import { ArrowUpRightIcon, MailIcon, FileIcon } from "@primer/octicons-react";
 import { profile } from "./data";
 import { award } from "./research";
 
@@ -7,6 +7,12 @@ const sections = [
   ["content","Overview"], ["work","Work"], ["writing","Writing"],
   ["experience","Experience"], ["education","Education"],
 ];
+
+export function CvLink() {
+  return <a className="public-cv" type="application/pdf" href="/rohit-yelukati-mahendra-cv.pdf" target="_blank" rel="noreferrer">
+    <FileIcon size={16}/><span>View one-page CV</span>
+  </a>;
+}
 
 export function Identity({home}) {
   const [active,setActive] = useState("content");
@@ -40,7 +46,8 @@ export function Identity({home}) {
         aria-current={active===id?"location":undefined}>{label}</a>)}
     </nav>
     <div className="networks">
-      <a href={"mailto:"+profile.email}><MailIcon size={16}/> Email me</a>
+      <CvLink/>
+      <a className="email-action" aria-label="Email me" href={"mailto:"+profile.email}><MailIcon size={16}/><span>Email me</span></a>
       <a href={profile.githubUrl}>GitHub <ArrowUpRightIcon size={13}/></a>
       <a href={profile.huggingFaceUrl}>Hugging Face <ArrowUpRightIcon size={13}/></a>
       <a href={profile.linkedinUrl}>LinkedIn <ArrowUpRightIcon size={13}/></a>

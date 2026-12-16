@@ -20,7 +20,7 @@ RESERVED = {
     "tests/discussions.txt": "020bce0d3fda891cb08036dbe0c83060f34736b1e1d12f164cd6922602c9a064",
     "tests/visits.txt": "72b7e870274480d4af99d8ccdd03b9d55975624566668a4481b7203f98d3bf66",
 }
-BASE = "d0883a06dd3411d95e1a979fe574c9484339d6dd"
+BASE = "05560602e73a4241d2d4b663b53363706ce22d41"
 
 
 def goals(target, previous):
@@ -66,7 +66,7 @@ def run(browser, suite, target):
 
     def capture(response):
         path = urlparse(response.url).path
-        if path == "/profile-worker.js" or path.startswith("/v3/") or path.endswith(".wasm"):
+        if path in {"/profile-worker.js","/first-reader.js","/spelling.js"} or path.startswith("/v3/") or path.endswith(".wasm"):
             assets[path] = response
 
     page.on("response", capture)
@@ -170,7 +170,7 @@ if __name__ == "__main__":
             assert before["chrome"] == b.version
             assert (
                 before["files"]["/profile-worker.js"]
-                == "3ea5a49a4452eda15d1382a1e177fbc344e9b77e36bea02d58e5502db2488b6a"
+                == "41de57a141de00130bfc1a2a4cca8b69ce21507d3b80695a0676635bf6d8927f"
             )
             stats = dict(
                 suite=a.suite,

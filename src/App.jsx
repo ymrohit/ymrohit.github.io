@@ -3,9 +3,12 @@ import { geometry } from "./geometry";
 import { panelShare } from "./layout";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, XIcon } from "@primer/octicons-react";
 import { profile } from "./data";
-import { Experience } from "./Experience";
+import { Experience, CareerLinks } from "./Experience";
 import { roles, careerCatalog } from "./career";
 import { Identity, Award } from "./Identity";
+import { WaitComparison, highlights } from "./Opening";
+import { useVisitHistory } from "./visitHistory";
+import { rememberDepth, preferredDepth } from "./depth";
 import { WorkProof, KernelFeature } from "./Benchmarks";
 import { catalog, features, projects, prompts, passages, library, measurements, misses } from "./research";
 import { fresh, rank, closest, update, prioritise, examplesFor, companion, distinctIllustrations } from "./learning";
@@ -19,7 +22,7 @@ import { chapterAt, chapterFor, chaptersFor, openingCandidates, owner, workloads
 import { Chapters } from "./Chapters";
 import { KernelPreview } from "./Operators";
 
-import { Answer, EvidenceSummary } from "./Evidence";
+import { Answer, EvidenceSummary, PlainEvidence } from "./Evidence";
 
 // The index is navigation back to a cited study. It never contributes a
 // source to an unanswered question or a pointer to the next exchange.
@@ -40,12 +43,29 @@ function PreviousStudy({answer,records}) {
   </nav>;
 }
 
+// If someone left the question to read, preserve that section's viewport
+// position across both layout changes (removing the queue and adding the answer).
+function readingPosition() {
+  if (document.getElementById("profile-prompt").getBoundingClientRect().bottom>0) return null;
+  const marker=Math.max(150,innerHeight*.28);
+  const node=Array.from(document.querySelectorAll("#work,#writing,#experience,#education"))
+    .filter(section=>section.getBoundingClientRect().top<=marker).at(-1);
+  return node && {node,top:node.getBoundingClientRect().top};
+}
+
 export function App() {
   const [routerState, setRouterState] = useState("idle");
   const [routerStatus, setRouterStatus] = useState("Local AI · starting");
   const [loadingPercent,setLoadingPercent] = useState(null);
   const [query, setQuery] = useState("");
   const [queued,setQueued] = useState(null);
+  const [quickReady,setQuickReady] = useState(false);
+  const [inputIssue,setInputIssue] = useState("");
+  const [away,notifyAnswer] = useState(false);
+  const intent=useRef(0);
+  const busy=useRef(false);
+  const depth=useRef([]);
+  const warning=query.length>400 ? "That’s "+query.length+" characters. Keep this question to 400 or split it into parts." : inputIssue;
   const [vectors, index] = useState(null);
   const [records, setRecords] = useState([]);
   const [activity, setActivity] = useState(null);
@@ -53,13 +73,15 @@ export function App() {
   // asking a new question discards the abandoned branch in both contexts.
   const [{turns,cursor},setDiscussion] = useState({turns:[],cursor:-1});
   const [failure,setFailure] = useState(null);
+  const navigation=useVisitHistory(turns,cursor,restore);
+  const opening=useMemo(()=>highlights(records),[records]);
   const commandResult = failure || turns[cursor];
   const lastQuestion = commandResult?.question || "";
   const previous = useMemo(()=>{
-    const history = turns.slice(0,cursor+1).map(({id,sources})=>{
+    const history = turns.slice(0,cursor+1).map(({id,sources,question})=>{
       const entries=sources.length===1 && sources[0].readingOrder;
       const shown=entries?.length && entries.every(row=>row.id) ? entries : sources;
-      return {id,sources:shown.map(s=>s.id)};
+      return {id,question,sources:shown.map(s=>s.id)};
     });
     return {history,priorIds:history.at(-1)?.sources || []};
   },[turns,cursor]);
@@ -84,6 +106,7 @@ export function App() {
     workerRef.current=null;
     for (const item of pendingRef.current.values()) item.reject(new Error("Worker stopped"));
     pendingRef.current.clear();
+    setQuickReady(false);
     setRouterState("error");
     setRouterStatus("Local AI unavailable");
     setLoadingPercent(null);
@@ -126,9 +149,25 @@ export function App() {
           setRouterStatus(message.text || "Loading local AI");
           setLoadingPercent(message.percent ?? null);
         }
-        if (message.id && pendingRef.current.get(message.id)?.type === "ask") setActivity({ stage: message.stage, text: message.text });
+        if (busy.current && message.id && pendingRef.current.get(message.id)?.type === "ask") setActivity({ stage: message.stage, text: message.text });
+      } else if (message.type==="quick-ready") {
+        setQuickReady(true);
       } else if (message.type==="evidence") {
         setRecords(message.records);
+        // A visitor can open the prerendered results before the current
+        // evidence arrives. Never leave withdrawn text in an earlier turn.
+        if (message.current===false) {
+          const current=new Map(message.records.map(r=>[r.id,r]));
+          setDiscussion(old=>old.turns.length ? {...old,turns:old.turns.map(turn=>{
+            const changed=turn.sources.some(source=>{
+              const fresh=current.get(source.id);
+              return !fresh || source.text!==fresh.text || source.title!==fresh.title ||
+                source.url!==fresh.url || source.plain?.digest!==fresh.plain?.digest;
+            });
+            return changed ? {id:turn.id,question:turn.question,view:turn.view,sources:[],
+              answer:"This entry changed while the page was loading. Ask again to see the latest evidence."} : turn;
+          })} : old);
+        }
       } else if (message.type === "index") {
         index(message.vectors);
         if (message.records) setRecords(message.records);
@@ -154,7 +193,7 @@ export function App() {
         stopRouter();
       }
     });
-    try { worker.postMessage({ type: "load", catalog:[...catalog,...careerCatalog], fingerprints:__PUBLIC_BINARIES__ }); }
+    try { worker.postMessage({ type: "load", catalog:[...catalog,...careerCatalog], fingerprints:__PUBLIC_BINARIES__,revision:__EVIDENCE_KEY__ }); }
     catch { stopRouter(); }
   }
 
@@ -212,7 +251,7 @@ export function App() {
   useEffect(()=>{
     let cancelled = false;
     if (activity) return;
-    if (!connected || panel || queued || routerState!=="ready" || query.trim().length<4) {
+    if (!connected || panel || queued || warning || routerState!=="ready" || query.trim().length<4) {
       setDraft(null);
       return;
     }
@@ -223,7 +262,7 @@ export function App() {
       } catch { if (!cancelled) setDraft(null); }
     },350);
     return ()=>{ cancelled=true; clearTimeout(timer); };
-  },[connected,panel,query,activity,routerState,previous,queued]);
+  },[connected,panel,query,activity,routerState,previous,queued,warning]);
   const current = pinned || active;
   const context = current ? [current] : answerKeys;
   const automatic = connected && context.length ? closest(passages,vectors,context,.43) : null;
@@ -268,7 +307,7 @@ export function App() {
     ask(text);
   }
   const example = !draft && connected && item && samples.length && closest([samples[0]],vectors,[item.key,...suggestionKeys],.32);
-  const prompt = samples[0] || prompts[0];
+  const prompt = !usedExamples.length && !reader.count ? prompts[1] : samples[0] || prompts[0];
 
   function interact(action) {
     const next = update(reader,action,vectors);
@@ -282,8 +321,9 @@ export function App() {
     // Pick a new lead story while it is out of view, never under the pointer.
     // The content stays editorial. The visitor model decides what is relevant.
     if (clear) {
+      depth.current=[];
       feature(null);format.reset();setProjectView(standard);setWorkView(standard);setSeriesView(standard);
-      setDiscussion(old=>({...old,turns:old.turns.map(t=>({...t,view:standard,sources:t.sources.map(s=>({...s,companion:null}))}))}));
+      setDiscussion(old=>({...old,turns:old.turns.map(t=>({...t,view:standard,inherited:null,sources:t.sources.map(s=>({...(s.original || s),companion:null}))}))}));
     }
     else if (above && next.latest && !commandResult) {
       const candidates=openingCandidates(records);
@@ -320,7 +360,7 @@ export function App() {
     if (!onPage || clear)
       setReading(rank(library,vectors,next));
     if (clear || action.type==="answer" || action.ids?.some(id=>id.startsWith("read/"))) {
-      if (clear || action.type==="answer" || document.getElementById("work").getBoundingClientRect().bottom<=90) {
+      if (clear || (action.type==="answer" && !action.reading) || document.getElementById("work").getBoundingClientRect().bottom<=90) {
         const ranked = rank(projects,vectors,next);
         const selected = clear ? null : closest(passages,vectors,action.primary ? [action.primary] : action.ids||[],.43);
         const first = ranked.find(row=>row.id===selected?.owner);
@@ -442,59 +482,125 @@ export function App() {
       for(const key of events) window.removeEventListener(key,cancel);
     };
   },[destination,chapters,small]);
-  async function ask(text) {
+  function remember(ids,mode) {
+    if (reader.enabled && !document.hidden) depth.current=rememberDepth(depth.current,ids,mode);
+  }
+  function tour() {
+    // Editorial navigation is available even when the worker is blocked.
+    // No question is needed, and no list is ever a model ranking feature.
+    if (opening.length!==3) return null;
+    const sources=opening.map((record,index)=>({
+      ...record,mode:"source",excerpt:undefined,
+      sentence:(index===2 && record.plain?.example) || record.excerpt || record.text
+    }));
+    return {primary:sources[0].id,sources};
+  }
+  function showResults() {
+    const results=tour();
+    if (results) ask("Three results",false,{action:"highlights",...results});
+  }
+  function openRecord(source) {
+    const record=records.find(row=>row.id===source.id) || source;
+    ask(record.facet || record.title,false,{
+      action:"open",primary:record.id,sources:[{...record,mode:"source",sentence:record.text}]
+    });
+  }
+  async function ask(text,fromQueue=false,prepared=null) {
     const question=text.trim();
-    if (!question || activity || routerState==="error") return;
-    if (routerState!=="ready") {
+    if (!question || busy.current || (!prepared && (routerState==="error" || text.length>400 || (inputIssue && text===query)))) return;
+    if (!prepared && commandResult?.sources?.length>1) {
+      const selected=commandResult.sources.find((_,i)=>question===String(i+1) || question===String(i+1).padStart(2,"0"));
+      if (selected) return openRecord(selected);
+    }
+    const token=++intent.current;
+    setInputIssue("");
+    if (!prepared && routerState!=="ready") {
       setQuery(question);
-      setQueued({question});
+      setQueued({question,token});
+      if (small) inputRef.current?.blur();
       return;
     }
-    if (small) inputRef.current?.blur();
-    let failed=false;
-    setActivity({text:"Reading your question"});
+    busy.current=true;
+    if (!fromQueue && small) inputRef.current?.blur();
+    const initialY=window.scrollY;
+    if (!prepared) setActivity({text:"Reading your question"});
+    let failed=false,invalid=false,reading;
     try {
-      const result = await request({type:"ask", question, ...previous});
-      // For multi-source answers use this visit to order the same supported
-      // set once. A reader's behaviour cannot add claims or move them mid-read.
-      if (connected && reader.weights && result.sources.length>1) {
-        const rows = result.sources.map(source=>({key:"record/"+source.id,source}));
-        const relevant = prioritise(rows,vectors,reader,.32);
-        result.sources = [...relevant, ...rows.filter(row=>!relevant.includes(row))].map(r=>r.source);
-        result.primary = result.sources[0].id;
+      const result=prepared || await request({type:"ask",question,...previous});
+      if (result.action==="start" && !result.sources.length) Object.assign(result,tour());
+      if (token!==intent.current) return;
+      result.id ??= ++requestIdRef.current;
+      if (result.inputIssue) {
+        invalid=true;
+        setInputIssue(result.inputIssue);
+        return;
       }
-      // Freeze examples with the submitted answer. Later reading can inform
-      // the next answer, without moving links beneath this one.
-      result.sources=result.sources.map(source=>({
-        ...source, examples:examplesFor(source,records,vectors,reader),
-        readingOrder:result.sources.length===1 && source.visual?.figure==="readingIndex" ? readingList(records,vectors,reader) : null,
-        companion:result.sources.length===1 ? companion(source,records,vectors,reader,format.view) : null
-      }));
-      const ids = result.sources.map(s=>s.id);
-      // New observations are applied on navigation, never midway through a claim.
-      const branch=[...turns.slice(0,cursor+1),{...result,question,view:format.view}].slice(-8);
+      reading=(fromQueue || initialY!==window.scrollY) && readingPosition();
+      // Keep the order of explicit references, including "the second one".
+      if (connected && reader.weights && !result.action && !result.ordered && result.sources.length>1) {
+        const rows=result.sources.map(source=>({key:"record/"+source.id,source}));
+        const relevant=prioritise(rows,vectors,reader,.32);
+        result.sources=[...relevant,...rows.filter(row=>!relevant.includes(row))].map(r=>r.source);
+        result.primary=result.sources[0].id;
+      }
+      const single=result.sources.length===1;
+      const ids=result.sources.map(s=>s.id);
+      const choice=result.action==="define" ? "plain" : result.action;
+      const inherited=connected && !choice && single ? preferredDepth(depth.current,ids[0],vectors) : null;
+      const mode=choice || inherited;
+      const style=mode==="proof" ? "source" : mode==="method" ? "method" : null;
+      const view=style ? {...format.view,mode:style} : format.view;
+      if (ids.length && choice) remember(ids,choice);
+      // Preserve the exact response alongside every adapted reading so
+      // resetting preferences can restore the original without inference.
+      result.sources=result.sources.map(record=>{
+        const source=inherited==="plain" && record.plain ?
+          {...record,original:record,mode:"plain",sentence:record.plain.text,excerpt:undefined} : record;
+        return {...source,
+          examples:examplesFor(source,records,vectors,reader),
+          readingOrder:single && source.visual?.figure==="readingIndex" ? readingList(records,vectors,reader) : null,
+          companion:single ? companion(source,records,vectors,reader,view) : null
+        };
+      });
+      const entry={...result,question,view,inherited};
+      const branch=[...turns.slice(0,cursor+1),entry].slice(-8);
       setFailure(null);
       setDiscussion({turns:branch,cursor:branch.length-1});
-      if (ids.length && reader.enabled) interact({type:"answer",primary:"record/"+result.primary,ids:ids.map(id=>"record/"+id)});
+      navigation.append(entry.id,!!reading);
+      if (ids.length && reader.enabled) interact({type:"answer",reading:!!reading,primary:"record/"+result.primary,ids:ids.map(id=>"record/"+id)});
     } catch {
+      if (token!==intent.current) return;
       failed=true;
-      setFailure({question,answer:"The local model stopped. Retry below or browse my work and experience.",sources:[]});
+      reading=fromQueue && readingPosition();
+      setFailure({question,answer:"The local AI stopped. Retry below or browse my work and experience.",sources:[]});
     } finally {
-      // Commit the new question, answer and graphics together. Keep the
-      // previous panel in place until the worker has actually replied.
-      setActivity(null);setDraft(null);highlight(null);
-      setQuery(failed ? question : "");expand(null);pin(null);preview(null);choosePlot(null);followRole(null);
-      alignAnswer.current=true;
+      if (token===intent.current) {
+        busy.current=false;
+        setActivity(null);setQueued(null);setDraft(null);highlight(null);
+        if (!invalid) {
+          setQuery(failed ? question : "");
+          if (!reading) {
+            expand(null);pin(null);preview(null);choosePlot(null);followRole(null);
+          }
+          alignAnswer.current=reading || true;
+          notifyAnswer(!!reading);
+        } else {
+          alignAnswer.current=fromQueue && readingPosition();
+        }
+      }
     }
   }
   // Wait for the new copy and its companion to be committed before moving.
   // This also clears any scroll caused by the phone's on-screen keyboard.
   useLayoutEffect(()=>{
-    if (alignAnswer.current) {
-      alignAnswer.current=false;
-      window.scrollTo({top:0,behavior:"instant"});
+    const target=alignAnswer.current;
+    alignAnswer.current=false;
+    if (target===true) window.scrollTo({top:0,behavior:"instant"});
+    else if (target?.node?.isConnected) {
+      const delta=target.node.getBoundingClientRect().top-target.top;
+      if (Math.abs(delta)>.5) window.scrollBy({top:delta,behavior:"instant"});
     }
-  },[commandResult]);
+  },[commandResult,queued]);
   useLayoutEffect(()=>{
     const start=anchorProject.current;
     anchorProject.current=null;
@@ -513,27 +619,62 @@ export function App() {
     if (Math.abs(delta)>2) window.scrollBy({top:delta,behavior:follow?"smooth":"instant"});
   },[expanded,small]);
 
-  // Let someone send their first question while the local assets arrive.
-  // Editing the field cancels the pending submission.
+  // A confident first answer can arrive while the larger models load.
+  // Superseding a question invalidates its ticket, even across a retry.
   useEffect(()=>{
-    if (!queued || routerState!=="ready") return;
-    setQueued(null);
-    ask(queued.question);
-  },[queued,routerState]);
-  function revisit(position) {
-    if (activity || !turns[position]) return;
+    if (!queued || queued.token!==intent.current || busy.current) return;
+    if (routerState==="ready") {
+      ask(queued.question,true);
+      return;
+    }
+    if (!quickReady || routerState==="error") return;
+    let cancelled=false;
+    request({type:"quick",question:queued.question,...previous}).then(result=>{
+      if (!cancelled && !result.deferred && queued.token===intent.current)
+        ask(queued.question,true,result);
+    }).catch(()=>{}); // Full inference or the retry control remains available.
+    return ()=>{cancelled=true;};
+  },[queued,routerState,quickReady,previous]);
+  useEffect(()=>{
+    if (!away) return;
+    const check=()=>{if (inputRef.current?.getBoundingClientRect().bottom>0) notifyAnswer(false);};
+    window.addEventListener("scroll",check,{passive:true});
+    return ()=>window.removeEventListener("scroll",check);
+  },[away]);
+  function returnToAnswer() {
+    notifyAnswer(false);
+    show(null);
+    window.scrollTo({top:0,behavior:"instant"});
+    document.querySelector(".question-title")?.focus({preventScroll:true});
+  }
+  function editQuestion(text) {
+    if (busy.current) return;
+    intent.current++;
+    setQueued(null);setInputIssue("");setQuery(text);setDraft(null);
+    inputRef.current?.focus();
+  }
+  function cancelQueue() {
+    editQuestion(query);
+  }
+  function restore(position) {
+    if (position!==-1 && !turns[position]) return;
+    intent.current++;
+    busy.current=false;
+    // Back from a fragment can point at the same answer object. There is
+    // then no new answer layout effect to return the viewport to the top.
+    if (!location.hash) window.scrollTo({top:0,behavior:"instant"});
     alignAnswer.current=true;
+    setActivity(null);notifyAnswer(false);setQuery("");setInputIssue("");
     setFailure(null);setDiscussion({turns,cursor:position});
     setDraft(null);setQueued(null);highlight(null);
     show(null);expand(null);choosePlot(null);followRole(null);
   }
   function clear(focusInput=true) {
-    if (activity) return;
-    alignAnswer.current=true;
+    navigation.forget();
+    restore(-1);
     workerRef.current?.postMessage({type:"forget"});
-    setDiscussion({turns:[],cursor:-1});setFailure(null);setQuery("");highlight(null);setDraft(null);expand(null);
-    show(null);setQueued(null);
-    if (focusInput) inputRef.current?.focus();
+    setDiscussion({turns:[],cursor:-1});
+    if (focusInput) inputRef.current?.focus({preventScroll:true});
   }
   function openProject(key,node) {
     if (expanded===key) {
@@ -568,7 +709,8 @@ export function App() {
     ? candidateGraphic : item?.chart==="reproductions" && !citation && !report && records.some(d=>d.visual?.figure===item.chart) ? item.chart : null);
   const mobileFigure=commandResult?.sources?.length===1 &&
     (answerView.mode!=="brief" || commandResult.sources[0].readingOrder) && commandResult.sources[0].visual?.figure;
-  const proof = showSources ? <EvidenceSummary key={sources.map(s=>s.id).join(",")}
+  const plainReading=sources.length===1 && citation.plain && ["plain","why","example"].includes(citation.mode);
+  const proof = !small && plainReading ? <PlainEvidence key={citation.id+":"+citation.mode} source={citation}/> : showSources ? <EvidenceSummary key={sources.map(s=>s.id).join(",")}
     view={proofView} sources={sources} visit={visit} preview={!!draft} focus={focus} onFocus={highlight} role={sources.length===1 && position}/>
     : item && !summary && <WorkProof key={item.key} records={records} view={proofView} plate={plate}
       sequence={inSeries ? [small ? 1 : step+1,chapters.length] : null} report={plot===null && !match ? reportEvidence : null} finding={finding} question={!!citation} matched={!!linked} cited={cited} item={item} plot={chart} onPlot={i=>{
@@ -611,7 +753,11 @@ export function App() {
   const resume=leadChapter && <span className="read-chapter">
     <a href={"#"+leadChapter.path} data-reading="method">{leadChapter.title} ↓</a>
   </span>;
-  const featureProof = !featured || illustration==="stability" ? <KernelFeature/> :
+  const wait=opening.find(row=>row.id==="speed");
+  const award=opening.some(row=>row.id==="docathon") && <Award/>;
+  const featureProof = !featured && wait?.plain ? <WaitComparison source={wait}/> :
+    !featured ? (opening.some(row=>row.visual?.figure==="stability") && <KernelFeature/>) :
+    illustration==="stability" ? <KernelFeature/> :
     illustration && hasChart(illustration) && spotlight.study ? <article className="proof feature-proof swap" key={illustration}>
       <div className="proof-heading"><strong>{spotlight.study.name}</strong><small>Recorded results</small></div>
       <ArticleFigure figure={illustration} source={featured} records={records}/>
@@ -631,15 +777,15 @@ export function App() {
       <div className="spread" ref={spread}>
         <div className="copy">
           <section className={"hero"+(answered?" answered":"")} id="reasoner" onPointerEnter={()=>{if (!small && current) show(null);}}>
-            {turns.length>1 && !failure ? <nav className="discussion" aria-label="Recent answers">
+            {cursor>=0 && turns.length>1 && !failure ? <nav className="discussion" aria-label="Recent answers">
               <button type="button" aria-label="Previous answer" title={turns[cursor-1]?.question}
-                disabled={!cursor || !!activity} onClick={()=>revisit(cursor-1)}><ArrowLeftIcon size={16}/>
+                disabled={!cursor || !!activity} onClick={()=>navigation.move(cursor-1)}><ArrowLeftIcon size={16}/>
                 <span>{turns[cursor-1]?.question || "First answer"}</span></button>
               <span aria-live="polite">{cursor+1} / {turns.length}</span>
               <button type="button" aria-label="Next answer" title={turns[cursor+1]?.question}
-                disabled={cursor+1===turns.length || !!activity} onClick={()=>revisit(cursor+1)}><ArrowRightIcon size={16}/></button>
+                disabled={cursor+1===turns.length || !!activity} onClick={()=>navigation.move(cursor+1)}><ArrowRightIcon size={16}/></button>
             </nav> : <div className="eyebrow">Birmingham, UK <span/> Production AI &amp; GPU systems</div>}
-            {answered ? <div className="question-row"><h1 className="question-title" data-long={lastQuestion.length>90}>{lastQuestion}</h1>
+            {answered ? <div className="question-row"><h1 tabIndex={-1} className="question-title" data-long={lastQuestion.length>90}>{commandResult.heading || lastQuestion}</h1>
               {commandResult && <button type="button" onClick={clear} aria-label="Return to overview" title="Return to overview"><XIcon size={21}/></button>}
             </div> : <>
               {story ? <>
@@ -647,39 +793,49 @@ export function App() {
                 <p className="lead">{story.intro} <a className="story-link" href={featured.url} target={featured.url.startsWith("https:") ? "_blank" : undefined} rel="noreferrer">Source ↗</a></p>
                 {small && resume && <div className="resume-study">{resume}</div>}
               </> : <>
-                <h1>I train AI to write <em>faster GPU kernels.</em></h1>
-                <p className="lead">I lead digital transformation at <a href="#experience">Xeal Pharma</a>. I built the software that runs the production floor and five AI agents staff use every day.</p>
+                <h1 className="opening-title">I build AI tools <em>people use every day.</em></h1>
+                <p className="lead">At <a href="#xeal-ai">Xeal Pharma</a>, staff use five AI assistants I built to help with orders and reporting. I also train AI to write faster code and check that it works.</p>
               </>}
             </>}
             <div className="local-router">
               <form className="command-line" aria-busy={!!activity} onSubmit={e=>{e.preventDefault();ask(query);}}>
-                <input id="profile-prompt" ref={inputRef} value={query} readOnly={!!activity} maxLength={400} autoComplete="off" autoCorrect="off" spellCheck={false}
+                <input id="profile-prompt" ref={inputRef} value={query} readOnly={!!activity} aria-describedby={warning?"question-issue":undefined} aria-invalid={!!warning} enterKeyHint="send" autoComplete="off" autoCorrect="off" spellCheck={false}
                   aria-label="Ask about Rohit’s work" onChange={e=>{
-                    setQueued(null);
+                    intent.current++;
+                    setInputIssue("");setQueued(null);
                     setQuery(e.target.value);
                     if (!e.target.value.trim()) setDraft(null);
                     preview(null);pin(null);choosePlot(null);expand(null);
                   }}
                   placeholder={previous.history.length ? "Ask a follow-up…" : "Ask about my work…"}/>
-                <button aria-label="Ask the local profile" disabled={routerState==="error" || !!queued || !!activity || !query.trim()}><ArrowRightIcon size={21}/></button>
+                <button aria-label="Ask the local profile" disabled={routerState==="error" || !!queued || !!activity || !query.trim() || !!warning}><ArrowRightIcon size={21}/></button>
               </form>
-              {queued && <p className="queued" role="status">{routerState==="error"
-                ? "The local AI couldn’t start. Retry to answer, or edit to cancel."
-                : "I’ll answer when the local model is ready. Edit to cancel."}</p>}
-              {commandResult && <Answer result={commandResult} view={answerView}
+              {warning && <p id="question-issue" role="alert">{warning}</p>}
+              {queued && <div className="queued" role="status">
+                <span>{routerState==="error" ? "The local AI couldn’t start. Retry below, or edit to cancel." :
+                  "Your question is saved in this tab. Keep reading while the AI loads."}</span>
+                <button type="button" onClick={cancelQueue}>Cancel</button>
+              </div>}
+              {commandResult && <Answer key={commandResult.id} result={commandResult} view={answerView}
+                onOpen={openRecord} onEdit={editQuestion} onDepth={remember} onResults={opening.length===3 ? showResults : null}
+                onPrevious={cursor>0 ? ()=>navigation.move(cursor-1) : null}
                 figure={mobileFigure && hasChart(mobileFigure) && <ArticleFigure figure={mobileFigure} records={records} source={commandResult.sources[0]}/>} onClear={clear} visit={visit} inline={small} focus={focus} onFocus={highlight}/>}
               {draft && citation && <p className="preview-note">Related work · {sources.length>1 ? sources.map(s=>s.title.replace(" · CV","")).join(" / ") : citation.title.replace(" · CV","")}</p>}
-              {!answered && !query && <div className="prompt-starters"><button key={prompt.key} disabled={routerState==="error"} onClick={()=>tryExample(prompt.text)}>{prompt.text} <ArrowUpRightIcon size={13}/></button></div>}
+              {!answered && !query && <div className="quick-actions">
+                {opening.length===3 && <button className="results-link" onClick={showResults}>See three results <ArrowRightIcon size={15}/></button>}
+                {routerState!=="error" && <div className="prompt-starters"><button key={prompt.key} onClick={()=>tryExample(prompt.text)}>{prompt.text} <ArrowUpRightIcon size={13}/></button></div>}
+              </div>}
               <div className="meta">
                 {loadingPercent!==null ?
                   <span className="router-state loading" role="progressbar" aria-label="Loading local AI files"
-                    aria-valuenow={loadingPercent}><i/>Loading local AI · {loadingPercent}%</span>
+                    aria-valuenow={loadingPercent}><i/>{quickReady ? "Local AI · loading more" : "Loading local AI"} · {loadingPercent}%</span>
                   : <span className={"router-state "+routerState} role="status"><i/>{activity ? activity.text+"…" : ready?"Local AI · runs in this tab":routerStatus}</span>}
                 {routerState==="error" ? <button onClick={activateRouter}>Retry</button> : controls}
               </div>
             </div>
             {small && previousStudy}
-            {!answered && <Award/>}
+            {!answered && award}
+            {!answered && !story && <WaitComparison compact source={wait}/>}
           </section>
 
           <section className="folio" id="work">
@@ -718,13 +874,16 @@ export function App() {
           <ReadingList rows={reading} active={current} visit={visit} learned={reading!==library}/>
         </div>
         {!small && <aside className="margin" aria-label="Supporting evidence" data-exploring={!!(current || draft)}>
-          {proof || (!answered ? featureProof : !activity && (commandResult?.sources?.length ? <Award/> : <div className="reach-out swap"><h2>Ask me directly</h2><p>For details outside the public record, you can reach me by email or on LinkedIn.</p>
+          {proof || (!answered ? featureProof : !activity && (commandResult?.sources?.length ? award :
+            ["cv","experience"].includes(commandResult?.action) ? <CareerLinks/> :
+            commandResult?.action==="start" ? <WaitComparison source={wait}/> : <div className="reach-out swap"><h2>Ask me directly</h2><p>For details outside the public record, you can reach me by email or on LinkedIn.</p>
             <div className="links"><a href={"mailto:"+profile.email}>Email me ↗</a><a href={profile.linkedinUrl}>LinkedIn ↗</a></div>
             {previousStudy}
           </div>))}
         </aside>}
       </div>
-      <Experience order={careerOrder} active={roleEvidence && careerKey} evidence={roleEvidence}/>
+      {away && answered && <button type="button" className="answer-notice" onClick={returnToAnswer}>Read your answer ↑</button>}
+      <Experience hasAnswer={answered} order={careerOrder} active={roleEvidence && careerKey} evidence={roleEvidence}/>
     </main>
     <footer>
       <div className="links">
@@ -732,6 +891,7 @@ export function App() {
         <a href={profile.linkedinUrl}>LinkedIn ↗</a><a href={"mailto:"+profile.email}>Email ↗</a>
       </div>
       <div className="links">
+        <a href="/cv/">HTML CV</a>
         <button type="button" onClick={()=>window.print()}>Print profile</button>
         <a href="https://github.com/ymrohit/ymrohit.github.io">Source ↗</a>
       </div>
@@ -750,7 +910,7 @@ export function App() {
         {panel==="preferences" && <div id="preferences">
           <p>Pause on a project and related work can move up the page. Skimming, opening details, exploring charts and following sources can also change how the next answer looks.</p>
           <p>Questions stay in this tab. The model can refer to eight earlier exchanges. Clear context removes them. Typing previews evidence without training the page on your words.</p>
-          <p>Preferences stay in memory. Reset, turn off or reload to clear them. Your browser can cache public model files.</p>
+          <p>Asking for simpler language or more detail can change the next related answer. Preferences stay in memory. Reset, turn off or reload to clear them. Your browser can cache public model files.</p>
           {connected && format.view.mode!=="balanced" && <p className="view-note">
             {{brief:"Shorter summaries put the results first.",method:"More of the method appears alongside the results.",
               source:"Original sources appear closer to the results.",chart:"Interactive figures take priority when measurements are available."}[format.view.mode]}

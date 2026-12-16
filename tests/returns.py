@@ -14,6 +14,9 @@ CACHE = "ymrohit-public-models"
 FILES = {
     "/v3/" + name
     for name in (
+        "first.bin",
+        "letters.bin",
+        "requests.bin",
         "encoder.onnx",
         "words.bin",
         "planner.onnx",
@@ -101,7 +104,7 @@ def journey(browser):
     counts = Counter(path for path in requests if path in FILES)
     assert counts == Counter(FILES), counts
     assert not errors, errors
-    print(url, "five navigations", sizes, "total", sum(sizes), "eight public binaries verified")
+    print(url, "five navigations", sizes, "total", sum(sizes), "all public binaries verified")
     assert 0 < sizes[0] and sum(sizes) < LIMIT
 
     if LOCAL:
@@ -141,6 +144,9 @@ def stalled_download(browser):
     held = []
     planner = "/v3/planner.onnx"
     page.route("**" + planner, lambda route: held.append(route), times=1)
+    # Keep the optional reader unavailable until the retry, so the
+    # unanswered queue and bulk progress counter can both be exercised.
+    page.route("**/first-reader.js*", lambda route: route.abort(), times=1)
     page.goto(url)
     field = page.locator("#profile-prompt")
     text = "What are your strengths?"

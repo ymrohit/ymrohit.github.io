@@ -30,6 +30,7 @@ def arrays(
     interview,
     resolve_sets,
     indexes,
+    visitor=False,
 ):
     cases, docs, emb = prepare(
         seed,
@@ -43,6 +44,7 @@ def arrays(
         interview,
         resolve_sets,
         indexes,
+        visitor,
     )
     text = sorted({q for q, t, h in cases} | {p for q, t, h in cases for p, ids in h} | {""})
     vocab = {q: i for i, q in enumerate(text)}
@@ -91,7 +93,7 @@ def trained(name):
     return net.eval(), data
 
 
-def export(names, file):
+def export(names, file, refinement_at=0):
     members = []
     info = []
     for name in names:
@@ -104,7 +106,18 @@ def export(names, file):
                 if data.get(key) is not None
             }
         )
-    net = Stack(members).cpu().eval()
+    class CheckedStack(nn.Module):
+        """Keep independent scores for the initial reader and its refinement."""
+        def __init__(self):
+            super().__init__()
+            self.first = Stack(members[:refinement_at])
+            self.review = Stack(members[refinement_at:])
+
+        def forward(self, q, d, h, p, t):
+            return (*self.first(q,d,h,p,t), *self.review(q,d,h,p,t))
+
+    assert 0 <= refinement_at < len(members)
+    net = (CheckedStack() if refinement_at else Stack(members)).cpu().eval()
 
     def sample(s):
         return (
@@ -117,7 +130,7 @@ def export(names, file):
 
     inputs = sample(87)
     keys = ["query", "records", "questions", "history", "turns"]
-    outputs = ["ranking", "choice"]
+    outputs = ["ranking", "choice"] + (["revision", "proposal"] if refinement_at else [])
     torch.onnx.export(
         net,
         inputs,
@@ -130,19 +143,18 @@ def export(names, file):
             "records": {0: "sources"},
             "history": {3: "sources"},
             "ranking": {1: "sources"},
+            **({"revision": {1: "sources"}} if refinement_at else {}),
         },
     )
     pack(file, linear_only=True)
     rt = session(file)
     for s in [27, 87, 100, 108, 118]:
         inputs = sample(s)
-        a, b = rt.run(None, {k: x.numpy() for k, x in zip(keys, inputs)})
-        assert (
-            a.shape == (1, s)
-            and b.shape == (1, 5)
-            and np.isfinite(a).all()
-            and np.isfinite(b).all()
-        )
+        generated = rt.run(None, {k: x.numpy() for k, x in zip(keys, inputs)})
+        assert len(generated) == len(outputs)
+        for a,b in zip(generated[::2],generated[1::2]):
+            assert a.shape == (1,s) and b.shape == (1,5)
+            assert np.isfinite(a).all() and np.isfinite(b).all()
     # Verify relative addressing after export, including non-empty histories
     # of every length. This test is independent of the training loss.
     with torch.inference_mode():
@@ -154,13 +166,14 @@ def export(names, file):
         for n in range(WINDOW + 1):
             t = (ids < n)[None].float()
             inputs = (q, d, h, p * t[:, :, None, None], t)
-            scores, action = net(*inputs)
-            a, b = rt.run(None, {k: x.numpy() for k, x in zip(keys, inputs)})
-            # Logits drift a little due to packing. Check for excessive error.
-            if np.max(abs(b - action.numpy())) > 2 or np.max(abs(a - scores.numpy())) > 2:
-                raise ValueError(f"Excessive logit drift after compression at {n} turns")
+            expected = net(*inputs)
+            generated = rt.run(None, {k: x.numpy() for k, x in zip(keys, inputs)})
+            for label,actual,wanted in zip(outputs,generated,expected):
+                if np.max(abs(actual - wanted.numpy())) > 2:
+                    raise ValueError(f"Excessive {label} drift after compression at {n} turns")
     details = dict(
         members=info,
+        **({"refinement_at":refinement_at} if refinement_at else {}),
         sha256=hashlib.sha256(file.read_bytes()).hexdigest(),
         bytes=file.stat().st_size,
         window=WINDOW,
@@ -175,7 +188,7 @@ def run(a):
     torch.set_num_threads(4)
     torch.backends.cuda.matmul.allow_tf32 = True
     if a.combine:
-        export(a.combine, WORK / (a.name + ".onnx"))
+        export(a.combine, WORK / (a.name + ".onnx"),a.refinement_at)
         return
     data = arrays(
         a.dialogues,
@@ -189,6 +202,7 @@ def run(a):
         a.interview,
         a.resolve_sets,
         a.indexes,
+        a.visitor,
     )
     inputs, ids, turns, targets, reader, emb, docs = data
     if a.open_world:
@@ -296,12 +310,14 @@ if __name__ == "__main__":
     parser.add_argument("--interview", action="store_true")
     parser.add_argument("--resolve-sets", action="store_true")
     parser.add_argument("--indexes", action="store_true")
+    parser.add_argument("--visitor", action="store_true")
     parser.add_argument("--initial", help="Existing checkpoint to continue on the extended data")
     parser.add_argument("--open-world", action="store_true")
     parser.add_argument("--robust", action="store_true")
     parser.add_argument("--joint", action="store_true")
     parser.add_argument("--extended", action="store_true")
     parser.add_argument("--combine", nargs="+")
+    parser.add_argument("--refinement-at",type=int,default=0)
     parser.add_argument("--seed", type=int, default=491)
     parser.add_argument("--dialogues", type=int, default=219)
     parser.add_argument("--width", type=int, default=96)

@@ -1,0 +1,96 @@
+plain|Can I get an easier explanation than that?
+plain|I still have absolutely no clue
+plain|drop all the tech talk will you
+plain|talk to me as if ive only just started
+plain|I'm a complete beginner. Go back a step
+plain|dont know those words at all
+plain|same thing in words a kid might use
+plain|ok but english please
+plain|No idea what any of those acronyms mean
+plain|break that down one bit at a time
+plain|That answer is over my head
+plain|can u make it easy for me
+plain|come again? that was far too complicated
+plain|can you put your last reply more simply
+plain|i'm not from an IT background so please reword that
+plain|can you spell out what you just said for my boss
+plain|explain the above for somebody who has never written code
+plain|make sense of that for a total newbie please
+plain|huh i still don't follow
+plain|All those long words are confusing me
+plain|less engineer speak pls
+plain|Could you rephrase the last bit for a teenager?
+plain|uh no i am a beginner
+plain|give me the nonexpert version
+plain|what are you on about mate?
+plain|explain it to my gran
+plain|lost. try again with small words
+plain|run that by me in ordinary language
+plain|simplfy that answer plz
+plain|no clue what u mean by that
+plain|translate all of that into human language
+plain|In terms a normal customer could understand?
+other|Can you explain how the Halo work relates to KernelSmith?
+other|Describe Dax to someone who is new to your company
+other|In simple English, what are your greatest achievements?
+other|i don't know where to start
+other|how can i ask you a question
+other|I do not understand this website's controls
+other|I'm still confused about your actual job title
+other|I'm a beginner in Python, how do I learn?
+other|I know nothing about GPUs. Did you ever work at NVIDIA?
+other|Can a non programmer get a job in QA?
+other|why isn't a homepage enough?
+other|I was lost in Birmingham once, is that near you?
+other|My kid needs help with maths
+other|Explain Newton's third law without big words
+other|can i use plain English here
+other|You have a typo. Please fix the site
+other|what are your biggest wins in plain words?
+other|can i get an easier way to contact you
+other|tell me more about the measurements
+other|Give me another example
+other|What were the downsides?
+other|so is that good or bad
+other|what was the role called on your CV
+other|who did you report to
+other|what were the previous two jobs
+other|give it to me in Spanish
+other|thats very clear thank you
+other|i dont agree
+other|Did you really do all that?
+other|not convinced thats correct
+other|Can you prove any of this?
+other|where did you get this from
+other|where should i click to see your work
+other|so are you free next month?
+other|What does football mean to you?
+other|whats your take on GPT 5?
+other|are you based in Wales
+other|what else have you written
+other|What is the first thing a beginner should read?
+other|Got a link to that?
+other|how did you do the comparison
+other|Give me an easier coding challenge
+other|Why don't you just explain how to run Halo?
+other|Explain exactly how the time measurements were taken
+other|I don't understand where I should send the contract
+other|Simplify this fraction for a six year old
+other|can you explain my job description to me?
+other|i have been trying to understand what role you want
+other|can you do my homework instead
+other|do you like kids?
+other|I don't know you. Why should I hire you?
+other|translate this into hindi
+other|show the chart in more detail
+other|Which part is your own work?
+other|I'm not a developer, can I still hire you?
+other|do you have a beginner's guide to PyTorch
+other|I have no idea how to use Excel
+other|can i see your cv as a pdf
+other|I need something simpler than Slack. What else can we use?
+other|i dont understand why it lost accuracy
+other|what did your previous boss say
+other|Will you need sponsorship?
+other|where do the source numbers come from
+other|how much time do you actually save

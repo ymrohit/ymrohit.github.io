@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { byId, selectedWork } from "../src/data.js";
 import { escape, studyFigures } from "./study-figures.mjs";
-import { profileHtml } from "./profile.mjs";
+import { profileHtml, cvHtml } from "./profile.mjs";
 
 // Only aggregate results reach the interactive page. The full per-question
 // evaluation, model hashes and predictions stay in the public source tree.
@@ -19,11 +19,11 @@ export const interview = {before, now, reportUrl};
 const studies = {
   "profile-reasoner": [
     "Can a portfolio follow a conversation?",
-    `Ask for my strengths, pick the second one and change the subject. A MiniLM encoder represents each question as a vector. An attention model reads up to ${dialogue.window} previous exchanges in the order you saw them. It can select up to three of ${evidence.length} public records, decline the question or consult a more detailed reader. That reader uses ${manifest.planners.length} planners, each reusing a transformer block four times over ${coreCount} core records. A small GRU assembles some answers from checked phrases. The others quote the evidence directly.`,
-    `I compared the previous and current versions in Chrome on ${now.total} questions across ${conversations} conversations I set aside from training. The new version matched the expected sources or declined correctly ${now.exact} times, up from ${before.exact}. It declined ${now.correct_declines} of ${now.unsupported} unsupported requests. Both the models and records changed. I wrote the reference answers, and other choices can be reasonable. The test measures evidence selection. It cannot judge the quality of the prose.`,
+    `Ask for my strengths, choose the second result and ask why it matters. A small reader can answer clear questions and some follow-ups while the full model loads. The full reader uses MiniLM and two groups of attention models to compare your question with ${evidence.length} public records and up to ${dialogue.window} earlier exchanges. For a closer reading, ${manifest.planners.length} planners reuse a transformer block four times over ${coreCount} core records. The site cites up to three sources or says when it lacks evidence. I wrote the plain-language explanations and linked each to the version of the source I used.`,
+    `I ran both versions in Chrome on ${now.total} questions across ${conversations} scripted conversations. I used the same public claims and reference sets throughout. The new version matched my sources or declined correctly ${now.exact} times, up from ${before.exact}. It declined ${now.correct_declines} of ${now.unsupported} unsupported requests. I used these questions during development and excluded exact wording from training. They measure source selection. They can’t tell me how helpful a person found an answer.`,
     "Let the model load, disconnect the network and ask about Halo. Follow up about warm throughput. Then go back to your first answer and try a different question. Clear context discards the conversation. External evidence links need a connection.",
     "/#reasoner", "Ask about my work",
-    "A logistic model learns which subjects you explore. A second model uses recursive least squares to estimate whether you prefer short answers, detailed methods, source links or charts. Opening a reference carries more weight than a pause. The page can reorder examples and give a chart more room on the next answer. The cited set stays fixed. Questions and preferences stay in this tab. Adaptive view lets you turn off or clear preferences. Reloading clears both.",
+    "A logistic model learns which subjects you explore. A second model uses recursive least squares to estimate whether you prefer short answers, detailed methods, source links or charts. Opening a reference carries more weight than a pause. Choosing a simpler explanation can bring it forward on a related topic. The page can reorder examples or give a chart more room on the next answer. The cited set stays fixed. Questions and preferences stay in this tab. Adaptive view lets you turn off or clear preferences. Reloading clears both.",
   ],
   "ouroboros-kernelsmith": [
     "Can a model write faster GPU kernels?",
@@ -110,6 +110,11 @@ export function studiesPlugin() {
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
+        if (["/cv","/cv/"].includes(req.url.split("?")[0])) {
+          const template = readFileSync("index.html","utf8").replace("</head>",'<link rel="stylesheet" href="/src/styles.css"><link rel="stylesheet" href="/src/print.css"></head>');
+          res.setHeader("Content-Type","text/html; charset=utf-8");
+          return res.end(cvHtml(template,evidence));
+        }
         const id = req.url.match(/^\/work\/([^/]+)\/?$/)?.[1];
         if (!selectedWork.includes(id)) return next();
         const html = readFileSync("index.html", "utf8").replace("</head>",'<link rel="stylesheet" href="/src/styles.css"><link rel="stylesheet" href="/src/portfolio.css"></head>');
@@ -124,6 +129,8 @@ export function studiesPlugin() {
         mkdirSync(path,{recursive:true});
         writeFileSync(path+"/index.html",caseHtml(id,template));
       }
+      mkdirSync(dir+"/cv",{recursive:true});
+      writeFileSync(dir+"/cv/index.html",cvHtml(template,evidence));
       writeFileSync(dir+"/index.html", profileHtml(template,evidence));
     }
   };

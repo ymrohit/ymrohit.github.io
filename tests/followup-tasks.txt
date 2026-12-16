@@ -1,0 +1,10 @@
+example|give me a real example
+impact|why should i care?
+lost|you lost me
+meaning|so what?
+plain|i dont get it. explain like im 5
+repeat|can you say that in plain english?
+source|where can i check that myself?
+trust|how do i know that's true?
+use|what does that mean for an ordinary person?
+words|simpler please

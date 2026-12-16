@@ -8,7 +8,8 @@ const QUERY = 98, DOC = 80, WIDTH = 384;
 const post = (type, fields) => self.postMessage({ type, ...fields });
 const tensor = (data, shape) => new ort.Tensor("float32", data, shape);
 const indices = (data, shape) => new ort.Tensor("int64", BigInt64Array.from(data, BigInt), shape);
-let state;
+let state, early;
+const readers = import("./first-reader.js"+self.location.search).catch(()=>null);
 
 async function asset(name) {
   const response = await fetch(new URL("./v3/" + name, self.location.href), { cache:"no-cache" });
@@ -202,8 +203,10 @@ function binaryLoader(fingerprints) {
 
 // Deliver the verified public text independently of the model download.
 // A slow connection must not prevent someone from following a chart link.
-async function evidence() {
-  const docs=await (await asset("evidence.json")).json();
+async function evidence(revision) {
+  const bytes=await (await asset("evidence.json")).arrayBuffer();
+  const docs=JSON.parse(new TextDecoder().decode(bytes));
+  const current=!!revision && await digest(bytes).catch(()=>"")===revision;
   if (!docs.length || new Set(docs.map(d=>d.id)).size!==docs.length)
     throw Error("Inconsistent public records");
   // Never draw a number after the underlying statement has been replaced.
@@ -214,6 +217,13 @@ async function evidence() {
       delete doc.facet;
     }
   }
+  // A changed claim or URL also invalidates all of its edited readings.
+  await Promise.all(docs.filter(d=>d.plain).map(async d=>{
+    const {text,why,example,digest:expected}=d.plain;
+    const input=JSON.stringify([d.id,d.title,d.text,d.url,text,why,example]);
+    const actual=await digest(new TextEncoder().encode(input)).catch(()=>"");
+    if (!actual || actual!==expected || ![text,why,example].every(s=>typeof s==="string" && s)) delete d.plain;
+  }));
   const refs=new Map(docs.map(d=>[d.id,[d.id,d.title,d.text,d.url]]));
   await Promise.all(docs.filter(d=>d.visual?.figure).map(async d=>{
     const {figure,requires,signature}=d.visual;
@@ -223,13 +233,37 @@ async function evidence() {
     delete d.visual.requires;
     delete d.visual.signature;
   }));
-  post("evidence",{records:docs.map(({id,title,text,url,facet,visual,feature})=>({id,title,text,url,facet,visual,feature}))});
-  return docs;
+  for (const doc of docs) if (!doc.plain) delete doc.feature;
+  post("evidence",{current,records:docs.map(({id,title,text,url,facet,visual,feature,plain,excerpt})=>({id,title,text,url,facet,visual,feature,plain,excerpt}))});
+  return {docs,current};
 }
 
-async function load(catalog = [], fingerprints) {
+async function load(catalog = [], fingerprints, revision) {
   post("progress", { stage: "loading", text: "Loading the local model" });
   const binary = binaryLoader(fingerprints);
+  const vocabulary = asset("vocab.txt").then(r=>r.text());
+  const lexicon = vocabulary.then(text=>new Map(text.trimEnd().split(/\r?\n/).map((word,i)=>[word,i])));
+  const records = evidence(revision);
+  // Give the small reader the link first. Neither a missing file nor a
+  // stalled optional download can hold up the complete reader indefinitely.
+  const boot = Promise.all([records,lexicon,readers,binary("v3/first.bin")]).then(
+    ([{docs,current},vocab,lib,buffer])=>{
+      if (!lib || !current) return;
+      early={docs,vocab,read:lib.firstReader(buffer,docs),confident:lib.confident};
+      post("quick-ready",{});
+    }
+  ).catch(()=>{early=null;});
+  let timer;
+  await Promise.race([boot,new Promise(resolve=>{timer=setTimeout(resolve,3400);})]);
+  clearTimeout(timer);
+  const modes=Promise.all([readers,binary("v3/requests.bin")])
+    .then(([lib,buffer])=>lib?.responseMode(buffer)).catch(()=>null);
+  const auxiliary = Promise.all([readers,binary("v3/letters.bin"),records])
+    .then(([lib,buffer,{docs,current}])=>current && lib ? {
+      score:lib.firstReader(buffer,docs),rescue:lib.rescue
+    } : null).catch(()=>null);
+  const spelling = Promise.all([import("./spelling.js"+self.location.search),asset("spelling.json").then(r=>r.json()),lexicon])
+    .then(([lib,counts,vocab])=>lib.spellingGuide(counts,vocab.keys())).catch(()=>null);
   const runtime = binary("vendor/onnxruntime/ort-wasm-simd-threaded.wasm").then(bytes => {
     ort.env.wasm.wasmBinary = new Uint8Array(bytes);
   });
@@ -238,30 +272,30 @@ async function load(catalog = [], fingerprints) {
     const hash = fingerprint ? await digest(bytes) : "";
     return {session:await ort.InferenceSession.create(bytes, options),hash};
   };
-  const [vocabulary, weights, docs, base, plan, language, grammar, projection, snapshot, conversation] = await Promise.all([
-    asset("vocab.txt").then(r => r.text()),
+  const [words, weights, {docs}, base, plan, language, grammar, projection, snapshot, conversation, chooseMode, assist, suggest] = await Promise.all([
+    vocabulary,
     binary("v3/words.bin"),
-    evidence(),
+    records,
     network("encoder.onnx",true), network("planner.onnx"), network("writer.onnx"),
     asset("writer.json").then(r => r.json()),
     network("related.onnx",true).catch(()=>({session:null,hash:""})),
     binary("v3/memory.bin").catch(()=>null),
-    network("dialogue.onnx"),
+    network("dialogue.onnx"),modes,auxiliary,spelling,
   ]);
   ort.env.wasm.wasmBinary = undefined;
   const {session:encoder} = base, {session:planner} = plan;
   const {session:writer} = language, {session:related} = projection;
-  const vocab = new Map(vocabulary.trimEnd().split(/\r?\n/).map((word, i) => [word, i]));
+  const vocab = await lexicon;
   const table = new Uint8Array(weights);
   if (table.length !== vocab.size * WIDTH / 32 * 18)
     throw Error("Inconsistent model assets");
-  const key = await memoryKey(vocabulary, table, docs, catalog, [base.hash, projection.hash]).catch(()=>"");
+  const key = await memoryKey(words, table, docs, catalog, [base.hash, projection.hash]).catch(()=>"");
   const cache = await unpack(snapshot,key).catch(()=>null);
   post("progress", {stage:"loading",text:cache ? "Reading public evidence" : "Encoding public evidence"});
   const {inputs, vectors:prepared} = await memory(docs, vocab, encoder, table, catalog, cache);
   const raw = new Float32Array(docs.length*WIDTH);
   docs.forEach((_,i)=>raw.set(pool(inputs.dh.data,inputs.d.data.subarray(i*DOC,(i+1)*DOC),i*DOC),i*WIDTH));
-  state = {vocab,table,docs,encoder,planner,writer,grammar,inputs,related,key,
+  state = {vocab,table,docs,chooseMode,assist,suggest,encoder,planner,writer,grammar,inputs,related,key,
     dialogue:conversation.session,records:tensor(raw,[docs.length,WIDTH]),
     core:coreMemory(docs,inputs),turnVectors:new Map()};
   if (catalog.length) {
@@ -463,30 +497,150 @@ async function discuss(vector,previous) {
   const values={query:tensor(vector,[1,WIDTH]),questions:tensor(questions,[1,WINDOW,WIDTH]),
     history:tensor(history,[1,WINDOW,3,count]),turns:tensor(turns,[1,WINDOW])};
   try {
-    const {ranking,choice}=await dialogue.run({...values,records});
+    const outputs=await dialogue.run({...values,records});
     try {
-      if (!ranking.data.every(Number.isFinite) || !choice.data.every(Number.isFinite))
-        throw Error("Invalid conversation output");
-      // A joint decision between accepting the original plan, declining or
-      // selecting a set of one to three records from the entire memory.
-      const decision=choice.data.indexOf(Math.max(...choice.data));
-      if (decision===0) return null;
-      const ordered=Array.from(docs,(_,i)=>i).sort((a,b)=>ranking.data[b]-ranking.data[a]);
-      return ordered.slice(0,decision-1).map(i=>docs[i]);
-    } finally {ranking.dispose();choice.dispose();}
+      const {ranking,choice,revision,proposal}=outputs;
+      function read(scores,decision) {
+        if (scores.length!==count || decision.length!==5 ||
+            !scores.every(Number.isFinite) || !decision.every(Number.isFinite))
+          throw Error("Invalid conversation output");
+        const n=decision.indexOf(Math.max(...decision))-1;
+        if (n<=0) return {sources:n===0 ? [] : null};
+        const ordered=Array.from(docs,(_,i)=>i).sort((a,b)=>scores[b]-scores[a]);
+        const sources=ordered.slice(0,n).map(i=>docs[i]);
+        const gap=scores[ordered[n-1]]-scores[ordered[n]];
+        const score=decision[n+1];
+        const confidence=1/decision.reduce((sum,x)=>sum+Math.exp(x-score),0);
+        return {sources,gap,confidence};
+      }
+      const first=read(ranking.data,choice.data);
+      const second=revision && proposal && read(revision.data,proposal.data);
+      return {first:first.sources,second};
+    } finally {Object.values(outputs).forEach(t=>t.dispose());}
   } finally {Object.values(values).forEach(v=>v.dispose());}
+}
+
+// Only revise a choice when the second ensemble separates its entire set
+// from the next record. Narrowing a comparison requires stronger evidence.
+function reconsider(sources,review,contextual) {
+  if (!review?.sources?.length) return sources;
+  // Check set size as well as separation. A confidence below two to
+  // one is too uncertain to add claims to an existing answer.
+  if (sources.length && review.sources.length>sources.length && review.confidence<2/3) return sources;
+  // Direct questions carry no conversational evidence. Ask for a
+  // tenfold lead there, allowing context to break a closer decision.
+  const margin=review.sources.length<sources.length ? 8 : contextual ? 2 : Math.log(10);
+  return review.gap>=margin ? review.sources : sources;
+}
+
+// Validate the whole input on both paths. Never return an answer to a prefix.
+function issue(question,tokens) {
+  if (question.length>400 || tokens.length>QUERY-2) return "That’s too much for one question. Split it into shorter parts and try again.";
+  if (!tokens.length || tokens.every(t=>t===100)) return "Try a question about Rohit’s work in words.";
+}
+
+// The token model may separate two self-contained questions. Only compose
+// in input order when each has independent evidence. Descriptive phrases
+// and conjunctions within a topic retain the whole-question prediction.
+function separate(answer,auxiliary) {
+  if (!answer?.clauses) return;
+  const parts=answer.clauses.map(early.read);
+  if (parts.some(p=>p.refusal>.95)) return {outside:true};
+  const records=parts.map(p=>p.scores[0].record);
+  if (records[0]===records[1]) return;
+  if (!parts.some(p=>p.count===1 && early.confident(p))) return;
+  if (!auxiliary && parts.some(p=>p.count!==1 || !early.confident(p))) return {defer:true};
+  for (let i=0;i<parts.length;i++) {
+    const p=parts[i];
+    if (p.count===1 && early.confident(p)) continue;
+    if (!auxiliary || !p.count || p.agreement<2 || p.refusal>.05 || p.probability<.65) return;
+    const alt=auxiliary.score(answer.clauses[i]);
+    if (p.count!==alt.count) return;
+    if (p.count===1) {
+      if (p.scores[0].score<.48 || !early.confident(alt) || alt.scores[0].record!==records[i]) return;
+      continue;
+    }
+    // One specific request alongside an overview. Both readers must
+    // independently include the selected example in their proposed sets.
+    if (p.probability<.8 || alt.probability<.8 || alt.refusal>.05 || alt.agreement<2) return;
+    const supported=new Map(p.scores.slice(0,p.count).map(({record,score})=>[record,score]));
+    // If one record already covers both clauses, leave the choice to the
+    // whole-question model. Otherwise an elaboration can add a false topic.
+    if (supported.has(records[1-i]) && alt.scores.slice(0,alt.count).some(s=>s.record===records[1-i])) return;
+    const best=alt.scores.slice(0,alt.count).filter(s=>supported.has(s.record))
+      .map(s=>({record:s.record,mean:(s.score+supported.get(s.record))/2}))
+      .sort((a,b)=>b.mean-a.mean)[0];
+    if (!best || best.mean<.48) return;
+    records[i]=best.record;
+  }
+  if (records[0]===records[1]) return;
+  return {records};
+}
+
+// A short first turn or an unambiguous request to reread its evidence can
+// finish before the ONNX runtime loads. All other dialogue waits.
+function quick({id,question,history=[],priorIds=[]}) {
+  const start=performance.now();
+  const later={id,deferred:true};
+  if (!early) return later;
+  const inputIssue=issue(question,wordpiece(early.vocab,question));
+  if (inputIssue) return {id,inputIssue,sources:[],answer:inputIssue};
+  const answer=early.read(question);
+  if (history.length || priorIds.length) {
+    const {reference,length,missing}=answer;
+    // Confident topic changes must never take the previous answer's
+    // citations. A position, comparison or older reference needs history.
+    if (!reference || reference.confidence<.95 || length>14 || missing ||
+        answer.clauses || early.confident(answer)) return later;
+    const ids=history.at(-1)?.sources ?? priorIds;
+    if (ids.length<1 || ids.length>3 || new Set(ids).size!==ids.length) return later;
+    const records=ids.map(key=>early.docs.find(row=>row.id===key));
+    if (records.some(row=>!row?.plain)) return later;
+    const {action}=reference;
+    const key={plain:"text",why:"why",example:"example"}[action];
+    const sources=records.map(row=>({...row,mode:key ? action : "source",
+      sentence:key ? row.plain[key] : row.text,excerpt:undefined}));
+    return {id,sources,answer:sources.map(d=>d.sentence).join(" "),primary:sources[0].id,
+      action,early:true,passes:0,corpusSize:early.docs.length,latencyMs:Math.round(performance.now()-start)};
+  }
+  const split=separate(answer);
+  if (split?.outside || split?.defer || (!split && !early.confident(answer))) return later;
+  const selected=split?.records ?? answer.scores.slice(0,answer.count).map(s=>s.record);
+  const define=selected.length===1 && answer.definition>.9 && !!selected[0].plain;
+  const sources=selected.map(record=>({
+    ...record, sentence:define ? record.plain.text : record.text,mode:define ? "plain":"source",
+    excerpt:define ? undefined : record.excerpt,
+  }));
+  return {id,sources,answer:sources.map(d=>d.sentence).join(" "),primary:sources[0]?.id,
+    action:define ? "define" : !sources.length ? answer.action : undefined,early:true,ordered:!!split,passes:0,
+    corpusSize:early.docs.length,latencyMs:Math.round(performance.now()-start)};
+}
+
+// Early and directly opened evidence may have no MiniLM vector yet. Recover
+// the visible, submitted turns on demand. A draft never enters this memory.
+async function recover(previous) {
+  const {turnVectors,vocab,encoder,table}=state;
+  for (const {id,question} of previous.slice(-WINDOW)) {
+    if (!id || turnVectors.has(id) || !question || question.length>400) continue;
+    const tokens=wordpiece(vocab,question);
+    if (issue(question,tokens)) continue;
+    const row=pad(tokens,tokens.length+2);
+    const hidden=await encode(encoder,table,[row],row.length);
+    try { turnVectors.set(id,pool(hidden.data,row,0)); }
+    finally { hidden.dispose(); }
+  }
 }
 
 async function ask({id,question,priorIds=[],history=[],type}) {
   const start = performance.now();
   const {vocab,table,docs,encoder,inputs}=state;
-  let primary;
+  let primary, action, inputIssue, suggestion, ordered=false;
   const finish = (answer, sources = [], passes = 0) => ({
-    id, answer, sources, passes, primary, corpusSize: docs.length, latencyMs: Math.round(performance.now() - start),
+    id, answer, sources, passes, primary, action, inputIssue, suggestion, ordered, corpusSize: docs.length, latencyMs: Math.round(performance.now() - start),
   });
   const tokens = wordpiece(vocab, question);
-  if (tokens.length > QUERY - 2) return finish("That question is too long for the local model. Try one part at a time.");
-  if (!tokens.length || tokens.every(t => t === 100)) return finish("Please ask a question about Rohit’s work.");
+  inputIssue=issue(question,tokens);
+  if (inputIssue) return finish(inputIssue);
   const length = tokens.length + 2;
   const row = pad(tokens, length);
   post("progress", { id, stage: "encoding", text: "Reading your question" });
@@ -496,13 +650,16 @@ async function ask({id,question,priorIds=[],history=[],type}) {
   post("progress", {id,stage:"reasoning",text:previous.length?"Following the discussion":"Comparing sources"});
   let sources,passes=0;
   try {
-    sources=await discuss(vector,previous);
+    if (type==="ask") await recover(previous);
+    const {first,second}=await discuss(vector,previous);
+    sources=first;
     // An empty selection is a learned refusal. Only a deliberate deferral
     // calls the token-level reader, which reuses a block for four passes.
     if (sources===null) {
       passes=4;
       sources=await original(row,qh,priorIds);
     }
+    sources=reconsider(sources,second,previous.length>0);
   } finally { qh.dispose(); }
   if (type==="ask") {
     const previousIds=new Set(previous.map(t=>t.id));
@@ -510,9 +667,65 @@ async function ask({id,question,priorIds=[],history=[],type}) {
     state.turnVectors.set(id,vector);
     while (state.turnVectors.size>WINDOW) state.turnVectors.delete(state.turnVectors.keys().next().value);
   }
+  // When there is no new selection, a fully covered, short reference can
+  // corroborate the full reader. Scope checks still have priority.
+  const reread=previous.length && !sources.length && early?.read(question);
+  const vote=reread && !reread.missing && !reread.clauses && reread.length<=14 && reread.reference;
+  const request=state.chooseMode?.(vector,vote);
+  // Assess scope independently of both the result and the wording task.
+  // Requests outside this profile must not borrow the previous claim.
+  const short=early && !previous.length && early.read(question);
+  const split=separate(short,state.assist);
+  if (split?.outside) {
+    if (type==="preview") return {id,supporting:[]};
+    return finish("The public profile doesn’t cover every part of that question. Try asking about one part at a time.",[],passes);
+  }
+  if (request==="unsupported") {
+    if (type==="preview") return {id,supporting:[]};
+    return finish("I couldn’t find enough evidence in Rohit’s public profile to answer that.",[],passes);
+  }
+  if (type==="ask" && state.suggest) {
+    const edit=state.suggest(question);
+    if (edit!==question && edit.length<=400) suggestion=edit;
+  }
+  if (state.assist && !previous.length) {
+    const opinion=state.assist.score(question);
+    // The two small readers rely on different representations of a word.
+    // Agreement may recover a missed first topic. A narrower result never
+    // replaces the full planner's comparison or a contextual reference.
+    const sameSet=short && short.count===opinion.count && short.count>0 &&
+      short.scores.slice(0,short.count).every(({record})=>
+        opinion.scores.slice(0,opinion.count).some(other=>other.record===record));
+    if (sameSet && early.confident(opinion) && short.count>=sources.length &&
+        (early.confident(short) || (!sources.length && short.agreement===3 && !short.missing))) {
+      sources=opinion.scores.slice(0,opinion.count).map(row=>row.record);
+    } else if (!sources.length || suggestion) {
+      const corroborated=sameSet && short.probability>.85 && short.refusal<.01 && short.agreement>=2;
+      const recovery=state.assist.rescue(opinion,!!sources.length,!!suggestion,corroborated);
+      if (recovery && recovery.length>=sources.length) sources=recovery;
+    }
+  }
+  const pair=split?.records;
+  // Never shrink a comparison, reverse a refusal, or drop an existing
+  // citation in order to answer a perceived second part.
+  ordered=!!(pair && sources.length && sources.every(s=>pair.includes(s)));
+  if (ordered) sources=pair;
+  const recent=previous.at(-1)?.sources || [];
+  const prior=recent.map(key=>docs.find(doc=>doc.id===key)).filter(Boolean);
+  const follow=prior.length && ["plain","why","proof","example","method"].includes(request);
+  if (follow) {
+    sources=prior;
+    action=request;
+  } else if (request==="define" || (!request && sources.length===1 && short?.definition>.9 && sources[0].plain)) action="define";
+  else if (["cv","start","experience","reset","back"].includes(request) &&
+      (!sources.length || ["cv","experience","start","reset"].includes(request) || !previous.length)) {
+    action=request;
+    sources=[];
+  }
   // Choose the most relevant *cited* passage for a companion visual.
   // Never expose query embeddings to the page or update weights from a draft.
-  if (sources.length) {
+  if (follow || ordered) primary=sources[0].id;
+  else if (sources.length) {
     const [questionVector, ...items] = await project([vector, ...sources.map(source=>{
       const i = docs.indexOf(source) * DOC;
       return pool(inputs.dh.data, inputs.d.data.subarray(i,i+DOC), i);
@@ -522,16 +735,24 @@ async function ask({id,question,priorIds=[],history=[],type}) {
     primary = sources[0].id;
   }
   if (type === "preview") return { id, primary, supporting:sources.map(s=>s.id) };
+  if (!sources.length && action && action!=="define") return finish("",[],passes);
   if (!sources.length) return finish("I couldn’t find enough evidence in Rohit’s public profile to answer that.", [], passes);
   post("progress", { id, stage: "writing", text: "Composing the answer" });
   const cited = [];
-  for (const doc of sources) cited.push(await realize(doc, cited.at(-1)));
+  for (const doc of sources) {
+    const mode=action==="define" ? "plain" : action;
+    const key={plain:"text",why:"why",example:"example"}[mode];
+    const sentence=doc.plain?.[key];
+    if (sentence) cited.push({...doc,sentence,mode,excerpt:undefined});
+    else if (follow) cited.push({...doc,sentence:doc.text,mode:"source",excerpt:undefined});
+    else cited.push(await realize(doc,cited.at(-1)));
+  }
   return finish(cited.map(s => s.sentence).join(" "), cited, passes);
 }
 
 async function handle(data) {
   try {
-    if (data.type === "load") await load(data.catalog,data.fingerprints);
+    if (data.type === "load") await load(data.catalog,data.fingerprints,data.revision);
     if (data.type==="forget") state?.turnVectors.clear();
     if (data.type === "ask" || data.type === "preview") post("answered", await ask(data));
   } catch (error) {
@@ -542,5 +763,11 @@ async function handle(data) {
 // Keep preview and answer inference serial on the same WASM instance.
 let pending = Promise.resolve();
 self.addEventListener("message", ({ data }) => {
+  if (data.type==="quick") {
+    // This path owns no ONNX session and must not join its loading queue.
+    try { post("answered",quick(data)); }
+    catch { post("answered",{id:data.id,deferred:true}); }
+    return;
+  }
   pending = pending.then(() => handle(data));
 });

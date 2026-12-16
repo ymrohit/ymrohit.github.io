@@ -16,7 +16,7 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 from probe import probe, read, url
 
-BEFORE = "de903129e37a25f89338d6d28f105fa0ad465e67"
+BEFORE = "05560602e73a4241d2d4b663b53363706ce22d41"
 QUESTIONS = "tests/recruiters.txt"
 DIGEST = "04a5a53df9f6181bc34cb485b3247f50be7d3edb120ecbd22442e9ada14ec8c1"
 FRESH_QUESTIONS = "tests/field.txt"
@@ -31,7 +31,15 @@ assets = {
     "writer": "v3/writer.onnx",
     "grammar": "v3/writer.json",
 }
-extra = {"related": "v3/related.onnx", "memory": "v3/memory.bin", "dialogue": "v3/dialogue.onnx"}
+assets.update(related="v3/related.onnx", memory="v3/memory.bin", dialogue="v3/dialogue.onnx")
+extra = {
+    "firstReader": "first-reader.js",
+    "spelling": "spelling.js",
+    "first": "v3/first.bin",
+    "letters": "v3/letters.bin",
+    "request": "v3/requests.bin",
+    "frequencies": "v3/spelling.json",
+}
 
 
 def stats(rows):

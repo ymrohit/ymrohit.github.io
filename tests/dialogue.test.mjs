@@ -22,12 +22,13 @@ for (const [suite,reportPath,reserve] of comparisons) {
     assert.equal(manifest.window,8);
     assert.ok(manifest.members.every(m=>m.rows>0 && m.params>0));
     assert.equal(result.current.files["/v3/dialogue.onnx"],manifest.sha256);
-    assert.ok(result.current.files["/profile-worker.js"] && result.current.files["/v3/evidence.json"]);
+    for(const path of ["/profile-worker.js", "/v3/evidence.json", ...["/first-reader.js","/spelling.js","/v3/first.bin","/v3/letters.bin","/v3/requests.bin","/v3/spelling.json"]])
+      assert.ok(result.current.files[path],path);
     for(const [path,hash] of Object.entries(result.current.files)){
       assert.equal(digest(await readFile("public"+path)),hash,path);
     }
-    assert.equal(result.baseline_commit,"d0883a06dd3411d95e1a979fe574c9484339d6dd");
-    assert.equal(result.previous.files["/profile-worker.js"],"3ea5a49a4452eda15d1382a1e177fbc344e9b77e36bea02d58e5502db2488b6a");
+    assert.equal(result.baseline_commit,"05560602e73a4241d2d4b663b53363706ce22d41");
+    assert.equal(result.previous.files["/profile-worker.js"],"41de57a141de00130bfc1a2a4cca8b69ce21507d3b80695a0676635bf6d8927f");
   });
 
   test(suite+" resolves references against the answers each worker actually gave",async()=>{

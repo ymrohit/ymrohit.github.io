@@ -283,3 +283,9 @@
 .profile-answer[data-view="brief"] .claim { padding:.85rem 0; }
 .profile-answer[data-view="source"] .answer-sources > a,.direct-reading a { text-decoration:underline; text-underline-offset:.28em; text-decoration-color:#8ea779; }
 .view-note { padding-left:1rem; border-left:2px solid var(--accent); }
+
+.simpler-label { color:var(--accent-strong); display:block; font-weight:720; margin:0 0 .52rem; }
+.simpler { margin:.25rem 0; }
+.simpler summary { display:list-item; font-size:.92rem; color:var(--accent-strong); font-weight:680; width:fit-content; cursor:pointer; padding:.8rem .45rem .8rem 0; }
+.simpler summary:hover { text-decoration:underline; text-underline-offset:.23rem; }
+.simpler[open] p { border-left:2px solid var(--accent-strong); padding-left:1rem; margin:.3rem 0 1rem; }
