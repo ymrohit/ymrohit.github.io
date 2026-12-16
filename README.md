@@ -2,7 +2,7 @@
 
 [ymrohit.com](https://ymrohit.com/) is my portfolio and a working example of small neural models running in a browser. It brings together production engineering at Xeal Pharma, [PyTorch Docathon 2026](https://docs.pytorch.org/docs/docathons/docathon-leaderboard-2026.html), [open source](https://github.com/ymrohit) and my [writing and research](https://ymrohit.com/#writing).
 
-Start with [three results](https://ymrohit.com/) or open the [one-page CV](https://ymrohit.com/rohit-yelukati-mahendra-cv.pdf). Both work before the model loads. The CV is built from the public [career summary](https://ymrohit.com/cv/). A comparison on the opening screen lets you replay the wait for a production page to open before and after an engineering change.
+Start with [three results](https://ymrohit.com/) or open the [two-page CV](https://ymrohit.com/rohit-yelukati-mahendra-cv.pdf). Both work before the model loads. The CV is built from the public [career summary](https://ymrohit.com/cv/). A comparison on the opening screen lets you replay the wait for a production page to open before and after an engineering change.
 
 Try “What are your biggest achievements?” Then open a numbered result or ask “Why does that matter?” You can switch to a plain explanation, follow a citation or return to a previous answer with Back. Ask “Can I read your articles?” to see the source material behind the visual studies. The page learns from what you open and the level of detail you choose.
 
@@ -18,9 +18,30 @@ My [OUROBOROS article](https://huggingface.co/blog/YMRohit/ouroboros), [Kernel M
 
 Scroll through an open study to follow the adjacent figure. On narrow screens the graphics sit in the text. Chapter headings link to public fragments you can share. Seven [static studies](scripts/studies.mjs) and the printable profile work without JavaScript. A changed record invalidates figures depending on that version of its evidence.
 
-## Can the portfolio follow a conversation?
+## How has the site changed since launch?
 
-I ran the [previous release](https://github.com/ymrohit/ymrohit.github.io/tree/05560602e73a4241d2d4b663b53363706ce22d41) and this version in headless Chrome 156.0.8078.79 against the same [36 conversations](tests/sessions.txt). The [complete comparison](ml/session-results.json) includes both sets of answers, the source selections, timings, reference sets and SHA-256 fingerprints.
+I rebuilt [the first public release](https://github.com/ymrohit/ymrohit.github.io/tree/3c435dd8f7f8f2f0cff0acc16faecb22961c6305) and five later milestones, including the first V3. Each ran its original worker, model and public records in a fresh Chrome context. Once the files loaded I took the browser offline. I wrote [20 three-turn conversations](tests/launch.txt) on 16 topics all the releases had in common and froze the [topic key](tests/launch-topics.json) before running them.
+
+| Release | Records | All 60 | First questions / 20 | Follow-ups / 40 | Correct declines / 10 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Launch · `3c435dd` | 67 | 25 | 7 | 18 | 3 |
+| August update · `af0d40f` | 98 | 11 | 2 | 9 | 3 |
+| First V3 · `0c1619a` | 64 | 44 | 16 | 28 | 9 |
+| New planners · `145a913` | 72 | 45 | 19 | 26 | 9 |
+| Dialogue · `0556060` | 108 | 46 | 18 | 28 | 10 |
+| Current worker · `94e9a51` | 108 | 46 | 18 | 28 | 10 |
+
+[Inspect each turn](https://ymrohit.com/work/profile-reasoner/#questions) or open the [complete source selections and file hashes](ml/launch-results.json). The latest worker matched 21 more questions than launch. The two most recent versions tied overall, with one gain and one loss between them. Twelve of the 14 current misses were follow-ups. The site now handles a switch from managed video to the local edition, but lost a follow-up about Dax dashboards that the launch version handled.
+
+The launch worker used different record IDs, and many newer projects didn't exist in August. The test groups records by subject. A match requires the whole expected set of topics without extras. Several citations for the same topic count once. Any unlisted ID counts as an extra, even on a question the model should decline. I checked the actual replies for successful declines. The ten unsupported requests are part of the 60. Every version gets its own previous selections, with the context format its interface supported. This compares the whole evidence selection system, including changes to its records. It does not measure writing quality, satisfaction or an isolated effect of training.
+
+I kept the original key after reviewing the replies. A [separate sensitivity check](tests/launch.test.mjs) groups the older browser router with the portfolio and the independent verification record with KernelSmith. That changes the endpoints from 25 and 46 to 26 and 47, leaving the gain unchanged.
+
+## How often does the current worker choose the exact sources?
+
+The 144-turn test below is a separate development check on the full modern evidence set. It uses exact record identifiers and includes projects added after launch. The oldest release containing every reference is `0556060`. Only the two most recent workers qualify. The two scores have different denominators and should be read separately.
+
+I ran the [first release with all 108 records](https://github.com/ymrohit/ymrohit.github.io/tree/05560602e73a4241d2d4b663b53363706ce22d41) and this version in headless Chrome 156.0.8078.79 against the same [36 conversations](tests/sessions.txt). The [complete comparison](ml/session-results.json) includes both sets of answers, the source selections, timings, reference sets and SHA-256 fingerprints.
 
 | Measure | Previous | Current |
 | --- | ---: | ---: |
@@ -36,7 +57,7 @@ For each turn I compared the complete unordered set of selected records with one
 
 The two misses were both references to a position. Asking for the last item in the original list returned the Slack assistants instead of the Docathon result. Asking for the first result in a pair returned both. Opening a numbered result directly uses the displayed item, even while the model loads.
 
-The other comparisons use the same baseline and scoring rule.
+The other comparisons below use the same 108-record baseline and exact-set scoring rule.
 
 | Scripted check | Previous | Current |
 | --- | ---: | ---: |
@@ -71,7 +92,7 @@ Questions and preferences stay in memory in the current tab. The only on-page le
 
 ## Run the checks
 
-Node 24 builds the static React page, seven studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. For this build the complete site occupies 47,654,707 bytes. One local cold navigation used 25 requests and 47,027,727 decoded body bytes. The build fingerprints eleven public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. Blocked storage, interrupted loads and missing snapshots are covered by browser tests.
+Node 24 builds the static React page, seven studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. For this build the complete site occupies 47,854,218 bytes. One local cold navigation used 25 requests and 47,036,688 decoded body bytes. The build fingerprints eleven public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. Blocked storage, interrupted loads and missing snapshots are covered by browser tests.
 
 ```sh
 npm ci
@@ -103,7 +124,29 @@ python tests/arrivals.py --save .training/cold-visits.json
 
 [First visits](tests/entry.py) cover a stalled or blocked model, direct results, browser history and recovery. [Delayed answers](tests/delayed.py) exercise focus, position and scrolling. [Conversation tasks](tests/conversation_modes.py) check actions, facts, references and refusals. [Reading choices](tests/choices.py) compares deliberate choices on the same page with adaptation on and off. [Source changes](tests/reviewed.py) test revised text, links and removed records. These scripts use simulated visitors.
 
-To repeat the conversation comparison, serve the previous release from a second checkout at port 4291. The same Chrome version must run both sides.
+### Rebuild the launch comparison
+
+The exact commits are pinned in [tests/launch.py](tests/launch.py). Use a checkout with the full Git history, Node 24, Python Playwright and Chrome. The following uses a fresh temporary folder for each group of static builds. Each site is built with its own package lock. It runs from a loopback server only during its test.
+
+```sh
+set -eu
+snapshots=$(mktemp -d)
+for id in 3c435dd af0d40f 0c1619a 145a913 0556060 94e9a51
+do
+    mkdir -p "$snapshots/$id-src"
+    git archive "$id" | tar -x -C "$snapshots/$id-src"
+    (cd "$snapshots/$id-src" && npm ci --ignore-scripts && npm run build)
+    ln -s "$snapshots/$id-src/dist/client" "$snapshots/$id"
+done
+python tests/launch.py --sites "$snapshots"
+python tests/launch.py --current-url http://127.0.0.1:4187/
+```
+
+The default replay compares every selected source and worker fingerprint with the frozen report. Use `--save` with a separate output path to inspect a candidate. Historical scoring is offline test code. None of its project mappings run in the browser. The current label identifies the deployed model files. UI-only releases may keep those files intact.
+
+### Repeat the exact-source comparison
+
+For the 144-turn source test, serve the 108-record baseline at `0556060` from a second checkout at port 4291. The same Chrome version must run both sides.
 
 ```sh
 mkdir -p .training
@@ -132,7 +175,7 @@ The last two commands build candidates under `.training/`. To verify packaging f
 
 The [visitor model audit](ml/visitor_release.py) trains or repacks three early encoders, three spelling-aware encoders, term and greeting classifiers, a clause tagger, an immediate follow-up classifier, and the full set of task and scope classifiers. The export writes candidate files under `.training/first/`. Run `python ml/visitor_release.py --retrain` for a new training run, or `python ml/visitor_release.py --repack` with the existing checkpoints. Repacking verifies all three binaries against the checkout. Device and training library changes can affect a fresh fit. The spelling frequency table is generated by `python ml/spelling.py`.
 
-The [public CV](scripts/public-cv.mjs) is a separate printable subset with a content fingerprint. After editing it, run `python scripts/render_cv.py` to generate the single-page PDF in offline Chrome. The build checks the PDF and source hashes. Only public career highlights belong in that file.
+The [public CV](scripts/public-cv.mjs) uses the same [reviewed highlights](scripts/cv-content.mjs), job titles, dates and links as the HTML version and the script-free print view. After editing, run `python scripts/render_cv.py` to generate the tagged two-page PDF in offline Chrome. Check both pages and run `python tests/summary.py` for A4 and US Letter. The build verifies the PDF and source hashes. Use only career details approved for public release.
 
 Update [reviewed readings](ml/reading-notes.txt), [claims](ml/claims.txt), [spans](ml/spans.json), [research notes](ml/study-notes.txt), [display metadata](ml/presentation.txt), [figure dependencies](ml/figures.txt) and [opening stories](ml/features.txt) together. Run `python ml/corpus.py` to regenerate public evidence. The [measurement extractor](scripts/measurements.py) and [reproduction extractor](scripts/reproductions.py) check the hashes of their public inputs. Each accepts `--directory` for local copies and `--out` to compare a newly generated file with the checked-in data.
 

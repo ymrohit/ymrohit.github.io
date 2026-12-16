@@ -71,16 +71,25 @@ with sync_playwright() as pw:
     p.locator(".proof select").select_option("68")
     assert "1.1132" in p.locator(".proof").inner_text()
     p.locator("#profile-reasoner .work-row").click()
+    # Opening a short item is deliberate. A neighbouring item nearer the
+    # centre must not replace its chart while the open row is fully visible.
+    p.mouse.move(1,1)
+    p.locator("#profile-reasoner").evaluate("el=>scrollBy(0,el.getBoundingClientRect().top-110)")
+    p.wait_for_timeout(370)
     results = p.locator(".release-metrics")
-    file = results.locator("a").get_attribute("href").split("/")[-1]
-    report = json.loads((Path("ml") / file).read_text())
-    for i, column in enumerate(["supported_exact", "correct_declines", "followup_exact"]):
-        expected_values = [str(report[r]["metrics"][column]) for r in ["previous", "current"]]
-        assert (
-            results.locator(".comparison-plot").nth(i).locator("b").all_inner_texts()
-            == expected_values
-        )
+    versions = json.loads(Path("ml/launch-results.json").read_text())["versions"]
+    scores = [v["metrics"]["all"] for v in versions]
+    assert results.locator(".graph-line b").all_inner_texts() == [str(s["matched"]) for s in scores]
+    assert results.locator(".graph-line>span").first.inner_text()=="Launch"
+    assert results.locator(".graph-line>span").last.inner_text()=="Current"
+    assert results.locator("a[href$='#questions']").count() == 1
+    assert results.locator(".record-test a").get_attribute("href").endswith("/ml/session-results.json")
+    check = json.loads(Path("ml/session-results.json").read_text())["current"]["metrics"]
+    assert results.locator(".record-test b").inner_text() == f"{check['exact']} / {check['total']}"
     p.screenshot(path="screenshots/site-study.png")
+    # Once the open row has left the screen, ordinary reading takes over.
+    p.locator("#openscenesense").evaluate('e=>e.scrollIntoView({block:"center"})')
+    p.wait_for_selector('aside [data-study="openscenesense"]',timeout=5000)
     click("Browse all 32 articles and reports ↓")
     assert p.locator(".catalog a").count() == 32
     p.locator(".filters select").select_option("ICML")

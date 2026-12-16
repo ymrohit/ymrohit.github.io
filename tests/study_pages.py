@@ -8,7 +8,7 @@ from probe import url
 studies = {
     "halo": ("30.97", "53.63", "22.66", "240", "3.05%", "1.51%", "110,592"),
     "ouroboros-kernelsmith": ("30 / 60", "46 / 72", "1.141×", "1.017×", "345"),
-    "profile-reasoner": ("Previous", "Current", "MiniLM", "questions"),
+    "profile-reasoner": ("Launch", "First V3", "Current", "MiniLM", "All 60 questions", "142 / 144"),
     "neurips": ("RaZeR", "Sharpness", "GP Bandits", "ORCA", "Exploring Starts"),
     "crucible-studio": ("39.2%", "52.5%"),
     "openscenesense": ("Managed", "Ollama", "Provider", "JSON"),

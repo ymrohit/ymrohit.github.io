@@ -382,7 +382,11 @@ export function App() {
     if (document.activeElement?.closest(".proof") && document.activeElement.matches(":focus-visible")) return;
     if (expanded) {
       const area=document.querySelector('.work-row[aria-expanded="true"]')?.parentElement.getBoundingClientRect();
-      if (small || key===expanded || area && area.top<=innerHeight*.46 && area.bottom>innerHeight*.36) {
+      // A short, explicitly opened study can sit above the centre line.
+      // Keep its links reachable until it leaves the reading area.
+      const edge=innerWidth<=1220 ? document.querySelector(".identity-nav")?.getBoundingClientRect().bottom || 0 : 0;
+      const fullyVisible=area && area.top>=edge && area.bottom<=innerHeight;
+      if (small || key===expanded || fullyVisible || area && area.top<=innerHeight*.46 && area.bottom>innerHeight*.36) {
         if (current!==expanded) { pin(expanded);setProjectView(seriesView); }
         return;
       }

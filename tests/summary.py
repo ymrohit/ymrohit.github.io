@@ -35,7 +35,12 @@ def check(page, label):
             ]
         ), text[:400]
         assert "private-marker" not in text and "Local AI" not in text
-        assert len(output.rstrip().split("\f")) == 1
+        pages = [" ".join(p.split()) for p in output.split("\f") if p.strip()]
+        assert len(pages) == 2, [(p[:50], p[-50:]) for p in pages]
+        first, second = pages
+        assert all(t in first for t in ("Dax", "NHS Specials", "Anthology", "Casual Researcher", "Technical skills"))
+        assert all(t in second for t in ("Halo", "Crucible Studio", "NeurIPS", "Kernel Mint", "ICML", "Education"))
+        assert "Education" not in first and "Technical skills" not in second
         assert all(
             x in text
             for x in [
@@ -48,7 +53,7 @@ def check(page, label):
                 "Triton",
             ]
         )
-        print(label, len(output), "characters, one public page")
+        print(label, len(output), "characters, two public pages")
 
 
 with sync_playwright() as pw:
@@ -73,6 +78,9 @@ with sync_playwright() as pw:
     check_contact(p)
     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
     check(p, "cv-nojs-a4")
+    check(p, "cv-nojs-letter")
+    p.goto(url)
+    check(p, "nojs-letter")
     p.close()
     p = browser.new_page(viewport={"width": 1430, "height": 900}, reduced_motion="reduce")
     p.add_init_script("""
@@ -84,6 +92,7 @@ with sync_playwright() as pw:
     p.goto(url)
     p.wait_for_selector(".router-state.ready", timeout=60000)
     print("Entry layout shifts", p.evaluate("shifts"))
+    assert p.locator(".identity-nav .public-cv").inner_text().strip()=="View CV"
     field = p.locator("#profile-prompt")
     field.fill("What are your strengths?")
     field.press("Enter")

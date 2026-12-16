@@ -25,7 +25,7 @@ else {
   else {
     const snapshot=JSON.parse(readFileSync("scripts/cv-release.json","utf8"));
     if (snapshot.source!==metadata.source || snapshot.pdf!==metadata.pdf)
-      throw Error("Public CV changed. Regenerate with python scripts/render_cv.py and review the single page.");
+      throw Error("Public CV changed. Regenerate with python scripts/render_cv.py and review both pages.");
     console.log("Public CV checked against the printable source.");
   }
 }

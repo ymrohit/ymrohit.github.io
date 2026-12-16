@@ -1,0 +1,18 @@
+{
+  "docathon": {"august":["docathon-2026","pytorch-docathon-winner","pytorch-docathon"],"v3":["docathon"]},
+  "tutorial": {"august":["contribution-pytorch-tutorials"],"v3":["tutorial"]},
+  "executorch": {"august":["contribution-executorch"],"v3":["exec","api"]},
+  "autogpt": {"august":["contribution-autogpt-flux","autogpt-contribution"],"v3":["autogpt"]},
+  "kernel": {"august":["ouroboros-kernelsmith","github-repo-ouroboros-kernelsmith","ouroboros-public-results"],"v3":["kernel","trainkernel","shapes","grid","evidence","loop","softplus","limitsgpu","firstgrid","kernelset"]},
+  "crucible": {"august":["crucible-studio","github-repo-crucible-studio"],"v3":["crucible","pass"]},
+  "managed": {"august":["openscenesense","github-repo-openscenesense"],"v3":["video"]},
+  "local": {"august":["openscenesense-ollama","github-repo-openscenesense-ollama"],"v3":["ollama"]},
+  "postcode": {"august":["ukpostcodeio","github-repo-ukpostcodeio"],"v3":["postcode"]},
+  "weather": {"august":["github-repo-weather_copilot"],"v3":["weather"]},
+  "dax": {"august":["dax-platform","dax-platform-proof","dax-ops-loop"],"v3":["dax","speed","deployment"]},
+  "mapping": {"august":["stock-code-mapping","small-model-mapping-loop"],"v3":["mapping","boundary"]},
+  "clinical": {"august":["ai-cbpm-clinician","cbpm-local-ai-loop"],"v3":["clinical"]},
+  "portfolio": {"august":["personalized-browser-llm","personalized-llm-website","browser-ai-portfolio","personalized-llm-training-loop","profile-reasoner-v2"],"v3":["profile","past","adaptive","dialogue","presentation","style"]},
+  "packages": {"august":["opensource-packaging","pypi-publications"],"v3":["packages"]},
+  "identity": {"august":["identity-applied-ai","profile-rohit"],"v3":["identity"]}
+}

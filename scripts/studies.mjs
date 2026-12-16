@@ -1,10 +1,12 @@
+import { createHash } from "node:crypto";
+import { questions } from "./benchmark.mjs";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { byId, selectedWork } from "../src/data.js";
 import { escape, studyFigures } from "./study-figures.mjs";
 import { profileHtml, cvHtml } from "./profile.mjs";
 
-// Only aggregate results reach the interactive page. The full per-question
-// evaluation, model hashes and predictions stay in the public source tree.
+// Pass aggregates to the interactive page. Render the long comparison only on
+// the separate case study. Full transcripts and model hashes stay in Git.
 const reportName = "session-results.json";
 const report = JSON.parse(readFileSync("ml/" + reportName, "utf8"));
 const manifest = JSON.parse(readFileSync("ml/interview-models.json", "utf8"));
@@ -12,15 +14,30 @@ const dialogue = JSON.parse(readFileSync("ml/dialogue-models.json", "utf8"));
 const evidence = JSON.parse(readFileSync("public/v3/evidence.json", "utf8"));
 const coreCount = evidence.filter(row=>!row.extension).length;
 const conversations = new Set(report.current.predictions.map(p=>p.group)).size;
-const {previous: {metrics: before}, current: {metrics: now}} = report;
+const {current: {metrics: now}} = report;
 const reportUrl = "https://github.com/ymrohit/ymrohit.github.io/blob/main/ml/" + reportName;
-export const interview = {before, now, reportUrl};
+const launchName = "launch-results.json";
+const launch = JSON.parse(readFileSync("ml/" + launchName, "utf8"));
+const launchUrl = reportUrl.replace(reportName,launchName);
+const releases = launch.versions.map(v=>({...v, label:v.label==="Conversation history" ? "Dialogue" : v.label}));
+const history = releases.map(({label,metrics}) => ({
+  label,
+  all:metrics.all, followups:metrics.followups, unsupported:metrics.unsupported,
+}));
+const launchText = readFileSync(launch.questions,"utf8");
+if (createHash("sha256").update(launchText).digest("hex")!==launch.questionsSha256)
+  throw Error("Rerun the launch comparison for the current question set");
+// Keep historical measurements bound to the files used for the current worker.
+for (const [path,digest] of Object.entries(report.current.files)) {
+  if (launch.versions.at(-1).files[path]!==digest) throw Error("Replay both benchmarks before updating "+path);
+}
+export const interview = {now,reportUrl,history,launchUrl,conversations};
 
 const studies = {
   "profile-reasoner": [
     "Can a portfolio follow a conversation?",
     `Ask for my strengths, choose the second result and ask why it matters. A small reader can answer clear questions and some follow-ups while the full model loads. The full reader uses MiniLM and two groups of attention models to compare your question with ${evidence.length} public records and up to ${dialogue.window} earlier exchanges. For a closer reading, ${manifest.planners.length} planners reuse a transformer block four times over ${coreCount} core records. The site cites up to three sources or says when it lacks evidence. I wrote the plain-language explanations and linked each to the version of the source I used.`,
-    `I ran both versions in Chrome on ${now.total} questions across ${conversations} scripted conversations. I used the same public claims and reference sets throughout. The new version matched my sources or declined correctly ${now.exact} times, up from ${before.exact}. It declined ${now.correct_declines} of ${now.unsupported} unsupported requests. I used these questions during development and excluded exact wording from training. They measure source selection. They can’t tell me how helpful a person found an answer.`,
+    `I used the ${now.total} exact-source questions during development. The model missed two references to earlier results. It chose Slack agents instead of the Docathon when I asked for the last item in a list, and it returned both items when I asked for the first of a pair. These tests measure source selection. A well-chosen source can still produce an unhelpful explanation.`,
     "Let the model load, disconnect the network and ask about Halo. Follow up about warm throughput. Then go back to your first answer and try a different question. Clear context discards the conversation. External evidence links need a connection.",
     "/#reasoner", "Ask about my work",
     "A logistic model learns which subjects you explore. A second model uses recursive least squares to estimate whether you prefer short answers, detailed methods, source links or charts. Opening a reference carries more weight than a pause. Choosing a simpler explanation can bring it forward on a related topic. The page can reorder examples or give a chart more room on the next answer. The cited set stays fixed. Questions and preferences stay in this tab. Adaptive view lets you turn off or clear preferences. Reloading clears both.",
@@ -75,7 +92,9 @@ export function caseHtml(id, template) {
   const title = escape(item.title + " | Rohit Yelukati Mahendra");
   const links = [{label:item.linkLabel,url:item.sourceUrl},...(item.relatedLinks || [])];
   if (id === "profile-reasoner") links.push(
-    {label:"Every conversation and prediction",url:reportUrl},
+    {label:"Launch comparison · all six releases",url:launchUrl},
+    {label:"Topic scoring key",url:launchUrl.replace("ml/"+launchName,"tests/launch-topics.json")},
+    {label:"Current test · all 144 predictions",url:reportUrl},
     {label:"Earlier 128 questions",url:reportUrl.replace(reportName,"visit-results.json")},
     {label:"Earlier 101 questions",url:reportUrl.replace(reportName,"discussion-results.json")},
     {label:"Interview results",url:reportUrl.replace(reportName,"field-results.json")}
@@ -86,13 +105,23 @@ export function caseHtml(id, template) {
     '<p class="study-result">'+escape(item.detail)+'</p>',
     '<h2>Method</h2><p>'+escape(method)+'</p>',
     studyFigures(item,evidence,interview),
+    id==="profile-reasoner" ? [
+      '<h2>Where the model improved</h2>',
+      '<p>In one conversation the visitor wanted to move from a managed video service to a version that runs on a laptop. The launch model switched to this website. The current one picked OpenSceneSense Ollama and stayed on it for a follow-up about audio.</p>',
+      '<p>It also regressed. When asked what the dashboards in Dax helped with, the original model selected Dax. Today’s model declined. The two most recent releases tied overall on the shared test.</p>',
+      '<h2>How I counted a match</h2>',
+      '<p>I fixed the questions and topic labels before running the six versions. I counted a topic once if several sources covered it. Extra topics counted as a miss. I tested each release with its own public records, so the comparison reflects changes to both the model and the evidence.</p>',
+      '<p>Two records fell outside the original key. Grouping the launch router with this website and the independent code checker with KernelSmith would change the scores to 26 and 47. The gain stays at 21. The chart uses the original key.</p>'
+    ].join("") : "",
     extra ? '<h2>Learning during a visit</h2><p>'+escape(extra)+'</p>':'',
     '<h2>Limits</h2><p>'+escape(limits)+'</p>',
     '<h2>How to check it</h2><p>'+escape(replay)+'</p>',
     '<a class="text-link" href="'+target+'">'+label+' →</a>',
     '<h2>Sources</h2><div class="controls">',
     ...links.map(link => '<a class="text-link" href="'+escape(link.url)+'">'+escape(link.label)+' ↗</a>'),
-    '</div></article></main>',
+    '</div>',
+    id==="profile-reasoner" ? questions(launchText,releases) : "",
+    '</article></main>',
   ].join("\n");
   return template.replace(/<script[^>]*><\/script>/g, "")
     .replace(/<title>.*?<\/title>/, "<title>"+title+"</title>")

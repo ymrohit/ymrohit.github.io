@@ -227,11 +227,22 @@
   .margin { transition:margin-inline 260ms var(--ease-out); }
 }
 
-.release-metrics h3 strong { color:var(--accent); font-weight:590; }
-.release-metrics h3 small { display:block; font-size:.92rem; letter-spacing:-.02em; margin:.5rem 0 0; }
-.release-metrics .graph-line { grid-template-columns:4.2rem minmax(0,1fr) auto; }
-.release-metrics .graph-line b { min-width:2ch; }
-.release-metrics > small { display:block; line-height:1.55; margin:1rem 0 1.2rem; font-size:.83rem; }
+.release-metrics { font-variant-numeric:tabular-nums; }
+.release-metrics h3 strong { color:var(--accent); font-weight:660; }
+.release-metrics h3 [aria-hidden] { color:var(--muted); font-weight:480; }
+.release-metrics h3 small { display:block; font-size:.94rem; line-height:1.4; letter-spacing:-.02em; margin:.42rem 0 0; }
+.release-metrics .graph-line { grid-template-columns:7rem minmax(0,1fr) auto; gap:.55rem; }
+.release-metrics .graph-line b { min-width:2ch; text-align:right; }
+.release-metrics .graph-line i { height:clamp(.66rem,3.3cqw,1rem); animation-duration:250ms; animation-delay:0s; }
+.release-metrics .graph-line:not(:last-child) { --bar:#89977f; }
+.release-metrics .graph-line:last-child :is(span,b) { color:var(--accent-strong); font-weight:750; }
+.release-metrics > small, .record-test small { display:block; line-height:1.54; font-size:.85rem; margin:1rem 0 .58rem; }
+.release-metrics .record-test { margin:1.12rem 0 .3rem; padding-top:1rem; border-top:1px solid var(--line); }
+.release-metrics .record-test b { font-size:1.19rem; white-space:nowrap; color:var(--ink); letter-spacing:-.03em; margin-right:.25rem; }
+.release-metrics .record-test small { margin-top:.4rem; }
+@container (max-width:320px) {
+  .release-metrics .graph-line { grid-template-columns:6.2rem minmax(0,1fr) auto; font-size:.8rem; }
+}
 
 .applied-tools > a {
   display:grid; grid-template-columns:minmax(4.8rem,32%) minmax(0,1fr) auto;

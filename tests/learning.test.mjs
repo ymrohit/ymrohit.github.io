@@ -62,7 +62,12 @@ test("every study renders without a script and has a unique canonical URL",async
     if (id==="profile-reasoner") {
       assert.ok(page.includes(interview.reportUrl));
       assert.ok(page.includes(interview.now.total+" questions"));
-      assert.ok(page.includes(interview.now.exact+" times, up from "+interview.before.exact));
+      assert.ok(page.includes(interview.launchUrl));
+      assert.ok(page.includes(interview.now.exact+" / "+interview.now.total));
+      const [launch]=interview.history, current=interview.history.at(-1);
+      assert.ok(page.includes("From "+launch.all.matched+" to "+current.all.matched+" matches"));
+      assert.equal(page.split('class="turn-check"').length-1,current.all.total);
+      assert.ok(!page.includes(">Previous<"));
     }
   }
 });

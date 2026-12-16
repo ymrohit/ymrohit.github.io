@@ -35,23 +35,24 @@ def metadata(match):
 pdf = re.sub(rb"/(Creator|Producer) \([^\n]*\)", metadata, pdf)
 pdf = re.sub(rb"/(?:CreationDate|ModDate) \([^\n]*\)", lambda m: b" " * len(m[0]), pdf)
 info = subprocess.check_output(["pdfinfo", "-"], input=pdf).decode()
-assert re.search(r"Pages:\s+1\b", info), info
+assert re.search(r"Pages:\s+2\b", info), info
 assert re.search(r"Tagged:\s+yes", info)
-text = " ".join(subprocess.check_output(["pdftotext", "-", "-"], input=pdf).decode().split())
-for value in [
-    "Rohit Yelukati Mahendra",
-    "Python / AI Developer",
-    "Python Developer",
-    "Anthology",
-    "Casual Researcher",
-    "Education",
-    "MSc",
-    "BTech",
-    "Docathon",
-    "KernelSmith",
-    "Halo",
-]:
-    assert value in text, value
+output = subprocess.check_output(["pdftotext", "-", "-"], input=pdf).decode()
+first, second = [" ".join(p.split()) for p in output.split("\f") if p.strip()]
+for value in (
+    "Rohit Yelukati Mahendra", "Python / AI Developer", "Python Developer",
+    "ML Engineer", "Anthology", "Casual Researcher", "Docathon", "PharmaOCR",
+    "Dax", "NHS Specials", "Technical skills", "SQL Server", "Triton",
+):
+    assert value in first, value
+for value in (
+    "OUROBOROS KernelSmith", "Halo", "Crucible Studio", "Profile Reasoner v3",
+    "OpenSceneSense", "NeurIPS", "57.74%", "ICML", "Build Small", "ExecuTorch",
+    "AutoGPT", "Education", "DREAMER", "MSc", "BTech",
+):
+    assert value in second, value
+assert "Education" not in first and "Technical skills" not in second
+assert len(set(links)) >= 20
 for link in links:
     assert link.encode() in pdf, link
 for token in [
@@ -65,4 +66,4 @@ for token in [
     assert token not in pdf
 Path("public/rohit-yelukati-mahendra-cv.pdf").write_bytes(pdf)
 Path("scripts/cv-release.json").write_bytes(subprocess.check_output([*source, "--hashes"]))
-print("One public page,", len(links), "links,", len(pdf), "bytes")
+print("Two public pages,", len(links), "links,", len(pdf), "bytes")

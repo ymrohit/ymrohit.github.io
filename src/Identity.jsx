@@ -10,7 +10,7 @@ const sections = [
 
 export function CvLink() {
   return <a className="public-cv" type="application/pdf" href="/rohit-yelukati-mahendra-cv.pdf" target="_blank" rel="noreferrer">
-    <FileIcon size={16}/><span>View one-page CV</span>
+    <FileIcon size={16}/><span>View CV</span>
   </a>;
 }
 

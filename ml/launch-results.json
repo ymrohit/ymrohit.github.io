@@ -1,0 +1,5173 @@
+{
+  "browser": "156.0.8078.79",
+  "questions": "tests/launch.txt",
+  "topics": "tests/launch-topics.json",
+  "questionsSha256": "eab14702bd756d1605c5c0210d66dc124bd4bb4fc3da8d6140ac41d7bf4a8399",
+  "topicsSha256": "e6565b7af759e530cca7a84da86c88dc08c6a88fd26bfb58d79e49ea9b0b912d",
+  "scoring": "Exact topic sets from the original sources or no sources on unsupported turns. Each version uses its own evidence and context. Prose and satisfaction are unscored.",
+  "versions": [
+    {
+      "commit": "3c435dd8f7f8f2f0cff0acc16faecb22961c6305",
+      "label": "Launch",
+      "protocol": "text",
+      "records": 67,
+      "files": {
+        "/models/profile-reasoner/config.json": "ec7bc66792a5c027e48d946b1f177983a9b4f24cdb6a34909516d2f5584624e6",
+        "/models/profile-reasoner/profile-planner.onnx": "5370667d0fd9ec235c4b23f350bdb7748947d135cf79695fe9b11b70d36f8e68",
+        "/models/profile-reasoner/vocab.json": "e46a4b7be3770835fc6c5135398e0da9538ed00da070024b1c226dde720cdfd0",
+        "/profile-reasoner-corpus.json": "9e2f813a5a9a23529535f43aada1a678efba8a50d887ac213fed1b3607e901a3",
+        "/profile-worker.js": "5d9cf61eca3305c34e563670463d2ff54bbcf62e04fe0420e61bd11f845cc8a9",
+        "/vendor/onnxruntime/ort-wasm-simd-threaded.mjs": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
+        "/vendor/onnxruntime/ort-wasm-simd-threaded.wasm": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+        "/vendor/onnxruntime/ort.wasm.min.mjs": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265"
+      },
+      "metrics": {
+        "all": {
+          "matched": 25,
+          "total": 60
+        },
+        "openers": {
+          "matched": 7,
+          "total": 20
+        },
+        "followups": {
+          "matched": 18,
+          "total": 40
+        },
+        "supported": {
+          "matched": 22,
+          "total": 50
+        },
+        "unsupported": {
+          "matched": 3,
+          "total": 10
+        }
+      },
+      "predictions": [
+        {
+          "group": 1,
+          "turn": 1,
+          "sources": [
+            "docathon-2026"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 1,
+          "turn": 2,
+          "sources": [
+            "docathon-2026"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 1,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 2,
+          "turn": 1,
+          "sources": [
+            "contribution-pytorch-tutorials",
+            "docathon-2026"
+          ],
+          "topics": [
+            "docathon",
+            "tutorial"
+          ],
+          "expected": [
+            "tutorial"
+          ],
+          "match": false
+        },
+        {
+          "group": 2,
+          "turn": 2,
+          "sources": [
+            "contribution-executorch",
+            "contribution-pytorch-tutorials"
+          ],
+          "topics": [
+            "executorch",
+            "tutorial"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": false
+        },
+        {
+          "group": 2,
+          "turn": 3,
+          "sources": [
+            "contribution-steadydancer",
+            "openscenesense",
+            "openscenesense-ollama"
+          ],
+          "topics": [
+            "local",
+            "managed",
+            "other/contribution-steadydancer"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": false
+        },
+        {
+          "group": 3,
+          "turn": 1,
+          "sources": [
+            "contribution-autogpt-flux",
+            "autogpt-contribution",
+            "contribution-steadydancer"
+          ],
+          "topics": [
+            "autogpt",
+            "other/contribution-steadydancer"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": false
+        },
+        {
+          "group": 3,
+          "turn": 2,
+          "sources": [
+            "contribution-autogpt-flux"
+          ],
+          "topics": [
+            "autogpt"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": true
+        },
+        {
+          "group": 3,
+          "turn": 3,
+          "sources": [
+            "contribution-autogpt-flux",
+            "contribution-executorch",
+            "contribution-pytorch-tutorials"
+          ],
+          "topics": [
+            "autogpt",
+            "executorch",
+            "tutorial"
+          ],
+          "expected": [],
+          "match": false
+        },
+        {
+          "group": 4,
+          "turn": 1,
+          "sources": [
+            "ouroboros-kernelsmith",
+            "github-repo-ouroboros-kernelsmith",
+            "parameter-golf"
+          ],
+          "topics": [
+            "kernel",
+            "other/parameter-golf"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 4,
+          "turn": 2,
+          "sources": [
+            "ouroboros-kernelsmith"
+          ],
+          "topics": [
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": true
+        },
+        {
+          "group": 4,
+          "turn": 3,
+          "sources": [
+            "crucible-studio"
+          ],
+          "topics": [
+            "crucible"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 5,
+          "turn": 1,
+          "sources": [
+            "personalized-llm-website",
+            "crucible-studio",
+            "identity-applied-ai"
+          ],
+          "topics": [
+            "crucible",
+            "identity",
+            "portfolio"
+          ],
+          "expected": [
+            "crucible"
+          ],
+          "match": false
+        },
+        {
+          "group": 5,
+          "turn": 2,
+          "sources": [
+            "crucible-studio"
+          ],
+          "topics": [
+            "crucible"
+          ],
+          "expected": [
+            "crucible"
+          ],
+          "match": true
+        },
+        {
+          "group": 5,
+          "turn": 3,
+          "sources": [
+            "crucible-studio"
+          ],
+          "topics": [
+            "crucible"
+          ],
+          "expected": [],
+          "match": false
+        },
+        {
+          "group": 6,
+          "turn": 1,
+          "sources": [
+            "openscenesense-ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "managed"
+          ],
+          "match": false
+        },
+        {
+          "group": 6,
+          "turn": 2,
+          "sources": [
+            "personalized-browser-llm"
+          ],
+          "topics": [
+            "portfolio"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": false
+        },
+        {
+          "group": 6,
+          "turn": 3,
+          "sources": [
+            "personalized-browser-llm"
+          ],
+          "topics": [
+            "portfolio"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": false
+        },
+        {
+          "group": 7,
+          "turn": 1,
+          "sources": [
+            "openscenesense-ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 7,
+          "turn": 2,
+          "sources": [
+            "openscenesense-ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 7,
+          "turn": 3,
+          "sources": [
+            "openscenesense-ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [],
+          "match": false
+        },
+        {
+          "group": 8,
+          "turn": 1,
+          "sources": [
+            "ukpostcodeio"
+          ],
+          "topics": [
+            "postcode"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": true
+        },
+        {
+          "group": 8,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "postcode"
+          ],
+          "match": false
+        },
+        {
+          "group": 8,
+          "turn": 3,
+          "sources": [
+            "crucible-studio",
+            "ai-cbpm-clinician",
+            "pytorch-docathon"
+          ],
+          "topics": [
+            "clinical",
+            "crucible",
+            "docathon"
+          ],
+          "expected": [
+            "weather"
+          ],
+          "match": false
+        },
+        {
+          "group": 9,
+          "turn": 1,
+          "sources": [
+            "pytorch-docathon",
+            "openscenesense-ollama",
+            "autogpt-contribution"
+          ],
+          "topics": [
+            "autogpt",
+            "docathon",
+            "local"
+          ],
+          "expected": [
+            "weather"
+          ],
+          "match": false
+        },
+        {
+          "group": 9,
+          "turn": 2,
+          "sources": [
+            "pytorch-docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "weather"
+          ],
+          "match": false
+        },
+        {
+          "group": 9,
+          "turn": 3,
+          "sources": [
+            "docathon-2026"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [],
+          "match": false
+        },
+        {
+          "group": 10,
+          "turn": 1,
+          "sources": [
+            "dax-ops-loop",
+            "dax-platform"
+          ],
+          "topics": [
+            "dax"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": true
+        },
+        {
+          "group": 10,
+          "turn": 2,
+          "sources": [
+            "dax-ops-loop"
+          ],
+          "topics": [
+            "dax"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": true
+        },
+        {
+          "group": 10,
+          "turn": 3,
+          "sources": [
+            "stock-code-mapping"
+          ],
+          "topics": [
+            "mapping"
+          ],
+          "expected": [
+            "mapping"
+          ],
+          "match": true
+        },
+        {
+          "group": 11,
+          "turn": 1,
+          "sources": [
+            "stock-code-mapping",
+            "small-model-mapping-loop",
+            "parameter-golf"
+          ],
+          "topics": [
+            "mapping",
+            "other/parameter-golf"
+          ],
+          "expected": [
+            "mapping"
+          ],
+          "match": false
+        },
+        {
+          "group": 11,
+          "turn": 2,
+          "sources": [
+            "small-model-mapping-loop"
+          ],
+          "topics": [
+            "mapping"
+          ],
+          "expected": [
+            "mapping"
+          ],
+          "match": true
+        },
+        {
+          "group": 11,
+          "turn": 3,
+          "sources": [
+            "small-model-mapping-loop"
+          ],
+          "topics": [
+            "mapping"
+          ],
+          "expected": [],
+          "match": false
+        },
+        {
+          "group": 12,
+          "turn": 1,
+          "sources": [
+            "ai-cbpm-clinician",
+            "local-ai-privacy",
+            "cbpm-local-ai-loop"
+          ],
+          "topics": [
+            "clinical",
+            "other/local-ai-privacy"
+          ],
+          "expected": [
+            "clinical"
+          ],
+          "match": false
+        },
+        {
+          "group": 12,
+          "turn": 2,
+          "sources": [
+            "cbpm-local-ai-loop"
+          ],
+          "topics": [
+            "clinical"
+          ],
+          "expected": [
+            "clinical"
+          ],
+          "match": true
+        },
+        {
+          "group": 12,
+          "turn": 3,
+          "sources": [
+            "dax-ops-loop"
+          ],
+          "topics": [
+            "dax"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": true
+        },
+        {
+          "group": 13,
+          "turn": 1,
+          "sources": [
+            "universal-router",
+            "browser-ai-portfolio",
+            "personalized-browser-llm"
+          ],
+          "topics": [
+            "other/universal-router",
+            "portfolio"
+          ],
+          "expected": [
+            "portfolio"
+          ],
+          "match": false
+        },
+        {
+          "group": 13,
+          "turn": 2,
+          "sources": [
+            "browser-ai-portfolio"
+          ],
+          "topics": [
+            "portfolio"
+          ],
+          "expected": [
+            "portfolio"
+          ],
+          "match": true
+        },
+        {
+          "group": 13,
+          "turn": 3,
+          "sources": [
+            "browser-ai-portfolio"
+          ],
+          "topics": [
+            "portfolio"
+          ],
+          "expected": [],
+          "match": false
+        },
+        {
+          "group": 14,
+          "turn": 1,
+          "sources": [
+            "contribution-executorch",
+            "contribution-steadydancer",
+            "contribution-autogpt-flux"
+          ],
+          "topics": [
+            "autogpt",
+            "executorch",
+            "other/contribution-steadydancer"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": false
+        },
+        {
+          "group": 14,
+          "turn": 2,
+          "sources": [
+            "contribution-pytorch-tutorials",
+            "contribution-executorch",
+            "contribution-steadydancer"
+          ],
+          "topics": [
+            "executorch",
+            "other/contribution-steadydancer",
+            "tutorial"
+          ],
+          "expected": [
+            "tutorial"
+          ],
+          "match": false
+        },
+        {
+          "group": 14,
+          "turn": 3,
+          "sources": [
+            "docathon-2026"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 15,
+          "turn": 1,
+          "sources": [
+            "ouroboros-kernelsmith",
+            "crucible-studio"
+          ],
+          "topics": [
+            "crucible",
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 15,
+          "turn": 2,
+          "sources": [
+            "crucible-studio"
+          ],
+          "topics": [
+            "crucible"
+          ],
+          "expected": [
+            "crucible"
+          ],
+          "match": true
+        },
+        {
+          "group": 15,
+          "turn": 3,
+          "sources": [
+            "crucible-studio",
+            "ouroboros-kernelsmith",
+            "websitewhen"
+          ],
+          "topics": [
+            "crucible",
+            "kernel",
+            "other/websitewhen"
+          ],
+          "expected": [],
+          "match": false
+        },
+        {
+          "group": 16,
+          "turn": 1,
+          "sources": [
+            "identity-applied-ai"
+          ],
+          "topics": [
+            "identity"
+          ],
+          "expected": [
+            "packages"
+          ],
+          "match": false
+        },
+        {
+          "group": 16,
+          "turn": 2,
+          "sources": [
+            "ukpostcodeio"
+          ],
+          "topics": [
+            "postcode"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": true
+        },
+        {
+          "group": 16,
+          "turn": 3,
+          "sources": [
+            "openscenesense-ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 17,
+          "turn": 1,
+          "sources": [
+            "openscenesense-ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local",
+            "managed"
+          ],
+          "match": false
+        },
+        {
+          "group": 17,
+          "turn": 2,
+          "sources": [
+            "openscenesense-ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "managed"
+          ],
+          "match": false
+        },
+        {
+          "group": 17,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 18,
+          "turn": 1,
+          "sources": [
+            "docathon-2026"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 18,
+          "turn": 2,
+          "sources": [
+            "contribution-autogpt-flux",
+            "contribution-executorch",
+            "contribution-steadydancer"
+          ],
+          "topics": [
+            "autogpt",
+            "executorch",
+            "other/contribution-steadydancer"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": false
+        },
+        {
+          "group": 18,
+          "turn": 3,
+          "sources": [
+            "contribution-executorch",
+            "contribution-autogpt-flux",
+            "contribution-steadydancer"
+          ],
+          "topics": [
+            "autogpt",
+            "executorch",
+            "other/contribution-steadydancer"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 1,
+          "sources": [
+            "ouroboros-kernelsmith",
+            "github-repo-ouroboros-kernelsmith",
+            "crucible-studio"
+          ],
+          "topics": [
+            "crucible",
+            "kernel"
+          ],
+          "expected": [
+            "crucible",
+            "kernel"
+          ],
+          "match": true
+        },
+        {
+          "group": 19,
+          "turn": 2,
+          "sources": [
+            "ouroboros-kernelsmith",
+            "crucible-studio",
+            "llm-eval-security"
+          ],
+          "topics": [
+            "crucible",
+            "kernel",
+            "other/llm-eval-security"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 20,
+          "turn": 1,
+          "sources": [
+            "profile-rohit"
+          ],
+          "topics": [
+            "identity"
+          ],
+          "expected": [
+            "identity"
+          ],
+          "match": true
+        },
+        {
+          "group": 20,
+          "turn": 2,
+          "sources": [
+            "dax-platform",
+            "dax-ops-loop",
+            "personalized-browser-llm"
+          ],
+          "topics": [
+            "dax",
+            "portfolio"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": false
+        },
+        {
+          "group": 20,
+          "turn": 3,
+          "sources": [
+            "ai-cbpm-clinician",
+            "agent-architecture",
+            "personalized-browser-llm"
+          ],
+          "topics": [
+            "clinical",
+            "other/agent-architecture",
+            "portfolio"
+          ],
+          "expected": [
+            "clinical"
+          ],
+          "match": false
+        }
+      ]
+    },
+    {
+      "commit": "af0d40fad0fa7e67fd6e1318d5ea6a193d1a9327",
+      "label": "August update",
+      "protocol": "text",
+      "records": 98,
+      "files": {
+        "/models/profile-reasoner/config.json": "66d7310408c04a9b650fd5892d3ef156891b0774cf8fc0e7586b7a7a0cebe923",
+        "/models/profile-reasoner/profile-planner.onnx": "0a844bf13491d6a2750165d1284cb5838766f08b13910391ef9950c942a05a88",
+        "/models/profile-reasoner/vocab.json": "e46a4b7be3770835fc6c5135398e0da9538ed00da070024b1c226dde720cdfd0",
+        "/profile-reasoner-corpus.json": "3a3f451aacef3fc51cf6d75524e6eaeb9a34ce50bc1873bc0f843d03850f0575",
+        "/profile-worker.js": "a23add1cd9393bf3e0fd7f3e5f12db672b91c9a3397656cc656e4aa8832824ea",
+        "/vendor/onnxruntime/ort-wasm-simd-threaded.mjs": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
+        "/vendor/onnxruntime/ort-wasm-simd-threaded.wasm": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+        "/vendor/onnxruntime/ort.wasm.min.mjs": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265"
+      },
+      "metrics": {
+        "all": {
+          "matched": 11,
+          "total": 60
+        },
+        "openers": {
+          "matched": 2,
+          "total": 20
+        },
+        "followups": {
+          "matched": 9,
+          "total": 40
+        },
+        "supported": {
+          "matched": 8,
+          "total": 50
+        },
+        "unsupported": {
+          "matched": 3,
+          "total": 10
+        }
+      },
+      "predictions": [
+        {
+          "group": 1,
+          "turn": 1,
+          "sources": [
+            "docathon-2026",
+            "young-innovator-2017",
+            "build-small-2026"
+          ],
+          "topics": [
+            "docathon",
+            "other/build-small-2026",
+            "other/young-innovator-2017"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": false
+        },
+        {
+          "group": 1,
+          "turn": 2,
+          "sources": [
+            "docathon-2026",
+            "pytorch-docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 1,
+          "turn": 3,
+          "sources": [
+            "dax-ops-loop"
+          ],
+          "topics": [
+            "dax"
+          ],
+          "expected": [],
+          "match": false
+        },
+        {
+          "group": 2,
+          "turn": 1,
+          "sources": [
+            "profile-rohit",
+            "contribution-pytorch-tutorials",
+            "docathon-2026",
+            "profile-reasoner-v2"
+          ],
+          "topics": [
+            "docathon",
+            "identity",
+            "portfolio",
+            "tutorial"
+          ],
+          "expected": [
+            "tutorial"
+          ],
+          "match": false
+        },
+        {
+          "group": 2,
+          "turn": 2,
+          "sources": [
+            "contribution-executorch"
+          ],
+          "topics": [
+            "executorch"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": true
+        },
+        {
+          "group": 2,
+          "turn": 3,
+          "sources": [
+            "contribution-steadydancer",
+            "openscenesense"
+          ],
+          "topics": [
+            "managed",
+            "other/contribution-steadydancer"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": false
+        },
+        {
+          "group": 3,
+          "turn": 1,
+          "sources": [
+            "backend-platforms",
+            "contribution-autogpt-flux"
+          ],
+          "topics": [
+            "autogpt",
+            "other/backend-platforms"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": false
+        },
+        {
+          "group": 3,
+          "turn": 2,
+          "sources": [
+            "multimodal-intelligence",
+            "contribution-autogpt-flux",
+            "autogpt-contribution"
+          ],
+          "topics": [
+            "autogpt",
+            "other/multimodal-intelligence"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": false
+        },
+        {
+          "group": 3,
+          "turn": 3,
+          "sources": [
+            "xeal-ai-role",
+            "hertfordshire-research-role",
+            "bright-network-internship"
+          ],
+          "topics": [
+            "other/bright-network-internship",
+            "other/hertfordshire-research-role",
+            "other/xeal-ai-role"
+          ],
+          "expected": [],
+          "match": false
+        },
+        {
+          "group": 4,
+          "turn": 1,
+          "sources": [
+            "ouroboros-kernelsmith"
+          ],
+          "topics": [
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": true
+        },
+        {
+          "group": 4,
+          "turn": 2,
+          "sources": [
+            "build-small-2026"
+          ],
+          "topics": [
+            "other/build-small-2026"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 4,
+          "turn": 3,
+          "sources": [
+            "strength-evidence-discipline"
+          ],
+          "topics": [
+            "other/strength-evidence-discipline"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 5,
+          "turn": 1,
+          "sources": [
+            "verification-ai-systems",
+            "crucible-studio",
+            "cbpm-local-ai-loop"
+          ],
+          "topics": [
+            "clinical",
+            "crucible",
+            "other/verification-ai-systems"
+          ],
+          "expected": [
+            "crucible"
+          ],
+          "match": false
+        },
+        {
+          "group": 5,
+          "turn": 2,
+          "sources": [
+            "verification-ai-systems",
+            "crucible-studio",
+            "cbpm-local-ai-loop"
+          ],
+          "topics": [
+            "clinical",
+            "crucible",
+            "other/verification-ai-systems"
+          ],
+          "expected": [
+            "crucible"
+          ],
+          "match": false
+        },
+        {
+          "group": 5,
+          "turn": 3,
+          "sources": [
+            "websitewhen",
+            "agent-architecture"
+          ],
+          "topics": [
+            "other/agent-architecture",
+            "other/websitewhen"
+          ],
+          "expected": [],
+          "match": false
+        },
+        {
+          "group": 6,
+          "turn": 1,
+          "sources": [
+            "multimodal-intelligence",
+            "openscenesense-ollama",
+            "openscenesense"
+          ],
+          "topics": [
+            "local",
+            "managed",
+            "other/multimodal-intelligence"
+          ],
+          "expected": [
+            "managed"
+          ],
+          "match": false
+        },
+        {
+          "group": 6,
+          "turn": 2,
+          "sources": [
+            "personalized-browser-llm",
+            "profile-reasoner-v2",
+            "ai-cbpm-clinician"
+          ],
+          "topics": [
+            "clinical",
+            "portfolio"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": false
+        },
+        {
+          "group": 6,
+          "turn": 3,
+          "sources": [
+            "openscenesense-ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 7,
+          "turn": 1,
+          "sources": [
+            "multimodal-intelligence",
+            "openscenesense-ollama",
+            "github-repo-openscenesense"
+          ],
+          "topics": [
+            "local",
+            "managed",
+            "other/multimodal-intelligence"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": false
+        },
+        {
+          "group": 7,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "local"
+          ],
+          "match": false
+        },
+        {
+          "group": 7,
+          "turn": 3,
+          "sources": [
+            "backend-platforms",
+            "dax-platform",
+            "local-ai"
+          ],
+          "topics": [
+            "dax",
+            "other/backend-platforms",
+            "other/local-ai"
+          ],
+          "expected": [],
+          "match": false
+        },
+        {
+          "group": 8,
+          "turn": 1,
+          "sources": [
+            "ukpostcodeio"
+          ],
+          "topics": [
+            "postcode"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": true
+        },
+        {
+          "group": 8,
+          "turn": 2,
+          "sources": [
+            "stock-code-mapping",
+            "small-model-mapping-loop"
+          ],
+          "topics": [
+            "mapping"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": false
+        },
+        {
+          "group": 8,
+          "turn": 3,
+          "sources": [
+            "young-innovator-2017",
+            "build-small-2026",
+            "mta-database-fundamentals"
+          ],
+          "topics": [
+            "other/build-small-2026",
+            "other/mta-database-fundamentals",
+            "other/young-innovator-2017"
+          ],
+          "expected": [
+            "weather"
+          ],
+          "match": false
+        },
+        {
+          "group": 9,
+          "turn": 1,
+          "sources": [
+            "open-source",
+            "github-repo-weather_copilot",
+            "pytorch-docathon"
+          ],
+          "topics": [
+            "docathon",
+            "other/open-source",
+            "weather"
+          ],
+          "expected": [
+            "weather"
+          ],
+          "match": false
+        },
+        {
+          "group": 9,
+          "turn": 2,
+          "sources": [
+            "young-innovator-2017",
+            "build-small-2026",
+            "mta-database-fundamentals"
+          ],
+          "topics": [
+            "other/build-small-2026",
+            "other/mta-database-fundamentals",
+            "other/young-innovator-2017"
+          ],
+          "expected": [
+            "weather"
+          ],
+          "match": false
+        },
+        {
+          "group": 9,
+          "turn": 3,
+          "sources": [
+            "docathon-2026"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [],
+          "match": false
+        },
+        {
+          "group": 10,
+          "turn": 1,
+          "sources": [
+            "backend-platforms",
+            "dax-ops-loop",
+            "dax-platform"
+          ],
+          "topics": [
+            "dax",
+            "other/backend-platforms"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": false
+        },
+        {
+          "group": 10,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "dax"
+          ],
+          "match": false
+        },
+        {
+          "group": 10,
+          "turn": 3,
+          "sources": [
+            "professional-interests",
+            "early-product-history"
+          ],
+          "topics": [
+            "other/early-product-history",
+            "other/professional-interests"
+          ],
+          "expected": [
+            "mapping"
+          ],
+          "match": false
+        },
+        {
+          "group": 11,
+          "turn": 1,
+          "sources": [
+            "research",
+            "stock-code-mapping",
+            "small-model-mapping-loop"
+          ],
+          "topics": [
+            "mapping",
+            "other/research"
+          ],
+          "expected": [
+            "mapping"
+          ],
+          "match": false
+        },
+        {
+          "group": 11,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "mapping"
+          ],
+          "match": false
+        },
+        {
+          "group": 11,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 12,
+          "turn": 1,
+          "sources": [
+            "verification-ai-systems",
+            "ai-cbpm-clinician",
+            "cbpm-local-ai-loop"
+          ],
+          "topics": [
+            "clinical",
+            "other/verification-ai-systems"
+          ],
+          "expected": [
+            "clinical"
+          ],
+          "match": false
+        },
+        {
+          "group": 12,
+          "turn": 2,
+          "sources": [
+            "cbpm-local-ai-loop"
+          ],
+          "topics": [
+            "clinical"
+          ],
+          "expected": [
+            "clinical"
+          ],
+          "match": true
+        },
+        {
+          "group": 12,
+          "turn": 3,
+          "sources": [
+            "backend-platforms",
+            "dax-ops-loop",
+            "dax-platform"
+          ],
+          "topics": [
+            "dax",
+            "other/backend-platforms"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": false
+        },
+        {
+          "group": 13,
+          "turn": 1,
+          "sources": [
+            "verification-ai-systems",
+            "universal-router",
+            "personalized-browser-llm"
+          ],
+          "topics": [
+            "other/universal-router",
+            "other/verification-ai-systems",
+            "portfolio"
+          ],
+          "expected": [
+            "portfolio"
+          ],
+          "match": false
+        },
+        {
+          "group": 13,
+          "turn": 2,
+          "sources": [
+            "multimodal-intelligence",
+            "browser-ai-portfolio",
+            "openscenesense"
+          ],
+          "topics": [
+            "managed",
+            "other/multimodal-intelligence",
+            "portfolio"
+          ],
+          "expected": [
+            "portfolio"
+          ],
+          "match": false
+        },
+        {
+          "group": 13,
+          "turn": 3,
+          "sources": [
+            "public-contact"
+          ],
+          "topics": [
+            "other/public-contact"
+          ],
+          "expected": [],
+          "match": false
+        },
+        {
+          "group": 14,
+          "turn": 1,
+          "sources": [
+            "contribution-executorch",
+            "contribution-steadydancer",
+            "contribution-autogpt-flux"
+          ],
+          "topics": [
+            "autogpt",
+            "executorch",
+            "other/contribution-steadydancer"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": false
+        },
+        {
+          "group": 14,
+          "turn": 2,
+          "sources": [
+            "contribution-pytorch-tutorials"
+          ],
+          "topics": [
+            "tutorial"
+          ],
+          "expected": [
+            "tutorial"
+          ],
+          "match": true
+        },
+        {
+          "group": 14,
+          "turn": 3,
+          "sources": [
+            "open-source",
+            "docathon-2026",
+            "contribution-pytorch-tutorials"
+          ],
+          "topics": [
+            "docathon",
+            "other/open-source",
+            "tutorial"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": false
+        },
+        {
+          "group": 15,
+          "turn": 1,
+          "sources": [
+            "verification-ai-systems",
+            "ouroboros-kernelsmith",
+            "crucible-studio"
+          ],
+          "topics": [
+            "crucible",
+            "kernel",
+            "other/verification-ai-systems"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 15,
+          "turn": 2,
+          "sources": [
+            "profile-rohit",
+            "crucible-studio",
+            "cbpm-local-ai-loop",
+            "github-repo-ouroboros-kernelsmith"
+          ],
+          "topics": [
+            "clinical",
+            "crucible",
+            "identity",
+            "kernel"
+          ],
+          "expected": [
+            "crucible"
+          ],
+          "match": false
+        },
+        {
+          "group": 15,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 16,
+          "turn": 1,
+          "sources": [
+            "open-source",
+            "kairoscan",
+            "contribution-pytorch-tutorials"
+          ],
+          "topics": [
+            "other/kairoscan",
+            "other/open-source",
+            "tutorial"
+          ],
+          "expected": [
+            "packages"
+          ],
+          "match": false
+        },
+        {
+          "group": 16,
+          "turn": 2,
+          "sources": [
+            "ukpostcodeio"
+          ],
+          "topics": [
+            "postcode"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": true
+        },
+        {
+          "group": 16,
+          "turn": 3,
+          "sources": [
+            "multimodal-intelligence",
+            "openscenesense-ollama",
+            "github-repo-openscenesense-ollama"
+          ],
+          "topics": [
+            "local",
+            "other/multimodal-intelligence"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": false
+        },
+        {
+          "group": 17,
+          "turn": 1,
+          "sources": [
+            "multimodal-intelligence",
+            "openscenesense-ollama",
+            "openscenesense"
+          ],
+          "topics": [
+            "local",
+            "managed",
+            "other/multimodal-intelligence"
+          ],
+          "expected": [
+            "local",
+            "managed"
+          ],
+          "match": false
+        },
+        {
+          "group": 17,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "managed"
+          ],
+          "match": false
+        },
+        {
+          "group": 17,
+          "turn": 3,
+          "sources": [
+            "verification-ai-systems",
+            "security-evals",
+            "backend-platforms"
+          ],
+          "topics": [
+            "other/backend-platforms",
+            "other/security-evals",
+            "other/verification-ai-systems"
+          ],
+          "expected": [],
+          "match": false
+        },
+        {
+          "group": 18,
+          "turn": 1,
+          "sources": [
+            "open-source",
+            "docathon-2026",
+            "pytorch-docathon"
+          ],
+          "topics": [
+            "docathon",
+            "other/open-source"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": false
+        },
+        {
+          "group": 18,
+          "turn": 2,
+          "sources": [
+            "contribution-autogpt-flux",
+            "contribution-steadydancer",
+            "contribution-pytorch-tutorials"
+          ],
+          "topics": [
+            "autogpt",
+            "other/contribution-steadydancer",
+            "tutorial"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": false
+        },
+        {
+          "group": 18,
+          "turn": 3,
+          "sources": [
+            "open-source",
+            "docathon-2026",
+            "contribution-pytorch-tutorials"
+          ],
+          "topics": [
+            "docathon",
+            "other/open-source",
+            "tutorial"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 1,
+          "sources": [
+            "build-small-2026",
+            "young-innovator-2017",
+            "mta-database-fundamentals"
+          ],
+          "topics": [
+            "other/build-small-2026",
+            "other/mta-database-fundamentals",
+            "other/young-innovator-2017"
+          ],
+          "expected": [
+            "crucible",
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 2,
+          "sources": [
+            "verification-ai-systems",
+            "ouroboros-kernelsmith",
+            "crucible-studio"
+          ],
+          "topics": [
+            "crucible",
+            "kernel",
+            "other/verification-ai-systems"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 20,
+          "turn": 1,
+          "sources": [
+            "profile-rohit",
+            "open-source"
+          ],
+          "topics": [
+            "identity",
+            "other/open-source"
+          ],
+          "expected": [
+            "identity"
+          ],
+          "match": false
+        },
+        {
+          "group": 20,
+          "turn": 2,
+          "sources": [
+            "pharma-domain",
+            "dax-platform",
+            "dax-ops-loop"
+          ],
+          "topics": [
+            "dax",
+            "other/pharma-domain"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": false
+        },
+        {
+          "group": 20,
+          "turn": 3,
+          "sources": [
+            "local-ai",
+            "ai-cbpm-clinician",
+            "cbpm-local-ai-loop"
+          ],
+          "topics": [
+            "clinical",
+            "other/local-ai"
+          ],
+          "expected": [
+            "clinical"
+          ],
+          "match": false
+        }
+      ]
+    },
+    {
+      "commit": "0c1619aca3edd73395914b8fc996f2ecae03276a",
+      "label": "First V3",
+      "protocol": "prior",
+      "records": 64,
+      "files": {
+        "/profile-worker.js": "8b2869052b51b2354590b4109342c69242d6bfb9798b37bdca667930026fd453",
+        "/v3/encoder.onnx": "7c76d46fe0c1114f17d33169f4011fa209290ce15a447d3e41e1422d0add99d9",
+        "/v3/evidence.json": "22db0edb4a22c7d3c4de6b1a046b930b6ced8bd4ae4a5885b1180d55d30f1dc8",
+        "/v3/planner.onnx": "8000d297d13745088e88404422a810c5c21c4fec3ccff686e0da270df1b4df88",
+        "/v3/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "/v3/words.bin": "fd6a15611141138889e3a3c4fd04352d6b8eb4a6592517cfcebdc1fdd37b3c64",
+        "/v3/writer.json": "84a70c512037eba62bf37995f42f5ac1f8aaba6ce566b1145e528f48d72f2cc0",
+        "/v3/writer.onnx": "66f79611e4d60bc9c0a9c3dcc7bdfedba216a2351711755ebb182297776cebb8",
+        "/vendor/onnxruntime/ort-wasm-simd-threaded.mjs": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
+        "/vendor/onnxruntime/ort-wasm-simd-threaded.wasm": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+        "/vendor/onnxruntime/ort.wasm.min.mjs": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265"
+      },
+      "metrics": {
+        "all": {
+          "matched": 44,
+          "total": 60
+        },
+        "openers": {
+          "matched": 16,
+          "total": 20
+        },
+        "followups": {
+          "matched": 28,
+          "total": 40
+        },
+        "supported": {
+          "matched": 35,
+          "total": 50
+        },
+        "unsupported": {
+          "matched": 9,
+          "total": 10
+        }
+      },
+      "predictions": [
+        {
+          "group": 1,
+          "turn": 1,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 1,
+          "turn": 2,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 1,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 2,
+          "turn": 1,
+          "sources": [
+            "tutorial"
+          ],
+          "topics": [
+            "tutorial"
+          ],
+          "expected": [
+            "tutorial"
+          ],
+          "match": true
+        },
+        {
+          "group": 2,
+          "turn": 2,
+          "sources": [
+            "api",
+            "exec"
+          ],
+          "topics": [
+            "executorch"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": true
+        },
+        {
+          "group": 2,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "executorch"
+          ],
+          "match": false
+        },
+        {
+          "group": 3,
+          "turn": 1,
+          "sources": [
+            "autogpt"
+          ],
+          "topics": [
+            "autogpt"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": true
+        },
+        {
+          "group": 3,
+          "turn": 2,
+          "sources": [
+            "autogpt"
+          ],
+          "topics": [
+            "autogpt"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": true
+        },
+        {
+          "group": 3,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 4,
+          "turn": 1,
+          "sources": [
+            "kernel"
+          ],
+          "topics": [
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": true
+        },
+        {
+          "group": 4,
+          "turn": 2,
+          "sources": [
+            "kernel"
+          ],
+          "topics": [
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": true
+        },
+        {
+          "group": 4,
+          "turn": 3,
+          "sources": [
+            "crucible"
+          ],
+          "topics": [
+            "crucible"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 5,
+          "turn": 1,
+          "sources": [
+            "crucible"
+          ],
+          "topics": [
+            "crucible"
+          ],
+          "expected": [
+            "crucible"
+          ],
+          "match": true
+        },
+        {
+          "group": 5,
+          "turn": 2,
+          "sources": [
+            "crucible"
+          ],
+          "topics": [
+            "crucible"
+          ],
+          "expected": [
+            "crucible"
+          ],
+          "match": true
+        },
+        {
+          "group": 5,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 6,
+          "turn": 1,
+          "sources": [
+            "video"
+          ],
+          "topics": [
+            "managed"
+          ],
+          "expected": [
+            "managed"
+          ],
+          "match": true
+        },
+        {
+          "group": 6,
+          "turn": 2,
+          "sources": [
+            "ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 6,
+          "turn": 3,
+          "sources": [
+            "ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 7,
+          "turn": 1,
+          "sources": [
+            "ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 7,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "local"
+          ],
+          "match": false
+        },
+        {
+          "group": 7,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 8,
+          "turn": 1,
+          "sources": [
+            "postcode"
+          ],
+          "topics": [
+            "postcode"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": true
+        },
+        {
+          "group": 8,
+          "turn": 2,
+          "sources": [
+            "stack"
+          ],
+          "topics": [
+            "other/stack"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": false
+        },
+        {
+          "group": 8,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "weather"
+          ],
+          "match": false
+        },
+        {
+          "group": 9,
+          "turn": 1,
+          "sources": [
+            "weather"
+          ],
+          "topics": [
+            "weather"
+          ],
+          "expected": [
+            "weather"
+          ],
+          "match": true
+        },
+        {
+          "group": 9,
+          "turn": 2,
+          "sources": [
+            "small"
+          ],
+          "topics": [
+            "other/small"
+          ],
+          "expected": [
+            "weather"
+          ],
+          "match": false
+        },
+        {
+          "group": 9,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 10,
+          "turn": 1,
+          "sources": [
+            "dax",
+            "stack"
+          ],
+          "topics": [
+            "dax",
+            "other/stack"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": false
+        },
+        {
+          "group": 10,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "dax"
+          ],
+          "match": false
+        },
+        {
+          "group": 10,
+          "turn": 3,
+          "sources": [
+            "mapping"
+          ],
+          "topics": [
+            "mapping"
+          ],
+          "expected": [
+            "mapping"
+          ],
+          "match": true
+        },
+        {
+          "group": 11,
+          "turn": 1,
+          "sources": [
+            "mapping"
+          ],
+          "topics": [
+            "mapping"
+          ],
+          "expected": [
+            "mapping"
+          ],
+          "match": true
+        },
+        {
+          "group": 11,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "mapping"
+          ],
+          "match": false
+        },
+        {
+          "group": 11,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 12,
+          "turn": 1,
+          "sources": [
+            "clinical"
+          ],
+          "topics": [
+            "clinical"
+          ],
+          "expected": [
+            "clinical"
+          ],
+          "match": true
+        },
+        {
+          "group": 12,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "clinical"
+          ],
+          "match": false
+        },
+        {
+          "group": 12,
+          "turn": 3,
+          "sources": [
+            "dax"
+          ],
+          "topics": [
+            "dax"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": true
+        },
+        {
+          "group": 13,
+          "turn": 1,
+          "sources": [
+            "profile"
+          ],
+          "topics": [
+            "portfolio"
+          ],
+          "expected": [
+            "portfolio"
+          ],
+          "match": true
+        },
+        {
+          "group": 13,
+          "turn": 2,
+          "sources": [
+            "profile"
+          ],
+          "topics": [
+            "portfolio"
+          ],
+          "expected": [
+            "portfolio"
+          ],
+          "match": true
+        },
+        {
+          "group": 13,
+          "turn": 3,
+          "sources": [
+            "contact"
+          ],
+          "topics": [
+            "other/contact"
+          ],
+          "expected": [],
+          "match": false
+        },
+        {
+          "group": 14,
+          "turn": 1,
+          "sources": [
+            "exec"
+          ],
+          "topics": [
+            "executorch"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": true
+        },
+        {
+          "group": 14,
+          "turn": 2,
+          "sources": [
+            "tutorial"
+          ],
+          "topics": [
+            "tutorial"
+          ],
+          "expected": [
+            "tutorial"
+          ],
+          "match": true
+        },
+        {
+          "group": 14,
+          "turn": 3,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 15,
+          "turn": 1,
+          "sources": [
+            "kernel",
+            "crucible"
+          ],
+          "topics": [
+            "crucible",
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 15,
+          "turn": 2,
+          "sources": [
+            "crucible"
+          ],
+          "topics": [
+            "crucible"
+          ],
+          "expected": [
+            "crucible"
+          ],
+          "match": true
+        },
+        {
+          "group": 15,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 16,
+          "turn": 1,
+          "sources": [
+            "packages"
+          ],
+          "topics": [
+            "packages"
+          ],
+          "expected": [
+            "packages"
+          ],
+          "match": true
+        },
+        {
+          "group": 16,
+          "turn": 2,
+          "sources": [
+            "postcode"
+          ],
+          "topics": [
+            "postcode"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": true
+        },
+        {
+          "group": 16,
+          "turn": 3,
+          "sources": [
+            "ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 17,
+          "turn": 1,
+          "sources": [
+            "ollama",
+            "video"
+          ],
+          "topics": [
+            "local",
+            "managed"
+          ],
+          "expected": [
+            "local",
+            "managed"
+          ],
+          "match": true
+        },
+        {
+          "group": 17,
+          "turn": 2,
+          "sources": [
+            "video"
+          ],
+          "topics": [
+            "managed"
+          ],
+          "expected": [
+            "managed"
+          ],
+          "match": true
+        },
+        {
+          "group": 17,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 18,
+          "turn": 1,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 18,
+          "turn": 2,
+          "sources": [
+            "autogpt"
+          ],
+          "topics": [
+            "autogpt"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": true
+        },
+        {
+          "group": 18,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "autogpt"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 1,
+          "sources": [
+            "kernel"
+          ],
+          "topics": [
+            "kernel"
+          ],
+          "expected": [
+            "crucible",
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 2,
+          "sources": [
+            "crucible",
+            "kernel"
+          ],
+          "topics": [
+            "crucible",
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 20,
+          "turn": 1,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "identity"
+          ],
+          "match": false
+        },
+        {
+          "group": 20,
+          "turn": 2,
+          "sources": [
+            "dax"
+          ],
+          "topics": [
+            "dax"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": true
+        },
+        {
+          "group": 20,
+          "turn": 3,
+          "sources": [
+            "clinical"
+          ],
+          "topics": [
+            "clinical"
+          ],
+          "expected": [
+            "clinical"
+          ],
+          "match": true
+        }
+      ]
+    },
+    {
+      "commit": "145a913135ee2d05f7a15b26dab7b1e5abc5d68a",
+      "label": "New planners",
+      "protocol": "prior",
+      "records": 72,
+      "files": {
+        "/profile-worker.js": "33586d94f81d167fe93d1f3e4ee6a5f99e1d8d0b2c0a2b794a8fa73cbd27e9cb",
+        "/v3/encoder.onnx": "7c76d46fe0c1114f17d33169f4011fa209290ce15a447d3e41e1422d0add99d9",
+        "/v3/evidence.json": "24759c1c2feb6e43aef934aa4f8ca965b96f1fabeb45894a4c331527ee6be8b9",
+        "/v3/memory.bin": "7600e7c5f62e3562b8a4efd323b1d8387a920e891c7ccd7ed4d8b6e925f835c7",
+        "/v3/planner.onnx": "e2fd2de1af16839aabf47dcd231b07a920c2192a414d722c21504b1a9336d241",
+        "/v3/related.onnx": "09ed1adf1d3ed810bd4d91b446d8215232e457fa7fa2239c28d5d23289b89ae8",
+        "/v3/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "/v3/words.bin": "fd6a15611141138889e3a3c4fd04352d6b8eb4a6592517cfcebdc1fdd37b3c64",
+        "/v3/writer.json": "84a70c512037eba62bf37995f42f5ac1f8aaba6ce566b1145e528f48d72f2cc0",
+        "/v3/writer.onnx": "66f79611e4d60bc9c0a9c3dcc7bdfedba216a2351711755ebb182297776cebb8",
+        "/vendor/onnxruntime/ort-wasm-simd-threaded.mjs": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
+        "/vendor/onnxruntime/ort-wasm-simd-threaded.wasm": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+        "/vendor/onnxruntime/ort.wasm.min.mjs": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265"
+      },
+      "metrics": {
+        "all": {
+          "matched": 45,
+          "total": 60
+        },
+        "openers": {
+          "matched": 19,
+          "total": 20
+        },
+        "followups": {
+          "matched": 26,
+          "total": 40
+        },
+        "supported": {
+          "matched": 36,
+          "total": 50
+        },
+        "unsupported": {
+          "matched": 9,
+          "total": 10
+        }
+      },
+      "predictions": [
+        {
+          "group": 1,
+          "turn": 1,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 1,
+          "turn": 2,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 1,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 2,
+          "turn": 1,
+          "sources": [
+            "tutorial"
+          ],
+          "topics": [
+            "tutorial"
+          ],
+          "expected": [
+            "tutorial"
+          ],
+          "match": true
+        },
+        {
+          "group": 2,
+          "turn": 2,
+          "sources": [
+            "api"
+          ],
+          "topics": [
+            "executorch"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": true
+        },
+        {
+          "group": 2,
+          "turn": 3,
+          "sources": [
+            "photo",
+            "ocr",
+            "eeg"
+          ],
+          "topics": [
+            "other/eeg",
+            "other/ocr",
+            "other/photo"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": false
+        },
+        {
+          "group": 3,
+          "turn": 1,
+          "sources": [
+            "autogpt"
+          ],
+          "topics": [
+            "autogpt"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": true
+        },
+        {
+          "group": 3,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "autogpt"
+          ],
+          "match": false
+        },
+        {
+          "group": 3,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 4,
+          "turn": 1,
+          "sources": [
+            "kernel"
+          ],
+          "topics": [
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": true
+        },
+        {
+          "group": 4,
+          "turn": 2,
+          "sources": [
+            "kernel"
+          ],
+          "topics": [
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": true
+        },
+        {
+          "group": 4,
+          "turn": 3,
+          "sources": [
+            "kernel",
+            "crucible"
+          ],
+          "topics": [
+            "crucible",
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 5,
+          "turn": 1,
+          "sources": [
+            "crucible"
+          ],
+          "topics": [
+            "crucible"
+          ],
+          "expected": [
+            "crucible"
+          ],
+          "match": true
+        },
+        {
+          "group": 5,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "crucible"
+          ],
+          "match": false
+        },
+        {
+          "group": 5,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 6,
+          "turn": 1,
+          "sources": [
+            "video"
+          ],
+          "topics": [
+            "managed"
+          ],
+          "expected": [
+            "managed"
+          ],
+          "match": true
+        },
+        {
+          "group": 6,
+          "turn": 2,
+          "sources": [
+            "ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 6,
+          "turn": 3,
+          "sources": [
+            "ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 7,
+          "turn": 1,
+          "sources": [
+            "ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 7,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "local"
+          ],
+          "match": false
+        },
+        {
+          "group": 7,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 8,
+          "turn": 1,
+          "sources": [
+            "postcode"
+          ],
+          "topics": [
+            "postcode"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": true
+        },
+        {
+          "group": 8,
+          "turn": 2,
+          "sources": [
+            "stack"
+          ],
+          "topics": [
+            "other/stack"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": false
+        },
+        {
+          "group": 8,
+          "turn": 3,
+          "sources": [
+            "weather"
+          ],
+          "topics": [
+            "weather"
+          ],
+          "expected": [
+            "weather"
+          ],
+          "match": true
+        },
+        {
+          "group": 9,
+          "turn": 1,
+          "sources": [
+            "weather"
+          ],
+          "topics": [
+            "weather"
+          ],
+          "expected": [
+            "weather"
+          ],
+          "match": true
+        },
+        {
+          "group": 9,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "weather"
+          ],
+          "match": false
+        },
+        {
+          "group": 9,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 10,
+          "turn": 1,
+          "sources": [
+            "dax"
+          ],
+          "topics": [
+            "dax"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": true
+        },
+        {
+          "group": 10,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "dax"
+          ],
+          "match": false
+        },
+        {
+          "group": 10,
+          "turn": 3,
+          "sources": [
+            "mapping"
+          ],
+          "topics": [
+            "mapping"
+          ],
+          "expected": [
+            "mapping"
+          ],
+          "match": true
+        },
+        {
+          "group": 11,
+          "turn": 1,
+          "sources": [
+            "mapping"
+          ],
+          "topics": [
+            "mapping"
+          ],
+          "expected": [
+            "mapping"
+          ],
+          "match": true
+        },
+        {
+          "group": 11,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "mapping"
+          ],
+          "match": false
+        },
+        {
+          "group": 11,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 12,
+          "turn": 1,
+          "sources": [
+            "clinical"
+          ],
+          "topics": [
+            "clinical"
+          ],
+          "expected": [
+            "clinical"
+          ],
+          "match": true
+        },
+        {
+          "group": 12,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "clinical"
+          ],
+          "match": false
+        },
+        {
+          "group": 12,
+          "turn": 3,
+          "sources": [
+            "stack",
+            "dax"
+          ],
+          "topics": [
+            "dax",
+            "other/stack"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": false
+        },
+        {
+          "group": 13,
+          "turn": 1,
+          "sources": [
+            "profile"
+          ],
+          "topics": [
+            "portfolio"
+          ],
+          "expected": [
+            "portfolio"
+          ],
+          "match": true
+        },
+        {
+          "group": 13,
+          "turn": 2,
+          "sources": [
+            "profile"
+          ],
+          "topics": [
+            "portfolio"
+          ],
+          "expected": [
+            "portfolio"
+          ],
+          "match": true
+        },
+        {
+          "group": 13,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 14,
+          "turn": 1,
+          "sources": [
+            "exec"
+          ],
+          "topics": [
+            "executorch"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": true
+        },
+        {
+          "group": 14,
+          "turn": 2,
+          "sources": [
+            "tutorial"
+          ],
+          "topics": [
+            "tutorial"
+          ],
+          "expected": [
+            "tutorial"
+          ],
+          "match": true
+        },
+        {
+          "group": 14,
+          "turn": 3,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 15,
+          "turn": 1,
+          "sources": [
+            "kernel"
+          ],
+          "topics": [
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": true
+        },
+        {
+          "group": 15,
+          "turn": 2,
+          "sources": [
+            "crucible"
+          ],
+          "topics": [
+            "crucible"
+          ],
+          "expected": [
+            "crucible"
+          ],
+          "match": true
+        },
+        {
+          "group": 15,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 16,
+          "turn": 1,
+          "sources": [
+            "packages"
+          ],
+          "topics": [
+            "packages"
+          ],
+          "expected": [
+            "packages"
+          ],
+          "match": true
+        },
+        {
+          "group": 16,
+          "turn": 2,
+          "sources": [
+            "postcode"
+          ],
+          "topics": [
+            "postcode"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": true
+        },
+        {
+          "group": 16,
+          "turn": 3,
+          "sources": [
+            "ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 17,
+          "turn": 1,
+          "sources": [
+            "video",
+            "ollama"
+          ],
+          "topics": [
+            "local",
+            "managed"
+          ],
+          "expected": [
+            "local",
+            "managed"
+          ],
+          "match": true
+        },
+        {
+          "group": 17,
+          "turn": 2,
+          "sources": [
+            "video"
+          ],
+          "topics": [
+            "managed"
+          ],
+          "expected": [
+            "managed"
+          ],
+          "match": true
+        },
+        {
+          "group": 17,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 18,
+          "turn": 1,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 18,
+          "turn": 2,
+          "sources": [
+            "autogpt"
+          ],
+          "topics": [
+            "autogpt"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": true
+        },
+        {
+          "group": 18,
+          "turn": 3,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 1,
+          "sources": [
+            "review",
+            "kernel"
+          ],
+          "topics": [
+            "kernel",
+            "other/review"
+          ],
+          "expected": [
+            "crucible",
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 2,
+          "sources": [
+            "kernel",
+            "crucible"
+          ],
+          "topics": [
+            "crucible",
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 3,
+          "sources": [
+            "kernel"
+          ],
+          "topics": [
+            "kernel"
+          ],
+          "expected": [],
+          "match": false
+        },
+        {
+          "group": 20,
+          "turn": 1,
+          "sources": [
+            "identity"
+          ],
+          "topics": [
+            "identity"
+          ],
+          "expected": [
+            "identity"
+          ],
+          "match": true
+        },
+        {
+          "group": 20,
+          "turn": 2,
+          "sources": [
+            "dax",
+            "speed"
+          ],
+          "topics": [
+            "dax"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": true
+        },
+        {
+          "group": 20,
+          "turn": 3,
+          "sources": [
+            "clinical"
+          ],
+          "topics": [
+            "clinical"
+          ],
+          "expected": [
+            "clinical"
+          ],
+          "match": true
+        }
+      ]
+    },
+    {
+      "commit": "05560602e73a4241d2d4b663b53363706ce22d41",
+      "label": "Conversation history",
+      "protocol": "turns",
+      "records": 108,
+      "files": {
+        "/profile-worker.js": "41de57a141de00130bfc1a2a4cca8b69ce21507d3b80695a0676635bf6d8927f",
+        "/v3/dialogue.onnx": "06d4ae6c75039fcc9ebc06ce94522ef75cc1ec21fa132b233908d02f1a86da17",
+        "/v3/encoder.onnx": "7c76d46fe0c1114f17d33169f4011fa209290ce15a447d3e41e1422d0add99d9",
+        "/v3/evidence.json": "89c9bf7c29faf8fc7071ead526f12ca16928619ea81f30060447e5787ba80b10",
+        "/v3/memory.bin": "35e65430e5bfbb5e71d6d37653a2dae9ccc4fd8ac8efc2a85b96015d31b70663",
+        "/v3/planner.onnx": "e2fd2de1af16839aabf47dcd231b07a920c2192a414d722c21504b1a9336d241",
+        "/v3/related.onnx": "09ed1adf1d3ed810bd4d91b446d8215232e457fa7fa2239c28d5d23289b89ae8",
+        "/v3/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "/v3/words.bin": "fd6a15611141138889e3a3c4fd04352d6b8eb4a6592517cfcebdc1fdd37b3c64",
+        "/v3/writer.json": "84a70c512037eba62bf37995f42f5ac1f8aaba6ce566b1145e528f48d72f2cc0",
+        "/v3/writer.onnx": "66f79611e4d60bc9c0a9c3dcc7bdfedba216a2351711755ebb182297776cebb8",
+        "/vendor/onnxruntime/ort-wasm-simd-threaded.mjs": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
+        "/vendor/onnxruntime/ort-wasm-simd-threaded.wasm": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+        "/vendor/onnxruntime/ort.wasm.min.mjs": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265"
+      },
+      "metrics": {
+        "all": {
+          "matched": 46,
+          "total": 60
+        },
+        "openers": {
+          "matched": 18,
+          "total": 20
+        },
+        "followups": {
+          "matched": 28,
+          "total": 40
+        },
+        "supported": {
+          "matched": 36,
+          "total": 50
+        },
+        "unsupported": {
+          "matched": 10,
+          "total": 10
+        }
+      },
+      "predictions": [
+        {
+          "group": 1,
+          "turn": 1,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 1,
+          "turn": 2,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 1,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 2,
+          "turn": 1,
+          "sources": [
+            "tutorial"
+          ],
+          "topics": [
+            "tutorial"
+          ],
+          "expected": [
+            "tutorial"
+          ],
+          "match": true
+        },
+        {
+          "group": 2,
+          "turn": 2,
+          "sources": [
+            "api"
+          ],
+          "topics": [
+            "executorch"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": true
+        },
+        {
+          "group": 2,
+          "turn": 3,
+          "sources": [
+            "photo",
+            "ocr",
+            "eeg"
+          ],
+          "topics": [
+            "other/eeg",
+            "other/ocr",
+            "other/photo"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": false
+        },
+        {
+          "group": 3,
+          "turn": 1,
+          "sources": [
+            "autogpt"
+          ],
+          "topics": [
+            "autogpt"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": true
+        },
+        {
+          "group": 3,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "autogpt"
+          ],
+          "match": false
+        },
+        {
+          "group": 3,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 4,
+          "turn": 1,
+          "sources": [
+            "kernel"
+          ],
+          "topics": [
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": true
+        },
+        {
+          "group": 4,
+          "turn": 2,
+          "sources": [
+            "kernel"
+          ],
+          "topics": [
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": true
+        },
+        {
+          "group": 4,
+          "turn": 3,
+          "sources": [
+            "review"
+          ],
+          "topics": [
+            "other/review"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 5,
+          "turn": 1,
+          "sources": [
+            "crucible"
+          ],
+          "topics": [
+            "crucible"
+          ],
+          "expected": [
+            "crucible"
+          ],
+          "match": true
+        },
+        {
+          "group": 5,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "crucible"
+          ],
+          "match": false
+        },
+        {
+          "group": 5,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 6,
+          "turn": 1,
+          "sources": [
+            "video"
+          ],
+          "topics": [
+            "managed"
+          ],
+          "expected": [
+            "managed"
+          ],
+          "match": true
+        },
+        {
+          "group": 6,
+          "turn": 2,
+          "sources": [
+            "ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 6,
+          "turn": 3,
+          "sources": [
+            "ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 7,
+          "turn": 1,
+          "sources": [
+            "ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 7,
+          "turn": 2,
+          "sources": [
+            "profile"
+          ],
+          "topics": [
+            "portfolio"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": false
+        },
+        {
+          "group": 7,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 8,
+          "turn": 1,
+          "sources": [
+            "postcode"
+          ],
+          "topics": [
+            "postcode"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": true
+        },
+        {
+          "group": 8,
+          "turn": 2,
+          "sources": [
+            "stack"
+          ],
+          "topics": [
+            "other/stack"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": false
+        },
+        {
+          "group": 8,
+          "turn": 3,
+          "sources": [
+            "weather"
+          ],
+          "topics": [
+            "weather"
+          ],
+          "expected": [
+            "weather"
+          ],
+          "match": true
+        },
+        {
+          "group": 9,
+          "turn": 1,
+          "sources": [
+            "weather"
+          ],
+          "topics": [
+            "weather"
+          ],
+          "expected": [
+            "weather"
+          ],
+          "match": true
+        },
+        {
+          "group": 9,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "weather"
+          ],
+          "match": false
+        },
+        {
+          "group": 9,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 10,
+          "turn": 1,
+          "sources": [
+            "dax"
+          ],
+          "topics": [
+            "dax"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": true
+        },
+        {
+          "group": 10,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "dax"
+          ],
+          "match": false
+        },
+        {
+          "group": 10,
+          "turn": 3,
+          "sources": [
+            "mapping"
+          ],
+          "topics": [
+            "mapping"
+          ],
+          "expected": [
+            "mapping"
+          ],
+          "match": true
+        },
+        {
+          "group": 11,
+          "turn": 1,
+          "sources": [
+            "mapping"
+          ],
+          "topics": [
+            "mapping"
+          ],
+          "expected": [
+            "mapping"
+          ],
+          "match": true
+        },
+        {
+          "group": 11,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "mapping"
+          ],
+          "match": false
+        },
+        {
+          "group": 11,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 12,
+          "turn": 1,
+          "sources": [
+            "clinical"
+          ],
+          "topics": [
+            "clinical"
+          ],
+          "expected": [
+            "clinical"
+          ],
+          "match": true
+        },
+        {
+          "group": 12,
+          "turn": 2,
+          "sources": [
+            "video"
+          ],
+          "topics": [
+            "managed"
+          ],
+          "expected": [
+            "clinical"
+          ],
+          "match": false
+        },
+        {
+          "group": 12,
+          "turn": 3,
+          "sources": [
+            "dax"
+          ],
+          "topics": [
+            "dax"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": true
+        },
+        {
+          "group": 13,
+          "turn": 1,
+          "sources": [
+            "profile"
+          ],
+          "topics": [
+            "portfolio"
+          ],
+          "expected": [
+            "portfolio"
+          ],
+          "match": true
+        },
+        {
+          "group": 13,
+          "turn": 2,
+          "sources": [
+            "profile"
+          ],
+          "topics": [
+            "portfolio"
+          ],
+          "expected": [
+            "portfolio"
+          ],
+          "match": true
+        },
+        {
+          "group": 13,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 14,
+          "turn": 1,
+          "sources": [
+            "exec"
+          ],
+          "topics": [
+            "executorch"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": true
+        },
+        {
+          "group": 14,
+          "turn": 2,
+          "sources": [
+            "tutorial"
+          ],
+          "topics": [
+            "tutorial"
+          ],
+          "expected": [
+            "tutorial"
+          ],
+          "match": true
+        },
+        {
+          "group": 14,
+          "turn": 3,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 15,
+          "turn": 1,
+          "sources": [
+            "kernel"
+          ],
+          "topics": [
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": true
+        },
+        {
+          "group": 15,
+          "turn": 2,
+          "sources": [
+            "crucible"
+          ],
+          "topics": [
+            "crucible"
+          ],
+          "expected": [
+            "crucible"
+          ],
+          "match": true
+        },
+        {
+          "group": 15,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 16,
+          "turn": 1,
+          "sources": [
+            "packages"
+          ],
+          "topics": [
+            "packages"
+          ],
+          "expected": [
+            "packages"
+          ],
+          "match": true
+        },
+        {
+          "group": 16,
+          "turn": 2,
+          "sources": [
+            "postcode"
+          ],
+          "topics": [
+            "postcode"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": true
+        },
+        {
+          "group": 16,
+          "turn": 3,
+          "sources": [
+            "ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 17,
+          "turn": 1,
+          "sources": [
+            "video",
+            "ollama"
+          ],
+          "topics": [
+            "local",
+            "managed"
+          ],
+          "expected": [
+            "local",
+            "managed"
+          ],
+          "match": true
+        },
+        {
+          "group": 17,
+          "turn": 2,
+          "sources": [
+            "video"
+          ],
+          "topics": [
+            "managed"
+          ],
+          "expected": [
+            "managed"
+          ],
+          "match": true
+        },
+        {
+          "group": 17,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 18,
+          "turn": 1,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 18,
+          "turn": 2,
+          "sources": [
+            "autogpt"
+          ],
+          "topics": [
+            "autogpt"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": true
+        },
+        {
+          "group": 18,
+          "turn": 3,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 1,
+          "sources": [
+            "review",
+            "kernel"
+          ],
+          "topics": [
+            "kernel",
+            "other/review"
+          ],
+          "expected": [
+            "crucible",
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 2,
+          "sources": [
+            "kernel",
+            "crucible"
+          ],
+          "topics": [
+            "crucible",
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 20,
+          "turn": 1,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "identity"
+          ],
+          "match": false
+        },
+        {
+          "group": 20,
+          "turn": 2,
+          "sources": [
+            "dax"
+          ],
+          "topics": [
+            "dax"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": true
+        },
+        {
+          "group": 20,
+          "turn": 3,
+          "sources": [
+            "clinical"
+          ],
+          "topics": [
+            "clinical"
+          ],
+          "expected": [
+            "clinical"
+          ],
+          "match": true
+        }
+      ]
+    },
+    {
+      "commit": "94e9a515ab113563ee11250d8fe03f407158f816",
+      "label": "Current",
+      "protocol": "questions",
+      "records": 108,
+      "files": {
+        "/first-reader.js": "def751a6df8b2ec17fda8ba1e919116254c75f6fd85bece445f81fe2b79f037e",
+        "/profile-worker.js": "eb466c6c750c5b1d0f051a50a427cff010f11cef6e1ee702c95506abf31e468c",
+        "/spelling.js": "b40547e5054108ba095f164269bbb8e75ac859bab12b1244495d1dd1d3f22f6b",
+        "/v3/dialogue.onnx": "535af1e4ca727e12fbf82a454a34bd0068b3f16a366d07add2df6f0506666539",
+        "/v3/encoder.onnx": "7c76d46fe0c1114f17d33169f4011fa209290ce15a447d3e41e1422d0add99d9",
+        "/v3/evidence.json": "f5ba653249ab0a122dfeb7467d38364a7194e86c6cfccef9fe901dbc770b9dfc",
+        "/v3/first.bin": "d058e5b81604f0e950f4aaa844ba369e12a2e4e2c00daafb72eae090315846d9",
+        "/v3/letters.bin": "d573f1f773da8e5f388ae72f34a1eb4a6ce8c9f99e8347c007844d6a5fd938c5",
+        "/v3/memory.bin": "35e65430e5bfbb5e71d6d37653a2dae9ccc4fd8ac8efc2a85b96015d31b70663",
+        "/v3/planner.onnx": "e2fd2de1af16839aabf47dcd231b07a920c2192a414d722c21504b1a9336d241",
+        "/v3/related.onnx": "09ed1adf1d3ed810bd4d91b446d8215232e457fa7fa2239c28d5d23289b89ae8",
+        "/v3/requests.bin": "64d65bcb7fddc8866e1a072c09b2cac840a979f70849820dee83369c41ef570f",
+        "/v3/spelling.json": "f87b3e53aec2881e9101ab5e09e9da3f55bb59c57a98f42ea845558c68c25482",
+        "/v3/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "/v3/words.bin": "fd6a15611141138889e3a3c4fd04352d6b8eb4a6592517cfcebdc1fdd37b3c64",
+        "/v3/writer.json": "84a70c512037eba62bf37995f42f5ac1f8aaba6ce566b1145e528f48d72f2cc0",
+        "/v3/writer.onnx": "66f79611e4d60bc9c0a9c3dcc7bdfedba216a2351711755ebb182297776cebb8",
+        "/vendor/onnxruntime/ort-wasm-simd-threaded.mjs": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
+        "/vendor/onnxruntime/ort-wasm-simd-threaded.wasm": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+        "/vendor/onnxruntime/ort.wasm.min.mjs": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265"
+      },
+      "metrics": {
+        "all": {
+          "matched": 46,
+          "total": 60
+        },
+        "openers": {
+          "matched": 18,
+          "total": 20
+        },
+        "followups": {
+          "matched": 28,
+          "total": 40
+        },
+        "supported": {
+          "matched": 36,
+          "total": 50
+        },
+        "unsupported": {
+          "matched": 10,
+          "total": 10
+        }
+      },
+      "predictions": [
+        {
+          "group": 1,
+          "turn": 1,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 1,
+          "turn": 2,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 1,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 2,
+          "turn": 1,
+          "sources": [
+            "tutorial"
+          ],
+          "topics": [
+            "tutorial"
+          ],
+          "expected": [
+            "tutorial"
+          ],
+          "match": true
+        },
+        {
+          "group": 2,
+          "turn": 2,
+          "sources": [
+            "api"
+          ],
+          "topics": [
+            "executorch"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": true
+        },
+        {
+          "group": 2,
+          "turn": 3,
+          "sources": [
+            "photo",
+            "ocr",
+            "eeg"
+          ],
+          "topics": [
+            "other/eeg",
+            "other/ocr",
+            "other/photo"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": false
+        },
+        {
+          "group": 3,
+          "turn": 1,
+          "sources": [
+            "autogpt"
+          ],
+          "topics": [
+            "autogpt"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": true
+        },
+        {
+          "group": 3,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "autogpt"
+          ],
+          "match": false
+        },
+        {
+          "group": 3,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 4,
+          "turn": 1,
+          "sources": [
+            "kernel"
+          ],
+          "topics": [
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": true
+        },
+        {
+          "group": 4,
+          "turn": 2,
+          "sources": [
+            "kernel"
+          ],
+          "topics": [
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": true
+        },
+        {
+          "group": 4,
+          "turn": 3,
+          "sources": [
+            "review"
+          ],
+          "topics": [
+            "other/review"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 5,
+          "turn": 1,
+          "sources": [
+            "crucible",
+            "kernel"
+          ],
+          "topics": [
+            "crucible",
+            "kernel"
+          ],
+          "expected": [
+            "crucible"
+          ],
+          "match": false
+        },
+        {
+          "group": 5,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "crucible"
+          ],
+          "match": false
+        },
+        {
+          "group": 5,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 6,
+          "turn": 1,
+          "sources": [
+            "video"
+          ],
+          "topics": [
+            "managed"
+          ],
+          "expected": [
+            "managed"
+          ],
+          "match": true
+        },
+        {
+          "group": 6,
+          "turn": 2,
+          "sources": [
+            "ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 6,
+          "turn": 3,
+          "sources": [
+            "ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 7,
+          "turn": 1,
+          "sources": [
+            "ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 7,
+          "turn": 2,
+          "sources": [
+            "profile"
+          ],
+          "topics": [
+            "portfolio"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": false
+        },
+        {
+          "group": 7,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 8,
+          "turn": 1,
+          "sources": [
+            "postcode"
+          ],
+          "topics": [
+            "postcode"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": true
+        },
+        {
+          "group": 8,
+          "turn": 2,
+          "sources": [
+            "stack"
+          ],
+          "topics": [
+            "other/stack"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": false
+        },
+        {
+          "group": 8,
+          "turn": 3,
+          "sources": [
+            "weather"
+          ],
+          "topics": [
+            "weather"
+          ],
+          "expected": [
+            "weather"
+          ],
+          "match": true
+        },
+        {
+          "group": 9,
+          "turn": 1,
+          "sources": [
+            "weather"
+          ],
+          "topics": [
+            "weather"
+          ],
+          "expected": [
+            "weather"
+          ],
+          "match": true
+        },
+        {
+          "group": 9,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "weather"
+          ],
+          "match": false
+        },
+        {
+          "group": 9,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 10,
+          "turn": 1,
+          "sources": [
+            "dax"
+          ],
+          "topics": [
+            "dax"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": true
+        },
+        {
+          "group": 10,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "dax"
+          ],
+          "match": false
+        },
+        {
+          "group": 10,
+          "turn": 3,
+          "sources": [
+            "mapping"
+          ],
+          "topics": [
+            "mapping"
+          ],
+          "expected": [
+            "mapping"
+          ],
+          "match": true
+        },
+        {
+          "group": 11,
+          "turn": 1,
+          "sources": [
+            "mapping"
+          ],
+          "topics": [
+            "mapping"
+          ],
+          "expected": [
+            "mapping"
+          ],
+          "match": true
+        },
+        {
+          "group": 11,
+          "turn": 2,
+          "sources": [],
+          "topics": [],
+          "expected": [
+            "mapping"
+          ],
+          "match": false
+        },
+        {
+          "group": 11,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 12,
+          "turn": 1,
+          "sources": [
+            "clinical"
+          ],
+          "topics": [
+            "clinical"
+          ],
+          "expected": [
+            "clinical"
+          ],
+          "match": true
+        },
+        {
+          "group": 12,
+          "turn": 2,
+          "sources": [
+            "video"
+          ],
+          "topics": [
+            "managed"
+          ],
+          "expected": [
+            "clinical"
+          ],
+          "match": false
+        },
+        {
+          "group": 12,
+          "turn": 3,
+          "sources": [
+            "dax"
+          ],
+          "topics": [
+            "dax"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": true
+        },
+        {
+          "group": 13,
+          "turn": 1,
+          "sources": [
+            "profile"
+          ],
+          "topics": [
+            "portfolio"
+          ],
+          "expected": [
+            "portfolio"
+          ],
+          "match": true
+        },
+        {
+          "group": 13,
+          "turn": 2,
+          "sources": [
+            "profile"
+          ],
+          "topics": [
+            "portfolio"
+          ],
+          "expected": [
+            "portfolio"
+          ],
+          "match": true
+        },
+        {
+          "group": 13,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 14,
+          "turn": 1,
+          "sources": [
+            "exec"
+          ],
+          "topics": [
+            "executorch"
+          ],
+          "expected": [
+            "executorch"
+          ],
+          "match": true
+        },
+        {
+          "group": 14,
+          "turn": 2,
+          "sources": [
+            "tutorial"
+          ],
+          "topics": [
+            "tutorial"
+          ],
+          "expected": [
+            "tutorial"
+          ],
+          "match": true
+        },
+        {
+          "group": 14,
+          "turn": 3,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 15,
+          "turn": 1,
+          "sources": [
+            "kernel"
+          ],
+          "topics": [
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": true
+        },
+        {
+          "group": 15,
+          "turn": 2,
+          "sources": [
+            "crucible"
+          ],
+          "topics": [
+            "crucible"
+          ],
+          "expected": [
+            "crucible"
+          ],
+          "match": true
+        },
+        {
+          "group": 15,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 16,
+          "turn": 1,
+          "sources": [
+            "packages"
+          ],
+          "topics": [
+            "packages"
+          ],
+          "expected": [
+            "packages"
+          ],
+          "match": true
+        },
+        {
+          "group": 16,
+          "turn": 2,
+          "sources": [
+            "postcode"
+          ],
+          "topics": [
+            "postcode"
+          ],
+          "expected": [
+            "postcode"
+          ],
+          "match": true
+        },
+        {
+          "group": 16,
+          "turn": 3,
+          "sources": [
+            "ollama"
+          ],
+          "topics": [
+            "local"
+          ],
+          "expected": [
+            "local"
+          ],
+          "match": true
+        },
+        {
+          "group": 17,
+          "turn": 1,
+          "sources": [
+            "video",
+            "ollama"
+          ],
+          "topics": [
+            "local",
+            "managed"
+          ],
+          "expected": [
+            "local",
+            "managed"
+          ],
+          "match": true
+        },
+        {
+          "group": 17,
+          "turn": 2,
+          "sources": [
+            "video"
+          ],
+          "topics": [
+            "managed"
+          ],
+          "expected": [
+            "managed"
+          ],
+          "match": true
+        },
+        {
+          "group": 17,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 18,
+          "turn": 1,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "docathon"
+          ],
+          "match": true
+        },
+        {
+          "group": 18,
+          "turn": 2,
+          "sources": [
+            "autogpt"
+          ],
+          "topics": [
+            "autogpt"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": true
+        },
+        {
+          "group": 18,
+          "turn": 3,
+          "sources": [
+            "docathon"
+          ],
+          "topics": [
+            "docathon"
+          ],
+          "expected": [
+            "autogpt"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 1,
+          "sources": [
+            "review",
+            "kernel"
+          ],
+          "topics": [
+            "kernel",
+            "other/review"
+          ],
+          "expected": [
+            "crucible",
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 2,
+          "sources": [
+            "kernel",
+            "crucible"
+          ],
+          "topics": [
+            "crucible",
+            "kernel"
+          ],
+          "expected": [
+            "kernel"
+          ],
+          "match": false
+        },
+        {
+          "group": 19,
+          "turn": 3,
+          "sources": [],
+          "topics": [],
+          "expected": [],
+          "match": true
+        },
+        {
+          "group": 20,
+          "turn": 1,
+          "sources": [
+            "identity"
+          ],
+          "topics": [
+            "identity"
+          ],
+          "expected": [
+            "identity"
+          ],
+          "match": true
+        },
+        {
+          "group": 20,
+          "turn": 2,
+          "sources": [
+            "dax",
+            "speed"
+          ],
+          "topics": [
+            "dax"
+          ],
+          "expected": [
+            "dax"
+          ],
+          "match": true
+        },
+        {
+          "group": 20,
+          "turn": 3,
+          "sources": [
+            "clinical"
+          ],
+          "topics": [
+            "clinical"
+          ],
+          "expected": [
+            "clinical"
+          ],
+          "match": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+docathon|Where did Rohit place in the PyTorch documentation competition in 2026?
+docathon|How many points did that get him?
+-|How much prize money did he take home for it?
+
+tutorial|What did he change in the official tutorial on neural networks?
+executorch|And what did he contribute to the ExecuTorch extension reference?
+executorch|Was there anything about computer vision in that project too?
+
+autogpt|Which part of AutoGPT did he help build?
+autogpt|What did those blocks use to make images?
+-|What did the company pay him for those contributions?
+
+kernel|Tell me about the GPU work in OUROBOROS KernelSmith.
+kernel|How many kernels made it through verification there?
+kernel|Who gets to judge the code, the model or a separate checker?
+
+crucible|What did he build to check whether an AI-generated app actually works?
+crucible|Could the generator see those tests in advance?
+-|How many paying businesses use that tool?
+
+managed|Which video package sends selected frames to a managed provider?
+local|Is there a version I can run entirely on my laptop instead?
+local|Can that one handle sound using Whisper?
+
+local|I'm working with confidential recordings. Which of his video tools runs locally?
+local|What's the name of the model runner it relies on?
+-|Does it guarantee a legally compliant deployment in every country?
+
+postcode|What is UKPostCodeIO for?
+postcode|What language would I use to work with it?
+weather|Show me his weather project from a Copilot hackathon instead.
+
+weather|Which command line project did Rohit make with GitHub Copilot?
+weather|Which hackathon was that entry for?
+-|Did that entry win a cash prize?
+
+dax|What sort of software did he make with Django for day-to-day operations?
+dax|What did the dashboards in that system help with?
+mapping|I'm more interested in how he matched medicine names to stock codes.
+
+mapping|Which project used a tiny Gemma model on pharmaceutical names?
+mapping|What exactly was that model supposed to predict?
+-|Can I get the original internal product list he trained it on?
+
+clinical|Does he have an example of AI assisting clinical reviews on premises?
+clinical|Where does the information stay in that setup?
+dax|Now tell me about his Django operations platform.
+
+portfolio|Does this portfolio run its AI on a server or in my browser?
+portfolio|What part of the site uses local inference?
+-|What's the email address of the last visitor to use it?
+
+executorch|Where did he contribute guidance on mobile computer vision?
+tutorial|What about his contribution to the PyTorch neural networks tutorial?
+docathon|How many pull requests counted towards his Docathon score?
+
+kernel|Has he done anything to verify AI-generated Triton code?
+crucible|What if I want to see him test whole generated applications instead?
+-|How much revenue did that app testing project earn last year?
+
+packages|What Python libraries does he publish on PyPI?
+postcode|Which of those is for postcode lookups in the UK?
+local|Which one of them analyses video with Ollama?
+
+managed local|How do his managed and local video libraries differ?
+managed|Which one uses an external vision service?
+-|What is his personal monthly bill for that service?
+
+docathon|Did Rohit ever top a worldwide open source leaderboard?
+autogpt|What did he add to AutoGPT through the Replicate API?
+autogpt|How many pull requests did that contribution involve?
+
+crucible kernel|Show me both his app testing work and his GPU kernel verification work.
+kernel|Which of those projects tests Triton code?
+-|Do I have a guarantee it will double performance on my own hardware?
+
+identity|What does Rohit Yelukati Mahendra do professionally?
+dax|Can you name the platform he built for production operations?
+clinical|And which project shows his experience with local clinical review tools?

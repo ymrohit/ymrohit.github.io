@@ -55,7 +55,7 @@ function kernels() {
       'Geometric mean speed relative to the compiler across six operations. All 12 runs cleared 1×. Variation across seeds made it hard to rank the four approaches. '+link(ablations,"Ablation report")+' · '+link("/#kernels/seeds","Compare seeds"));
 }
 
-export function studyFigures(item,records,{before,now}) {
+export function studyFigures(item,records,{now,history,conversations}) {
   const record=id=>records.find(r=>r.id===id);
   switch(item.id) {
     case "halo": return halo();
@@ -67,15 +67,26 @@ export function studyFigures(item,records,{before,now}) {
     case "crucible-studio": return figure("Pass@1 on 40 coding problems",
       bars(record("pass").visual.values.map(v=>v.replace("%","")),["One shot","Repair"],100,"%"),
       'Three seeds with Gemma 4 31B. I tested whole applications separately. In that test the repair loop took the number of passing applications from zero to four out of four.');
-    case "profile-reasoner": return figure("Following the discussion",
-      bars([before.followup_exact,now.followup_exact],["Previous","Current"],now.followups)+
-      table(["Across all conversations","Previous","Current"],[
-        ["Exact selections or declines",before.exact+" / "+before.total,now.exact+" / "+now.total],
-        ["Follow-ups",before.followup_exact+" / "+before.followups,now.followup_exact+" / "+now.followups],
-        ["Numbered references",before.positional_exact+" / "+before.positional,now.positional_exact+" / "+now.positional],
-        ["Correct declines",before.correct_declines+" / "+before.unsupported,now.correct_declines+" / "+now.unsupported]
-      ]),
-      "The bars show exact matches on "+now.followups+" follow-ups. I counted a match only when the model selected the full reference set with no extra sources, or declined when the evidence was missing. Each version had to follow the order of its own answers.");
+    case "profile-reasoner": {
+      const launch=history[0], latest=history.at(-1);
+      const total=launch.all.total;
+      const fraction=m=>m.matched+" / "+m.total;
+      return figure("From "+launch.all.matched+" to "+latest.all.matched+" matches in "+total+" questions",
+        '<div class="history-bars">'+bars(history.map(v=>v.all.matched),history.map(v=>v.label),total)+'</div>'+
+        table(["Shared test","Launch","Current"],[
+          ["All questions",fraction(launch.all),fraction(latest.all)],
+          ["Follow-ups",fraction(launch.followups),fraction(latest.followups)],
+          ["Correct declines",fraction(launch.unsupported),fraction(latest.unsupported)]
+        ]),
+        'I rebuilt six releases, from 25 August to 16 December 2026, and ran each in Chrome. The first version had 67 public records. Today’s has 108. I used 16 topics they all covered. A match required exactly the expected topics, with no extras, or a decline for an unsupported question. Each model used its own earlier answers. <a href="#questions">Inspect the questions and results</a>.')+
+        figure("A separate test on today’s records",
+        table(["Current version","Matches"],[
+          ["Exact sources",[now.supported_exact,now.supported].join(" / ")],
+          ["Correct declines",[now.correct_declines,now.unsupported].join(" / ")],
+          ["Total",[now.exact,now.total].join(" / ")],
+        ]),
+        'Across '+conversations+' scripted conversations, I checked exact record IDs for '+now.total+' questions. For a request like “the second one”, I used the order the worker returned before personalisation. This suite includes later projects that the launch version never saw. Its score is separate from the shared test.');
+    }
     case "openscenesense":
     case "openscenesense-ollama": {
       const local=item.id.endsWith("-ollama");

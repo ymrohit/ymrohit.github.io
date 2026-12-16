@@ -76,17 +76,27 @@ function Kernels({onOpen,view}) {
 }
 
 function Evaluation() {
-  const {before, now, reportUrl} = __INTERVIEW_METRICS__;
+  const {now,reportUrl,history,conversations} = __INTERVIEW_METRICS__;
+  const launch=history[0];
+  const current=history.at(-1);
+  const {matched,total}=current.all;
   return <div className="measure release-metrics">
-    <h3><strong>{now.exact}</strong> / {now.total}<small>Exact source selections or correct declines</small></h3>
-    <Comparison labels={["Previous","Current"]} values={[String(before.supported_exact),String(now.supported_exact)]}
-      unit={"Exact source matches · "+now.supported+" answerable questions"} scale={now.supported}/>
-    <Comparison labels={["Previous","Current"]} values={[String(before.correct_declines),String(now.correct_declines)]}
-      unit={"Correct declines · "+now.unsupported+" unsupported questions"} scale={now.unsupported}/>
-    <Comparison labels={["Previous","Current"]} values={[String(before.followup_exact),String(now.followup_exact)]}
-      unit={"Exact matches · "+now.followups+" follow-ups"} scale={now.followups}/>
-    <small>I compared both versions on the same scripted conversations in Chrome. These scores measure which sources the model chose. Visitor ratings are separate.</small>
-    <External href={reportUrl}>See every prediction</External>
+    <h3><span className="sr-only">From </span>{launch.all.matched} <span aria-hidden="true">→</span>
+      <span className="sr-only"> to </span> <strong>{matched}</strong>
+      <small>Matches out of {total} questions, from launch to today</small>
+    </h3>
+    <Comparison labels={history.map(version=>version.label)} values={history.map(v=>String(v.all.matched))}
+      unit="Same questions on six releases" scale={total}/>
+    <small>Each answer had to cite exactly the expected topics or decline when the evidence was missing.
+      Follow-ups improved from {launch.followups.matched} to {current.followups.matched} out of {current.followups.total}.</small>
+    <a href="/work/profile-reasoner/#questions">Inspect all {total} questions →</a>
+    <div className="record-test">
+      <a data-reading="source" href={reportUrl} target="_blank" rel="noreferrer">
+        <b>{now.exact} / {now.total}</b> Exact source test <ArrowUpRightIcon size={13}/>
+      </a>
+      <small>A separate test on today’s evidence. Across {conversations} scripted conversations,
+        the model picked the exact sources {now.supported_exact} times and correctly declined {now.correct_declines} requests.</small>
+    </div>
   </div>;
 }
 

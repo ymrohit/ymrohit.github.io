@@ -179,8 +179,8 @@ export function PlainEvidence({source}) {
 function NextStep({result,onEdit,onPrevious,onResults}) {
   const {action,suggestion}=result;
   const guide={
-    start:onResults ? "Start with three results from my day job, open-source work and AI research." : "Start with my work or open my one-page CV.",
-    cv:"My one-page CV covers four roles, both degrees and selected public work.",
+    start:onResults ? "Start with three results from my day job, open-source work and AI research." : "Start with my work or open my CV.",
+    cv:"My CV covers four roles, engineering projects, research, open-source contributions and both degrees.",
     experience:"My work history is below, with each job title, dates and what I delivered.",
     back:onPrevious ? "You can return to your last answer." : "There’s no earlier answer in this visit.",
     reset:"Use Clear context to remove recent questions and answers from this tab."
