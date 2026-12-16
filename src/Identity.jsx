@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRightIcon, MailIcon, FileIcon } from "@primer/octicons-react";
 import { profile } from "./data";
 import { award } from "./research";
+import { cvPdf } from "./cv-link";
 
 const sections = [
   ["content","Overview"], ["work","Work"], ["writing","Writing"],
@@ -9,7 +10,7 @@ const sections = [
 ];
 
 export function CvLink() {
-  return <a className="public-cv" type="application/pdf" href="/rohit-yelukati-mahendra-cv.pdf" target="_blank" rel="noreferrer">
+  return <a className="public-cv" type="application/pdf" href={cvPdf} target="_blank" rel="noreferrer">
     <FileIcon size={16}/><span>View CV</span>
   </a>;
 }

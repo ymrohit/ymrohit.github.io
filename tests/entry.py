@@ -1,6 +1,7 @@
 """First visits, immediate actions and the browser's own back stack."""
 
 import os
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 from probe import url
 
@@ -80,7 +81,7 @@ def blocked(browser, width):
         box = p.locator(".identity-nav " + key).bounding_box()
         assert box["height"] >= 44 and box["width"] >= 44 and 0 <= box["x"] < width, (key, box)
     pdf = p.locator(".identity-nav a.public-cv").get_attribute("href")
-    assert pdf.endswith(".pdf") and p.locator(".email-action").get_attribute("href").startswith(
+    assert urlsplit(pdf).path.endswith(".pdf") and p.locator(".email-action").get_attribute("href").startswith(
         "mailto:"
     )
     p.evaluate("""document.addEventListener('click',()=>{

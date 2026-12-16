@@ -1,5 +1,6 @@
 """Public fallback, native print and layout stability on the production build."""
 
+from hashlib import sha256
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from probe import url
@@ -8,10 +9,15 @@ import shutil
 import subprocess
 
 
+pdf = Path("public/rohit-yelukati-mahendra-cv.pdf")
+pdf_url = f"/{pdf.name}?v={sha256(pdf.read_bytes()).hexdigest()[:12]}"
+
+
 def check_contact(page):
     link = page.locator('.paper-contact a[href^="mailto:"]')
     assert link.count() == 1 and link.is_visible()
     assert link.get_attribute("href") == "mailto:" + link.inner_text().strip()
+    assert page.locator(".cv-tools a[download]").get_attribute("href") == pdf_url
 
 
 def check(page, label):
@@ -79,6 +85,11 @@ with sync_playwright() as pw:
     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
     check(p, "cv-nojs-a4")
     check(p, "cv-nojs-letter")
+    with p.expect_download() as download:
+        p.locator(".cv-tools a[download]").click()
+    assert download.value.suggested_filename == pdf.name
+    assert download.value.path().read_bytes() == pdf.read_bytes()
+    print("Versioned download matches the approved PDF without JavaScript")
     p.goto(url)
     check(p, "nojs-letter")
     p.close()
@@ -93,6 +104,7 @@ with sync_playwright() as pw:
     p.wait_for_selector(".router-state.ready", timeout=60000)
     print("Entry layout shifts", p.evaluate("shifts"))
     assert p.locator(".identity-nav .public-cv").inner_text().strip()=="View CV"
+    assert p.locator(".identity-nav .public-cv").get_attribute("href") == pdf_url
     field = p.locator("#profile-prompt")
     field.fill("What are your strengths?")
     field.press("Enter")

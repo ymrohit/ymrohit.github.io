@@ -1,5 +1,6 @@
 import { profile, byId } from "../src/data.js";
 import { roles, education } from "../src/career.js";
+import { cvPdf } from "../src/cv-link.js";
 import { projects, experience } from "./cv-content.mjs";
 
 const escape = value => value.replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;");
@@ -61,15 +62,19 @@ export function summary(records,{standalone=false}={}) {
   ].join("\n");
 }
 
+function cvToolbar(standalone) {
+  return '<nav aria-label="CV" class="cv-tools on-screen">'+
+    (standalone ? '<a href="/">← Portfolio</a>' : '<span>Public CV</span>')+
+    '<a href="'+cvPdf+'" download>Download PDF ↓</a></nav>';
+}
+
 export function profileHtml(template,records) {
-  const profileBody=summary(records);
+  const profileBody=cvToolbar(false)+summary(records);
   return template.replace('<div id="root"></div>',()=>'<noscript id="public-profile"><style>#root{display:none}</style>'+profileBody+'</noscript>\n<div id="root"></div>');
 }
 
 export function cvHtml(template,records) {
-  const pdf="/rohit-yelukati-mahendra-cv.pdf";
-  const toolbar='<nav aria-label="CV" class="cv-tools on-screen"><a href="/">← Portfolio</a>'+
-    '<a href="'+pdf+'" download>Download PDF ↓</a></nav>';
+  const toolbar=cvToolbar(true);
   return template.replace(/<script[^>]*><\/script>/g, "")
     .replace(/<title>.*?<\/title>/,"<title>Rohit Yelukati Mahendra | Public CV</title>")
     .replace(/(property="og:title" content=")[^"]*/, "$1Rohit Yelukati Mahendra | CV")
