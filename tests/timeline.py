@@ -130,6 +130,29 @@ def visit(browser, width):
     assert not page.locator(".previous-study").count()
     click("Clear context")
     assert not page.locator(".previous-study,.discussion").count()
+    # An unmatched follow-up can still show the preceding source, even
+    # for work without a chapter index. Never count it as a fresh match.
+    assert submit("What is UKPostCodeIO for?") == ["postcode"]
+    assert not submit("Can you share your bank details?")
+    old = page.get_by_role("region",name="From your previous answer")
+    assert old.is_visible() and "Python" in old.inner_text()
+    assert old.locator("a").get_attribute("href").startswith("https://")
+    assert not page.locator(".profile-answer .answer-sources,.profile-answer .claim").count()
+    submitted = page.evaluate("sent.filter(([k])=>k==='ask').length")
+    click("Edit question")
+    assert field.input_value() == "Can you share your bank details?"
+    assert field.evaluate("el=>el===document.activeElement")
+    assert page.evaluate("sent.filter(([k])=>k==='ask').length") == submitted
+    field.fill("")
+    click("Previous answer")
+    assert not old.count()
+    click("Next answer")
+    assert old.is_visible()
+    submit("What did he study?")
+    assert page.evaluate("sent.filter(([k])=>k==='ask').at(-1)[1]")==[["postcode"],[]]
+    assert not old.count()
+    click("Clear context")
+    assert not page.locator(".previous-evidence,.discussion").count()
     assert not observed, observed
     print(
         width, "all timeline, position, branch, eight-turn limit, recovery and clear checks passed"

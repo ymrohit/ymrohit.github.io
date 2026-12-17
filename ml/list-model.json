@@ -1,0 +1,18 @@
+{
+  "sha256": "ca7eb2d4f77ceb785d1fcdb6520469b1c9901dacf62c1b3972a80e12d73c9e26",
+  "bytes": 271989,
+  "encoder": {
+    "encoder.onnx": "7c76d46fe0c1114f17d33169f4011fa209290ce15a447d3e41e1422d0add99d9",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "words.bin": "fd6a15611141138889e3a3c4fd04352d6b8eb4a6592517cfcebdc1fdd37b3c64"
+  },
+  "window": 8,
+  "slots": 3,
+  "training": {
+    "rows": 89482,
+    "sha256": "aef316b38da8e8e19f2912f5bd537d46c16fbf3c0733cce359656009b98b05d5",
+    "seed": 543,
+    "epochs": 16,
+    "params": 64510
+  }
+}

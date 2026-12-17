@@ -294,7 +294,11 @@
 }
 @keyframes extend-reading-bar { from { transform:scaleX(0); } to { transform:scaleX(1); } }
 
-.previous-study { margin-top:2rem; }
+.previous-study,.previous-evidence { margin-top:2rem; }
+.margin :is(.previous-study,.previous-evidence) { margin-top:0; }
+.previous-evidence small { font-size:.82rem; font-weight:580; color:var(--muted); }
+.previous-evidence h2 { margin:.72rem 0; font-size:clamp(1.38rem,6.4cqw,2.1rem); line-height:1.17; letter-spacing:-.045em; overflow-wrap:anywhere; }
+.previous-evidence p { margin:.82rem 0; line-height:1.62; font-size:1rem; }
 .previous-study .proof-heading { padding-bottom:0; flex-wrap:wrap; gap:.4rem 1rem; }
 .previous-study .proof-heading small { color:var(--muted); font-weight:540; letter-spacing:0; }
 .previous-study .study-index { margin:1rem 0 0; font-size:.93rem; }

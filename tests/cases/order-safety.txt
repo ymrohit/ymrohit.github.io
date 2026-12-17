@@ -1,0 +1,57 @@
+# Supplementary full-worker checks. "-" means preserve the supplied answer.
+- | What is the first stage of his training routine?
+- | Give me one example of what the other teams made.
+- | Was it his first attempt?
+- | How did the other two models do in that benchmark?
+- | One second how long was that job again
+- | Who owns the copyright for the first project?
+- | How much money did number one earn you?
+- | Are the second and third ones a team project?
+- | What was his original job at Xeal?
+- | How many hours per week did the first company pay you for?
+- | Can I verify both of your latest results?
+- | What comes next after the training phase?
+- | Was he ranked second in the competition?
+- | Why does that project come out on top?
+- | What year did he give his first presentation?
+- | Did you publish your results from the second experiment?
+- | Can you do one about the future of AI?
+- | Who wrote the original algorithm?
+- | What is the most impressive single achievement here?
+- | Summarize those last few jobs.
+- | Do you have a contact for the first person's manager?
+- | Which company did you work for first?
+- | Is the last time you worked there a public date?
+- | Tell me which of the three was the fastest.
+- | Which one would you pitch to a startup?
+- | What order did those happen in?
+- | Can you give me a letter of recommendation from your first boss?
+- | That middle bit is confusing. Can you put all three in a table?
+- | In your first year were you part of any competitions?
+- | What do your other projects look like?
+- | Go back a question or two.
+- | Tell me what your very first job paid.
+- | Is it fair to list him in the top 1% worldwide?
+- | How many seconds did that save end to end?
+- | Can I see the first five rows of your training set?
+- | What about the last steps of the evaluation?
+1 | OK let's look at the very first one for a second.
+1 | Can we go right back to item number 1 please?
+1 | More details about that first recommendation?
+1 | Remind me what you said at the very top of that list.
+1 | Bring back whichever example was at the start.
+2 | Your middle one, could you give an example?
+2 | Walk me through number 2 from the above.
+2 | I meant the one in the middle of your previous list, sorry.
+2 | Two, if you can expand on it.
+2 | There were three examples. Discuss the second briefly.
+3 | Go into #3 a bit, can you?
+3 | The third please, in more technical terms.
+3 | Tell me about the very last of those three results.
+3 | Can you revisit whatever appeared at the end?
+3 | Could you give me the details for the final option on that list?
+remaining | Let's hear about the remaining one.
+remaining | OK, and what about the one we left out?
+remaining | Focus on whichever one we haven't picked.
+remaining | Take me to the only one that's still left.
+remaining | Wasn't there one we didn't discuss?

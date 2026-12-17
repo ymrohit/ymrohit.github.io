@@ -6,7 +6,7 @@ import opening from "./scripts/highlights.mjs";
 import react from "@vitejs/plugin-react";
 
 const binaries = Object.fromEntries([
-  "v3/first.bin", "v3/letters.bin", "v3/requests.bin", "v3/encoder.onnx", "v3/dialogue.onnx", "v3/words.bin", "v3/planner.onnx", "v3/related.onnx",
+  "v3/first.bin", "v3/letters.bin", "v3/requests.bin", "v3/encoder.onnx", "v3/dialogue.onnx", "v3/positions.onnx", "v3/words.bin", "v3/planner.onnx", "v3/related.onnx",
   "v3/memory.bin", "v3/writer.onnx", "vendor/onnxruntime/ort-wasm-simd-threaded.wasm",
 ].map(path => {
   const bytes = readFileSync("public/"+path);

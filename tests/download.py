@@ -56,6 +56,7 @@ def measure(browser, target):
         "requests.bin",
         "encoder.onnx",
         "dialogue.onnx",
+        "positions.onnx",
         "planner.onnx",
         "related.onnx",
         "writer.onnx",

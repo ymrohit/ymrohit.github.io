@@ -33,6 +33,7 @@ assets = {
 }
 assets.update(related="v3/related.onnx", memory="v3/memory.bin", dialogue="v3/dialogue.onnx")
 extra = {
+    "positions": "v3/positions.onnx",
     "firstReader": "first-reader.js",
     "spelling": "spelling.js",
     "first": "v3/first.bin",

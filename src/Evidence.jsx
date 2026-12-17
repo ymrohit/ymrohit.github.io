@@ -176,7 +176,7 @@ export function PlainEvidence({source}) {
   </article>;
 }
 
-function NextStep({result,onEdit,onPrevious,onResults}) {
+function NextStep({result,onEdit,onPrevious,onResults,canRevisit}) {
   const {action,suggestion}=result;
   const guide={
     start:onResults ? "Start with three results from my day job, open-source work and AI research." : "Start with my work or open my CV.",
@@ -186,10 +186,10 @@ function NextStep({result,onEdit,onPrevious,onResults}) {
     reset:"Use Clear context to remove recent questions and answers from this tab."
   };
   return <div className="next-step">
-    <p>{guide[action] || result.answer}</p>
+    <p>{canRevisit ? "I couldn’t match that follow-up confidently. Try including the project or role by name." : guide[action] || result.answer}</p>
     {suggestion && !guide[action] && <button className="try-spelling" onClick={()=>onEdit(suggestion)}>
       Edit this wording <span>{suggestion}</span></button>}
-    <div className="links">
+    {!canRevisit && <div className="links">
       {onPrevious && action==="back" && <button onClick={onPrevious}>Previous answer</button>}
       {action==="experience" && <a href="#experience">View my work history <ArrowRightIcon size={15}/></a>}
       {!onResults && action==="start" && <a href="#work">Selected work <ArrowRightIcon size={15}/></a>}
@@ -198,12 +198,12 @@ function NextStep({result,onEdit,onPrevious,onResults}) {
       {action!=="reset" && <CvLink/>}
       {action==="cv" && <a href="/cv/">Read the HTML version <ArrowRightIcon size={15}/></a>}
       {!guide[action] && <a href={"mailto:"+profile.email}>Ask Rohit <ArrowUpRightIcon size={14}/></a>}
-    </div>
+    </div>}
   </div>;
 }
 
 const labels={plain:"In plain English",why:"Why it matters",example:"An example"};
-export function Answer({result,onClear,focus,onFocus,inline,visit,view,figure,onOpen,onEdit,onDepth,onResults,onPrevious}) {
+export function Answer({result,onClear,focus,onFocus,inline,visit,view,figure,onOpen,onEdit,onDepth,onResults,onPrevious,canRevisit}) {
   const [shown,show]=useState({});
   const grouped = result.sources?.length > 1;
   const shared=inline && commonScale(result.sources || []);
@@ -262,9 +262,12 @@ export function Answer({result,onClear,focus,onFocus,inline,visit,view,figure,on
         </div>
         {fold && <div id={"figure-"+i} hidden={!expanded}>{plot}</div>}
       </section>;
-    }) : <NextStep result={result} onEdit={onEdit} onPrevious={onPrevious} onResults={onResults}/>}
+    }) : <NextStep result={result} canRevisit={canRevisit} onEdit={onEdit} onPrevious={onPrevious} onResults={onResults}/>}
     <div className="answer-footer">
-      {result.sources?.length || result.action==="experience" ? <small>Based on my public work and CV</small> :
+      {canRevisit ? <>
+        <button type="button" onClick={()=>onEdit(result.question)}>Edit question</button>
+        <a href={"mailto:"+profile.email}>Ask Rohit <ArrowUpRightIcon size={14}/></a>
+      </> : result.sources?.length || result.action==="experience" ? <small>Based on my public work and CV</small> :
         <a href="#experience">View career history ↓</a>}
       <button type="button" onClick={onClear}>Clear context</button>
     </div>

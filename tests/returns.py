@@ -18,6 +18,7 @@ FILES = {
         "letters.bin",
         "requests.bin",
         "encoder.onnx",
+        "positions.onnx",
         "words.bin",
         "planner.onnx",
         "writer.onnx",

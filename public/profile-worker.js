@@ -11,8 +11,8 @@ const indices = (data, shape) => new ort.Tensor("int64", BigInt64Array.from(data
 let state, early;
 const readers = import("./first-reader.js"+self.location.search).catch(()=>null);
 
-async function asset(name) {
-  const response = await fetch(new URL("./v3/" + name, self.location.href), { cache:"no-cache" });
+async function asset(name,signal) {
+  const response = await fetch(new URL("./v3/" + name, self.location.href), { cache:"no-cache",signal });
   if (!response.ok) throw Error(name + " missing");
   return response;
 }
@@ -156,7 +156,7 @@ function binaryLoader(fingerprints) {
     } catch { /* No storage permission. The direct download still works. */ }
     return null;
   })();
-  return async path => {
+  return async (path,signal) => {
     const url = new URL("./" + path, self.location.href);
     const expected = fingerprints?.[path]?.sha256;
     const cache = expected && await available;
@@ -173,13 +173,17 @@ function binaryLoader(fingerprints) {
           }
         } catch { /* Missing or damaged entries are recoverable. */ }
       }
-      const response = await fetch(url, {cache:"no-cache"});
+      const response = await fetch(url, {cache:"no-cache",signal});
       if (!response.ok) throw Error(path + " missing");
       const bytes = await download(response);
+      // Validate network responses as well as cache hits. A tab may still
+      // have an older build open when an updated file reaches the edge.
+      if (expected && self.crypto?.subtle && await digest(bytes)!==expected)
+        throw Error(path+" changed during loading");
       if (cache) {
         try {
           // Reuse the key, replacing the old version instead of accumulating copies.
-          if (await digest(bytes) === expected) await cache.put(url,new Response(bytes));
+          await cache.put(url,new Response(bytes));
         } catch { /* Storage may be full. Inference does not require it. */ }
       }
       return bytes;
@@ -189,12 +193,12 @@ function binaryLoader(fingerprints) {
     if (cache) {
       let entered = false;
       try {
-        if (navigator.locks) return await navigator.locks.request("ymrohit:" + path, () => {
+        if (navigator.locks) return await navigator.locks.request("ymrohit:" + path, {signal}, () => {
           entered = true;
           return read();
         });
       } catch (error) {
-        if (entered) throw error;
+        if (entered || signal?.aborted) throw error;
       }
     }
     return read();
@@ -241,14 +245,16 @@ async function evidence(revision) {
 async function load(catalog = [], fingerprints, revision) {
   post("progress", { stage: "loading", text: "Loading the local model" });
   const binary = binaryLoader(fingerprints);
+  const extras=new AbortController();
+  const {signal}=extras;
   const vocabulary = asset("vocab.txt").then(r=>r.text());
   const lexicon = vocabulary.then(text=>new Map(text.trimEnd().split(/\r?\n/).map((word,i)=>[word,i])));
   const records = evidence(revision);
   // Give the small reader the link first. Neither a missing file nor a
   // stalled optional download can hold up the complete reader indefinitely.
-  const boot = Promise.all([records,lexicon,readers,binary("v3/first.bin")]).then(
+  const boot = Promise.all([records,lexicon,readers,binary("v3/first.bin",signal)]).then(
     ([{docs,current},vocab,lib,buffer])=>{
-      if (!lib || !current) return;
+      if (signal.aborted || !lib || !current) return;
       early={docs,vocab,read:lib.firstReader(buffer,docs),confident:lib.confident};
       post("quick-ready",{});
     }
@@ -256,47 +262,53 @@ async function load(catalog = [], fingerprints, revision) {
   let timer;
   await Promise.race([boot,new Promise(resolve=>{timer=setTimeout(resolve,3400);})]);
   clearTimeout(timer);
-  const modes=Promise.all([readers,binary("v3/requests.bin")])
+  const modes=Promise.all([readers,binary("v3/requests.bin",signal)])
     .then(([lib,buffer])=>lib?.responseMode(buffer)).catch(()=>null);
-  const auxiliary = Promise.all([readers,binary("v3/letters.bin"),records])
+  const auxiliary = Promise.all([readers,binary("v3/letters.bin",signal),records])
     .then(([lib,buffer,{docs,current}])=>current && lib ? {
       score:lib.firstReader(buffer,docs),rescue:lib.rescue
     } : null).catch(()=>null);
-  const spelling = Promise.all([import("./spelling.js"+self.location.search),asset("spelling.json").then(r=>r.json()),lexicon])
+  const spelling = Promise.all([import("./spelling.js"+self.location.search),asset("spelling.json",signal).then(r=>r.json()),lexicon])
     .then(([lib,counts,vocab])=>lib.spellingGuide(counts,vocab.keys())).catch(()=>null);
   const runtime = binary("vendor/onnxruntime/ort-wasm-simd-threaded.wasm").then(bytes => {
     ort.env.wasm.wasmBinary = new Uint8Array(bytes);
   });
-  const network = async (name, fingerprint=false)=>{
-    const [bytes] = await Promise.all([binary("v3/" + name),runtime]);
+  const network = async (name, fingerprint=false, abort)=>{
+    const [bytes] = await Promise.all([binary("v3/" + name,abort),runtime]);
     const hash = fingerprint ? await digest(bytes) : "";
     return {session:await ort.InferenceSession.create(bytes, options),hash};
   };
-  const [words, weights, {docs}, base, plan, language, grammar, projection, snapshot, conversation, chooseMode, assist, suggest] = await Promise.all([
-    vocabulary,
-    binary("v3/words.bin"),
-    records,
-    network("encoder.onnx",true), network("planner.onnx"), network("writer.onnx"),
-    asset("writer.json").then(r => r.json()),
-    network("related.onnx",true).catch(()=>({session:null,hash:""})),
-    binary("v3/memory.bin").catch(()=>null),
-    network("dialogue.onnx"),modes,auxiliary,spelling,
+  const helpers=[
+    network("related.onnx",true,signal), binary("v3/memory.bin",signal),
+    network("positions.onnx",false,signal),modes,auxiliary,spelling,
+  ].map(p=>p.catch(()=>null));
+  const [words, weights, {docs}, base, plan, language, grammar, conversation] = await Promise.all([
+    vocabulary, binary("v3/words.bin"), records,
+    network("encoder.onnx",true),network("planner.onnx"),network("writer.onnx"),
+    asset("writer.json").then(r=>r.json()),network("dialogue.onnx"),
   ]);
+  // Start the grace period only once all required data is available. A
+  // stalled helper must not strand a queued question or a second tab's lock.
+  const deadline=new Promise(resolve=>{timer=setTimeout(()=>resolve(null),1200);});
+  const [projection,snapshot,pointer,chooseMode,assist,suggest] =
+    await Promise.all(helpers.map(task=>Promise.race([task,deadline])));
+  clearTimeout(timer);
+  extras.abort();
   ort.env.wasm.wasmBinary = undefined;
   const {session:encoder} = base, {session:planner} = plan;
-  const {session:writer} = language, {session:related} = projection;
+  const {session:writer} = language, related=projection?.session;
   const vocab = await lexicon;
   const table = new Uint8Array(weights);
   if (table.length !== vocab.size * WIDTH / 32 * 18)
     throw Error("Inconsistent model assets");
-  const key = await memoryKey(words, table, docs, catalog, [base.hash, projection.hash]).catch(()=>"");
+  const key = await memoryKey(words, table, docs, catalog, [base.hash, projection?.hash || ""]).catch(()=>"");
   const cache = await unpack(snapshot,key).catch(()=>null);
   post("progress", {stage:"loading",text:cache ? "Reading public evidence" : "Encoding public evidence"});
   const {inputs, vectors:prepared} = await memory(docs, vocab, encoder, table, catalog, cache);
   const raw = new Float32Array(docs.length*WIDTH);
   docs.forEach((_,i)=>raw.set(pool(inputs.dh.data,inputs.d.data.subarray(i*DOC,(i+1)*DOC),i*DOC),i*WIDTH));
   state = {vocab,table,docs,chooseMode,assist,suggest,encoder,planner,writer,grammar,inputs,related,key,
-    dialogue:conversation.session,records:tensor(raw,[docs.length,WIDTH]),
+    dialogue:conversation.session,positions:pointer?.session,records:tensor(raw,[docs.length,WIDTH]),
     core:coreMemory(docs,inputs),turnVectors:new Map()};
   if (catalog.length) {
     try {
@@ -479,7 +491,29 @@ async function original(row,hidden,priorIds) {
 // Only compact question vectors survive between submitted turns, in worker RAM.
 // Source positions come back from the visible UI after any personalised ordering.
 const WINDOW=8;
-async function discuss(vector,previous) {
+async function listItem(wordStates,history,review) {
+  const {positions,docs}=state;
+  if (!positions) return null;
+  let address;
+  try {
+    ({address}=await positions.run({wordStates,history}));
+    const scores=address.data;
+    if (scores.length!==docs.length || !scores.every(Number.isFinite))
+      throw Error("Invalid list reference");
+    const mass=Math.max(...scores);
+    const target=docs[scores.indexOf(mass)];
+    // A single item needs strong support. Accept a lower score only
+    // when the second conversation ensemble independently chose it too.
+    const agrees=review?.confidence>=2/3 && review.sources?.length===1 && review.sources[0]===target;
+    return mass>=(agrees ? .8 : .995) ? target : null;
+  } catch {
+    // Keep the two existing ensembles usable if this optional reader fails.
+    state.positions=null;
+    return null;
+  } finally {address?.dispose();}
+}
+
+async function discuss(vector,previous,wordStates) {
   const {docs,dialogue,records,turnVectors}=state;
   const count=docs.length;
   const turns=new Float32Array(WINDOW);
@@ -515,7 +549,9 @@ async function discuss(vector,previous) {
       }
       const first=read(ranking.data,choice.data);
       const second=revision && proposal && read(revision.data,proposal.data);
-      return {first:first.sources,second};
+      const item=previous.some(t=>t.sources.length>1) ?
+        await listItem(wordStates,values.history,second) : null;
+      return {first:first.sources,second,item};
     } finally {Object.values(outputs).forEach(t=>t.dispose());}
   } finally {Object.values(values).forEach(v=>v.dispose());}
 }
@@ -648,10 +684,10 @@ async function ask({id,question,priorIds=[],history=[],type}) {
   const vector=pool(qh.data,row,0);
   const previous=history.length?history:priorIds.length?[{sources:priorIds}]:[];
   post("progress", {id,stage:"reasoning",text:previous.length?"Following the discussion":"Comparing sources"});
-  let sources,passes=0;
+  let sources,selected,passes=0;
   try {
     if (type==="ask") await recover(previous);
-    const {first,second}=await discuss(vector,previous);
+    const {first,second,item}=await discuss(vector,previous,qh);
     sources=first;
     // An empty selection is a learned refusal. Only a deliberate deferral
     // calls the token-level reader, which reuses a block for four passes.
@@ -660,6 +696,13 @@ async function ask({id,question,priorIds=[],history=[],type}) {
       sources=await original(row,qh,priorIds);
     }
     sources=reconsider(sources,second,previous.length>0);
+    // Only resolve an existing selection among previously displayed lists.
+    // Never pull in unseen evidence or undo a refusal.
+    if (item && sources.length) {
+      const groups=previous.slice(-WINDOW).filter(t=>t.sources.length>1);
+      const listed=doc=>groups.some(t=>t.sources.includes(doc.id));
+      if (listed(item) && sources.every(listed)) selected=item;
+    }
   } finally { qh.dispose(); }
   if (type==="ask") {
     const previousIds=new Set(previous.map(t=>t.id));
@@ -710,11 +753,12 @@ async function ask({id,question,priorIds=[],history=[],type}) {
   // citation in order to answer a perceived second part.
   ordered=!!(pair && sources.length && sources.every(s=>pair.includes(s)));
   if (ordered) sources=pair;
+  if (selected) sources=[selected];
   const recent=previous.at(-1)?.sources || [];
   const prior=recent.map(key=>docs.find(doc=>doc.id===key)).filter(Boolean);
   const follow=prior.length && ["plain","why","proof","example","method"].includes(request);
   if (follow) {
-    sources=prior;
+    if (!selected) sources=prior;
     action=request;
   } else if (request==="define" || (!request && sources.length===1 && short?.definition>.9 && sources[0].plain)) action="define";
   else if (["cv","start","experience","reset","back"].includes(request) &&

@@ -1,0 +1,66 @@
+# subset | slot | question
+oldest|1|From the very earliest choices, talk me through number one.
+oldest|2|At the outset you offered several possibilities. Tell me more about the middle suggestion.
+oldest|3|In your first batch of examples, can we unpack #3?
+oldest|last|Which one came at the end of the list you started with?
+oldest|last|Revisit the final entry in the opening set, if you could.
+oldest|last|What was right at the bottom in your original breakdown?
+oldest|1|Can you expand the top item in your earliest set of results?
+oldest|2|Take the original recommendations and explain the second in detail.
+oldest|1|Start with the first of the initial items, thanks.
+oldest|last|I'd like to hear about the one at the end of the original list.
+latest|1|Take your top bullet and elaborate.
+latest|1|Whatever you put first, drill into that.
+latest|2|In the latest list please look into no. 2.
+latest|2|I would like your 2nd suggestion expanded, thanks.
+latest|3|Entry 03 please, I want some background.
+latest|3|Your third bullet deserves a bit more explanation.
+latest|last|Talk about the bottom row you just mentioned.
+latest|last|Can you revisit the item you put last?
+latest|last|Please tell me more on the last of the options above.
+latest|1|From the items above could you bring up the initial one?
+pair|1|Go back to the earlier pair and focus only on the first.
+pair|1|Of those two suggestions, what about number one?
+pair|1|Please revisit the first entry of the two you suggested.
+pair|1|Can we return to the top one of that duo?
+pair|1|Earlier you gave a pair. Tell me about the first of them.
+pair|2|I meant the second option from the two you gave me.
+pair|last|Of those two results, I'd like the latter.
+pair|last|Talk me through the last one in the pair you gave.
+trio|1|Go to the first one of the three options you described.
+trio|2|Please cover the middle one of those three.
+trio|3|Number three of the three alternatives, in depth.
+trio|last|Get the bottom one from those three, please.
+none|-|What was the first place award you received?
+none|-|What was your first professional position?
+none|-|What was his last job title in India?
+none|-|What award did you get in the most recent contest?
+none|-|Can you compare item one with item two?
+none|-|Take the top two suggestions and contrast them.
+none|-|Give me both sides of that pair.
+none|-|What does the word pair mean here?
+none|-|Pick the best third party API for this.
+none|-|Who came second in that competition?
+none|-|Tell me your top three strengths as a software engineer.
+none|-|How many seconds were saved?
+none|-|How much GPU memory did the first model need?
+none|-|Compare the first and the last measurement in the report.
+none|-|Summarise your first answer, please.
+none|-|Explain the entire initial list in plain English.
+none|-|Which is the better one of those two?
+none|-|Give me one thing you learned from each of those projects.
+none|-|How do I get an original signed reference from your last employer?
+none|-|What are the last three skills you picked up?
+none|-|Can you show your CV one more time?
+none|-|What is the bottom line from those results?
+none|-|When does the new model come out?
+none|-|Can you send your last payslip?
+none|-|List your early education and qualifications.
+none|-|Was it a first-class degree?
+none|-|Now give me two more examples like that one.
+none|-|Why were the second results better than the baseline?
+none|-|Would the same numbers hold for other tasks?
+none|-|Back to memory savings please.
+none|-|What happens after the first step?
+none|-|Give me the earliest date on your CV.
+none|-|Can we look at all three articles you mentioned earlier?

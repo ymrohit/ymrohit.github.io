@@ -25,12 +25,23 @@ import { KernelPreview } from "./Operators";
 
 import { Answer, EvidenceSummary, PlainEvidence } from "./Evidence";
 
-// The index is navigation back to a cited study. It never contributes a
-// source to an unanswered question or a pointer to the next exchange.
-function PreviousStudy({answer,records}) {
-  if (answer?.sources?.length !== 1) return null;
-  const figure=answer.sources[0].visual?.figure;
-  if (!chapterFor(figure)) return null;
+// Context after a missed match belongs to the previous exchange. It must
+// stay outside the current reply, its citations and the next history entry.
+function PreviousEvidence({source,records}) {
+  const figure=source.visual?.figure;
+  if (!chapterFor(figure)) {
+    const local=source.url.startsWith("#");
+    return <section className="previous-evidence" aria-label="From your previous answer">
+      <small>From your previous answer</small>
+      <h2>{source.title}</h2>
+      <p>{source.text}</p>
+      <div className="links">
+        <a href={source.url} data-reading="source" target={local ? undefined : "_blank"} rel="noreferrer">
+          {local ? "View CV entry" : "Check the source"} <ArrowUpRightIcon size={14}/>
+        </a>
+      </div>
+    </section>;
+  }
   const study=projects.find(item=>item.id===owner(figure));
   const available=chaptersFor(study,records);
   if (!available.length) return null;
@@ -244,8 +255,11 @@ export function App() {
   const [projectView, setProjectView] = useState(standard);
   const [workView, setWorkView] = useState(standard);
   const answerView = connected && commandResult?.view || standard;
-  const previousStudy = !failure && !activity && !draft && cursor>0 && !commandResult?.sources?.length &&
-    <PreviousStudy answer={turns[cursor-1]} records={records}/>;
+  const lastSources=turns[cursor-1]?.sources;
+  const earlier=lastSources?.length===1 && records.find(r=>r.id===lastSources[0].id && r.url===lastSources[0].url && r.text===lastSources[0].text);
+  const canRevisit=earlier && !earlier.url.startsWith("mailto:") && !failure &&
+    !commandResult?.sources?.length && (!commandResult?.action || commandResult.action==="define");
+  const previousStudy=canRevisit && !activity && !draft && <PreviousEvidence source={earlier} records={records}/>;
   useEffect(()=>{
     let cancelled = false;
     if (activity) return;
@@ -896,10 +910,11 @@ export function App() {
                   "Your question is saved in this tab. Keep reading while the AI loads."}</span>
                 <button type="button" onClick={cancelQuestion}>Cancel</button>
               </div>}
-              {commandResult && <Answer key={commandResult.id} result={commandResult} view={answerView}
+              {commandResult && <Answer key={commandResult.id} result={commandResult} view={answerView} canRevisit={canRevisit}
                 onOpen={openRecord} onEdit={editQuestion} onDepth={remember} onResults={opening.length===3 ? showResults : null}
                 onPrevious={cursor>0 ? ()=>navigation.move(cursor-1) : null}
                 figure={mobileFigure && hasChart(mobileFigure) && <ArticleFigure figure={mobileFigure} records={records} source={commandResult.sources[0]}/>} onClear={clear} visit={visit} inline={small} focus={focus} onFocus={highlight}/>}
+              {small && previousStudy}
               {draft && citation && <p className="preview-note">Related work · {sources.length>1 ? sources.map(s=>s.title.replace(" · CV","")).join(" / ") : citation.title.replace(" · CV","")}</p>}
               {!answered && !query && <div className="quick-actions">
                 {opening.length===3 && <button className="results-link" onClick={showResults}>See three results <ArrowRightIcon size={15}/></button>}
@@ -913,7 +928,6 @@ export function App() {
                 {routerState==="error" ? <button onClick={activateRouter}>Retry</button> : controls}
               </div>
             </div>
-            {small && previousStudy}
             {!answered && award}
             {!answered && !story && <WaitComparison compact source={wait}/>}
           </section>
@@ -956,9 +970,8 @@ export function App() {
         {!small && <aside className="margin" aria-label="Supporting evidence" data-exploring={!!(current || draft)}>
           {proof || (!answered ? featureProof : !activity && (commandResult?.sources?.length ? award :
             ["cv","experience"].includes(commandResult?.action) ? <CareerLinks/> :
-            commandResult?.action==="start" ? <WaitComparison source={wait}/> : <div className="reach-out swap"><h2>Ask me directly</h2><p>For details outside the public record, you can reach me by email or on LinkedIn.</p>
+            commandResult?.action==="start" ? <WaitComparison source={wait}/> : previousStudy || <div className="reach-out swap"><h2>Ask me directly</h2><p>For details outside the public record, you can reach me by email or on LinkedIn.</p>
             <div className="links"><a href={"mailto:"+profile.email}>Email me ↗</a><a href={profile.linkedinUrl}>LinkedIn ↗</a></div>
-            {previousStudy}
           </div>))}
         </aside>}
       </div>
