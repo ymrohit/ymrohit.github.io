@@ -20,7 +20,11 @@ export function Identity({home}) {
   useEffect(()=>{
     let frame;
     function measure() {
-      const ids = sections.filter(([id])=>document.getElementById(id)?.getBoundingClientRect().top<=Math.min(220,innerHeight*.32));
+      // In landscape a sticky header can cover more than a third of the
+      // viewport. An anchor stops at the page's scroll padding.
+      const inset=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const marker=Math.max(inset+2,Math.min(220,innerHeight*.32));
+      const ids = sections.filter(([id])=>document.getElementById(id)?.getBoundingClientRect().top<=marker);
       const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight-3;
       setActive(bottom ? "education" : ids.at(-1)?.[0] || "content");
     }

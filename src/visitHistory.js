@@ -33,7 +33,7 @@ export function useVisitHistory(turns, cursor, restore) {
         else restore(-1);
         return;
       }
-      restore(target);
+      restore(target,!!location.hash);
     }
     window.addEventListener("popstate",pop);
     return ()=>{
@@ -55,6 +55,20 @@ export function useVisitHistory(turns, cursor, restore) {
       history.pushState({folio,turn:id,step,parent},"",preserveLocation ? location.href : location.pathname+location.search);
       position.current=step;
     } catch { /* Native history can be unavailable in an embedded view. */ }
+  }
+  // A delayed reply keeps the reader's fragment until they visit the
+  // answer. Back should then return to the section they were reading.
+  function reveal() {
+    const here=turns[cursor];
+    if (!here || !location.hash) return;
+    const state=history.state;
+    if (state?.folio!==visit.current || state.turn!==here.id) {
+      append(here.id);
+      return;
+    }
+    try {
+      history.replaceState({...state,detached:true},"",location.pathname+location.search);
+    } catch { /* Reading an answer also works without history access. */ }
   }
   function move(index) {
     const here=turns[cursor],target=turns[index];
@@ -80,5 +94,5 @@ export function useVisitHistory(turns, cursor, restore) {
       }
     } catch { /* Clearing the in-memory discussion takes precedence. */ }
   }
-  return {append,move,forget};
+  return {append,reveal,move,forget};
 }

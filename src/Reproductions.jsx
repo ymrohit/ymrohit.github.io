@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { moved } from "./input";
 import { ArrowRightIcon } from "@primer/octicons-react";
 import { Record } from "./Inkling";
 import { Comparison } from "./Evidence";
@@ -93,7 +94,7 @@ function Curves() {
       <input type="range" min="0" max="2000" step="1" value={step} onChange={e=>inspect(+e.target.value)}
         data-reading="chart" aria-label="Explore training step" aria-valuetext={"Step "+step+". "+description}
         onPointerMove={e=>{
-          if(e.pointerType!=="mouse") return;
+          if (e.pointerType!=="mouse" || !moved(e)) return;
           const box=e.currentTarget.getBoundingClientRect();
           inspect(Math.max(0,Math.min(2000,Math.round(2000*(e.clientX-box.left)/box.width))));
         }}/>

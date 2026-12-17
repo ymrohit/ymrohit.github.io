@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { moved } from "./input";
 import { ArrowLeftIcon, ArrowRightIcon } from "@primer/octicons-react";
 import { grids, count, move } from "./shapes";
 import { originalGrid, secondGrid } from "./articles";
@@ -14,6 +15,7 @@ function Grid({data,index,select}) {
   const {points,major,minor,rotary}=data;
   const active=points[index];
   function choose(e) {
+    if (e.type==="pointermove" && e.pointerType!=="touch" && !moved(e)) return;
     // Touch captures the initial target during a slide. Recheck what is
     // under the finger without taking vertical scrolling away from the page.
     const node=e.pointerType==="touch" ? document.elementFromPoint(e.clientX,e.clientY) : e.target;

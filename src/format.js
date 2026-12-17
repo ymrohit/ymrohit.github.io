@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { moved } from "./input";
 import { initialReading, observe, passage, presentation } from "./reading";
 
 // Only public reading surfaces participate. Never inspect a form field, query,
@@ -49,7 +50,7 @@ export function useFormat(enabled) {
     // Some charts reveal data on movement alone. An intentional pause over
     // one teaches us more than merely passing through; retain no coordinates.
     function chartMotion(e) {
-      if (e.pointerType!=="mouse" || !(e.movementX || e.movementY)) return;
+      if (e.pointerType!=="mouse" || !moved(e)) return;
       const plot=e.target.closest('[data-reading="chart"]:is([role="slider"],input,.kernel-chart)');
       if (plot===explored) return;
       clearTimeout(exploration);
@@ -80,7 +81,10 @@ export function useFormat(enabled) {
     document.addEventListener("visibilitychange",discard);
     document.addEventListener("pointermove",chartMotion);
     document.addEventListener("click",gesture,true);
-    document.addEventListener("change",gesture,true);
+    // A capture listener that updates React state can restore a controlled
+    // select's old value before its onChange reads the native choice. Observe
+    // committed changes after the control has handled them at the React root.
+    document.addEventListener("change",gesture);
     return ()=>{
       discard();
       window.removeEventListener("scroll",scroll);
@@ -88,7 +92,7 @@ export function useFormat(enabled) {
       document.removeEventListener("visibilitychange",discard);
       document.removeEventListener("pointermove",chartMotion);
       document.removeEventListener("click",gesture,true);
-      document.removeEventListener("change",gesture,true);
+      document.removeEventListener("change",gesture);
     };
   },[enabled,version]);
   return {view:presentation(model), count:model.count,

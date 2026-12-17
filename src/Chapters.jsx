@@ -1,6 +1,14 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { chapterPath, owner } from "./articles";
 import { ArticleFigure } from "./ArticleFigure";
+
+export const inlineQuery="(max-width: 850px)";
+
+export function studyTop(node,inline,chapter) {
+  if (inline) return document.querySelector(".identity-nav").getBoundingClientRect().bottom+12;
+  const marker=Math.max(innerHeight*.43,185);
+  return Math.max(70,marker-(chapter ? Math.min(105,node.getBoundingClientRect().height/2) : 132));
+}
 
 // Keep natural page scrolling. Only the adjacent graphic changes as the current
 // paragraph passes the reading line. Narrow layouts put the figures in the text.
@@ -8,16 +16,29 @@ export function Chapters({project,rows,current,onSelect,inline,view}) {
   const list=useRef(null);
   const change=useRef(onSelect);
   const focusing=useRef(false);
+  const reading=useRef(null);
   function focus(id) {
     // A browser may scroll to reveal a keyboard target as it receives focus.
     // Ignore that scroll only, then let reading resume with the next movement.
     focusing.current=true;
+    reading.current=document.getElementById(chapterPath(owner(id),id));
     onSelect(id);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{ focusing.current=false; }));
   }
   change.current=onSelect;
+  // Inline charts can add several screens before a passage. Keep the same
+  // passage in view when crossing the breakpoint, even after a deep link.
+  useLayoutEffect(()=>{
+    const node=reading.current;
+    if (!node?.isConnected) return;
+    const target=inline && node===list.current.firstElementChild ?
+      node.closest(".work-item").querySelector(".proof") || node : node;
+    const delta=target.getBoundingClientRect().top-studyTop(target,inline,true);
+    if (Math.abs(delta)>1) window.scrollBy({top:delta,behavior:"instant"});
+    if (!inline) change.current(node.dataset.chapter);
+  },[inline]);
   useEffect(()=>{
-    if (inline || !rows.length) return;
+    if (!rows.length) return;
     let frame;
     const scroll=()=>{
       cancelAnimationFrame(frame);
@@ -25,11 +46,14 @@ export function Chapters({project,rows,current,onSelect,inline,view}) {
       frame=requestAnimationFrame(()=>{
         const section=list.current;
         if (focusing.current || !section || document.hidden || document.querySelector("dialog[open]")) return;
+        if (matchMedia(inlineQuery).matches!==inline) return;
+        reading.current=null;
         const box=section.getBoundingClientRect();
         const marker=Math.max(185,innerHeight*.43);
         if (box.top>marker+100 || box.bottom<marker-70) return;
-        const target=[...section.children].find(li=>li.getBoundingClientRect().bottom>marker);
-        change.current((target || section.lastElementChild).dataset.chapter);
+        const target=[...section.children].find(li=>li.getBoundingClientRect().bottom>marker) || section.lastElementChild;
+        reading.current=target;
+        if (!inline) change.current(target.dataset.chapter);
       });
     };
     window.addEventListener("scroll",scroll,{passive:true});

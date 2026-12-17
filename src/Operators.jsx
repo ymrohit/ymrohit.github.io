@@ -1,5 +1,6 @@
 import { useState } from "react";
 import operators from "./kernels.json";
+import { moved } from "./input";
 
 const authored = operators.filter(([, , , author])=>author==="LM").length;
 export function KernelOrigin({index,onPick}) {
@@ -40,7 +41,7 @@ export function OperatorField({index,inspect}) {
       aria-valuetext={name+" "+mean+" times baseline, "+(author==="LM"?"model-written":"seed kernel")}
       onChange={e=>inspect(+e.target.value)}
       onPointerMove={e=>{
-        if (e.pointerType!=="mouse") return;
+        if (e.pointerType!=="mouse" || !moved(e)) return;
         const box=e.currentTarget.getBoundingClientRect();
         inspect(Math.max(0, Math.min(operators.length-1, Math.floor((e.clientX-box.left)/box.width*operators.length))));
       }}/>

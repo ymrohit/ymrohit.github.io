@@ -29,5 +29,7 @@ const homepage=(
     <App />
   </React.StrictMode>
 );
-if (root.hasAttribute("data-initial")) hydrateRoot(root,homepage);
-else createRoot(root).render(homepage);
+if (root.hasAttribute("data-initial")) {
+  root.dispatchEvent(new Event("profile:hydrate"));
+  hydrateRoot(root,homepage);
+} else createRoot(root).render(homepage);

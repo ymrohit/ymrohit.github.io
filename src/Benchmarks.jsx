@@ -33,11 +33,10 @@ function Experiment({plot,onPlot}) {
     {halo.map(([name],j)=><option value={j} key={name}>{name}</option>)}
   </select>;
 }
-function Halo({plot,onPlot,cited,view}) {
+function Halo({plot,cited,view}) {
   const [,slug,base,after,unit,headline,detail,branch] = halo[plot];
   const companion = companionMeasurements[slug];
   return <>
-    <Experiment plot={plot} onPlot={onPlot}/>
     {plot===0 ? <InklingResult/> : <div key={slug} className="measure swap">
       <h3>{headline}</h3>
       <Comparison labels={["Stock","Tuned"]} values={[base.toFixed(2),after.toFixed(2)]} unit={unit}/>
@@ -118,9 +117,10 @@ export function WorkProof({records,view,plate,sequence,report,finding,question,m
     <div className="proof-heading"><strong>{item.name}</strong>
       <small>{sequence ? "Chapter "+String(sequence[0]).padStart(2,"0")+" / "+String(sequence[1]).padStart(2,"0") :
         report ? "Published report" : chart || plate ? "Recorded results" : "Project evidence"}</small></div>
-    {plate && !sequence && item.chart==="workloads" && <Experiment plot={plot} onPlot={onPlot}/>}
+    {/* Keep keyboard focus when a detailed answer turns into a comparison. */}
+    {(plate ? !sequence && item.chart==="workloads" : chart==="workloads") && <Experiment plot={plot} onPlot={onPlot}/>}
     {plate ? <ArticleFigure figure={plate} source={finding} records={records}/> :
-      chart==="workloads" ? <Halo view={view} plot={plot} onPlot={onPlot} cited={cited}/> :
+      chart==="workloads" ? <Halo view={view} plot={plot} cited={cited}/> :
       chart==="evaluation" ? <Evaluation/> :
       chart==="operators" ? <Kernels view={view} onOpen={()=>visit(item.key)}/> :
       report ? <>

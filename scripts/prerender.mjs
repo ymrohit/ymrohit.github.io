@@ -23,7 +23,9 @@ try {
   if (!template.includes(marker) || !initial.includes("profile-prompt")) {
     throw Error("The portfolio did not render");
   }
-  await writeFile(file,template.replace(marker,()=>'<div id="root" data-initial>'+initial+'</div>'));
+  const startup=await readFile(new URL("../src/first-paint.js",import.meta.url),"utf8");
+  await writeFile(file,template.replace(marker,()=>
+    '<div id="root" data-initial>'+initial+'</div>\n<script>'+startup+'</script>'));
 } finally {
   await server.close();
 }

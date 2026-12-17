@@ -72,10 +72,10 @@ Latency is from one desktop running WebAssembly with one thread after loading. I
 
 | Cold link | Correct by deadline | Median for the 19 early answers | Longest early answer |
 | --- | ---: | ---: | ---: |
-| 5 Mbps | 19/20 in 3 seconds | 1,508 ms | 1,531 ms |
-| 10 Mbps | 19/20 in 2 seconds | 29 ms | 30 ms |
+| 5 Mbps | 19/20 in 3 seconds | 1,527 ms | 1,550 ms |
+| 10 Mbps | 19/20 in 2 seconds | 26 ms | 37 ms |
 
-The compact reader deferred the request for unpublished report timings on both links. I counted both deferrals as misses. Feedback on submission appeared within 14 ms in this run. These are local simulations on a desktop CPU. Real hardware, network contention and how soon somebody asks a question will affect the result.
+The compact reader deferred the request for unpublished report timings on both links. I counted both deferrals as misses. Feedback on submission appeared within 15 ms in this run. These are local simulations in Chrome 156 on a desktop CPU with other browser checks running. Real hardware, network contention and how soon somebody asks a question will affect the result.
 
 ## What runs in a tab
 
@@ -92,7 +92,7 @@ Questions and preferences stay in memory in the current tab. The only on-page le
 
 ## Run the checks
 
-Node 24 builds the static React page, seven studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. For this build the complete site occupies 47,854,218 bytes. One local cold navigation used 25 requests and 47,036,688 decoded body bytes. The build fingerprints eleven public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. Blocked storage, interrupted loads and missing snapshots are covered by browser tests.
+Node 24 builds the static React page, seven studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. For this build the complete site occupies 47,861,967 bytes. One local cold navigation used 25 requests and 47,042,820 decoded body bytes. The build fingerprints eleven public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. Blocked storage, interrupted loads and missing snapshots are covered by browser tests.
 
 ```sh
 npm ci
@@ -114,7 +114,7 @@ python tests/interview_eval.py --regression
 for check in counterfactual transfer snapshot offline visit readers adaptive \
     browser_v3 engines interface visual_records first_paint recovery summary \
     download returns timeline reading_paths reading_list starters stories study_pages cold_study \
-    entry delayed comparisons conversation_modes choices reviewed
+    entry delayed controls interruptions comparisons conversation_modes choices reviewed
 do
     python "tests/$check.py" || exit 1
 done
@@ -122,7 +122,11 @@ mkdir -p .training
 python tests/arrivals.py --save .training/cold-visits.json
 ```
 
-[First visits](tests/entry.py) cover a stalled or blocked model, direct results, browser history and recovery. [Delayed answers](tests/delayed.py) exercise focus, position and scrolling. [Conversation tasks](tests/conversation_modes.py) check actions, facts, references and refusals. [Reading choices](tests/choices.py) compares deliberate choices on the same page with adaptation on and off. [Source changes](tests/reviewed.py) test revised text, links and removed records. These scripts use simulated visitors.
+[First paint](tests/first_paint.py) checks early typing, Enter, clicking, editing and cancellation before the main script arrives. If that script fails, the public CV and a retry link stay usable. [First visits](tests/entry.py) cover a stalled or blocked model, direct results, browser history and recovery. [Delayed answers](tests/delayed.py) exercise focus, position and scrolling. [Interruptions](tests/interruptions.py) hold real worker responses through cancellation, reset, opt-out and browser navigation.
+
+[Chart controls](tests/controls.py) use native selections in Chromium, Firefox and WebKit. They cover the first selection, a pause, switching back to Inkling, crossing other rows on the way to a chart, and keeping keyboard focus while an explanation changes into a comparison. A scripted selection alone can miss an event-ordering bug in a controlled dropdown.
+
+[Conversation tasks](tests/conversation_modes.py) check actions, facts, references and refusals. [Reading choices](tests/choices.py) compare deliberate choices on the same page with adaptation on and off. [Source changes](tests/reviewed.py) test revised text, links and removed records. These scripts use simulated visitors.
 
 ### Rebuild the launch comparison
 

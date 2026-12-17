@@ -1,30 +1,39 @@
 import { useEffect, useRef } from "react";
+import { moved } from "./input";
 
 // Observe intentional pauses on public content. No polling, cursor paths or
 // timestamps are retained. A quick scroll previews work without training.
-export function useAttention(enabled, onPreview, onRead) {
+export function useAttention({enabled, automatic}, onPreview, onRead) {
   const actions = useRef();
   actions.current = {onPreview,onRead};
   useEffect(() => {
     if (!enabled) return;
     let hover, dwell, settle, frame, active, pointerRow;
     const observed="[data-observe],[data-interest]";
+    // Hovering the introduction returns to the answer or overview. Use the
+    // same settling delay as a row so crossing it won't remove a dropdown.
+    const interactive=observed+",[data-overview]";
     const stop = () => {
       clearTimeout(dwell);
       clearTimeout(hover);
       clearTimeout(settle);
       cancelAnimationFrame(frame);
+      hover = null;
+      pointerRow = null;
     };
-    function show(el) {
+    function show(el,origin) {
       clearTimeout(hover);
       clearTimeout(dwell);
       if (document.hidden || document.querySelector("dialog[open]")) return;
+      hover = null;
       active = el;
       // Inside an answer a preview would replace the very chart someone is
       // inspecting. Use the signal for later recommendations only.
       const key = el?.dataset.interest || el?.dataset.observe;
-      if (!el?.dataset.interest) actions.current.onPreview(key || null);
-      if (!key) return;
+      if (!el?.dataset.interest) actions.current.onPreview(key || null,origin);
+      // Direct interaction works before the local index is ready. Automatic
+      // reading and adaptation require the index and the visitor's preference.
+      if (!key || !automatic) return;
       dwell = setTimeout(() => {
         if (document.hidden || !el.isConnected || el !== active || document.querySelector("dialog[open]")) return;
         const box = el.getBoundingClientRect();
@@ -33,6 +42,7 @@ export function useAttention(enabled, onPreview, onRead) {
     }
     function scroll() {
       stop();
+      if (!automatic) return;
       settle = setTimeout(() => {
         frame = requestAnimationFrame(() => {
           const line = innerHeight / 2;
@@ -47,30 +57,35 @@ export function useAttention(enabled, onPreview, onRead) {
               if (!!under(a)!==!!under(b)) return under(a) ? -1 : 1;
               return Math.abs((a.box.top+a.box.bottom)/2-line) - Math.abs((b.box.top+b.box.bottom)/2-line);
             })[0];
-          show(near?.el);
+          show(near?.el,"scroll");
         });
       },140);
     }
     function enter(e) {
-      const row = e.target.closest(observed);
+      const row = e.target.closest(interactive);
       if (e.type==="pointermove") {
-        if (e.pointerType==="touch" || (!e.movementX && !e.movementY) || row===pointerRow) return;
-        pointerRow = row;
+        if (!moved(e)) return;
+        // Crossing another row on the way to the chart isn't a new choice.
+        // Wait for movement to settle without postponing a read in progress.
+        if (row===pointerRow && !hover) return;
       }
       if (!row) return;
       stop();
-      hover = setTimeout(() => show(row), e.type === "focusin" ? 0 : 220);
+      pointerRow=row;
+      const keyboard=e.type==="focusin";
+      hover = setTimeout(() => show(row,keyboard?"focus":"pointer"),keyboard ? 0 : 180);
     }
     function leave(e) {
-      const row = e.target.closest(observed);
+      const row = e.target.closest(interactive);
       if (row && !row.contains(e.relatedTarget)) {
         pointerRow = null;
         clearTimeout(hover);
+        hover = null;
         if (active === row) clearTimeout(dwell);
       }
     }
     function open(event) {
-      if (document.hidden || document.querySelector("dialog[open]")) return;
+      if (!automatic || document.hidden || document.querySelector("dialog[open]")) return;
       const link=event.target.closest('a[data-reading="source"]');
       const key=link?.closest("[data-interest]")?.dataset.interest;
       if (!key) return;
@@ -93,5 +108,5 @@ export function useAttention(enabled, onPreview, onRead) {
       document.removeEventListener("click",open,true);
       document.removeEventListener("visibilitychange",stop);
     };
-  },[enabled]);
+  },[enabled,automatic]);
 }
