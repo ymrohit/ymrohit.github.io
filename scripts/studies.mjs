@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { questions } from "./benchmark.mjs";
+import { questions, missedSources } from "./benchmark.mjs";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { byId, selectedWork } from "../src/data.js";
 import { escape, studyFigures } from "./study-figures.mjs";
@@ -31,13 +31,39 @@ if (createHash("sha256").update(launchText).digest("hex")!==launch.questionsSha2
 for (const [path,digest] of Object.entries(report.current.files)) {
   if (launch.versions.at(-1).files[path]!==digest) throw Error("Replay both benchmarks before updating "+path);
 }
-export const interview = {now,reportUrl,history,launchUrl,conversations};
+const suites = [
+  ["session", conversations+" conversations"], ["visit","Visitor tasks"],
+  ["discussion","Dialogue tasks"], ["interview","Recruiter questions"], ["field","Interview questions"],
+].map(([name,label])=>{
+  const file = name+"-results.json";
+  const {current} = name==="session" ? report : JSON.parse(readFileSync("ml/"+file,"utf8"));
+  const worker = current.files["/profile-worker.js"] ?? current.files.worker.sha256;
+  if (worker!==report.current.files["/profile-worker.js"]) throw Error("Stale results in "+file);
+  const {total,exact,correct_declines,unsupported} = current.metrics;
+  const misses = current.predictions.flatMap((row,i)=>{
+    if (row.exact ?? row.correct) return [];
+    const expected = Array.isArray(row.expected) ? row.expected : row.expected==="-" ? [] : row.expected.split(" ");
+    const prior = row.turn>1 ? current.predictions[i-1].q : "";
+    return [{question:row.q,prior,expected,selected:row.predicted}];
+  });
+  if (current.predictions.length!==total || total-misses.length!==exact) throw Error("Counts disagree in "+file);
+  return {label,total,exact,correct_declines,unsupported,misses,url:reportUrl.replace(reportName,file)};
+});
+const checks = Object.fromEntries(["exact","total","unsupported","correct_declines"].map(key=>
+  [key,suites.reduce((sum,suite)=>sum+suite[key],0)]));
+const indirectFile = "indirect-results.json";
+const indirect = JSON.parse(readFileSync("ml/"+indirectFile,"utf8"));
+const indirectUrl = reportUrl.replace(reportName,indirectFile);
+if (indirect.files["/profile-worker.js"]!==report.current.files["/profile-worker.js"])
+  throw Error("Repeat the indirect follow-up test for this worker");
+const {details,matched_first,matched_both} = indirect.counts;
+export const interview = {history,checks};
 
 const studies = {
   "profile-reasoner": [
     "Can a portfolio follow a conversation?",
-    `Ask for my strengths, choose the second result and ask why it matters. A small reader can answer clear questions and some follow-ups while the full model loads. The full reader uses MiniLM and two groups of attention models to compare your question with ${evidence.length} public records and up to ${dialogue.window} earlier exchanges. For a closer reading, ${manifest.planners.length} planners reuse a transformer block four times over ${coreCount} core records. The site cites up to three sources or says when it lacks evidence. I wrote the plain-language explanations and linked each to the version of the source I used.`,
-    `I used the ${now.total} exact-source questions during development. The model missed two references to earlier results. It chose Slack agents instead of the Docathon when I asked for the last item in a list, and it returned both items when I asked for the first of a pair. These tests measure source selection. A well-chosen source can still produce an unhelpful explanation.`,
+    `Ask for my strengths, choose the second result and ask why it matters. A small reader can answer clear questions and some follow-ups while the full model loads. The full reader uses MiniLM and two groups of attention models to compare your question with ${evidence.length} public records and up to ${dialogue.window} earlier exchanges. For a closer reading, ${manifest.planners.length} planners reuse a transformer block four times over ${coreCount} core records. If you refer to a list, a small neural network reads your words and the order you saw to pick an earlier item. The site cites up to three sources or says when it lacks evidence. I wrote the plain-language explanations and linked each to the version of the source I used.`,
+    "Short follow-ups can be ambiguous. When I asked to revisit my performance in a competition, the model returned the Docathon alongside two unrelated projects. It also declined a question about my university duties. Even a correct source can lead to an unhelpful explanation.",
     "Let the model load, disconnect the network and ask about Halo. Follow up about warm throughput. Then go back to your first answer and try a different question. Clear context discards the conversation. External evidence links need a connection.",
     "/#reasoner", "Ask about my work",
     "A logistic model learns which subjects you explore. A second model uses recursive least squares to estimate whether you prefer short answers, detailed methods, source links or charts. Opening a reference carries more weight than a pause. Choosing a simpler explanation can bring it forward on a related topic. The page can reorder examples or give a chart more room on the next answer. The cited set stays fixed. Questions and preferences stay in this tab. Adaptive view lets you turn off or clear preferences. Reloading clears both.",
@@ -92,25 +118,28 @@ export function caseHtml(id, template) {
   const title = escape(item.title + " | Rohit Yelukati Mahendra");
   const links = [{label:item.linkLabel,url:item.sourceUrl},...(item.relatedLinks || [])];
   if (id === "profile-reasoner") links.push(
-    {label:"Launch comparison · all six releases",url:launchUrl},
+    {label:"Launch comparison · "+history.length+" releases",url:launchUrl},
     {label:"Topic scoring key",url:launchUrl.replace("ml/"+launchName,"tests/launch-topics.json")},
-    {label:"Current test · all 144 predictions",url:reportUrl},
-    {label:"Earlier 128 questions",url:reportUrl.replace(reportName,"visit-results.json")},
-    {label:"Earlier 101 questions",url:reportUrl.replace(reportName,"discussion-results.json")},
-    {label:"Interview results",url:reportUrl.replace(reportName,"field-results.json")}
+    ...suites.map(({label,total,url})=>({label:label+" · "+total+" prompts",url})),
+    {label:"Indirect follow-ups and controls",url:indirectUrl},
+    {label:"How I checked references to lists",url:launchUrl.replace("ml/"+launchName,"tests/references.py")}
   );
   const body = [
     '<main class="study"><nav><a href="/">Rohit Yelukati Mahendra</a><a href="/#work">All work ↗</a></nav>',
     '<article><p class="eyebrow">'+escape(item.title)+'</p><h1>'+escape(question)+'</h1>',
     '<p class="study-result">'+escape(item.detail)+'</p>',
     '<h2>Method</h2><p>'+escape(method)+'</p>',
-    studyFigures(item,evidence,interview),
+    studyFigures(item,evidence,{history,checks,suites,now,conversations}),
     id==="profile-reasoner" ? [
+      missedSources(suites,evidence),
+      '<h2>What if I leave the project name out?</h2>',
+      '<p>In a separate stress test, I asked about a named project or role, then asked for one detail without repeating the name. The model found the intended source on '+matched_first+' of '+details+' opening questions. It kept that source for both turns in only <strong>'+matched_both+' of '+details+'</strong> cases.</p>',
+      '<p>For example, it found UKPostCodeIO and then missed a question about which language it uses. The earlier source still says Python. If the model draws a blank, the page keeps that source in view when it can and lets you edit the question. <a href="'+indirectUrl+'">Inspect the follow-ups and controls</a>.</p>',
       '<h2>Where the model improved</h2>',
       '<p>In one conversation the visitor wanted to move from a managed video service to a version that runs on a laptop. The launch model switched to this website. The current one picked OpenSceneSense Ollama and stayed on it for a follow-up about audio.</p>',
-      '<p>It also regressed. When asked what the dashboards in Dax helped with, the original model selected Dax. Today’s model declined. The two most recent releases tied overall on the shared test.</p>',
+      '<p>It also regressed. When asked what the dashboards in Dax helped with, the original model selected Dax. Today’s model declined. The last three releases tied overall on the shared test.</p>',
       '<h2>How I counted a match</h2>',
-      '<p>I fixed the questions and topic labels before running the six versions. I counted a topic once if several sources covered it. Extra topics counted as a miss. I tested each release with its own public records, so the comparison reflects changes to both the model and the evidence.</p>',
+      '<p>I fixed the questions and topic labels before the first comparison and reused them for each later release. I counted a topic once if several sources covered it. Extra topics counted as a miss. I tested each release with its own public records, so the comparison reflects changes to both the model and the evidence.</p>',
       '<p>Two records fell outside the original key. Grouping the launch router with this website and the independent code checker with KernelSmith would change the scores to 26 and 47. The gain stays at 21. The chart uses the original key.</p>'
     ].join("") : "",
     extra ? '<h2>Learning during a visit</h2><p>'+escape(extra)+'</p>':'',

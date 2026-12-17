@@ -1,4 +1,4 @@
-"""Replay six historical site builds in Chrome, each with its own released worker.
+"""Replay seven historical site builds in Chrome, each with its own released worker.
 
 Point --sites at a directory containing <short commit>/index.html for each
 snapshot. Use --current-url instead to check just the current site against
@@ -26,7 +26,8 @@ VERSIONS = [
     ("0c1619aca3edd73395914b8fc996f2ecae03276a", "First V3", "prior"),
     ("145a913135ee2d05f7a15b26dab7b1e5abc5d68a", "New planners", "prior"),
     ("05560602e73a4241d2d4b663b53363706ce22d41", "Conversation history", "turns"),
-    ("94e9a515ab113563ee11250d8fe03f407158f816", "Current", "questions"),
+    ("94e9a515ab113563ee11250d8fe03f407158f816", "Early reader", "questions"),
+    ("735d5b8a60b18ac57f05fb19d903266f2f223b9d", "Current", "questions"),
 ]
 QUESTIONS = Path("tests/launch.txt")
 KEY = Path("tests/launch-topics.json")

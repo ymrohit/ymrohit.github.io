@@ -75,7 +75,7 @@ function Kernels({onOpen,view}) {
 }
 
 function Evaluation() {
-  const {now,reportUrl,history,conversations} = __INTERVIEW_METRICS__;
+  const {history,checks} = __INTERVIEW_METRICS__;
   const launch=history[0];
   const current=history.at(-1);
   const {matched,total}=current.all;
@@ -85,16 +85,16 @@ function Evaluation() {
       <small>Matches out of {total} questions, from launch to today</small>
     </h3>
     <Comparison labels={history.map(version=>version.label)} values={history.map(v=>String(v.all.matched))}
-      unit="Same questions on six releases" scale={total}/>
+      unit={"Same questions on "+history.length+" releases"} scale={total}/>
     <small>Each answer had to cite exactly the expected topics or decline when the evidence was missing.
       Follow-ups improved from {launch.followups.matched} to {current.followups.matched} out of {current.followups.total}.</small>
     <a href="/work/profile-reasoner/#questions">Inspect all {total} questions →</a>
     <div className="record-test">
-      <a data-reading="source" href={reportUrl} target="_blank" rel="noreferrer">
-        <b>{now.exact} / {now.total}</b> Exact source test <ArrowUpRightIcon size={13}/>
+      <a data-reading="source" href="/work/profile-reasoner/#checks">
+        <b>{checks.exact} / {checks.total}</b> Source checks →
       </a>
-      <small>A separate test on today’s evidence. Across {conversations} scripted conversations,
-        the model picked the exact sources {now.supported_exact} times and correctly declined {now.correct_declines} requests.</small>
+      <small>Across five separate development tests, the model missed {checks.total-checks.exact} questions.
+        It correctly declined {checks.correct_declines} of {checks.unsupported} unsupported requests.</small>
     </div>
   </div>;
 }

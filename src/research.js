@@ -31,7 +31,7 @@ export const misses = [
   ["Muse Glimmer fell inside the noise", "A tokenizer change that helped Muse Spark Open had no clear benefit on Glimmer. I limited the speedup claim to Spark.", note("meta")],
   ["KernelSmith lost 51 of 440 shape tests", "Across the 37 additional kernels, 46 losses occurred at 16,384 × 2,048. The five-run result only covers the headline shape. Check your own dimensions before choosing a kernel.", reports+"rebench_shapes_v2_qwen3.6-27b.md"],
   ["ORCA returned wider prediction sets", "In my NeurIPS hackathon reproduction, ORCA returned wider sets than PCP at comparable coverage on all three datasets. This comparison is specific to those datasets.", byId("neurips").relatedLinks[3].url],
-  ["Where the conversation breaks down", "Two follow-ups in my 36 scripted conversations still went wrong. When I asked for the last item in an earlier list, I got the Slack assistants instead of the Docathon result. When I asked for the first result in a pair, I got both. You can open a numbered result directly.", "https://github.com/ymrohit/ymrohit.github.io/blob/main/ml/session-results.json"],
+  ["Where the conversation breaks down", "When I asked about my performance in a competition, the model found the PyTorch Docathon but also returned KernelSmith and my Slack assistants. I counted the two extra sources as a miss. Naming the project or opening a numbered result makes the next question clearer.", "https://github.com/ymrohit/ymrohit.github.io/blob/main/ml/discussion-results.json"],
 ];
 
 // Labels and copy are the page content. All semantic comparisons use encoder output.

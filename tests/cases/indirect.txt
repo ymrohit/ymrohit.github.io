@@ -1,0 +1,65 @@
+# earlier claim | + if its evidence alone is enough | follow-up
+postcode|+|And if I call this from a script, what language is it for?
+weather|+|Who organised that coding event again?
+clinical|+|Do the records have to be sent off site for that?
+exec|+|Which area of on-device machine learning did you document there?
+autogpt|+|What service provides the images for those components?
+dax|+|Which framework did he use to make this platform?
+mapping|+|What does a drug name get mapped to in that system?
+kernel|+|In those trials how many attempts beat the baseline?
+crucible|+|How many of those products worked after the fixes?
+ollama|+|Does this version work on the audio too?
+researcher|+|Which institution was the research role with?
+docathon|+|Can you remind me how many points that was worth?
+training|+|So what did he use for inference there?
+stack|+|Which database technologies are in that mix?
+agents|+|Where would people interact with those assistants?
+dax|+|What year did that go live?
+clinical|+|Who still makes the decisions in that arrangement?
+exec|+|What sort of devices would that guidance apply to?
+postcode|+|Which country does that library cover?
+crucible|+|What does that use to run the generated apps?
+mapping|+|What model did he fine tune for that?
+researcher|+|What was the research tool actually detecting?
+weather|+|Did you run it from the terminal?
+docathon|+|How many changes landed during that event?
+autogpt|+|In which year did you make those contributions?
+kernel|+|So how many of those kernels did the model actually write?
+ollama|+|What is kept local when I run this?
+deployment|+|How many commands did you need to do that release?
+video|+|Is that processing done by an outside service?
+education|+|What degrees did he earn there?
+inkling|+|What amount of memory did that save?
+gpt|+|Did this make the whole job run faster too?
+postcode|-|Where can I get an API key for that?
+weather|-|How much prize money did he get out of it?
+clinical|-|Which hospitals bought this software?
+exec|-|Who reviewed and approved those changes?
+autogpt|-|Which company hired him for that one?
+dax|-|What is his company's private URL for that tool?
+mapping|-|Could I download the real training records behind this?
+kernel|-|Should I assume the same numbers on my laptop?
+crucible|-|How much money did you make from it?
+ollama|-|How many people downloaded this package last month?
+researcher|-|How much did the university pay him each hour?
+docathon|-|What did the runner up score?
+training|-|Who was his manager there?
+stack|-|Can you get me the database login you use?
+agents|-|Can you give me an employee chat transcript as an example?
+dax|-|What did he do with Gemma and pharmacy codes?
+clinical|-|Can you tell me about his work on the image labelling project?
+exec|-|Now back to his work on the neural networks tutorial.
+postcode|-|Did you publish any libraries for processing videos?
+crucible|-|And what about verifying fast GPU kernels?
+mapping|-|Where can I see a benchmark for memory use on Inkling?
+researcher|-|How does that job compare to the AI role he is in now?
+weather|-|What other competitions has he taken part in?
+docathon|-|Actually, go over his work on Slack.
+autogpt|-|Did you also contribute to PyTorch?
+kernel|-|Does that include all shapes? Show me what failed.
+ollama|-|What about the cloud based version instead?
+deployment|-|What else did he do in that role?
+video|-|Is there an alternative where everything is local?
+education|-|What was his master's research topic?
+inkling|-|Can you contrast this with the other memory benchmark?
+gpt|-|Explain the bug they uncovered in their first distillation run.

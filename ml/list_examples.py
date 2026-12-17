@@ -168,7 +168,7 @@ def normal(s):
 
 
 def reserved():
-    paths = list(Path("tests").glob("*.txt")) + list(Path("tests/cases").glob("order-*.txt"))
+    paths = list(Path("tests").glob("*.txt")) + list(Path("tests/cases").glob("*.txt"))
     return {
         normal(p)
         for f in paths

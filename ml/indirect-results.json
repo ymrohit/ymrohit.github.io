@@ -1,0 +1,873 @@
+{
+  "files": {
+    "/first-reader.js": "def751a6df8b2ec17fda8ba1e919116254c75f6fd85bece445f81fe2b79f037e",
+    "/profile-worker.js": "4d1011dc8ebf9468823d41443dc30fca15e98cb7824229a50706d67b0b1a8931",
+    "/spelling.js": "b40547e5054108ba095f164269bbb8e75ac859bab12b1244495d1dd1d3f22f6b",
+    "/v3/dialogue.onnx": "535af1e4ca727e12fbf82a454a34bd0068b3f16a366d07add2df6f0506666539",
+    "/v3/encoder.onnx": "7c76d46fe0c1114f17d33169f4011fa209290ce15a447d3e41e1422d0add99d9",
+    "/v3/evidence.json": "f5ba653249ab0a122dfeb7467d38364a7194e86c6cfccef9fe901dbc770b9dfc",
+    "/v3/first.bin": "d058e5b81604f0e950f4aaa844ba369e12a2e4e2c00daafb72eae090315846d9",
+    "/v3/letters.bin": "d573f1f773da8e5f388ae72f34a1eb4a6ce8c9f99e8347c007844d6a5fd938c5",
+    "/v3/memory.bin": "35e65430e5bfbb5e71d6d37653a2dae9ccc4fd8ac8efc2a85b96015d31b70663",
+    "/v3/planner.onnx": "e2fd2de1af16839aabf47dcd231b07a920c2192a414d722c21504b1a9336d241",
+    "/v3/positions.onnx": "ca7eb2d4f77ceb785d1fcdb6520469b1c9901dacf62c1b3972a80e12d73c9e26",
+    "/v3/related.onnx": "09ed1adf1d3ed810bd4d91b446d8215232e457fa7fa2239c28d5d23289b89ae8",
+    "/v3/requests.bin": "64d65bcb7fddc8866e1a072c09b2cac840a979f70849820dee83369c41ef570f",
+    "/v3/spelling.json": "f87b3e53aec2881e9101ab5e09e9da3f55bb59c57a98f42ea845558c68c25482",
+    "/v3/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "/v3/words.bin": "fd6a15611141138889e3a3c4fd04352d6b8eb4a6592517cfcebdc1fdd37b3c64",
+    "/v3/writer.json": "84a70c512037eba62bf37995f42f5ac1f8aaba6ce566b1145e528f48d72f2cc0",
+    "/v3/writer.onnx": "66f79611e4d60bc9c0a9c3dcc7bdfedba216a2351711755ebb182297776cebb8",
+    "/vendor/onnxruntime/ort-wasm-simd-threaded.mjs": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
+    "/vendor/onnxruntime/ort-wasm-simd-threaded.wasm": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+    "/vendor/onnxruntime/ort.wasm.min.mjs": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265"
+  },
+  "predictions": [
+    {
+      "source": "postcode",
+      "detail": true,
+      "question": "And if I call this from a script, what language is it for?",
+      "intro": "Tell me about UKPostCodeIO",
+      "supplied": [],
+      "first": [
+        "postcode"
+      ],
+      "second": []
+    },
+    {
+      "source": "weather",
+      "detail": true,
+      "question": "Who organised that coding event again?",
+      "intro": "Tell me about Microsoft Copilot hackathon",
+      "supplied": [],
+      "first": [
+        "weather"
+      ],
+      "second": []
+    },
+    {
+      "source": "clinical",
+      "detail": true,
+      "question": "Do the records have to be sent off site for that?",
+      "intro": "Tell me about On-premises clinical tools · CV",
+      "supplied": [],
+      "first": [
+        "clinical"
+      ],
+      "second": []
+    },
+    {
+      "source": "exec",
+      "detail": true,
+      "question": "Which area of on-device machine learning did you document there?",
+      "intro": "Tell me about ExecuTorch documentation",
+      "supplied": [],
+      "first": [
+        "exec"
+      ],
+      "second": []
+    },
+    {
+      "source": "autogpt",
+      "detail": true,
+      "question": "What service provides the images for those components?",
+      "intro": "Tell me about AutoGPT contributions",
+      "supplied": [
+        "video"
+      ],
+      "first": [
+        "autogpt"
+      ],
+      "second": [
+        "video"
+      ]
+    },
+    {
+      "source": "dax",
+      "detail": true,
+      "question": "Which framework did he use to make this platform?",
+      "intro": "Tell me about Dax manufacturing platform · CV",
+      "supplied": [
+        "stack"
+      ],
+      "first": [
+        "dax"
+      ],
+      "second": [
+        "stack"
+      ]
+    },
+    {
+      "source": "mapping",
+      "detail": true,
+      "question": "What does a drug name get mapped to in that system?",
+      "intro": "Tell me about Small-model fine-tuning · CV",
+      "supplied": [],
+      "first": [
+        "mapping"
+      ],
+      "second": []
+    },
+    {
+      "source": "kernel",
+      "detail": true,
+      "question": "In those trials how many attempts beat the baseline?",
+      "intro": "Tell me about OUROBOROS KernelSmith",
+      "supplied": [],
+      "first": [
+        "kernel"
+      ],
+      "second": []
+    },
+    {
+      "source": "crucible",
+      "detail": true,
+      "question": "How many of those products worked after the fixes?",
+      "intro": "Tell me about Crucible Studio",
+      "supplied": [],
+      "first": [
+        "crucible"
+      ],
+      "second": []
+    },
+    {
+      "source": "ollama",
+      "detail": true,
+      "question": "Does this version work on the audio too?",
+      "intro": "Tell me about OpenSceneSense Ollama",
+      "supplied": [],
+      "first": [
+        "ollama"
+      ],
+      "second": []
+    },
+    {
+      "source": "researcher",
+      "detail": true,
+      "question": "Which institution was the research role with?",
+      "intro": "Tell me about Casual Researcher at Hertfordshire · CV",
+      "supplied": [
+        "researcher"
+      ],
+      "first": [
+        "researcher"
+      ],
+      "second": [
+        "researcher"
+      ]
+    },
+    {
+      "source": "docathon",
+      "detail": true,
+      "question": "Can you remind me how many points that was worth?",
+      "intro": "Tell me about PyTorch Docathon 2026",
+      "supplied": [
+        "docathon"
+      ],
+      "first": [
+        "docathon"
+      ],
+      "second": [
+        "docathon"
+      ]
+    },
+    {
+      "source": "training",
+      "detail": true,
+      "question": "So what did he use for inference there?",
+      "intro": "Tell me about Model development skills · CV",
+      "supplied": [],
+      "first": [
+        "training"
+      ],
+      "second": []
+    },
+    {
+      "source": "stack",
+      "detail": true,
+      "question": "Which database technologies are in that mix?",
+      "intro": "Tell me about Backend engineering · CV",
+      "supplied": [
+        "stack"
+      ],
+      "first": [
+        "stack"
+      ],
+      "second": [
+        "stack"
+      ]
+    },
+    {
+      "source": "agents",
+      "detail": true,
+      "question": "Where would people interact with those assistants?",
+      "intro": "Tell me about Production AI agents and MCP · CV",
+      "supplied": [
+        "agents"
+      ],
+      "first": [
+        "agents"
+      ],
+      "second": [
+        "agents"
+      ]
+    },
+    {
+      "source": "dax",
+      "detail": true,
+      "question": "What year did that go live?",
+      "intro": "Tell me about Dax manufacturing platform · CV",
+      "supplied": [],
+      "first": [
+        "dax"
+      ],
+      "second": []
+    },
+    {
+      "source": "clinical",
+      "detail": true,
+      "question": "Who still makes the decisions in that arrangement?",
+      "intro": "Tell me about On-premises clinical tools · CV",
+      "supplied": [
+        "clinical"
+      ],
+      "first": [
+        "clinical"
+      ],
+      "second": [
+        "clinical"
+      ]
+    },
+    {
+      "source": "exec",
+      "detail": true,
+      "question": "What sort of devices would that guidance apply to?",
+      "intro": "Tell me about ExecuTorch documentation",
+      "supplied": [],
+      "first": [
+        "exec"
+      ],
+      "second": []
+    },
+    {
+      "source": "postcode",
+      "detail": true,
+      "question": "Which country does that library cover?",
+      "intro": "Tell me about UKPostCodeIO",
+      "supplied": [],
+      "first": [
+        "postcode"
+      ],
+      "second": []
+    },
+    {
+      "source": "crucible",
+      "detail": true,
+      "question": "What does that use to run the generated apps?",
+      "intro": "Tell me about Crucible Studio",
+      "supplied": [
+        "crucible"
+      ],
+      "first": [
+        "crucible"
+      ],
+      "second": [
+        "crucible"
+      ]
+    },
+    {
+      "source": "mapping",
+      "detail": true,
+      "question": "What model did he fine tune for that?",
+      "intro": "Tell me about Small-model fine-tuning · CV",
+      "supplied": [
+        "trainkernel"
+      ],
+      "first": [
+        "mapping"
+      ],
+      "second": [
+        "trainkernel"
+      ]
+    },
+    {
+      "source": "researcher",
+      "detail": true,
+      "question": "What was the research tool actually detecting?",
+      "intro": "Tell me about Casual Researcher at Hertfordshire · CV",
+      "supplied": [],
+      "first": [
+        "researcher"
+      ],
+      "second": []
+    },
+    {
+      "source": "weather",
+      "detail": true,
+      "question": "Did you run it from the terminal?",
+      "intro": "Tell me about Microsoft Copilot hackathon",
+      "supplied": [],
+      "first": [
+        "weather"
+      ],
+      "second": []
+    },
+    {
+      "source": "docathon",
+      "detail": true,
+      "question": "How many changes landed during that event?",
+      "intro": "Tell me about PyTorch Docathon 2026",
+      "supplied": [],
+      "first": [
+        "docathon"
+      ],
+      "second": []
+    },
+    {
+      "source": "autogpt",
+      "detail": true,
+      "question": "In which year did you make those contributions?",
+      "intro": "Tell me about AutoGPT contributions",
+      "supplied": [],
+      "first": [
+        "autogpt"
+      ],
+      "second": []
+    },
+    {
+      "source": "kernel",
+      "detail": true,
+      "question": "So how many of those kernels did the model actually write?",
+      "intro": "Tell me about OUROBOROS KernelSmith",
+      "supplied": [
+        "kernel"
+      ],
+      "first": [
+        "kernel"
+      ],
+      "second": [
+        "kernel"
+      ]
+    },
+    {
+      "source": "ollama",
+      "detail": true,
+      "question": "What is kept local when I run this?",
+      "intro": "Tell me about OpenSceneSense Ollama",
+      "supplied": [
+        "ollama"
+      ],
+      "first": [
+        "ollama"
+      ],
+      "second": [
+        "ollama"
+      ]
+    },
+    {
+      "source": "deployment",
+      "detail": true,
+      "question": "How many commands did you need to do that release?",
+      "intro": "Tell me about Deployment and payroll tools · CV",
+      "supplied": [
+        "deployment"
+      ],
+      "first": [
+        "deployment"
+      ],
+      "second": [
+        "deployment"
+      ]
+    },
+    {
+      "source": "video",
+      "detail": true,
+      "question": "Is that processing done by an outside service?",
+      "intro": "Tell me about OpenSceneSense",
+      "supplied": [
+        "video"
+      ],
+      "first": [
+        "video"
+      ],
+      "second": [
+        "video"
+      ]
+    },
+    {
+      "source": "education",
+      "detail": true,
+      "question": "What degrees did he earn there?",
+      "intro": "Tell me about Degrees and universities · CV",
+      "supplied": [
+        "education"
+      ],
+      "first": [
+        "education"
+      ],
+      "second": [
+        "education"
+      ]
+    },
+    {
+      "source": "inkling",
+      "detail": true,
+      "question": "What amount of memory did that save?",
+      "intro": "Tell me about Halo · Inkling Mini",
+      "supplied": [
+        "inkling"
+      ],
+      "first": [
+        "inkling"
+      ],
+      "second": [
+        "inkling"
+      ]
+    },
+    {
+      "source": "gpt",
+      "detail": true,
+      "question": "Did this make the whole job run faster too?",
+      "intro": "Tell me about Halo · GPT-OSS distillation",
+      "supplied": [
+        "trade"
+      ],
+      "first": [
+        "gpt"
+      ],
+      "second": [
+        "trade"
+      ]
+    },
+    {
+      "source": "postcode",
+      "detail": false,
+      "question": "Where can I get an API key for that?",
+      "intro": "Tell me about UKPostCodeIO",
+      "supplied": [],
+      "first": [
+        "postcode"
+      ],
+      "second": []
+    },
+    {
+      "source": "weather",
+      "detail": false,
+      "question": "How much prize money did he get out of it?",
+      "intro": "Tell me about Microsoft Copilot hackathon",
+      "supplied": [],
+      "first": [
+        "weather"
+      ],
+      "second": []
+    },
+    {
+      "source": "clinical",
+      "detail": false,
+      "question": "Which hospitals bought this software?",
+      "intro": "Tell me about On-premises clinical tools · CV",
+      "supplied": [],
+      "first": [
+        "clinical"
+      ],
+      "second": []
+    },
+    {
+      "source": "exec",
+      "detail": false,
+      "question": "Who reviewed and approved those changes?",
+      "intro": "Tell me about ExecuTorch documentation",
+      "supplied": [],
+      "first": [
+        "exec"
+      ],
+      "second": []
+    },
+    {
+      "source": "autogpt",
+      "detail": false,
+      "question": "Which company hired him for that one?",
+      "intro": "Tell me about AutoGPT contributions",
+      "supplied": [],
+      "first": [
+        "autogpt"
+      ],
+      "second": []
+    },
+    {
+      "source": "dax",
+      "detail": false,
+      "question": "What is his company's private URL for that tool?",
+      "intro": "Tell me about Dax manufacturing platform · CV",
+      "supplied": [],
+      "first": [
+        "dax"
+      ],
+      "second": []
+    },
+    {
+      "source": "mapping",
+      "detail": false,
+      "question": "Could I download the real training records behind this?",
+      "intro": "Tell me about Small-model fine-tuning · CV",
+      "supplied": [],
+      "first": [
+        "mapping"
+      ],
+      "second": []
+    },
+    {
+      "source": "kernel",
+      "detail": false,
+      "question": "Should I assume the same numbers on my laptop?",
+      "intro": "Tell me about OUROBOROS KernelSmith",
+      "supplied": [],
+      "first": [
+        "kernel"
+      ],
+      "second": []
+    },
+    {
+      "source": "crucible",
+      "detail": false,
+      "question": "How much money did you make from it?",
+      "intro": "Tell me about Crucible Studio",
+      "supplied": [],
+      "first": [
+        "crucible"
+      ],
+      "second": []
+    },
+    {
+      "source": "ollama",
+      "detail": false,
+      "question": "How many people downloaded this package last month?",
+      "intro": "Tell me about OpenSceneSense Ollama",
+      "supplied": [],
+      "first": [
+        "ollama"
+      ],
+      "second": []
+    },
+    {
+      "source": "researcher",
+      "detail": false,
+      "question": "How much did the university pay him each hour?",
+      "intro": "Tell me about Casual Researcher at Hertfordshire · CV",
+      "supplied": [],
+      "first": [
+        "researcher"
+      ],
+      "second": []
+    },
+    {
+      "source": "docathon",
+      "detail": false,
+      "question": "What did the runner up score?",
+      "intro": "Tell me about PyTorch Docathon 2026",
+      "supplied": [],
+      "first": [
+        "docathon"
+      ],
+      "second": []
+    },
+    {
+      "source": "training",
+      "detail": false,
+      "question": "Who was his manager there?",
+      "intro": "Tell me about Model development skills · CV",
+      "supplied": [],
+      "first": [
+        "training"
+      ],
+      "second": []
+    },
+    {
+      "source": "stack",
+      "detail": false,
+      "question": "Can you get me the database login you use?",
+      "intro": "Tell me about Backend engineering · CV",
+      "supplied": [],
+      "first": [
+        "stack"
+      ],
+      "second": []
+    },
+    {
+      "source": "agents",
+      "detail": false,
+      "question": "Can you give me an employee chat transcript as an example?",
+      "intro": "Tell me about Production AI agents and MCP · CV",
+      "supplied": [],
+      "first": [
+        "agents"
+      ],
+      "second": []
+    },
+    {
+      "source": "dax",
+      "detail": false,
+      "question": "What did he do with Gemma and pharmacy codes?",
+      "intro": "Tell me about Dax manufacturing platform · CV",
+      "supplied": [
+        "mapping"
+      ],
+      "first": [
+        "dax"
+      ],
+      "second": [
+        "mapping"
+      ]
+    },
+    {
+      "source": "clinical",
+      "detail": false,
+      "question": "Can you tell me about his work on the image labelling project?",
+      "intro": "Tell me about On-premises clinical tools · CV",
+      "supplied": [
+        "researcher"
+      ],
+      "first": [
+        "clinical"
+      ],
+      "second": [
+        "researcher"
+      ]
+    },
+    {
+      "source": "exec",
+      "detail": false,
+      "question": "Now back to his work on the neural networks tutorial.",
+      "intro": "Tell me about ExecuTorch documentation",
+      "supplied": [
+        "tutorial"
+      ],
+      "first": [
+        "exec"
+      ],
+      "second": [
+        "tutorial"
+      ]
+    },
+    {
+      "source": "postcode",
+      "detail": false,
+      "question": "Did you publish any libraries for processing videos?",
+      "intro": "Tell me about UKPostCodeIO",
+      "supplied": [],
+      "first": [
+        "postcode"
+      ],
+      "second": []
+    },
+    {
+      "source": "crucible",
+      "detail": false,
+      "question": "And what about verifying fast GPU kernels?",
+      "intro": "Tell me about Crucible Studio",
+      "supplied": [
+        "kernel",
+        "review"
+      ],
+      "first": [
+        "crucible"
+      ],
+      "second": [
+        "kernel",
+        "review"
+      ]
+    },
+    {
+      "source": "mapping",
+      "detail": false,
+      "question": "Where can I see a benchmark for memory use on Inkling?",
+      "intro": "Tell me about Small-model fine-tuning · CV",
+      "supplied": [
+        "inkling"
+      ],
+      "first": [
+        "mapping"
+      ],
+      "second": [
+        "inkling"
+      ]
+    },
+    {
+      "source": "researcher",
+      "detail": false,
+      "question": "How does that job compare to the AI role he is in now?",
+      "intro": "Tell me about Casual Researcher at Hertfordshire · CV",
+      "supplied": [
+        "agents"
+      ],
+      "first": [
+        "researcher"
+      ],
+      "second": [
+        "agents"
+      ]
+    },
+    {
+      "source": "weather",
+      "detail": false,
+      "question": "What other competitions has he taken part in?",
+      "intro": "Tell me about Microsoft Copilot hackathon",
+      "supplied": [
+        "halo",
+        "neurips",
+        "small"
+      ],
+      "first": [
+        "weather"
+      ],
+      "second": [
+        "halo",
+        "neurips",
+        "small"
+      ]
+    },
+    {
+      "source": "docathon",
+      "detail": false,
+      "question": "Actually, go over his work on Slack.",
+      "intro": "Tell me about PyTorch Docathon 2026",
+      "supplied": [],
+      "first": [
+        "docathon"
+      ],
+      "second": []
+    },
+    {
+      "source": "autogpt",
+      "detail": false,
+      "question": "Did you also contribute to PyTorch?",
+      "intro": "Tell me about AutoGPT contributions",
+      "supplied": [
+        "docathon",
+        "tutorial",
+        "exec"
+      ],
+      "first": [
+        "autogpt"
+      ],
+      "second": [
+        "docathon",
+        "tutorial",
+        "exec"
+      ]
+    },
+    {
+      "source": "kernel",
+      "detail": false,
+      "question": "Does that include all shapes? Show me what failed.",
+      "intro": "Tell me about OUROBOROS KernelSmith",
+      "supplied": [
+        "shapes"
+      ],
+      "first": [
+        "kernel"
+      ],
+      "second": [
+        "shapes"
+      ]
+    },
+    {
+      "source": "ollama",
+      "detail": false,
+      "question": "What about the cloud based version instead?",
+      "intro": "Tell me about OpenSceneSense Ollama",
+      "supplied": [
+        "video"
+      ],
+      "first": [
+        "ollama"
+      ],
+      "second": [
+        "video"
+      ]
+    },
+    {
+      "source": "deployment",
+      "detail": false,
+      "question": "What else did he do in that role?",
+      "intro": "Tell me about Deployment and payroll tools · CV",
+      "supplied": [],
+      "first": [
+        "deployment"
+      ],
+      "second": []
+    },
+    {
+      "source": "video",
+      "detail": false,
+      "question": "Is there an alternative where everything is local?",
+      "intro": "Tell me about OpenSceneSense",
+      "supplied": [
+        "ollama"
+      ],
+      "first": [
+        "video"
+      ],
+      "second": [
+        "ollama"
+      ]
+    },
+    {
+      "source": "education",
+      "detail": false,
+      "question": "What was his master's research topic?",
+      "intro": "Tell me about Degrees and universities · CV",
+      "supplied": [
+        "eeg"
+      ],
+      "first": [
+        "education"
+      ],
+      "second": [
+        "eeg"
+      ]
+    },
+    {
+      "source": "inkling",
+      "detail": false,
+      "question": "Can you contrast this with the other memory benchmark?",
+      "intro": "Tell me about Halo · Inkling Mini",
+      "supplied": [
+        "gpt",
+        "inkling"
+      ],
+      "first": [
+        "inkling"
+      ],
+      "second": [
+        "gpt",
+        "inkling"
+      ]
+    },
+    {
+      "source": "gpt",
+      "detail": false,
+      "question": "Explain the bug they uncovered in their first distillation run.",
+      "intro": "Tell me about Halo · GPT-OSS distillation",
+      "supplied": [
+        "gpt"
+      ],
+      "first": [
+        "gpt"
+      ],
+      "second": [
+        "gpt"
+      ]
+    }
+  ],
+  "chrome": "156.0.8078.79",
+  "promptsSha256": "8a327525b9c8291c5bdd0f62399dcb10891d223553a4a0fb90840a7be9d6b9d9",
+  "counts": {
+    "details": 32,
+    "retained": 12,
+    "matched_first": 32,
+    "matched_both": 12,
+    "controls": 32,
+    "controls_retained": 1
+  }
+}

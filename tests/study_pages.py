@@ -8,7 +8,7 @@ from probe import url
 studies = {
     "halo": ("30.97", "53.63", "22.66", "240", "3.05%", "1.51%", "110,592"),
     "ouroboros-kernelsmith": ("30 / 60", "46 / 72", "1.141×", "1.017×", "345"),
-    "profile-reasoner": ("Launch", "First V3", "Current", "MiniLM", "All 60 questions", "142 / 144"),
+    "profile-reasoner": ("Launch", "First V3", "Current", "MiniLM", "All 60 questions", "Early reader", "144 / 144", "534 / 541", "12 of 32"),
     "neurips": ("RaZeR", "Sharpness", "GP Bandits", "ORCA", "Exploring Starts"),
     "crucible-studio": ("39.2%", "52.5%"),
     "openscenesense": ("Managed", "Ollama", "Provider", "JSON"),
@@ -34,6 +34,15 @@ def run(browser):
         body = p.locator("main").inner_text()
         for label in labels:
             assert label in body, (project, label)
+        if project == "profile-reasoner":
+            assert p.locator(".history-bars b").all_inner_texts() == ["25", "11", "44", "45", "46", "46", "46"]
+            assert p.locator("#checks tbody tr").count() == 6
+            p.locator("#misses summary").click()
+            assert p.locator("#misses .turn-check:visible").count() == 7
+            assert "What was he paid to do for the university?" in p.locator("#misses").inner_text()
+            assert p.locator("#questions details").count() == 20
+            p.locator("#questions summary").first.click()
+            assert p.locator("#questions details[open] tbody tr:visible").count() == 21
         if project == "halo":
             assert p.locator('a[href$="opt-inkling.html"]').count()
             assert p.locator('a[href$="/scale/result.json.html"]').count()

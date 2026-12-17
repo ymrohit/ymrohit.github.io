@@ -52,3 +52,16 @@ export function questions(text, versions) {
     '<p>“Other” means the record fell outside the original list of topic names. “Decline” means the model supplied no source. I checked that the correct declines were actual refusals.</p>'+
     groups.map(rows=>questionReview(rows,versions)).join("")+'</section>';
 }
+
+export function missedSources(suites,records) {
+  const titles = new Map(records.map(r=>[r.id,r.title]));
+  const describeSet = ids => ids.length ? ids.map(id=>escape(titles.get(id) ?? id)).join(", ") : "Decline";
+  const rows = suites.flatMap(({label,misses})=>misses.map(({question,prior,expected,selected})=>
+    '<div class="turn-check"><h3>'+escape(question)+'</h3><span>'+escape(label)+
+    (prior ? ' · Previous question “'+escape(prior)+'”' : '')+'</span>'+
+    '<div><strong>Expected</strong> · '+describeSet(expected)+'</div>'+
+    '<div><strong>Selected</strong> · '+describeSet(selected)+'</div></div>'));
+  if (!rows.length) return "";
+  return '<details class="release-check" id="misses"><summary><span>Inspect the questions I missed</span><b>'+
+    rows.length+'</b></summary>'+rows.join("")+'</details>';
+}

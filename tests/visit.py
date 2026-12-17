@@ -83,9 +83,12 @@ with sync_playwright() as pw:
     assert results.locator(".graph-line>span").first.inner_text()=="Launch"
     assert results.locator(".graph-line>span").last.inner_text()=="Current"
     assert results.locator("a[href$='#questions']").count() == 1
-    assert results.locator(".record-test a").get_attribute("href").endswith("/ml/session-results.json")
-    check = json.loads(Path("ml/session-results.json").read_text())["current"]["metrics"]
-    assert results.locator(".record-test b").inner_text() == f"{check['exact']} / {check['total']}"
+    assert results.locator(".record-test a").get_attribute("href") == "/work/profile-reasoner/#checks"
+    checks = [json.loads(Path(f"ml/{name}-results.json").read_text())["current"]["metrics"]
+              for name in ("session", "visit", "discussion", "interview", "field")]
+    matches, total = (sum(row[k] for row in checks) for k in ("exact", "total"))
+    assert results.locator(".record-test b").inner_text() == f"{matches} / {total}"
+    assert f"missed {total-matches} questions" in results.locator(".record-test").inner_text()
     p.screenshot(path="screenshots/site-study.png")
     # Once the open row has left the screen, ordinary reading takes over.
     p.locator("#openscenesense").evaluate('e=>e.scrollIntoView({block:"center"})')

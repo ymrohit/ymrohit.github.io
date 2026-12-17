@@ -5,6 +5,7 @@ import { fresh, update, rank, closest, unit, prioritise, examplesFor } from "../
 import { cvHtml, summary } from "../scripts/profile.mjs";
 import { byId, profile, selectedWork } from "../src/data.js";
 import { caseHtml, interview } from "../scripts/studies.mjs";
+import { escape } from "../scripts/study-figures.mjs";
 import { panelShare } from "../src/layout.js";
 
 const library = ["x","y","xy"].map(key=>({key}));
@@ -60,13 +61,31 @@ test("every study renders without a script and has a unique canonical URL",async
     assert.ok(page.includes(byId(id).title));
     assert.ok(!page.includes("<script"));
     if (id==="profile-reasoner") {
-      assert.ok(page.includes(interview.reportUrl));
-      assert.ok(page.includes(interview.now.total+" questions"));
-      assert.ok(page.includes(interview.launchUrl));
-      assert.ok(page.includes(interview.now.exact+" / "+interview.now.total));
+      let total=0, exact=0, unsupported=0, correct_declines=0;
+      for (const name of ["session","visit","discussion","interview","field"]) {
+        const path = "ml/"+name+"-results.json";
+        assert.ok(page.includes("https://github.com/ymrohit/ymrohit.github.io/blob/main/"+path));
+        const {current:{metrics,predictions}} = JSON.parse(await readFile(path,"utf8"));
+        assert.ok(page.includes(metrics.total+" prompts"));
+        assert.ok(page.includes(metrics.exact+" / "+metrics.total));
+        for (const p of predictions) {
+          const ids = Array.isArray(p.expected) ? p.expected : p.expected==="-" ? [] : p.expected.split(" ");
+          const match = ids.length===p.predicted.length && ids.every(id=>p.predicted.includes(id));
+          total++;
+          exact+=Number(match);
+          unsupported+=Number(!ids.length);
+          correct_declines+=Number(!ids.length && match);
+          if (!match) assert.ok(page.includes(escape(p.q)));
+        }
+      }
+      assert.deepEqual(interview.checks,{exact,total,unsupported,correct_declines});
+      assert.ok(page.includes(exact+" / "+total));
+      assert.ok(page.includes("https://github.com/ymrohit/ymrohit.github.io/blob/main/ml/launch-results.json"));
       const [launch]=interview.history, current=interview.history.at(-1);
       assert.ok(page.includes("From "+launch.all.matched+" to "+current.all.matched+" matches"));
-      assert.equal(page.split('class="turn-check"').length-1,current.all.total);
+      const [overview,questions] = page.split('<section id="questions">');
+      assert.equal(overview.split('class="turn-check"').length-1,total-exact);
+      assert.equal(questions.split('class="turn-check"').length-1,current.all.total);
       assert.ok(!page.includes(">Previous<"));
     }
   }

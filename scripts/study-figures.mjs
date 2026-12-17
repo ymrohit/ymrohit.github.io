@@ -55,7 +55,7 @@ function kernels() {
       'Geometric mean speed relative to the compiler across six operations. All 12 runs cleared 1×. Variation across seeds made it hard to rank the four approaches. '+link(ablations,"Ablation report")+' · '+link("/#kernels/seeds","Compare seeds"));
 }
 
-export function studyFigures(item,records,{now,history,conversations}) {
+export function studyFigures(item,records,{now,history,conversations,suites,checks}) {
   const record=id=>records.find(r=>r.id===id);
   switch(item.id) {
     case "halo": return halo();
@@ -78,14 +78,14 @@ export function studyFigures(item,records,{now,history,conversations}) {
           ["Follow-ups",fraction(launch.followups),fraction(latest.followups)],
           ["Correct declines",fraction(launch.unsupported),fraction(latest.unsupported)]
         ]),
-        'I rebuilt six releases, from 25 August to 16 December 2026, and ran each in Chrome. The first version had 67 public records. Today’s has 108. I used 16 topics they all covered. A match required exactly the expected topics, with no extras, or a decline for an unsupported question. Each model used its own earlier answers. <a href="#questions">Inspect the questions and results</a>.')+
-        figure("A separate test on today’s records",
-        table(["Current version","Matches"],[
-          ["Exact sources",[now.supported_exact,now.supported].join(" / ")],
-          ["Correct declines",[now.correct_declines,now.unsupported].join(" / ")],
-          ["Total",[now.exact,now.total].join(" / ")],
+        'I rebuilt '+history.length+' releases from 25 August to 17 December 2026 and ran each in Chrome. The first version had 67 public records. Today’s has 108. I used 16 topics they all covered. A match required exactly the expected topics, with no extras, or a decline for an unsupported question. Each model used its own earlier answers. <a href="#questions">Inspect the questions and results</a>.')+
+        '<section id="checks">'+figure("How often did the model choose the right sources?",
+        table(["Development test","Matches"],[
+          ...suites.map(({label,total,exact})=>[escape(label),exact+" / "+total]),
+          ["Total",checks.exact+" / "+checks.total],
         ]),
-        'Across '+conversations+' scripted conversations, I checked exact record IDs for '+now.total+' questions. For a request like “the second one”, I used the order the worker returned before personalisation. This suite includes later projects that the launch version never saw. Its score is separate from the shared test.');
+        'These '+suites.length+' tests use today’s records, including projects added after launch. I counted an exact set of sources or a correct decline. The model declined '+checks.correct_declines+' of '+checks.unsupported+' unsupported requests. It missed '+(checks.total-checks.exact)+' questions overall.<br><br>'+
+        'In the '+conversations+' scripted conversations, '+now.supported_exact+' matches were exact source sets and '+now.correct_declines+' were correct declines. I scored references such as “the second one” in the order the model returned before personalisation. I used these tests during development. They cannot measure how useful visitors found the answers.')+'</section>';
     }
     case "openscenesense":
     case "openscenesense-ollama": {

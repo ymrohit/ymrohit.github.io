@@ -92,3 +92,35 @@ for (const [suite,reportPath,reserve] of comparisons) {
     }
   });
 }
+
+test("indirect follow-ups keep both the supplied history and the real two-turn results",async()=>{
+  const input=await readFile("tests/cases/indirect.txt");
+  const rows=input.toString().split("\n").filter(s=>s && !s.startsWith("#"));
+  const result=await json("ml/indirect-results.json");
+  const docs=await json("public/v3/evidence.json");
+  const titles=new Map(docs.map(r=>[r.id,r.title]));
+  assert.equal(digest(input),"8a327525b9c8291c5bdd0f62399dcb10891d223553a4a0fb90840a7be9d6b9d9");
+  assert.equal(result.promptsSha256,digest(input));
+  assert.deepEqual(result.files,(await json("ml/launch-results.json")).versions.at(-1).files);
+  assert.equal(result.predictions.length,rows.length);
+  const counts={details:0,retained:0,matched_first:0,matched_both:0,controls:0,controls_retained:0};
+  for(const [i,p] of result.predictions.entries()){
+    assert.deepEqual(rows[i].split("|"),[p.source,p.detail?"+":"-",p.question]);
+    assert.equal(p.intro,"Tell me about "+titles.get(p.source));
+    assert.ok(titles.has(p.source));
+    for (const ids of [p.first,p.second,p.supplied]){
+      assert.ok(ids.length<=3 && new Set(ids).size===ids.length && ids.every(id=>titles.has(id)));
+    }
+    const held=ids=>ids.length===1 && ids[0]===p.source;
+    if (p.detail) {
+      counts.details++;
+      counts.retained+=Number(held(p.supplied));
+      counts.matched_first+=Number(held(p.first));
+      counts.matched_both+=Number(held(p.first) && held(p.second));
+    } else {
+      counts.controls++;
+      counts.controls_retained+=Number(held(p.supplied));
+    }
+  }
+  assert.deepEqual(result.counts,counts);
+});

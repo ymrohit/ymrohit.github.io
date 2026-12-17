@@ -13,7 +13,7 @@ const initial = report.versions[0], current=report.versions.at(-1);
 
 test("the comparison spans the first deployed worker, the initial V3 and today's files",async()=>{
   assert.deepEqual(report.versions.map(v=>v.commit.slice(0,7)),[
-    "3c435dd","af0d40f","0c1619a","145a913","0556060","94e9a51"
+    "3c435dd","af0d40f","0c1619a","145a913","0556060","94e9a51","735d5b8"
   ]);
   assert.equal(initial.records,67);
   assert.equal(current.records,108);
@@ -80,6 +80,6 @@ test("a broader topic definition changes both endpoints equally",()=>{
     const mapped=[...new Set(p.topics.map(k=>aliases[k]??k))].sort();
     return JSON.stringify(p.expected)===JSON.stringify(mapped);
   }).length;
-  assert.deepEqual(report.versions.map(alternate),[26,11,44,45,47,47]);
+  assert.deepEqual(report.versions.map(alternate),[26,11,44,45,47,47,47]);
   assert.equal(alternate(current)-alternate(initial),current.metrics.all.matched-initial.metrics.all.matched);
 });
