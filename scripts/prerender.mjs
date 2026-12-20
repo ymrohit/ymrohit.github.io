@@ -8,8 +8,6 @@ import { renderToString } from "react-dom/server";
 import opening from "./highlights.mjs";
 import { createServer } from "vite";
 
-const file="dist/client/index.html";
-const template=await readFile(file,"utf8");
 const server=await createServer({
   configFile:false,
   define:{__OPENING_RECORDS__:opening},
@@ -20,14 +18,18 @@ const server=await createServer({
 });
 try {
   const {App}=await server.ssrLoadModule("/src/App.jsx");
-  const initial=renderToString(createElement(App));
-  const marker='<div id="root"></div>';
-  if (!template.includes(marker) || !initial.includes("profile-prompt")) {
-    throw Error("The portfolio did not render");
-  }
   const startup=await readFile(new URL("../src/first-paint.js",import.meta.url),"utf8");
-  await writeFile(file,template.replace(marker,()=>
-    '<div id="root" data-initial>'+initial+'</div>\n<script>'+startup+'</script>'));
+  for (const offlineDemo of [false,true]) {
+    const file=offlineDemo ? "dist/client/offline/index.html" : "dist/client/index.html";
+    const template=await readFile(file,"utf8");
+    const initial=renderToString(createElement(App,{offlineDemo}));
+    const marker='<div id="root"></div>';
+    if (!template.includes(marker) || !initial.includes("profile-prompt")) {
+      throw Error("The portfolio did not render for "+file);
+    }
+    await writeFile(file,template.replace(marker,()=>
+      '<div id="root" data-initial>'+initial+'</div>\n<script>'+startup+'</script>'));
+  }
 } finally {
   await server.close();
 }

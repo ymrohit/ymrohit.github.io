@@ -7,6 +7,7 @@ import "./portfolio.css";
 import "./evidence.css";
 import "./articles.css";
 import "./visit.css";
+import "./offline.css";
 import "./print.css";
 
 const root=document.getElementById("root");
@@ -26,7 +27,7 @@ if (fallback) {
 
 const homepage=(
   <React.StrictMode>
-    <App />
+    <App offlineDemo={/^\/offline\/?$/.test(location.pathname)}/>
   </React.StrictMode>
 );
 if (root.hasAttribute("data-initial")) {

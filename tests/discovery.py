@@ -10,7 +10,7 @@ from probe import url
 from study_pages import check_article, studies
 
 ORIGIN = "https://ymrohit.com/"
-PAGES = ["", "cv/", *("work/" + project + "/" for project in studies)]
+PAGES = ["", "cv/", "offline/", *("work/" + project + "/" for project in studies)]
 CANONICAL = {ORIGIN + path for path in PAGES}
 
 

@@ -9,6 +9,9 @@ import { escape } from "./study-figures.mjs";
 const origin = "https://ymrohit.com";
 const home = origin + "/";
 const cv = home + "cv/";
+const demo = home + "offline/";
+const demoImage = origin + "/assets/interview-offline.jpg";
+const demoAlt = "Interview my CV. Even offline. Rohit Yelukati Mahendra";
 const studyUrl = id => home + "work/" + id + "/";
 const award = byId("docathon-2026");
 const author = {
@@ -25,6 +28,7 @@ const website = {
 };
 const parts = [
   { url: cv, name: "Public CV" },
+  { url: demo, name: "Interview my CV offline" },
   ...selectedWork.map(id => ({ url: studyUrl(id), name: byId(id).title })),
 ];
 
@@ -74,11 +78,12 @@ function head(template, page, article) {
   // A title or citation containing </script> must stay inert inside HTML.
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
     .replaceAll("<", "\\u003c").replaceAll(">", "\\u003e").replaceAll("&", "\\u0026");
+  const large = url === demo;
   const og = {
     type: article ? "article" : url === home ? "profile" : "website",
     title: name, description, url, site_name: website.name, locale: "en_GB",
-    image: author.image, "image:alt": author.name,
-    "image:type": "image/jpeg", "image:width": "460", "image:height": "460",
+    image: large ? demoImage : author.image, "image:alt": large ? demoAlt : author.name,
+    "image:type": "image/jpeg", "image:width": large ? "1200" : "460", "image:height": large ? "627" : "460",
   };
   const tags = [
     "<title>" + escape(name) + "</title>",
@@ -87,9 +92,9 @@ function head(template, page, article) {
     '<link rel="canonical" href="' + escape(url) + '" />',
     ...(url === cv ? ['<link rel="alternate" type="application/pdf" href="' + origin + cvPdf + '" />'] : []),
     ...Object.entries(og).map(([key,value]) => '<meta property="og:' + key + '" content="' + escape(value) + '" />'),
-    '<meta name="twitter:card" content="summary" />',
-    '<meta name="twitter:image" content="' + escape(author.image) + '" />',
-    '<meta name="twitter:image:alt" content="' + escape(author.name) + '" />',
+    '<meta name="twitter:card" content="' + (large ? "summary_large_image" : "summary") + '" />',
+    '<meta name="twitter:image" content="' + escape(og.image) + '" />',
+    '<meta name="twitter:image:alt" content="' + escape(og["image:alt"]) + '" />',
     '<script type="application/ld+json">' + json + '</script>',
   ];
   const marker = /<title>[^<]*<\/title>/;
@@ -97,8 +102,16 @@ function head(template, page, article) {
   return template.replace(marker, () => tags.join("\n    "));
 }
 
-export function profileHead(template, standalone = false) {
+export function profileHead(template, standalone = false, offlineDemo = false) {
   const shared = { mainEntity: person, citation: { "@type": "WebPage", url: award.sourceUrl } };
+  if (offlineDemo) return head(template, {
+    ...shared, "@type": "WebPage", url: demo, name: "Interview my CV offline | " + profile.name,
+    description: "Load the reader, disconnect and ask Rohit Yelukati Mahendra’s CV a follow-up. Small models find the evidence in your browser. Your questions stay in the tab.",
+    primaryImageOfPage: {
+      "@type": "ImageObject", url: demoImage, contentUrl: demoImage,
+      encodingFormat: "image/jpeg", caption: demoAlt, width: 1200, height: 627,
+    },
+  });
   return head(template, standalone ? {
     ...shared, "@type": "WebPage", url: cv, name: profile.name + " | Public CV",
     description: "Rohit Yelukati Mahendra’s two-page CV covers his applied AI roles, Python engineering, GPU research, open-source projects and education.",

@@ -191,7 +191,7 @@ export function studiesPlugin() {
   return {
     name: "static-project-studies",
     transformIndexHtml(html, ctx) {
-      return ctx.server ? profileHtml(html,evidence) : html;
+      return ctx.server ? profileHtml(html,evidence,/^\/offline\/?$/.test(ctx.path.split("?")[0])) : html;
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
@@ -225,6 +225,8 @@ export function studiesPlugin() {
       }
       mkdirSync(dir+"/cv",{recursive:true});
       writeFileSync(dir+"/cv/index.html",cvHtml(template,evidence));
+      mkdirSync(dir+"/offline",{recursive:true});
+      writeFileSync(dir+"/offline/index.html",profileHtml(template,evidence,true));
       writeFileSync(dir+"/index.html", profileHtml(template,evidence));
     }
   };

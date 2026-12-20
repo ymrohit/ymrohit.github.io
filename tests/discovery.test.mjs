@@ -9,11 +9,11 @@ import { pageMetadata } from "./page-metadata.mjs";
 
 const read = path => readFileSync("dist/client/"+path, "utf8");
 const origin = "https://ymrohit.com";
-const paths = ["/", "/cv/", ...selectedWork.map(id => "/work/"+id+"/")];
+const paths = ["/", "/cv/", "/offline/", ...selectedWork.map(id => "/work/"+id+"/")];
 const pages = paths.map(path => {
   const url = origin+path;
   const html = read(path.slice(1)+"index.html");
-  const nodes = pageMetadata(html, {interactive:path==="/"});
+  const nodes = pageMetadata(html, {interactive:path==="/" || path==="/offline/"});
   const page = nodes.find(node => node["@id"] === url);
   const person = nodes.find(node => node["@type"] === "Person");
   return {path,url,html,nodes,page,person};
@@ -113,7 +113,7 @@ test("titles and citations cannot close the structured data block", () => {
   assert.ok(!html.includes('<script src='));
 });
 
-test("the name, profile photo and social previews point to the same JPEG", () => {
+test("the profile portrait stays consistent while the offline demo has a wide social preview", () => {
   const photo = origin + profile.portrait;
   const data = readFileSync("dist/client"+profile.portrait);
   assert.match(photo, /\/rohit-yelukati-mahendra\.jpg$/);
@@ -124,8 +124,23 @@ test("the name, profile photo and social previews point to the same JPEG", () =>
   assert.equal(page.primaryImageOfPage.contentUrl,photo);
   assert.equal(page.primaryImageOfPage.encodingFormat,"image/jpeg");
   assert.ok(html.includes('src="'+profile.portrait+'" alt="'+profile.name+'"'));
-  for (const {html,person} of pages) {
+  for (const {path,html,person,page} of pages) {
     assert.equal(person.image,photo);
+    if (path === "/offline/") {
+      const preview = "/assets/interview-offline.jpg";
+      const image = origin + preview;
+      assert.equal(readFileSync("dist/client"+preview).subarray(0,3).toString("hex"),"ffd8ff");
+      assert.equal(page.primaryImageOfPage.contentUrl,image);
+      assert.ok(html.includes('<meta property="og:image" content="'+image+'"'));
+      assert.ok(html.includes('<meta property="og:image:width" content="1200"'));
+      assert.ok(html.includes('<meta property="og:image:height" content="627"'));
+      assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image"'));
+      assert.ok(html.includes('<meta name="twitter:image" content="'+image+'"'));
+      assert.ok(html.includes('id="profile-prompt"') && html.includes('data-initial'));
+      assert.ok(html.includes("Interview my CV.") && html.includes("How much memory did Halo save?"));
+      assert.ok(pages[0].html.includes('href="/offline/"'));
+      continue;
+    }
     assert.ok(html.includes('<meta property="og:image" content="'+photo+'"'));
     assert.ok(html.includes('<meta property="og:image:type" content="image/jpeg"'));
     assert.ok(html.includes('<meta name="twitter:image" content="'+photo+'"'));

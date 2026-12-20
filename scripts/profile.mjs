@@ -70,9 +70,10 @@ function cvToolbar(standalone) {
     '<a href="'+cvPdf+'" download>Download PDF ↓</a></nav>';
 }
 
-export function profileHtml(template,records) {
-  const profileBody=cvToolbar(false)+summary(records,{web:true});
-  return profileHead(template).replace('<div id="root"></div>',()=>'<noscript id="public-profile"><style>#root{display:none}</style>'+profileBody+'</noscript>\n<div id="root"></div>');
+export function profileHtml(template,records,offlineDemo=false) {
+  const intro=offlineDemo ? '<p class="demo-fallback">Interview my CV offline. Enable JavaScript to load the reader, then disconnect and keep this tab open. You can read the full CV below without JavaScript.</p>' : "";
+  const profileBody=intro+cvToolbar(false)+summary(records,{web:true});
+  return profileHead(template,false,offlineDemo).replace('<div id="root"></div>',()=>'<noscript id="public-profile"><style>#root{display:none}</style>'+profileBody+'</noscript>\n<div id="root"></div>');
 }
 
 export function cvHtml(template,records) {

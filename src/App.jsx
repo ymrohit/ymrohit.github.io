@@ -1,3 +1,4 @@
+import {DemoBar, DemoIntro, DemoProof, OfflineLinks, useDisconnected} from "./Offline.jsx";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { geometry } from "./geometry";
 import { panelShare } from "./layout";
@@ -65,7 +66,8 @@ function readingPosition() {
   return node && {node,top:node.getBoundingClientRect().top};
 }
 
-export function App() {
+export function App({offlineDemo=false}) {
+  const offline=useDisconnected(offlineDemo);
   const [routerState, setRouterState] = useState("idle");
   const [routerStatus, setRouterStatus] = useState("Local AI · starting");
   const [loadingPercent,setLoadingPercent] = useState(null);
@@ -859,9 +861,11 @@ export function App() {
   const resume=leadChapter && <span className="read-chapter">
     <a href={"#"+leadChapter.path} data-reading="method">{leadChapter.title} ↓</a>
   </span>;
+  const starter=offlineDemo ? {key:"demo",text:"How much memory did Halo save?"} : prompt;
   const wait=opening.find(row=>row.id==="speed");
   const award=opening.some(row=>row.id==="docathon") && <Award/>;
-  const featureProof = !featured && wait?.plain ? <WaitComparison source={wait}/> :
+  const featureProof = offlineDemo ? <DemoProof count={records.length} ready={ready} offline={offline}/> :
+    !featured && wait?.plain ? <WaitComparison source={wait}/> :
     !featured ? (opening.some(row=>row.visual?.figure==="stability") && <KernelFeature/>) :
     illustration==="stability" ? <KernelFeature/> :
     illustration && hasChart(illustration) && spotlight.study ? <article className="proof feature-proof swap" key={illustration}>
@@ -876,6 +880,7 @@ export function App() {
 
   return <>
     <a className="skip-link" href="#content">Skip to content</a>
+    {offlineDemo && offline && <OfflineLinks/>}
     <div className="portfolio">
     <Identity home={()=>{show(null);expand(null);if (commandResult || queued || activeQuestion.current) clear(false);}}/>
     <div className="reading-space">
@@ -883,6 +888,7 @@ export function App() {
       <div className="spread" ref={spread}>
         <div className="copy">
           <section className={"hero"+(answered?" answered":"")} id="reasoner" data-overview>
+            {offlineDemo && <DemoBar offline={offline} state={routerState}/>}
             {cursor>=0 && turns.length>1 && !failure ? <nav className="discussion" aria-label="Recent answers">
               <button type="button" aria-label="Previous answer" title={turns[cursor-1]?.question}
                 disabled={!cursor || !!activity} onClick={()=>navigation.move(cursor-1)}><ArrowLeftIcon size={16}/>
@@ -890,11 +896,11 @@ export function App() {
               <span aria-live="polite">{cursor+1} / {turns.length}</span>
               <button type="button" aria-label="Next answer" title={turns[cursor+1]?.question}
                 disabled={cursor+1===turns.length || !!activity} onClick={()=>navigation.move(cursor+1)}><ArrowRightIcon size={16}/></button>
-            </nav> : <div className="eyebrow">Birmingham, UK <span/> Production AI &amp; GPU systems</div>}
+            </nav> : !offlineDemo && <div className="eyebrow">Birmingham, UK <span/> Production AI &amp; GPU systems</div>}
             {answered ? <div className="question-row"><h1 tabIndex={-1} className="question-title" data-long={lastQuestion.length>90}>{commandResult.heading || lastQuestion}</h1>
               {commandResult && <button type="button" onClick={clear} aria-label="Return to overview" title="Return to overview"><XIcon size={21}/></button>}
             </div> : <>
-              {story ? <>
+              {offlineDemo ? <DemoIntro offline={offline} state={routerState}/> : story ? <>
                 <h1 className="feature-headline" data-feature={featured.id}>{story.opening} <em>{story.emphasis}</em></h1>
                 <p className="lead">{story.intro} <a className="story-link" href={featured.url} target={featured.url.startsWith("https:") ? "_blank" : undefined} rel="noreferrer">Source ↗</a></p>
                 {small && resume && <div className="resume-study">{resume}</div>}
@@ -939,8 +945,8 @@ export function App() {
               {small && previousStudy}
               {draft && citation && <p className="preview-note">Related work · {sources.length>1 ? sources.map(s=>s.title.replace(" · CV","")).join(" / ") : citation.title.replace(" · CV","")}</p>}
               {!answered && !query && <div className="quick-actions">
-                {opening.length===3 && <button className="results-link" onClick={showResults}>See three results <ArrowRightIcon size={15}/></button>}
-                {routerState!=="error" && <div className="prompt-starters"><button key={prompt.key} onClick={()=>tryExample(prompt.text)}>{prompt.text} <ArrowUpRightIcon size={13}/></button></div>}
+                {!offlineDemo && opening.length===3 && <button className="results-link" onClick={showResults}>See three results <ArrowRightIcon size={15}/></button>}
+                {routerState!=="error" && <div className="prompt-starters"><button key={starter.key} onClick={()=>tryExample(starter.text)}>{starter.text} <ArrowUpRightIcon size={13}/></button></div>}
               </div>}
               <div className="meta">
                 {loadingPercent!==null ?
@@ -951,7 +957,7 @@ export function App() {
               </div>
             </div>
             {!answered && award}
-            {!answered && !story && <WaitComparison compact source={wait}/>}
+            {!offlineDemo && !answered && !story && <WaitComparison compact source={wait}/>}
           </section>
 
           <section className="folio" id="work">
@@ -1020,6 +1026,7 @@ export function App() {
         <a href={profile.linkedinUrl}>LinkedIn ↗</a><a href={"mailto:"+profile.email}>Email ↗</a>
       </div>
       <div className="links">
+        {offlineDemo ? <a href="/">Full portfolio</a> : <a href="/offline/">Interview my CV offline</a>}
         <a href="/cv/">HTML CV</a>
         <button type="button" onClick={()=>window.print()}>Print profile</button>
         <a href="https://github.com/ymrohit/ymrohit.github.io">Source ↗</a>
