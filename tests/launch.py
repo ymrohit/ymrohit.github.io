@@ -28,7 +28,7 @@ VERSIONS = [
     ("05560602e73a4241d2d4b663b53363706ce22d41", "Conversation history", "turns"),
     ("94e9a515ab113563ee11250d8fe03f407158f816", "Early reader", "questions"),
     ("735d5b8a60b18ac57f05fb19d903266f2f223b9d", "List reader", "questions"),
-    ("current", "Current", "thread"),
+    ("dcda6a9a8c355619fa217455d5d9a15a65f5b184", "Current", "thread"),
 ]
 QUESTIONS = Path("tests/launch.txt")
 KEY = Path("tests/launch-topics.json")

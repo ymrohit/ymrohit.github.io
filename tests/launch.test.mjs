@@ -13,7 +13,7 @@ const initial = report.versions[0], current=report.versions.at(-1);
 
 test("the comparison spans the first deployed worker, the initial V3 and today's files",async()=>{
   assert.deepEqual(report.versions.map(v=>v.commit.slice(0,7)),[
-    "3c435dd","af0d40f","0c1619a","145a913","0556060","94e9a51","735d5b8","current"
+    "3c435dd","af0d40f","0c1619a","145a913","0556060","94e9a51","735d5b8","dcda6a9"
   ]);
   assert.equal(initial.records,67);
   assert.equal(current.records,108);

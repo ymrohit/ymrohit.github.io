@@ -32,7 +32,7 @@ I rebuilt [the first public release](https://github.com/ymrohit/ymrohit.github.i
 | Dialogue · `0556060` | 108 | 46 | 18 | 28 | 10 |
 | Early reader · `94e9a51` | 108 | 46 | 18 | 28 | 10 |
 | List reader · `735d5b8` | 108 | 46 | 18 | 28 | 10 |
-| Conversation reader · `current` | 108 | 51 | 18 | 33 | 10 |
+| Conversation reader · `dcda6a9` | 108 | 51 | 18 | 33 | 10 |
 
 [Inspect each turn](https://ymrohit.com/work/profile-reasoner/#questions) or open the [source selections and file hashes](ml/launch-results.json). The latest worker matched 26 more questions than launch. After three versions tied at 46, it gained six follow-ups and lost one. It recovered a question about Dax dashboards. On a later switch to the Django platform it added a second topic and lost the point. Seven of the nine remaining misses were follow-ups.
 
@@ -178,7 +178,7 @@ The exact commits are pinned in [tests/launch.py](tests/launch.py). Use a checko
 ```sh
 set -eu
 snapshots=$(mktemp -d)
-for id in 3c435dd af0d40f 0c1619a 145a913 0556060 94e9a51 735d5b8 current
+for id in 3c435dd af0d40f 0c1619a 145a913 0556060 94e9a51 735d5b8 dcda6a9
 do
     mkdir -p "$snapshots/$id-src"
     git archive "$id" | tar -x -C "$snapshots/$id-src"
