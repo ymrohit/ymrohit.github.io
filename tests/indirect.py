@@ -11,7 +11,7 @@ import os
 from hashlib import sha256
 from pathlib import Path
 
-from launch import ASK, context, load_worker, sync_playwright
+from launch import ASK, context, exchange, load_worker, sync_playwright
 from probe import url
 
 PROMPTS = Path("tests/cases/indirect.txt")
@@ -29,12 +29,12 @@ def replay(browser, site, prompts):
     assert set(docs) == ids
 
     def ask(i, question, history):
-        data = dict(id=i, type="ask", question=question, **context("questions", history))
+        data = dict(id=i, type="ask", question=question, **context("thread", history))
         answer = page.evaluate(ASK, data)
         assert answer["type"] == "answered", answer
         chosen = [r["id"] for r in answer["sources"]]
         assert len(chosen) <= 3 and set(chosen) <= ids
-        return {"id": i, "question": question, "sources": chosen}
+        return exchange(data, answer)
 
     rows = []
     for line in prompts.splitlines():

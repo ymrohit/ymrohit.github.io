@@ -32,6 +32,7 @@ def probe(p, cases, verbose=False):
                 expected=goal,
                 predicted=pred,
                 correct=ok,
+                action=a.get("action"),
                 latency=a["latencyMs"],
                 answer=a["answer"],
             )

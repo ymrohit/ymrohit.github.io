@@ -10,7 +10,7 @@ Try “What are your biggest achievements?” Then open a numbered result or ask
 
 | Open a chapter | What to look for |
 | --- | --- |
-| [Profile Reasoner, one follow-up across three projects](https://ymrohit.com/work/profile-reasoner/) | Change the previous topic to compare the published reader with an unreleased prototype. The [recorded replies](public/work/profile-reasoner/trials.json) include every miss in the conversational test. |
+| [Profile Reasoner, one follow-up across three topics](https://ymrohit.com/work/profile-reasoner/) | Change the previous topic and compare the earlier list reader with the conversation reader that runs on the homepage. The [recorded replies](public/work/profile-reasoner/trials.json) include every miss. |
 | [Halo, the last 128 columns](https://ymrohit.com/#halo/tiles) | Why a different tile width kept all 24 projections on the fast path. The [paired timing records](https://ymrohit.com/#halo/timing) show the cost of decoding packed weights during training. |
 | [KernelSmith, where the compiler wins](https://ymrohit.com/#kernels/shape-grid) | Move across 816 shape and precision tests. The losses cluster around a particular shape. The [seed comparison](https://ymrohit.com/#kernels/seeds) shows why it is hard to rank the training variants. |
 | [NeurIPS reproduction hackathon, loss curves](https://ymrohit.com/#neurips/curves) | Inspect 6,003 readings at three learning rates. A higher rate moves the loss peak earlier. The [counterexample](https://ymrohit.com/#neurips/cycle) explains how a policy sequence can get stuck. |
@@ -21,7 +21,7 @@ Scroll through an open study to follow the adjacent figure. On narrow screens th
 
 ## How has the site changed since launch?
 
-I rebuilt [the first public release](https://github.com/ymrohit/ymrohit.github.io/tree/3c435dd8f7f8f2f0cff0acc16faecb22961c6305) and six later milestones, including the first V3. Each ran its original worker, model and public records in a fresh Chrome context. Once the files loaded I took the browser offline. I wrote [20 three-turn conversations](tests/launch.txt) on 16 topics all the releases had in common and froze the [topic key](tests/launch-topics.json) before running them.
+I rebuilt [the first public release](https://github.com/ymrohit/ymrohit.github.io/tree/3c435dd8f7f8f2f0cff0acc16faecb22961c6305) and seven later milestones, including the first V3. Each ran its original worker, model and public records in a fresh Chrome context. Once the files loaded I took the browser offline. I wrote [20 three-turn conversations](tests/launch.txt) on 16 topics all the releases had in common and froze the [topic key](tests/launch-topics.json) before running them.
 
 | Release | Records | All 60 | First questions / 20 | Follow-ups / 40 | Correct declines / 10 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -31,17 +31,18 @@ I rebuilt [the first public release](https://github.com/ymrohit/ymrohit.github.i
 | New planners · `145a913` | 72 | 45 | 19 | 26 | 9 |
 | Dialogue · `0556060` | 108 | 46 | 18 | 28 | 10 |
 | Early reader · `94e9a51` | 108 | 46 | 18 | 28 | 10 |
-| Current worker · `735d5b8` | 108 | 46 | 18 | 28 | 10 |
+| List reader · `735d5b8` | 108 | 46 | 18 | 28 | 10 |
+| Conversation reader · `current` | 108 | 51 | 18 | 33 | 10 |
 
-[Inspect each turn](https://ymrohit.com/work/profile-reasoner/#questions) or open the [complete source selections and file hashes](ml/launch-results.json). The latest worker matched 21 more questions than launch. The three most recent versions tied overall. The early reader gained one and lost one compared with the dialogue model. The current worker reproduced all 60 early-reader selections. Twelve of the 14 current misses were follow-ups. The site now handles a switch from managed video to the local edition, but lost a follow-up about Dax dashboards that the launch version handled.
+[Inspect each turn](https://ymrohit.com/work/profile-reasoner/#questions) or open the [source selections and file hashes](ml/launch-results.json). The latest worker matched 26 more questions than launch. After three versions tied at 46, it gained six follow-ups and lost one. It recovered a question about Dax dashboards. On a later switch to the Django platform it added a second topic and lost the point. Seven of the nine remaining misses were follow-ups.
 
 The launch worker used different record IDs, and many newer projects didn't exist in August. The test groups records by subject. A match requires the whole expected set of topics without extras. Several citations for the same topic count once. Any unlisted ID counts as an extra, even on a question the model should decline. I checked the actual replies for successful declines. The ten unsupported requests are part of the 60. Every version gets its own previous selections, with the context format its interface supported. This compares the whole evidence selection system, including changes to its records. It does not measure writing quality, satisfaction or an isolated effect of training.
 
-I kept the original key after reviewing the replies. A [separate sensitivity check](tests/launch.test.mjs) groups the older browser router with the portfolio and the independent verification record with KernelSmith. That changes the endpoints from 25 and 46 to 26 and 47, leaving the gain unchanged.
+I kept the original key after reviewing the replies. A [separate sensitivity check](tests/launch.test.mjs) groups the older browser router with the portfolio and the independent verification record with KernelSmith. That changes the endpoints from 25 and 51 to 26 and 52, leaving the gain unchanged.
 
 ## How often does the current worker choose the exact sources?
 
-The 144-turn test below is a separate development check on the full modern evidence set. It uses exact record identifiers and includes projects added after launch. The oldest release containing every reference is `0556060`. The last three milestones have the required records. I compare the earliest of those with today’s worker. The shared 60 and the modern 144 have different questions and scoring rules.
+The 144-turn test below is a separate development check on the full modern evidence set. It uses exact record identifiers and includes projects added after launch. The oldest release containing every reference is `0556060`. The last four milestones have the required records. I compare the earliest of those with today’s worker. The shared 60 and the modern 144 have different questions and scoring rules.
 
 I ran the [first release with all 108 records](https://github.com/ymrohit/ymrohit.github.io/tree/05560602e73a4241d2d4b663b53363706ce22d41) and this version in headless Chrome 156.0.8078.79 against the same [36 conversations](tests/sessions.txt). The [complete comparison](ml/session-results.json) includes both sets of answers, the source selections, timings, reference sets and SHA-256 fingerprints.
 
@@ -53,11 +54,11 @@ I ran the [first release with all 108 records](https://github.com/ymrohit/ymrohi
 | Exact sources for answerable questions | 107/127 | 127/127 |
 | Answerable questions declined | 11/127 | 0/127 |
 | Unsupported questions declined | 15/17 | 17/17 |
-| Median response time after loading | 13 ms | 19 ms |
+| Median response time after loading | 13 ms | 52.5 ms |
 
 For each turn I compared the complete unordered set of selected records with one reference set. An unsupported request required an empty selection. A position such as `@1.2` means the second record in that version's first answer. A missing position counts as a miss. Each worker used its own previous predictions, with no correction between turns. The comparison runs before optional presentation reordering. Separate [answer](tests/readers.py) and [article tests](tests/reading_list.py) check that follow-ups respect the personalised order on screen. After a reading list appears, the page passes the three displayed references to the next turn.
 
-The [earlier reader](https://github.com/ymrohit/ymrohit.github.io/blob/f2edc592eeef3449b36dd7f36055f7a5f6b1aaec/ml/session-results.json) scored 142/144. It returned the wrong item from an earlier list, then both results when asked for the first of a pair. The new reader resolved both. Opening a numbered result directly still uses the displayed item, even while the model loads.
+The [earlier reader](https://github.com/ymrohit/ymrohit.github.io/blob/f2edc592eeef3449b36dd7f36055f7a5f6b1aaec/ml/session-results.json) scored 142/144. It returned the wrong item from an earlier list, then both results when asked for the first of a pair. The list reader fixed both, and this release retained those selections. Opening a numbered result directly still uses the displayed item, even while the model loads.
 
 The other comparisons below use the same 108-record baseline and exact-set scoring rule.
 
@@ -68,49 +69,52 @@ The other comparisons below use the same 108-record baseline and exact-set scori
 | [Interview questions](ml/field-results.json) | 87/96 | 95/96 |
 | [Recruiter questions](ml/interview-results.json) | 68/72 | 72/72 |
 
-Across the five development sets, the worker kept the 466 original matches and added 68, reaching 534/541. It kept all 530 matches from the intervening build and added four. It declined all 80 unsupported prompts. [Inspect the seven misses](https://ymrohit.com/work/profile-reasoner/#checks) to see both the expected and selected records. These are regression tests I used to develop the site. Some tasks have several defensible answers. The [conversation audit](ml/dialogue_release.py) and [compact model audit](ml/visitor_release.py) check for exact overlap with the relevant test files after normalising case and punctuation. Training covers similar questions. I also used a local MiniCPM model to vary wording. The five scores describe source selection on these examples. They cannot measure visitor satisfaction, writing quality or the truth of a résumé claim. The website collects no visitor questions for training.
+Across the five development sets, the worker kept the 466 original matches and added 68, reaching 534/541. It preserved the list reader’s source order, answers and actions on all 541 checks. It declined all 80 unsupported prompts. [Inspect the seven misses](https://ymrohit.com/work/profile-reasoner/#checks) to see both the expected and selected records. These are regression tests I used to develop the site. Some tasks have several defensible answers. The [conversation audit](ml/dialogue_release.py) and [compact model audit](ml/visitor_release.py) check for exact overlap with the relevant test files after normalising case and punctuation. Training covers similar questions. I also used a local MiniCPM model to vary wording. The five scores describe source selection on these examples. They cannot measure visitor satisfaction, writing quality or the truth of a résumé claim. The website collects no visitor questions for training.
 
 ### Where follow-ups still fail
 
-I ran a [separate check on list references](tests/references.py) against the worker at `f2edc59`. Both saw the same earlier lists, including reordered items. Exact single-item selections rose from 74/106 to 100/106. The two versions picked the same sources and actions on all 135 controls. Agreement alone cannot establish correctness. [Browser checks](tests/positions.py) compare the returned headings and URLs with the numbered items actually displayed.
+I checked [references to lists](tests/references.py) with the same earlier items in different orders. The worker at `f2edc59` selected 74/106 correct items, the list reader selected 100/106 and the conversation reader selected 102/106. The new reader matched 134 of 135 control decisions. The other question asked whether two projects were team efforts. The earlier answer repeated both project descriptions. Neither passage establishes who worked on the projects, so I now require an explicit decline. The [original control prompts](tests/cases/order-safety.txt) are unchanged. [UI checks](tests/positions.py) compare headings and URLs with the numbered items on screen.
 
-I also tried [32 indirect questions](tests/cases/indirect.txt) about a detail in one earlier record. The model found the source on 32/32 named opening questions, then selected that source alone on only 12/32 follow-ups. For instance it found UKPostCodeIO but missed a follow-up about its language. Giving the model the intended source directly as history produced the same result. The [full predictions](ml/indirect-results.json) include 32 controls such as topic changes and questions about missing information. I keep these stress tests separate from the five earlier sets.
+On [32 indirect follow-ups](tests/cases/indirect.txt) I asked for a detail without repeating the name in the opening question. The [list reader](ml/indirect-735d5b8.json) kept the intended source alone on both turns in 12 conversations. The [prototype](ml/conversation-20261218.json) reached 28, gaining 17 and losing one about Inkling. The [current reader](ml/indirect-results.json) reached 29, retaining all 12 earlier matches. It missed the UKPostCodeIO language, OpenSceneSense Ollama audio support and the weather tool’s terminal interface. Another 32 prompts include changes of topic and requests for missing details. They have no single expected answer and stay outside the score.
 
 ### Can the reader keep track of “that”?
 
-The [engineering case study](scripts/reasoner-study.mjs) opens with one follow-up after three different conversations. The published reader returned Kernel Mint’s 30 cases every time. An **unreleased prototype** recovered the 97 NHS pipeline tests, kept the 30 cases for Kernel Mint and declined to invent a count for a list of testing tools. The comparison uses recorded replies. Only the published reader runs on the homepage.
+In the [interactive study](https://ymrohit.com/work/profile-reasoner/#example) the earlier reader answered with Kernel Mint’s 30 cases after three different openings. The current one selects 97 tests for NHS reporting, 30 for Kernel Mint and declines when the record lists tools without a count.
 
-I added a trained reference resolver, a model for comparing question and passage tokens, and a reader that proposes a supporting span. The browser can reconstruct the second encoder from the existing weights and a small patch. A confirmation names the record to check. It supplies no answer.
+I trained models to identify a reference to an earlier subject, check the supporting words, and ask for clarification when two subjects fit. The browser compares the span with and without its title and checks it against an independent token comparison. A follow-up about the GPU in a long Inkling training run now selects the H200 evidence. The previous reader and the original prototype both quoted the RTX 4090 decoder check.
 
-On the existing tests the prototype matched 51/60 shared questions, including 33/40 follow-ups. It kept the intended record on 28/32 indirect questions, gaining 17 and losing one about Inkling memory. All 541 routine responses retained the same text, source lists and actions. I used those tests during development.
+The [18 December experiment](ml/conversation-20261218.json) fixed a prototype before I wrote two sets of 30 follow-ups. The prototype scored 53/120 on supported attempts. I used its errors to revise the reader, then [reran both public workers](tests/reader_replay.py) on 20 December. These are development results on repeated prompts.
 
-I froze the prototype before writing two more sets of 30 follow-ups. Each followed two records with different answers and a third missing the detail. I let each reader use its own first reply. Their opening sources and text agreed on all 180 conversational trials.
+Each question followed two records with different answers and a third missing the detail. Both workers used their own first answers. Those answers matched on all 180 conversations. I alternated the workers’ order in two offline Chrome contexts. Times refer to the follow-up after loading on one desktop.
 
-| Conversational openings | Published | Prototype |
+| Conversational openings | List reader | Conversation reader |
 | --- | ---: | ---: |
-| Right record on both turns and requested phrase in reply | 13/120 | 53/120 |
+| Right record on both turns and requested phrase in reply | 13/120 | 55/120 |
 | Any citation when the detail was missing | 28/60 | 22/60 |
-| Passed all three contexts | 0/60 | 9/60 |
-| Median warm follow-up | 18 ms | 112.5 ms |
-| 95th percentile | 57 ms | 217.35 ms |
-| Whole static build in the 18 December 2026 experiment | 48,147,651 bytes | 49,709,632 bytes |
+| Passed all three contexts | 0/60 | 10/60 |
+| Median warm follow-up | 18 ms | 114.5 ms |
+| 95th percentile | 59.05 ms | 222.2 ms |
 
-A supported answer needs exactly the expected record, the literal phrase and no action. A complete trio also requires the right opening and a reply without citations, actions or clarification on the missing detail. A citation in that last condition triggers review. It can lead to a helpful alternative. The same question after an exact title or a competing title then the target title is a repeat. The 540 trials per reader share 60 questions. I authored the tests and counted their outcomes. There are no human ratings here.
+A pass needs the right opening, the intended record alone, the target phrase and no unrelated action. The new reader kept all 13 prior hits. Of 65 misses, 15 started on the wrong record, 29 gave no source after a correct opening and 21 picked other or extra evidence. I flag every citation on an absent detail for review. Some are helpful alternative records. A strict decline needs a correct opening followed by no citation, clarification or action. I wrote the tests myself. Their topics and wording can overlap with training, and they give no measure of visitor satisfaction.
 
-Giving the previous title more weight reached 62/120 on reused examples but cut routine matches from 534 to 510 of 541. Removing the final question mark alone took the selected prototype from 53 to 32 of 120. A separate typing experiment improved from 8 to 15 of 18 on new informal follow-ups. Neither variant runs on the site.
+The [opening tests](ml/opening-results.json) reuse the same 120 supported cases. Naming the exact title gave 73 matches. Opening a competing subject before the title gave 70. Removing the last question mark from the conversational prompts cut matches to 32. On [24 two-topic conversations](ml/branch-results.json), 17 returned to the earlier topic, up from four, and 17 switched successfully to a new one, down from 18. The model asked for clarification 16 times. It resolved either option by button and typed reply each time.
 
-[Inspect the paired browser replies](public/work/profile-reasoner/trials.json) or run `node --test tests/conversation-study.test.mjs`. The [scorer](scripts/conversation-metrics.mjs) recomputes outcomes and time percentiles from the recorded replies and samples. The file also includes aggregate diagnostics, historical sizes and worker fingerprints. The [exporter](scripts/export_conversations.py) takes the original study archive and the prototype’s `tests/indirect.py --save` output. The archive and experimental weights remain outside the site. The public data supports rescoring the comparison. Running new questions on the prototype requires those separate weights.
+Giving the previous title more weight in an earlier experiment reached 62/120 but cut routine matches from 534 to 510 of 541. A separate typing experiment reached 15/18 on informal follow-ups. Both remain offline.
 
-### Response time
+I also [changed or removed evidence](ml/grounding-results.json) in private temporary copies. I supplied the prior subject and rebuilt the vectors for every edit. The new reader gave the right original and replacement value in 29/40 pairs and never repeated the replaced value. Removing an answer sentence still led to a citation in 15/66 cases, down from 31/66. These checks isolate grounding with a known subject.
 
-Latency is from one desktop running WebAssembly with one thread after loading. It excludes the network wait, page rendering and time a person spends reading. [Cold-load tests](tests/arrivals.py) use separate, fresh phone-sized Chrome sessions and an 80 ms delay on a single shared link. They charge uncompressed bytes and submit the question two seconds after navigation. The clock for the answer starts on submission.
+[Inspect the paired replies](public/work/profile-reasoner/trials.json) or run `node --test tests/conversation-study.test.mjs`. The [scorer](scripts/conversation-metrics.mjs) checks worker and model fingerprints, opening text, evidence, individual targets and question order. The web page loads only aggregate counts. Test questions, transcripts and expected results are excluded from the inference worker.
+
+### Response time on a slow connection
+
+[Cold-load tests](tests/arrivals.py) use separate, fresh phone-sized Chrome sessions and an 80 ms delay on a single shared link. They charge uncompressed bytes and submit the question two seconds after navigation. The clock for the answer starts on submission.
 
 | Cold link | Correct by deadline | Median for the 19 early answers | Longest early answer |
 | --- | ---: | ---: | ---: |
-| 5 Mbps | 19/20 in 3 seconds | 1,526 ms | 1,550 ms |
-| 10 Mbps | 19/20 in 2 seconds | 28 ms | 29 ms |
+| 5 Mbps | 19/20 in 3 seconds | 1,580 ms | 1,600 ms |
+| 10 Mbps | 19/20 in 2 seconds | 29 ms | 51 ms |
 
-The compact reader deferred the request for unpublished report timings on both links. I counted both deferrals as misses. Feedback on submission appeared within 15 ms in this run. These are local simulations in Chrome 156 on a desktop CPU with other browser checks running. Real hardware, network contention and how soon somebody asks a question will affect the result.
+The compact reader deferred the request for unpublished report timings on both links. I counted both deferrals as misses. Feedback on submission appeared within 14 ms in this run. These are local simulations in Chrome 156 on a desktop CPU with other browser checks running. Real hardware, network contention and how soon somebody asks a question will affect the result.
 
 ## What runs in a tab
 
@@ -118,16 +122,17 @@ The compact reader deferred the request for unpublished report timings on both l
 2. The [quick reader](public/first-reader.js) runs native JavaScript while WebAssembly loads. Three subword encoders independently score questions against the current records. A convolutional tagger proposes boundaries between two questions, and a sparse classifier recognises some requests to reread the last result. Uncertain cases wait for full inference. The compact binary and inference script together fit in 750 kB. The page, worker, vocabulary and sources are additional downloads.
 3. A frozen [MiniLM-L6-v2 encoder](public/v3/NOTICE.txt) uses int8 linear weights, a blockwise 4-bit word table and 384-dimensional vectors. A [projection](ml/related.py) learns which passages are related. The worker verifies a [snapshot](ml/snapshot.py) of public token states and vectors. It can recompute them if the file is missing, damaged or stale.
 4. The [conversation graph](ml/dialogue-models.json) contains two groups of three attention models. They consider the question, public records and up to eight previous exchanges, including the actual order of cited items. The second group can revise a selection when the scores are sufficiently separated. The [training](ml/discussion_data.py) includes comparisons, corrections, older references, topic changes, masked evidence and temporary records. An independent [classifier](ml/response_mode.py) assesses scope and distinguishes clarification, evidence, examples, technical details and navigation. A second, spelling-aware retriever can recover a missed topic. Optional spelling suggestions leave the original input intact. For references to a list, a [64,510-parameter reader](ml/list_reader.py) uses the encoder’s word representations and the order of items in earlier answers. It can narrow an existing selection to one previously displayed item. It cannot turn a decline into a selection. Its [export](ml/list-model.json) takes 271,989 bytes.
-5. For harder selections the token reader uses [eight planners](ml/interview-models.json) over 72 core records. Each [planner](ml/model.py) reuses a 128-wide transformer block four times. A [26,473-parameter GRU](ml/writer.py) can assemble 26 structured records from approved spans and connecting words. The worker checks field coverage, quoted text and direction of change. It can fall back to the original record. The plain explanations, source descriptions, chart narratives and opening highlights are editorial.
-6. A [logistic model](src/learning.js) learns which subjects to bring forward. [Recursive least squares](src/reading.js) estimates preferences for summaries, technical detail, sources and charts. A [kernel regressor](src/depth.js) lets explicit requests for a reading style influence closely related results. Choices fade as you read. A [layout network](src/layout.js) trained on browser measurements sizes the columns. Personalisation can reorder examples while preserving the selected evidence and the order of explicit subquestions.
+5. The optional [conversation reader](ml/reader-release.json) packs eight model blocks and a difference file against the existing encoder. The browser authenticates the 1,117,529-byte file, decompresses 1,352,806 bytes and verifies the reconstructed graph. Moving the parameters out of JavaScript saved about 410 kB without changing their values. The [packing test](tests/reader-package.test.mjs) checks each block. A missing file, invalid digest or unavailable decoder leaves the previous planner usable. Choosing a subject repeats the evidence check and can still produce a decline.
+6. For harder selections the token reader uses [eight planners](ml/interview-models.json) over 72 core records. Each [planner](ml/model.py) reuses a 128-wide transformer block four times. A [26,473-parameter GRU](ml/writer.py) can assemble 26 structured records from approved spans and connecting words. The worker checks field coverage, quoted text and direction of change. It can fall back to the original record. The plain explanations, source descriptions, chart narratives and opening highlights are editorial.
+7. A [logistic model](src/learning.js) learns which subjects to bring forward. [Recursive least squares](src/reading.js) estimates preferences for summaries, technical detail, sources and charts. A [kernel regressor](src/depth.js) lets explicit requests for a reading style influence closely related results. Choices fade as you read. A [layout network](src/layout.js) trained on browser measurements sizes the columns. Personalisation can reorder examples while preserving the selected evidence and the order of explicit subquestions.
 
-If a follow-up has no match, the page can keep the previous study or single source visible under a separate label. This evidence stays out of the new answer and its history. “Edit question” restores the wording without resubmitting it.
+If the answer lacks evidence, the page can keep the earlier topic visible under a separate label. An unconfirmed detail can retain a previously cited subject for the next turn. It adds no new citation. “Edit question” restores the wording without submitting it.
 
 Questions and preferences stay in memory in the current tab. The only on-page learning updates the reading models. Typing can preview evidence without storing the draft as a turn. The field allows 400 characters and the encoder supports up to 96 question WordPieces. Clear context forgets the conversation. [Adaptive view](https://ymrohit.com/#learning) can reset or turn off personalisation. Reloading clears both. Public files can be cached. External links open the sites named in the citations.
 
 ## Run the checks
 
-Node 24 builds the static React page, seven studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. For this build the complete site occupies 48,364,456 bytes. One [cold navigation](tests/download.py) used 26 requests and 47,319,446 decoded body bytes. The homepage never requests the study transcripts. The comparison page works offline once loaded, including its topic switch and release inspector. Downloading the complete trial file is a separate request. The build fingerprints twelve public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. The worker waits up to 1.2 seconds for optional downloads after the required files are ready. [Delayed helper tests](tests/helpers.py) hold nine separate requests open, inject stale files and verify that the question can still be answered or retried. Browser checks also cover blocked storage and missing snapshots.
+Node 24 builds the static React page, seven studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. For this build the complete site occupies 49,511,743 bytes. One [cold navigation](tests/download.py) used 27 requests and 48,471,807 decoded body bytes. The homepage never requests the study transcripts. The comparison page works offline once loaded, including its topic switch and release inspector. Downloading the complete trial file is a separate request. The build fingerprints thirteen public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. The worker waits up to 1.2 seconds for optional downloads after the required files are ready. [Delayed helper tests](tests/helpers.py) hold ten separate requests open, inject stale files and verify that the question can still be answered or retried. Browser checks also cover blocked storage and missing snapshots.
 
 ```sh
 npm ci
@@ -150,7 +155,7 @@ for check in counterfactual transfer snapshot offline visit readers adaptive \
     browser_v3 engines interface visual_records first_paint recovery summary \
     download returns timeline reading_paths reading_list starters stories study_pages engineering_study cold_study \
     entry delayed controls interruptions comparisons conversation_modes choices reviewed \
-    helpers positions indirect
+    helpers positions indirect reader_replay reader_controls reader_branches reader_openings
 do
     python "tests/$check.py" || exit 1
 done
@@ -173,7 +178,7 @@ The exact commits are pinned in [tests/launch.py](tests/launch.py). Use a checko
 ```sh
 set -eu
 snapshots=$(mktemp -d)
-for id in 3c435dd af0d40f 0c1619a 145a913 0556060 94e9a51 735d5b8
+for id in 3c435dd af0d40f 0c1619a 145a913 0556060 94e9a51 735d5b8 current
 do
     mkdir -p "$snapshots/$id-src"
     git archive "$id" | tar -x -C "$snapshots/$id-src"
@@ -199,7 +204,7 @@ do
 done
 ```
 
-To replay the controlled list experiment with its immediate predecessor, build `f2edc59` in a separate directory and point the test at its static files. The current site should remain available at the preview URL.
+To replay the controlled list experiment with the earlier worker, build `f2edc59` in a separate directory and point the test at its static files. The current site should remain available at the preview URL.
 
 ```sh
 previous=$(mktemp -d)
@@ -209,6 +214,16 @@ python tests/references.py --baseline "$previous/dist/client"
 ```
 
 In a [substitution check](tests/counterfactual.py), eight edits to the underlying evidence changed all eight answers and removing those records produced eight declines. In a [transfer check](tests/transfer.py), the worker found nine of ten new fictional records in a shuffled collection and declined the other. It declined all ten questions when the records were removed. These are development checks for this particular profile. The [snapshot test](tests/snapshot.py) also compares 45 answers with and without a usable cache.
+
+### Reproduce the conversation study
+
+Run `python tests/reader_replay.py` against the release preview to verify the new worker’s answers against the saved [pairs](public/work/profile-reasoner/trials.json). With the older client built separately from `a14b6d5`, add `--previous /path/to/dist/client --save .training/replay.json` to repeat the timed comparison. The [frozen experiment](ml/conversation-20261218.json) preserves the original questions and prototype responses. The evidence and tests stay separate. I used the same questions to diagnose later changes.
+
+### Model provenance
+
+The additional reader uses a small adapter for the six-layer [MiniLM encoder](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), an answerability and span model, independent token alignment and learned conversation pointers. Training used fictional passages, altered facts, missing details, general question answering and conversational rewrites. [MiniCPM5-2B-SFT](https://huggingface.co/openbmb/MiniCPM5-2B-SFT) helped propose fictional examples offline. The public release includes the measured weights and browser replay code. The private training archive and teacher are excluded. The training commands below cover the earlier models.
+
+I used [conversational rewrite pairs](https://huggingface.co/datasets/redis/langcache-cqr-v1) from Zhechev, Ralev, Rajamohan and Redis, based on [CANARD](https://sites.google.com/view/qanta/projects/canard) by Elgohary, Peskov and Boyd-Graber ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) and [QReCC](https://aclanthology.org/2021.naacl-main.44/) by Anantha and colleagues. The [QReCC authors](https://github.com/apple/ml-qrecc#license) list [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) for their data. The Redis dataset card lists Apache 2.0 for QReCC and its own examples. I derived approximate dependence labels from the rewrites and cropped and tokenised [SQuAD 2.0](https://rajpurkar.github.io/SQuAD-explorer/) examples from Rajpurkar, Jia and Liang ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Raw corpora are excluded.
 
 ## Rebuild the data and models
 

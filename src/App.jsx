@@ -99,10 +99,10 @@ export function App() {
   const commandResult = failure || turns[cursor];
   const lastQuestion = commandResult?.question || "";
   const previous = useMemo(()=>{
-    const history = turns.slice(0,cursor+1).map(({id,sources,question})=>{
+    const history = turns.slice(0,cursor+1).map(({id,sources,question,clarify,unverified,resolved,taskId})=>{
       const entries=sources.length===1 && sources[0].readingOrder;
       const shown=entries?.length && entries.every(row=>row.id) ? entries : sources;
-      return {id,question,sources:shown.map(s=>s.id)};
+      return {id,question,sources:shown.map(s=>s.id),pending:clarify?.map(r=>r.id),unverified,resolved,taskId};
     });
     return {history,priorIds:history.at(-1)?.sources || []};
   },[turns,cursor]);
@@ -257,7 +257,12 @@ export function App() {
   const answerView = connected && commandResult?.view || standard;
   const lastSources=turns[cursor-1]?.sources;
   const earlier=lastSources?.length===1 && records.find(r=>r.id===lastSources[0].id && r.url===lastSources[0].url && r.text===lastSources[0].text);
-  const canRevisit=earlier && !earlier.url.startsWith("mailto:") && !failure &&
+  const pendingChoice=commandResult?.clarify;
+  // A pending choice and a missing detail are separate states. Neither
+  // can supply a new citation before the visitor has received an answer.
+  const pendingRecords=pendingChoice?.map(x=>records.find(r=>r.id===x.id)).filter(Boolean);
+  const subject=commandResult?.unverified && records.find(r=>r.id===commandResult.unverified);
+  const canRevisit=!pendingChoice && earlier && (!subject || earlier.id===subject.id) && !earlier.url.startsWith("mailto:") && !failure &&
     !commandResult?.sources?.length && (!commandResult?.action || commandResult.action==="define");
   const previousStudy=canRevisit && !activity && !draft && <PreviousEvidence source={earlier} records={records}/>;
   useEffect(()=>{
@@ -576,7 +581,9 @@ export function App() {
     const single=result.sources.length===1;
     const ids=result.sources.map(s=>s.id);
     const choice=result.action==="define" ? "plain" : result.action;
-    const inherited=connected && !choice && single ? preferredDepth(depth.current,ids[0],vectors) : null;
+    const complete=single && !choice && (result.resolved===ids[0] ||
+      (previous.priorIds.length===1 && previous.priorIds[0]===ids[0]));
+    const inherited=connected && !choice && single && !complete ? preferredDepth(depth.current,ids[0],vectors) : null;
     const mode=choice || inherited;
     const style=mode==="proof" ? "source" : mode==="method" ? "method" : null;
     const view=style ? {...format.view,mode:style} : format.view;
@@ -584,7 +591,8 @@ export function App() {
     // Preserve the exact response alongside every adapted reading so
     // resetting preferences can restore the original without inference.
     result.sources=result.sources.map(record=>{
-      const source=inherited==="plain" && record.plain ?
+      const source=complete ? {...record,mode:"source",sentence:record.text,excerpt:undefined}
+        : inherited==="plain" && record.plain ?
         {...record,original:record,mode:"plain",sentence:record.plain.text,excerpt:undefined} : record;
       return {...source,
         examples:examplesFor(source,records,vectors,reader),
@@ -599,9 +607,14 @@ export function App() {
     navigation.append(entry.id,!!reading);
     if (learn && ids.length && reader.enabled) interact({type:"answer",reading:!!reading,primary:"record/"+result.primary,ids:ids.map(id=>"record/"+id)});
   }
-  async function ask(text,fromQueue=false,prepared=null) {
+  async function ask(text,fromQueue=false,prepared=null,choice=null) {
     const question=text.trim();
     if (!question || activeQuestion.current || (!prepared && (routerState==="error" || text.length>400 || (inputIssue && text===query)))) return;
+    if (choice && (!pendingChoice?.some(r=>r.id===choice) || routerState!=="ready")) return;
+    if (!choice && !prepared && pendingChoice && routerState==="ready") {
+      const selected=pendingChoice.find((_,i)=>question===String(i+1) || question===String(i+1).padStart(2,"0"));
+      if (selected) return ask(lastQuestion,false,null,selected.id);
+    }
     if (!prepared && commandResult?.sources?.length>1) {
       const selected=commandResult.sources.find((_,i)=>question===String(i+1) || question===String(i+1).padStart(2,"0"));
       if (selected) return openRecord(selected);
@@ -621,7 +634,11 @@ export function App() {
     if (!prepared) setActivity({text:"Reading your question"});
     let failed=false,invalid=false,reading;
     try {
-      const result=prepared || await request({type:"ask",question,...previous});
+      // Retry the original question against the same visible conversation.
+      // Never make a visitor's selection a free-standing evidence record.
+      const earlier=choice && previous.history.slice(0,-1);
+      const context=choice ? {history:earlier,priorIds:earlier.at(-1)?.sources || [],choice} : previous;
+      const result=prepared || await request({type:"ask",question,...context});
       if (token!==intent.current) return;
       result.id ??= ++requestIdRef.current;
       if (result.inputIssue) {
@@ -630,7 +647,7 @@ export function App() {
         return;
       }
       reading=(fromQueue || initialY!==window.scrollY) && readingPosition();
-      deliver.current(result,question,reading,version===preferencesVersion.current);
+      deliver.current(result,result.replyTo || question,reading,version===preferencesVersion.current);
     } catch {
       if (token!==intent.current) return;
       failed=true;
@@ -914,6 +931,8 @@ export function App() {
                 <button type="button" onClick={cancelQuestion}>Cancel</button>
               </div>}
               {commandResult && <Answer key={commandResult.id} result={commandResult} view={answerView} canRevisit={canRevisit}
+                onResolve={key=>ask(lastQuestion,false,null,key)}
+                priorTitle={subject?.title.replace(/ · CV$/,"")}
                 onOpen={openRecord} onEdit={editQuestion} onDepth={remember} onResults={opening.length===3 ? showResults : null}
                 onPrevious={cursor>0 ? ()=>navigation.move(cursor-1) : null}
                 figure={mobileFigure && hasChart(mobileFigure) && <ArticleFigure figure={mobileFigure} records={records} source={commandResult.sources[0]}/>} onClear={clear} visit={visit} inline={small} focus={focus} onFocus={highlight}/>}
@@ -973,7 +992,14 @@ export function App() {
         {!small && <aside className="margin" aria-label="Supporting evidence" data-exploring={!!(current || draft)}>
           {proof || (!answered ? featureProof : !activity && (commandResult?.sources?.length ? award :
             ["cv","experience"].includes(commandResult?.action) ? <CareerLinks/> :
-            commandResult?.action==="start" ? <WaitComparison source={wait}/> : previousStudy || <div className="reach-out swap"><h2>Ask me directly</h2><p>For details outside the public record, you can reach me by email or on LinkedIn.</p>
+            commandResult?.action==="start" ? <WaitComparison source={wait}/> :
+            pendingRecords?.length>1 ? <div className="earlier-results swap">
+              <h2>Earlier answers</h2>
+              {pendingRecords.map((record,i)=><section key={record.id}>
+                <small>{String(i+1).padStart(2,"0")} · {record.title.replace(/ · CV$/,"")}</small>
+                <p>{record.text}</p>
+              </section>)}
+            </div> : previousStudy || <div className="reach-out swap"><h2>Ask me directly</h2><p>For details outside the public record, you can reach me by email or on LinkedIn.</p>
             <div className="links"><a href={"mailto:"+profile.email}>Email me ↗</a><a href={profile.linkedinUrl}>LinkedIn ↗</a></div>
           </div>))}
         </aside>}

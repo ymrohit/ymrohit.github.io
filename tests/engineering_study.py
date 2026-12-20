@@ -20,7 +20,7 @@ def selected(page, index):
     assert page.locator("#pick-" + row["record"]).is_checked()
     group = page.locator(".recorded-answers:visible")
     assert group.count() == 1 and group.get_attribute("id") == "replies-" + row["record"]
-    for i, side in enumerate(["published", "prototype"]):
+    for i, side in enumerate(["previous", "current"]):
         answer = row[side]
         result = group.locator(".replay-result").nth(i)
         value = result.locator("strong").inner_text()
@@ -31,7 +31,7 @@ def selected(page, index):
         assert result.get_attribute("data-match") == str(i == 1 or index == 1).lower()
     group.locator("summary").click()
     assert group.locator("dd").all_inner_texts() == [
-        row["opening"], row["openingAnswer"], row["question"], row["published"]["answer"], row["prototype"]["answer"]
+        row["opening"], row["openingAnswer"], row["question"], row["previous"]["answer"], row["current"]["answer"]
     ]
     group.locator("summary").click()
 
@@ -67,8 +67,8 @@ def check(browser, engine, mobile):
     assert page.locator("script").count() == 0
     assert not [r for r in requests if r.endswith((".js", ".onnx", ".json", ".wasm", ".bin"))], requests
     assert page.locator("input[type=radio]").count() == 3
-    assert page.locator(".answer-plots .hit").count() == 66
-    assert page.locator(".answer-plots .miss").count() == 174
+    assert page.locator(".answer-plots .hit").count() == 68
+    assert page.locator(".answer-plots .miss").count() == 172
     assert page.locator("a[href^='#']").evaluate_all(
         "links=>links.every(a => document.getElementById(a.hash.slice(1)))"
     )
@@ -95,11 +95,11 @@ def check(browser, engine, mobile):
         page.locator("input:checked").press("ArrowLeft")
         assert page.locator("#pick-controls").is_checked()
     # Check the full set of 20 launch comparisons as well as the smaller
-    # prototype tables. Closed details would otherwise conceal overruns.
+    # comparison tables. Closed details would otherwise conceal overruns.
     for summary in page.locator(".case-text summary").all():
         summary.click()
     assert page.locator("#questions .turn-check:visible").count() == 60
-    assert page.locator("#questions tbody tr:visible").count() == 420
+    assert page.locator("#questions tbody tr:visible").count() == 480
     assert page.locator("#misses .turn-check:visible").count() == 7
     for width in ([320, 375, 390, 480, 740] if mobile else [768, 960, 961, 1024, 1280, 1440, 1920]):
         page.set_viewport_size({"width": width, "height": 920})
@@ -122,17 +122,17 @@ def project_link(browser, engine):
         metrics.wait_for()
         page.locator('.router-state.error').wait_for()
         assert page.locator("#profile-reasoner .work-row").get_attribute("aria-expanded") == "true"
-        assert metrics.locator(".followup-study b").inner_text() == "12 / 32"
+        assert metrics.locator(".followup-study b").inner_text() == "29 / 32"
         if width == 1280 and engine == "chromium":
             assert metrics.evaluate("el=>el.closest('.proof').scrollHeight <= el.closest('.proof').clientHeight+1")
         link = metrics.locator(".followup-study")
         link.tap() if width < 500 else link.click()
         page.wait_for_url(STUDY + "#follow-ups")
-        assert "28 of 32" in page.locator("#follow-ups").inner_text()
+        assert "29 of 32" in page.locator("#follow-ups").inner_text()
         back = page.locator('footer a[href="/#profile-reasoner"]')
         back.tap() if width < 500 else back.click()
         metrics.wait_for()
-        assert metrics.locator(".graph-line").count() == 7
+        assert metrics.locator(".graph-line").count() == 8
         page.close()
     print(engine, "project link with blocked model and return from study passed")
 

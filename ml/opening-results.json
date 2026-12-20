@@ -1,0 +1,4351 @@
+{
+  "files": {
+    "/first-reader.js": "def751a6df8b2ec17fda8ba1e919116254c75f6fd85bece445f81fe2b79f037e",
+    "/profile-worker.js": "28a79563d127aef2a0f8616f656cefe0ac495a7322c8deb3d06d70d6db5e95c8",
+    "/spelling.js": "b40547e5054108ba095f164269bbb8e75ac859bab12b1244495d1dd1d3f22f6b",
+    "/v3/dialogue.onnx": "535af1e4ca727e12fbf82a454a34bd0068b3f16a366d07add2df6f0506666539",
+    "/v3/encoder.onnx": "7c76d46fe0c1114f17d33169f4011fa209290ce15a447d3e41e1422d0add99d9",
+    "/v3/evidence.json": "f5ba653249ab0a122dfeb7467d38364a7194e86c6cfccef9fe901dbc770b9dfc",
+    "/v3/first.bin": "d058e5b81604f0e950f4aaa844ba369e12a2e4e2c00daafb72eae090315846d9",
+    "/v3/letters.bin": "d573f1f773da8e5f388ae72f34a1eb4a6ce8c9f99e8347c007844d6a5fd938c5",
+    "/v3/memory.bin": "8d9c5fb9d679724ddc8fd9e409796a2f6e8d6d60c071bd6723f3c9fa80d8c0a0",
+    "/v3/planner.onnx": "e2fd2de1af16839aabf47dcd231b07a920c2192a414d722c21504b1a9336d241",
+    "/v3/positions.onnx": "ca7eb2d4f77ceb785d1fcdb6520469b1c9901dacf62c1b3972a80e12d73c9e26",
+    "/v3/reader.bin": "5470325578867bd9cc3d9c2aa730ffe357e7615e918fff5a06603a72d7ac177b",
+    "/v3/related.onnx": "09ed1adf1d3ed810bd4d91b446d8215232e457fa7fa2239c28d5d23289b89ae8",
+    "/v3/requests.bin": "64d65bcb7fddc8866e1a072c09b2cac840a979f70849820dee83369c41ef570f",
+    "/v3/spelling.json": "f87b3e53aec2881e9101ab5e09e9da3f55bb59c57a98f42ea845558c68c25482",
+    "/v3/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "/v3/words.bin": "fd6a15611141138889e3a3c4fd04352d6b8eb4a6592517cfcebdc1fdd37b3c64",
+    "/v3/writer.json": "84a70c512037eba62bf37995f42f5ac1f8aaba6ce566b1145e528f48d72f2cc0",
+    "/v3/writer.onnx": "66f79611e4d60bc9c0a9c3dcc7bdfedba216a2351711755ebb182297776cebb8",
+    "/vendor/onnxruntime/ort-wasm-simd-threaded.mjs": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
+    "/vendor/onnxruntime/ort-wasm-simd-threaded.wasm": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+    "/vendor/onnxruntime/ort.wasm.min.mjs": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265"
+  },
+  "archiveSha256": "f8d22da44c5d6c7bc9b4223c44df72a493c56926c0b2f972ab271023e6fb7476",
+  "title": [
+    {
+      "index": 0,
+      "previous": [],
+      "first": [
+        "anthology"
+      ],
+      "sources": [
+        "anthology"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 1,
+      "previous": [],
+      "first": [
+        "lead"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 3,
+      "previous": [],
+      "first": [
+        "anthology"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 4,
+      "previous": [],
+      "first": [
+        "researcher"
+      ],
+      "sources": [
+        "researcher"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 6,
+      "previous": [],
+      "first": [
+        "lead"
+      ],
+      "sources": [
+        "lead"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 7,
+      "previous": [],
+      "first": [
+        "community"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 9,
+      "previous": [],
+      "first": [
+        "career"
+      ],
+      "sources": [
+        "career"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 10,
+      "previous": [],
+      "first": [
+        "anthology"
+      ],
+      "sources": [
+        "anthology"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 12,
+      "previous": [],
+      "first": [
+        "deployment"
+      ],
+      "sources": [
+        "agents"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 13,
+      "previous": [],
+      "first": [
+        "agents"
+      ],
+      "sources": [
+        "agents"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 15,
+      "previous": [],
+      "first": [
+        "delivery"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 16,
+      "previous": [],
+      "first": [
+        "agents"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 18,
+      "previous": [],
+      "first": [
+        "ollama"
+      ],
+      "sources": [
+        "ollama"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 19,
+      "previous": [],
+      "first": [
+        "video"
+      ],
+      "sources": [
+        "video"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 21,
+      "previous": [],
+      "first": [
+        "autogpt"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 22,
+      "previous": [],
+      "first": [
+        "ocr"
+      ],
+      "sources": [
+        "ocr"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 24,
+      "previous": [],
+      "first": [
+        "packages"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 25,
+      "previous": [],
+      "first": [
+        "writing"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 27,
+      "previous": [],
+      "first": [
+        "docathon"
+      ],
+      "sources": [
+        "docathon"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 28,
+      "previous": [],
+      "first": [
+        "pet"
+      ],
+      "sources": [
+        "pet"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 30,
+      "previous": [],
+      "first": [
+        "inkling"
+      ],
+      "sources": [
+        "inkling"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 31,
+      "previous": [],
+      "first": [
+        "gpt"
+      ],
+      "sources": [
+        "gpt"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 33,
+      "previous": [],
+      "first": [
+        "inkling"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 34,
+      "previous": [],
+      "first": [
+        "gpt"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 36,
+      "previous": [],
+      "first": [
+        "sample"
+      ],
+      "sources": [
+        "sample"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 37,
+      "previous": [],
+      "first": [
+        "allocation"
+      ],
+      "sources": [
+        "allocation"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 39,
+      "previous": [],
+      "first": [
+        "kernelset"
+      ],
+      "sources": [
+        "kernelset"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 40,
+      "previous": [],
+      "first": [
+        "parity"
+      ],
+      "sources": [
+        "parity"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 42,
+      "previous": [],
+      "first": [
+        "nemotron"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 43,
+      "previous": [],
+      "first": [
+        "mistral"
+      ],
+      "sources": [
+        "mistral"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 45,
+      "previous": [],
+      "first": [
+        "noise"
+      ],
+      "sources": [
+        "noise"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 46,
+      "previous": [],
+      "first": [
+        "hfnoise"
+      ],
+      "sources": [
+        "hfnoise"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 48,
+      "previous": [],
+      "first": [
+        "hfnoise"
+      ],
+      "sources": [
+        "hfnoise"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 49,
+      "previous": [],
+      "first": [
+        "noise"
+      ],
+      "sources": [
+        "noise"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 51,
+      "previous": [],
+      "first": [
+        "batching"
+      ],
+      "sources": [
+        "batching"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 52,
+      "previous": [],
+      "first": [
+        "parity"
+      ],
+      "sources": [
+        "parity"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 54,
+      "previous": [],
+      "first": [
+        "meta"
+      ],
+      "sources": [
+        "meta"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 55,
+      "previous": [],
+      "first": [
+        "qwen"
+      ],
+      "sources": [
+        "qwen"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 57,
+      "previous": [],
+      "first": [
+        "trade"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 58,
+      "previous": [],
+      "first": [
+        "ministral"
+      ],
+      "sources": [
+        "ministral"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 60,
+      "previous": [],
+      "first": [
+        "small"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 61,
+      "previous": [],
+      "first": [
+        "mapping"
+      ],
+      "sources": [
+        "mapping"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 63,
+      "previous": [],
+      "first": [
+        "kernel"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 64,
+      "previous": [],
+      "first": [
+        "crucible"
+      ],
+      "sources": [
+        "crucible"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 66,
+      "previous": [],
+      "first": [
+        "softplus"
+      ],
+      "sources": [
+        "softplus"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 67,
+      "previous": [],
+      "first": [
+        "crucible"
+      ],
+      "sources": [
+        "crucible"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 69,
+      "previous": [],
+      "first": [
+        "pass"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 70,
+      "previous": [],
+      "first": [
+        "photo"
+      ],
+      "sources": [
+        "photo"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 72,
+      "previous": [],
+      "first": [
+        "bits"
+      ],
+      "sources": [
+        "bits"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 73,
+      "previous": [],
+      "first": [
+        "bandit"
+      ],
+      "sources": [
+        "bandit"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 75,
+      "previous": [],
+      "first": [
+        "bandit"
+      ],
+      "sources": [
+        "bandit"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 76,
+      "previous": [],
+      "first": [
+        "orca"
+      ],
+      "sources": [
+        "orca"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 78,
+      "previous": [],
+      "first": [
+        "lengths"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 79,
+      "previous": [],
+      "first": [
+        "bits"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 81,
+      "previous": [],
+      "first": [
+        "photo"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 82,
+      "previous": [],
+      "first": [
+        "laps"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 84,
+      "previous": [],
+      "first": [
+        "starts"
+      ],
+      "sources": [
+        "starts"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 85,
+      "previous": [],
+      "first": [
+        "review"
+      ],
+      "sources": [
+        "review"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 87,
+      "previous": [],
+      "first": [
+        "dialogue"
+      ],
+      "sources": [
+        "dialogue"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 88,
+      "previous": [],
+      "first": [
+        "adaptive"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 90,
+      "previous": [],
+      "first": [
+        "lead"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 91,
+      "previous": [],
+      "first": [
+        "researcher"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 93,
+      "previous": [],
+      "first": [
+        "researcher"
+      ],
+      "sources": [
+        "researcher"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 94,
+      "previous": [],
+      "first": [
+        "anthology"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 96,
+      "previous": [],
+      "first": [
+        "limits"
+      ],
+      "sources": [
+        "lead"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 97,
+      "previous": [],
+      "first": [
+        "lead"
+      ],
+      "sources": [
+        "lead"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 99,
+      "previous": [],
+      "first": [
+        "api"
+      ],
+      "sources": [
+        "api"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 100,
+      "previous": [],
+      "first": [
+        "exec"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 102,
+      "previous": [],
+      "first": [
+        "pet"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 103,
+      "previous": [],
+      "first": [
+        "weather"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 105,
+      "previous": [],
+      "first": [
+        "early"
+      ],
+      "sources": [
+        "early"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 106,
+      "previous": [],
+      "first": [
+        "security"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 108,
+      "previous": [],
+      "first": [
+        "eeg"
+      ],
+      "sources": [
+        "eeg"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 109,
+      "previous": [],
+      "first": [
+        "mapping"
+      ],
+      "sources": [
+        "mapping"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 111,
+      "previous": [],
+      "first": [
+        "eeg"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 112,
+      "previous": [],
+      "first": [
+        "mapping"
+      ],
+      "sources": [
+        "mapping"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 114,
+      "previous": [],
+      "first": [
+        "qa"
+      ],
+      "sources": [
+        "qa"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 115,
+      "previous": [],
+      "first": [
+        "review"
+      ],
+      "sources": [
+        "review"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 117,
+      "previous": [],
+      "first": [
+        "reporting"
+      ],
+      "sources": [
+        "reporting"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 118,
+      "previous": [],
+      "first": [
+        "controls"
+      ],
+      "sources": [
+        "controls"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 120,
+      "previous": [],
+      "first": [
+        "adaptive"
+      ],
+      "sources": [
+        "adaptive"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 121,
+      "previous": [],
+      "first": [
+        "dialogue"
+      ],
+      "sources": [
+        "agents"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 123,
+      "previous": [],
+      "first": [
+        "video"
+      ],
+      "sources": [
+        "ollama"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 124,
+      "previous": [],
+      "first": [
+        "ollama"
+      ],
+      "sources": [
+        "ollama"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 126,
+      "previous": [],
+      "first": [
+        "sharing"
+      ],
+      "sources": [
+        "sharing"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 127,
+      "previous": [],
+      "first": [
+        "packing"
+      ],
+      "sources": [
+        "packing"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 129,
+      "previous": [],
+      "first": [
+        "allocation"
+      ],
+      "sources": [
+        "allocation"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 130,
+      "previous": [],
+      "first": [
+        "inkshort"
+      ],
+      "sources": [
+        "inkshort"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 132,
+      "previous": [],
+      "first": [
+        "gpt"
+      ],
+      "sources": [
+        "gpt"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 133,
+      "previous": [],
+      "first": [
+        "allocation"
+      ],
+      "sources": [
+        "allocation"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 135,
+      "previous": [],
+      "first": [
+        "inkshort"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 136,
+      "previous": [],
+      "first": [
+        "parity"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 138,
+      "previous": [],
+      "first": [
+        "meta"
+      ],
+      "sources": [
+        "meta"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 139,
+      "previous": [],
+      "first": [
+        "gemmatok"
+      ],
+      "sources": [
+        "gemmatok"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 141,
+      "previous": [],
+      "first": [
+        "ministral"
+      ],
+      "sources": [
+        "ministral"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 142,
+      "previous": [],
+      "first": [
+        "noise"
+      ],
+      "sources": [
+        "noise"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 144,
+      "previous": [],
+      "first": [
+        "grad"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 145,
+      "previous": [],
+      "first": [
+        "meta"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 147,
+      "previous": [],
+      "first": [
+        "sample"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 148,
+      "previous": [],
+      "first": [
+        "parity"
+      ],
+      "sources": [
+        "parity"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 150,
+      "previous": [],
+      "first": [
+        "small"
+      ],
+      "sources": [
+        "docathon"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 151,
+      "previous": [],
+      "first": [
+        "neurips"
+      ],
+      "sources": [
+        "razer"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 153,
+      "previous": [],
+      "first": [
+        "controls"
+      ],
+      "sources": [
+        "controls"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 154,
+      "previous": [],
+      "first": [
+        "selfdistill"
+      ],
+      "sources": [
+        "selfdistill"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 156,
+      "previous": [],
+      "first": [
+        "sharp"
+      ],
+      "sources": [
+        "sharp"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 157,
+      "previous": [],
+      "first": [
+        "small"
+      ],
+      "sources": [
+        "small"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 159,
+      "previous": [],
+      "first": [
+        "crucible"
+      ],
+      "sources": [
+        "crucible"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 160,
+      "previous": [],
+      "first": [
+        "grid"
+      ],
+      "sources": [
+        "grid"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 162,
+      "previous": [],
+      "first": [
+        "grid"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 163,
+      "previous": [],
+      "first": [
+        "crucible"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 165,
+      "previous": [],
+      "first": [
+        "orca"
+      ],
+      "sources": [
+        "orca"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 166,
+      "previous": [],
+      "first": [
+        "regret"
+      ],
+      "sources": [
+        "regret"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 168,
+      "previous": [],
+      "first": [
+        "orca"
+      ],
+      "sources": [
+        "orca"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 169,
+      "previous": [],
+      "first": [
+        "kernel"
+      ],
+      "sources": [
+        "kernel"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 171,
+      "previous": [],
+      "first": [
+        "rates"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 172,
+      "previous": [],
+      "first": [
+        "laps"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 174,
+      "previous": [],
+      "first": [
+        "lengths"
+      ],
+      "sources": [
+        "inkling",
+        "inkshort"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 175,
+      "previous": [],
+      "first": [
+        "bits"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 177,
+      "previous": [],
+      "first": [
+        "shapes"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 178,
+      "previous": [],
+      "first": [
+        "ablation"
+      ],
+      "sources": [
+        "shapes"
+      ],
+      "found": false,
+      "action": null
+    }
+  ],
+  "decoy": [
+    {
+      "index": 0,
+      "previous": [
+        "lead"
+      ],
+      "first": [
+        "anthology"
+      ],
+      "sources": [
+        "anthology"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 1,
+      "previous": [
+        "anthology"
+      ],
+      "first": [
+        "lead"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 3,
+      "previous": [
+        "researcher"
+      ],
+      "first": [
+        "anthology"
+      ],
+      "sources": [
+        "anthology",
+        "career",
+        "researcher"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 4,
+      "previous": [
+        "anthology"
+      ],
+      "first": [
+        "researcher"
+      ],
+      "sources": [
+        "researcher"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 6,
+      "previous": [
+        "community"
+      ],
+      "first": [
+        "lead"
+      ],
+      "sources": [
+        "lead"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 7,
+      "previous": [
+        "lead"
+      ],
+      "first": [
+        "community"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 9,
+      "previous": [
+        "anthology"
+      ],
+      "first": [
+        "career"
+      ],
+      "sources": [
+        "career"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 10,
+      "previous": [
+        "career"
+      ],
+      "first": [
+        "anthology"
+      ],
+      "sources": [
+        "career"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 12,
+      "previous": [
+        "agents"
+      ],
+      "first": [
+        "deployment"
+      ],
+      "sources": [
+        "agents"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 13,
+      "previous": [
+        "deployment"
+      ],
+      "first": [
+        "agents"
+      ],
+      "sources": [
+        "agents"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 15,
+      "previous": [
+        "agents"
+      ],
+      "first": [
+        "delivery"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 16,
+      "previous": [
+        "delivery"
+      ],
+      "first": [
+        "agents"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 18,
+      "previous": [
+        "video"
+      ],
+      "first": [
+        "ollama"
+      ],
+      "sources": [
+        "ollama"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 19,
+      "previous": [
+        "ollama"
+      ],
+      "first": [
+        "video"
+      ],
+      "sources": [
+        "video"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 21,
+      "previous": [
+        "ocr"
+      ],
+      "first": [
+        "autogpt"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 22,
+      "previous": [
+        "autogpt"
+      ],
+      "first": [
+        "ocr"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 24,
+      "previous": [
+        "writing"
+      ],
+      "first": [
+        "packages"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 25,
+      "previous": [
+        "packages"
+      ],
+      "first": [
+        "writing"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 27,
+      "previous": [
+        "pet"
+      ],
+      "first": [
+        "docathon"
+      ],
+      "sources": [
+        "docathon"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 28,
+      "previous": [
+        "docathon"
+      ],
+      "first": [
+        "pet"
+      ],
+      "sources": [
+        "pet"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 30,
+      "previous": [
+        "gpt"
+      ],
+      "first": [
+        "inkling"
+      ],
+      "sources": [
+        "inkling"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 31,
+      "previous": [
+        "inkling"
+      ],
+      "first": [
+        "gpt"
+      ],
+      "sources": [
+        "gpt"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 33,
+      "previous": [
+        "gpt"
+      ],
+      "first": [
+        "inkling"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 34,
+      "previous": [
+        "inkling"
+      ],
+      "first": [
+        "gpt"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 36,
+      "previous": [
+        "allocation"
+      ],
+      "first": [
+        "sample"
+      ],
+      "sources": [
+        "sample"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 37,
+      "previous": [
+        "sample"
+      ],
+      "first": [
+        "allocation"
+      ],
+      "sources": [
+        "allocation"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 39,
+      "previous": [
+        "parity"
+      ],
+      "first": [
+        "kernelset"
+      ],
+      "sources": [
+        "kernelset"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 40,
+      "previous": [
+        "kernelset"
+      ],
+      "first": [
+        "parity"
+      ],
+      "sources": [
+        "parity"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 42,
+      "previous": [
+        "mistral"
+      ],
+      "first": [
+        "nemotron"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 43,
+      "previous": [
+        "nemotron"
+      ],
+      "first": [
+        "mistral"
+      ],
+      "sources": [
+        "mistral"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 45,
+      "previous": [
+        "hfnoise"
+      ],
+      "first": [
+        "noise"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 46,
+      "previous": [
+        "noise"
+      ],
+      "first": [
+        "hfnoise"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 48,
+      "previous": [
+        "noise"
+      ],
+      "first": [
+        "hfnoise"
+      ],
+      "sources": [
+        "hfnoise"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 49,
+      "previous": [
+        "hfnoise"
+      ],
+      "first": [
+        "noise"
+      ],
+      "sources": [
+        "noise"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 51,
+      "previous": [
+        "parity"
+      ],
+      "first": [
+        "batching"
+      ],
+      "sources": [
+        "parity"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 52,
+      "previous": [
+        "batching"
+      ],
+      "first": [
+        "parity"
+      ],
+      "sources": [
+        "parity"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 54,
+      "previous": [
+        "qwen"
+      ],
+      "first": [
+        "meta"
+      ],
+      "sources": [
+        "meta"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 55,
+      "previous": [
+        "meta"
+      ],
+      "first": [
+        "qwen"
+      ],
+      "sources": [
+        "qwen"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 57,
+      "previous": [
+        "ministral"
+      ],
+      "first": [
+        "inkling"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 58,
+      "previous": [
+        "trade"
+      ],
+      "first": [
+        "ministral"
+      ],
+      "sources": [
+        "ministral"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 60,
+      "previous": [
+        "mapping"
+      ],
+      "first": [
+        "small"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 61,
+      "previous": [
+        "small"
+      ],
+      "first": [
+        "mapping"
+      ],
+      "sources": [
+        "mapping"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 63,
+      "previous": [
+        "crucible"
+      ],
+      "first": [
+        "kernel"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 64,
+      "previous": [
+        "kernel"
+      ],
+      "first": [
+        "crucible"
+      ],
+      "sources": [
+        "crucible"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 66,
+      "previous": [
+        "crucible"
+      ],
+      "first": [
+        "softplus"
+      ],
+      "sources": [
+        "softplus"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 67,
+      "previous": [
+        "softplus"
+      ],
+      "first": [
+        "crucible"
+      ],
+      "sources": [
+        "crucible"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 69,
+      "previous": [
+        "photo"
+      ],
+      "first": [
+        "pass"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 70,
+      "previous": [
+        "pass"
+      ],
+      "first": [
+        "photo"
+      ],
+      "sources": [
+        "photo"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 72,
+      "previous": [
+        "bandit"
+      ],
+      "first": [
+        "bits"
+      ],
+      "sources": [
+        "bits"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 73,
+      "previous": [
+        "bits"
+      ],
+      "first": [
+        "bandit"
+      ],
+      "sources": [
+        "bandit"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 75,
+      "previous": [
+        "orca"
+      ],
+      "first": [
+        "bandit"
+      ],
+      "sources": [
+        "bandit"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 76,
+      "previous": [
+        "bandit"
+      ],
+      "first": [
+        "orca"
+      ],
+      "sources": [
+        "orca"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 78,
+      "previous": [
+        "bits"
+      ],
+      "first": [
+        "lengths"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 79,
+      "previous": [
+        "lengths"
+      ],
+      "first": [
+        "bits"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 81,
+      "previous": [
+        "laps"
+      ],
+      "first": [
+        "photo"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 82,
+      "previous": [
+        "photo"
+      ],
+      "first": [
+        "laps"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 84,
+      "previous": [
+        "review"
+      ],
+      "first": [
+        "starts"
+      ],
+      "sources": [
+        "starts"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 85,
+      "previous": [
+        "starts"
+      ],
+      "first": [
+        "review"
+      ],
+      "sources": [
+        "review"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 87,
+      "previous": [
+        "adaptive"
+      ],
+      "first": [
+        "dialogue"
+      ],
+      "sources": [
+        "adaptive"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 88,
+      "previous": [
+        "dialogue"
+      ],
+      "first": [
+        "adaptive"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 90,
+      "previous": [
+        "researcher"
+      ],
+      "first": [
+        "lead"
+      ],
+      "sources": [
+        "researcher"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 91,
+      "previous": [
+        "lead"
+      ],
+      "first": [
+        "researcher"
+      ],
+      "sources": [
+        "researcher"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 93,
+      "previous": [
+        "anthology"
+      ],
+      "first": [
+        "researcher"
+      ],
+      "sources": [
+        "researcher"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 94,
+      "previous": [
+        "researcher"
+      ],
+      "first": [
+        "anthology"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 96,
+      "previous": [
+        "lead"
+      ],
+      "first": [
+        "limits"
+      ],
+      "sources": [
+        "lead"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 97,
+      "previous": [
+        "limits"
+      ],
+      "first": [
+        "lead"
+      ],
+      "sources": [
+        "lead"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 99,
+      "previous": [
+        "exec"
+      ],
+      "first": [
+        "api"
+      ],
+      "sources": [
+        "api"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 100,
+      "previous": [
+        "api"
+      ],
+      "first": [
+        "exec"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 102,
+      "previous": [
+        "weather"
+      ],
+      "first": [
+        "pet"
+      ],
+      "sources": [
+        "weather"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 103,
+      "previous": [
+        "pet"
+      ],
+      "first": [
+        "weather"
+      ],
+      "sources": [
+        "weather"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 105,
+      "previous": [
+        "security"
+      ],
+      "first": [
+        "early"
+      ],
+      "sources": [
+        "early"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 106,
+      "previous": [
+        "early"
+      ],
+      "first": [
+        "security"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 108,
+      "previous": [
+        "mapping"
+      ],
+      "first": [
+        "eeg"
+      ],
+      "sources": [
+        "eeg"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 109,
+      "previous": [
+        "eeg"
+      ],
+      "first": [
+        "mapping"
+      ],
+      "sources": [
+        "mapping"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 111,
+      "previous": [
+        "mapping"
+      ],
+      "first": [
+        "eeg"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 112,
+      "previous": [
+        "eeg"
+      ],
+      "first": [
+        "mapping"
+      ],
+      "sources": [
+        "mapping"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 114,
+      "previous": [
+        "review"
+      ],
+      "first": [
+        "qa"
+      ],
+      "sources": [
+        "qa"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 115,
+      "previous": [
+        "qa"
+      ],
+      "first": [
+        "review"
+      ],
+      "sources": [
+        "review"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 117,
+      "previous": [
+        "controls"
+      ],
+      "first": [
+        "reporting"
+      ],
+      "sources": [
+        "reporting"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 118,
+      "previous": [
+        "reporting"
+      ],
+      "first": [
+        "controls"
+      ],
+      "sources": [
+        "controls"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 120,
+      "previous": [
+        "dialogue"
+      ],
+      "first": [
+        "adaptive"
+      ],
+      "sources": [
+        "adaptive"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 121,
+      "previous": [
+        "adaptive"
+      ],
+      "first": [
+        "dialogue"
+      ],
+      "sources": [
+        "agents"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 123,
+      "previous": [
+        "ollama"
+      ],
+      "first": [
+        "video"
+      ],
+      "sources": [
+        "ollama"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 124,
+      "previous": [
+        "video"
+      ],
+      "first": [
+        "ollama"
+      ],
+      "sources": [
+        "ollama"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 126,
+      "previous": [
+        "packing"
+      ],
+      "first": [
+        "sharing"
+      ],
+      "sources": [
+        "sharing"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 127,
+      "previous": [
+        "sharing"
+      ],
+      "first": [
+        "packing"
+      ],
+      "sources": [
+        "packing"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 129,
+      "previous": [
+        "inkshort"
+      ],
+      "first": [
+        "allocation"
+      ],
+      "sources": [
+        "allocation"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 130,
+      "previous": [
+        "allocation"
+      ],
+      "first": [
+        "inkshort"
+      ],
+      "sources": [
+        "inkshort"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 132,
+      "previous": [
+        "allocation"
+      ],
+      "first": [
+        "gpt"
+      ],
+      "sources": [
+        "gpt"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 133,
+      "previous": [
+        "gpt"
+      ],
+      "first": [
+        "allocation"
+      ],
+      "sources": [
+        "allocation"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 135,
+      "previous": [
+        "parity"
+      ],
+      "first": [
+        "inkshort"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 136,
+      "previous": [
+        "inkshort"
+      ],
+      "first": [
+        "parity"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 138,
+      "previous": [
+        "gemmatok"
+      ],
+      "first": [
+        "meta"
+      ],
+      "sources": [
+        "meta"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 139,
+      "previous": [
+        "meta"
+      ],
+      "first": [
+        "gemmatok"
+      ],
+      "sources": [
+        "gemmatok"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 141,
+      "previous": [
+        "noise"
+      ],
+      "first": [
+        "ministral"
+      ],
+      "sources": [
+        "ministral"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 142,
+      "previous": [
+        "ministral"
+      ],
+      "first": [
+        "noise"
+      ],
+      "sources": [
+        "noise"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 144,
+      "previous": [
+        "meta"
+      ],
+      "first": [
+        "grad"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 145,
+      "previous": [
+        "grad"
+      ],
+      "first": [
+        "meta"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 147,
+      "previous": [
+        "parity"
+      ],
+      "first": [
+        "sample"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 148,
+      "previous": [
+        "sample"
+      ],
+      "first": [
+        "parity"
+      ],
+      "sources": [
+        "parity"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 150,
+      "previous": [
+        "neurips"
+      ],
+      "first": [
+        "small"
+      ],
+      "sources": [
+        "docathon"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 151,
+      "previous": [
+        "small"
+      ],
+      "first": [
+        "neurips"
+      ],
+      "sources": [
+        "razer"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 153,
+      "previous": [
+        "selfdistill"
+      ],
+      "first": [
+        "controls"
+      ],
+      "sources": [
+        "controls"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 154,
+      "previous": [
+        "controls"
+      ],
+      "first": [
+        "selfdistill"
+      ],
+      "sources": [
+        "selfdistill"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 156,
+      "previous": [
+        "small"
+      ],
+      "first": [
+        "sharp"
+      ],
+      "sources": [
+        "sharp"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 157,
+      "previous": [
+        "sharp"
+      ],
+      "first": [
+        "small"
+      ],
+      "sources": [
+        "small"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 159,
+      "previous": [
+        "grid"
+      ],
+      "first": [
+        "crucible"
+      ],
+      "sources": [
+        "crucible"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 160,
+      "previous": [
+        "crucible"
+      ],
+      "first": [
+        "grid"
+      ],
+      "sources": [
+        "grid"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 162,
+      "previous": [
+        "crucible"
+      ],
+      "first": [
+        "grid"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 163,
+      "previous": [
+        "grid"
+      ],
+      "first": [
+        "crucible"
+      ],
+      "sources": [
+        "controls"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 165,
+      "previous": [
+        "regret"
+      ],
+      "first": [
+        "orca"
+      ],
+      "sources": [
+        "orca"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 166,
+      "previous": [
+        "orca"
+      ],
+      "first": [
+        "regret"
+      ],
+      "sources": [
+        "regret"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 168,
+      "previous": [
+        "kernel"
+      ],
+      "first": [
+        "orca"
+      ],
+      "sources": [
+        "orca"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 169,
+      "previous": [
+        "orca"
+      ],
+      "first": [
+        "kernel"
+      ],
+      "sources": [
+        "kernel"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 171,
+      "previous": [
+        "laps"
+      ],
+      "first": [
+        "rates"
+      ],
+      "sources": [
+        "rates"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 172,
+      "previous": [
+        "rates"
+      ],
+      "first": [
+        "laps"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 174,
+      "previous": [
+        "bits"
+      ],
+      "first": [
+        "lengths"
+      ],
+      "sources": [
+        "inkling",
+        "inkshort"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 175,
+      "previous": [
+        "lengths"
+      ],
+      "first": [
+        "bits"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 177,
+      "previous": [
+        "ablation"
+      ],
+      "first": [
+        "shapes"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 178,
+      "previous": [
+        "shapes"
+      ],
+      "first": [
+        "ablation"
+      ],
+      "sources": [
+        "shapes"
+      ],
+      "found": false,
+      "action": null
+    }
+  ],
+  "unpunctuated": [
+    {
+      "index": 0,
+      "previous": [],
+      "first": [
+        "anthology"
+      ],
+      "sources": [
+        "career"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 1,
+      "previous": [],
+      "first": [
+        "lead"
+      ],
+      "sources": [
+        "career"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 3,
+      "previous": [],
+      "first": [
+        "anthology"
+      ],
+      "sources": [
+        "anthology",
+        "career",
+        "researcher"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 4,
+      "previous": [],
+      "first": [
+        "researcher"
+      ],
+      "sources": [
+        "anthology"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 6,
+      "previous": [],
+      "first": [
+        "lead"
+      ],
+      "sources": [
+        "limits"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 7,
+      "previous": [],
+      "first": [
+        "community"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 9,
+      "previous": [],
+      "first": [
+        "career"
+      ],
+      "sources": [
+        "career"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 10,
+      "previous": [],
+      "first": [
+        "anthology"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 12,
+      "previous": [],
+      "first": [
+        "deployment"
+      ],
+      "sources": [
+        "agents"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 13,
+      "previous": [],
+      "first": [
+        "agents"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 15,
+      "previous": [],
+      "first": [
+        "delivery"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 16,
+      "previous": [],
+      "first": [
+        "agents"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 18,
+      "previous": [],
+      "first": [
+        "ollama"
+      ],
+      "sources": [
+        "ollama"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 19,
+      "previous": [],
+      "first": [
+        "video",
+        "ollama"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 21,
+      "previous": [],
+      "first": [
+        "autogpt"
+      ],
+      "sources": [
+        "agents"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 22,
+      "previous": [],
+      "first": [
+        "ocr"
+      ],
+      "sources": [
+        "agents"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 24,
+      "previous": [],
+      "first": [
+        "packages"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 25,
+      "previous": [],
+      "first": [
+        "kernel"
+      ],
+      "sources": [
+        "writing"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 27,
+      "previous": [],
+      "first": [
+        "docathon"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 28,
+      "previous": [],
+      "first": [
+        "pet"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 30,
+      "previous": [],
+      "first": [
+        "inkling"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 31,
+      "previous": [],
+      "first": [
+        "sharing"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 33,
+      "previous": [],
+      "first": [
+        "inkling"
+      ],
+      "sources": [
+        "wall"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 34,
+      "previous": [],
+      "first": [
+        "sharing"
+      ],
+      "sources": [
+        "wall"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 36,
+      "previous": [],
+      "first": [
+        "sample"
+      ],
+      "sources": [
+        "sample"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 37,
+      "previous": [],
+      "first": [
+        "allocation"
+      ],
+      "sources": [
+        "sample"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 39,
+      "previous": [],
+      "first": [],
+      "sources": [
+        "regret"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 40,
+      "previous": [],
+      "first": [
+        "parity"
+      ],
+      "sources": [
+        "parity"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 42,
+      "previous": [],
+      "first": [
+        "nemotron"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 43,
+      "previous": [],
+      "first": [
+        "mistral"
+      ],
+      "sources": [
+        "mistral"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 45,
+      "previous": [],
+      "first": [
+        "noise"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 46,
+      "previous": [],
+      "first": [
+        "hfnoise"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 48,
+      "previous": [],
+      "first": [
+        "hfnoise"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 49,
+      "previous": [],
+      "first": [
+        "noise"
+      ],
+      "sources": [
+        "noise"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 51,
+      "previous": [],
+      "first": [
+        "batching"
+      ],
+      "sources": [
+        "parity"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 52,
+      "previous": [],
+      "first": [
+        "parity"
+      ],
+      "sources": [
+        "parity"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 54,
+      "previous": [],
+      "first": [
+        "meta"
+      ],
+      "sources": [
+        "meta"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 55,
+      "previous": [],
+      "first": [
+        "qwen"
+      ],
+      "sources": [
+        "qwen"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 57,
+      "previous": [],
+      "first": [
+        "gpt",
+        "inkling"
+      ],
+      "sources": [
+        "gpt"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 58,
+      "previous": [],
+      "first": [
+        "ministral"
+      ],
+      "sources": [
+        "ministral"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 60,
+      "previous": [],
+      "first": [
+        "small"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 61,
+      "previous": [],
+      "first": [
+        "mapping"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 63,
+      "previous": [],
+      "first": [
+        "kernel"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 64,
+      "previous": [],
+      "first": [
+        "crucible"
+      ],
+      "sources": [
+        "crucible"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 66,
+      "previous": [],
+      "first": [
+        "softplus"
+      ],
+      "sources": [
+        "controls"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 67,
+      "previous": [],
+      "first": [
+        "crucible"
+      ],
+      "sources": [
+        "crucible"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 69,
+      "previous": [],
+      "first": [
+        "pass"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 70,
+      "previous": [],
+      "first": [
+        "photo"
+      ],
+      "sources": [
+        "photo"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 72,
+      "previous": [],
+      "first": [
+        "bits"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 73,
+      "previous": [],
+      "first": [
+        "bandit"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 75,
+      "previous": [],
+      "first": [
+        "bandit"
+      ],
+      "sources": [
+        "bandit"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 76,
+      "previous": [],
+      "first": [
+        "orca"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 78,
+      "previous": [],
+      "first": [
+        "lengths"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 79,
+      "previous": [],
+      "first": [
+        "bits"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 81,
+      "previous": [],
+      "first": [
+        "photo"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 82,
+      "previous": [],
+      "first": [
+        "laps"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 84,
+      "previous": [],
+      "first": [
+        "witness"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 85,
+      "previous": [],
+      "first": [
+        "kernel"
+      ],
+      "sources": [
+        "kernel"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 87,
+      "previous": [],
+      "first": [
+        "dialogue"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 88,
+      "previous": [],
+      "first": [
+        "presentation"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 90,
+      "previous": [],
+      "first": [
+        "lead"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 91,
+      "previous": [],
+      "first": [
+        "researcher"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 93,
+      "previous": [],
+      "first": [
+        "researcher"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 94,
+      "previous": [],
+      "first": [
+        "anthology"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 96,
+      "previous": [],
+      "first": [
+        "limits"
+      ],
+      "sources": [
+        "lead"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 97,
+      "previous": [],
+      "first": [
+        "lead"
+      ],
+      "sources": [
+        "lead"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 99,
+      "previous": [],
+      "first": [
+        "api"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 100,
+      "previous": [],
+      "first": [
+        "exec"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 102,
+      "previous": [],
+      "first": [
+        "agents",
+        "kernel",
+        "lead"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 103,
+      "previous": [],
+      "first": [
+        "weather"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 105,
+      "previous": [],
+      "first": [
+        "agents",
+        "kernel",
+        "crucible"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 106,
+      "previous": [],
+      "first": [
+        "security"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 108,
+      "previous": [],
+      "first": [
+        "eeg"
+      ],
+      "sources": [
+        "eeg"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 109,
+      "previous": [],
+      "first": [
+        "mapping"
+      ],
+      "sources": [
+        "boundary"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 111,
+      "previous": [],
+      "first": [
+        "eeg"
+      ],
+      "sources": [
+        "profile"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 112,
+      "previous": [],
+      "first": [
+        "mapping"
+      ],
+      "sources": [
+        "profile"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 114,
+      "previous": [],
+      "first": [
+        "qa"
+      ],
+      "sources": [
+        "qa"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 115,
+      "previous": [],
+      "first": [
+        "review"
+      ],
+      "sources": [
+        "review"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 117,
+      "previous": [],
+      "first": [
+        "reporting"
+      ],
+      "sources": [
+        "controls"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 118,
+      "previous": [],
+      "first": [
+        "controls"
+      ],
+      "sources": [
+        "controls"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 120,
+      "previous": [],
+      "first": [
+        "adaptive"
+      ],
+      "sources": [
+        "agents"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 121,
+      "previous": [],
+      "first": [
+        "dialogue"
+      ],
+      "sources": [
+        "agents"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 123,
+      "previous": [],
+      "first": [
+        "ollama",
+        "video"
+      ],
+      "sources": [
+        "ollama"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 124,
+      "previous": [],
+      "first": [
+        "ollama"
+      ],
+      "sources": [
+        "ollama"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 126,
+      "previous": [],
+      "first": [
+        "sharing"
+      ],
+      "sources": [
+        "sharing"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 127,
+      "previous": [],
+      "first": [
+        "packing"
+      ],
+      "sources": [
+        "device"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 129,
+      "previous": [],
+      "first": [
+        "allocation"
+      ],
+      "sources": [
+        "allocation"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 130,
+      "previous": [],
+      "first": [
+        "inkshort"
+      ],
+      "sources": [
+        "allocation"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 132,
+      "previous": [],
+      "first": [
+        "gpt"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 133,
+      "previous": [],
+      "first": [
+        "allocation"
+      ],
+      "sources": [
+        "gpt"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 135,
+      "previous": [],
+      "first": [
+        "inkshort"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 136,
+      "previous": [],
+      "first": [
+        "inkling"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 138,
+      "previous": [],
+      "first": [
+        "meta"
+      ],
+      "sources": [
+        "meta"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 139,
+      "previous": [],
+      "first": [
+        "gemmatok"
+      ],
+      "sources": [
+        "gemmatok"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 141,
+      "previous": [],
+      "first": [
+        "ministral"
+      ],
+      "sources": [
+        "ministral"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 142,
+      "previous": [],
+      "first": [
+        "noise"
+      ],
+      "sources": [
+        "noise"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 144,
+      "previous": [],
+      "first": [
+        "grad"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 145,
+      "previous": [],
+      "first": [
+        "meta"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 147,
+      "previous": [],
+      "first": [
+        "sample"
+      ],
+      "sources": [
+        "sample"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 148,
+      "previous": [],
+      "first": [
+        "inkling"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 150,
+      "previous": [],
+      "first": [
+        "small"
+      ],
+      "sources": [
+        "docathon"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 151,
+      "previous": [],
+      "first": [
+        "neurips"
+      ],
+      "sources": [
+        "razer"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 153,
+      "previous": [],
+      "first": [
+        "controls"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 154,
+      "previous": [],
+      "first": [
+        "selfdistill"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 156,
+      "previous": [],
+      "first": [
+        "sharp"
+      ],
+      "sources": [
+        "sharp"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 157,
+      "previous": [],
+      "first": [
+        "small"
+      ],
+      "sources": [
+        "small"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 159,
+      "previous": [],
+      "first": [
+        "crucible"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 160,
+      "previous": [],
+      "first": [
+        "grid"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 162,
+      "previous": [],
+      "first": [
+        "grid"
+      ],
+      "sources": [
+        "controls"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 163,
+      "previous": [],
+      "first": [
+        "crucible"
+      ],
+      "sources": [
+        "controls"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 165,
+      "previous": [],
+      "first": [
+        "orca"
+      ],
+      "sources": [
+        "orca"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 166,
+      "previous": [],
+      "first": [
+        "bandit"
+      ],
+      "sources": [
+        "regret"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 168,
+      "previous": [],
+      "first": [
+        "orca"
+      ],
+      "sources": [
+        "orca"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 169,
+      "previous": [],
+      "first": [
+        "kernel"
+      ],
+      "sources": [
+        "kernel"
+      ],
+      "found": true,
+      "action": null
+    },
+    {
+      "index": 171,
+      "previous": [],
+      "first": [
+        "rates"
+      ],
+      "sources": [
+        "inkling",
+        "gpt"
+      ],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 172,
+      "previous": [],
+      "first": [
+        "laps"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 174,
+      "previous": [],
+      "first": [
+        "lengths"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 175,
+      "previous": [],
+      "first": [
+        "bits"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 177,
+      "previous": [],
+      "first": [
+        "shapes"
+      ],
+      "sources": [],
+      "found": false,
+      "action": null
+    },
+    {
+      "index": 178,
+      "previous": [],
+      "first": [
+        "ablation"
+      ],
+      "sources": [
+        "shapes"
+      ],
+      "found": false,
+      "action": null
+    }
+  ]
+}

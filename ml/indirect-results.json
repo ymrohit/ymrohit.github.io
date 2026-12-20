@@ -1,16 +1,17 @@
 {
   "files": {
     "/first-reader.js": "def751a6df8b2ec17fda8ba1e919116254c75f6fd85bece445f81fe2b79f037e",
-    "/profile-worker.js": "4d1011dc8ebf9468823d41443dc30fca15e98cb7824229a50706d67b0b1a8931",
+    "/profile-worker.js": "28a79563d127aef2a0f8616f656cefe0ac495a7322c8deb3d06d70d6db5e95c8",
     "/spelling.js": "b40547e5054108ba095f164269bbb8e75ac859bab12b1244495d1dd1d3f22f6b",
     "/v3/dialogue.onnx": "535af1e4ca727e12fbf82a454a34bd0068b3f16a366d07add2df6f0506666539",
     "/v3/encoder.onnx": "7c76d46fe0c1114f17d33169f4011fa209290ce15a447d3e41e1422d0add99d9",
     "/v3/evidence.json": "f5ba653249ab0a122dfeb7467d38364a7194e86c6cfccef9fe901dbc770b9dfc",
     "/v3/first.bin": "d058e5b81604f0e950f4aaa844ba369e12a2e4e2c00daafb72eae090315846d9",
     "/v3/letters.bin": "d573f1f773da8e5f388ae72f34a1eb4a6ce8c9f99e8347c007844d6a5fd938c5",
-    "/v3/memory.bin": "35e65430e5bfbb5e71d6d37653a2dae9ccc4fd8ac8efc2a85b96015d31b70663",
+    "/v3/memory.bin": "8d9c5fb9d679724ddc8fd9e409796a2f6e8d6d60c071bd6723f3c9fa80d8c0a0",
     "/v3/planner.onnx": "e2fd2de1af16839aabf47dcd231b07a920c2192a414d722c21504b1a9336d241",
     "/v3/positions.onnx": "ca7eb2d4f77ceb785d1fcdb6520469b1c9901dacf62c1b3972a80e12d73c9e26",
+    "/v3/reader.bin": "5470325578867bd9cc3d9c2aa730ffe357e7615e918fff5a06603a72d7ac177b",
     "/v3/related.onnx": "09ed1adf1d3ed810bd4d91b446d8215232e457fa7fa2239c28d5d23289b89ae8",
     "/v3/requests.bin": "64d65bcb7fddc8866e1a072c09b2cac840a979f70849820dee83369c41ef570f",
     "/v3/spelling.json": "f87b3e53aec2881e9101ab5e09e9da3f55bb59c57a98f42ea845558c68c25482",
@@ -39,33 +40,45 @@
       "detail": true,
       "question": "Who organised that coding event again?",
       "intro": "Tell me about Microsoft Copilot hackathon",
-      "supplied": [],
+      "supplied": [
+        "weather"
+      ],
       "first": [
         "weather"
       ],
-      "second": []
+      "second": [
+        "weather"
+      ]
     },
     {
       "source": "clinical",
       "detail": true,
       "question": "Do the records have to be sent off site for that?",
       "intro": "Tell me about On-premises clinical tools · CV",
-      "supplied": [],
+      "supplied": [
+        "clinical"
+      ],
       "first": [
         "clinical"
       ],
-      "second": []
+      "second": [
+        "clinical"
+      ]
     },
     {
       "source": "exec",
       "detail": true,
       "question": "Which area of on-device machine learning did you document there?",
       "intro": "Tell me about ExecuTorch documentation",
-      "supplied": [],
+      "supplied": [
+        "exec"
+      ],
       "first": [
         "exec"
       ],
-      "second": []
+      "second": [
+        "exec"
+      ]
     },
     {
       "source": "autogpt",
@@ -73,13 +86,13 @@
       "question": "What service provides the images for those components?",
       "intro": "Tell me about AutoGPT contributions",
       "supplied": [
-        "video"
+        "autogpt"
       ],
       "first": [
         "autogpt"
       ],
       "second": [
-        "video"
+        "autogpt"
       ]
     },
     {
@@ -88,13 +101,13 @@
       "question": "Which framework did he use to make this platform?",
       "intro": "Tell me about Dax manufacturing platform · CV",
       "supplied": [
-        "stack"
+        "dax"
       ],
       "first": [
         "dax"
       ],
       "second": [
-        "stack"
+        "dax"
       ]
     },
     {
@@ -102,33 +115,45 @@
       "detail": true,
       "question": "What does a drug name get mapped to in that system?",
       "intro": "Tell me about Small-model fine-tuning · CV",
-      "supplied": [],
+      "supplied": [
+        "mapping"
+      ],
       "first": [
         "mapping"
       ],
-      "second": []
+      "second": [
+        "mapping"
+      ]
     },
     {
       "source": "kernel",
       "detail": true,
       "question": "In those trials how many attempts beat the baseline?",
       "intro": "Tell me about OUROBOROS KernelSmith",
-      "supplied": [],
+      "supplied": [
+        "kernel"
+      ],
       "first": [
         "kernel"
       ],
-      "second": []
+      "second": [
+        "kernel"
+      ]
     },
     {
       "source": "crucible",
       "detail": true,
       "question": "How many of those products worked after the fixes?",
       "intro": "Tell me about Crucible Studio",
-      "supplied": [],
+      "supplied": [
+        "crucible"
+      ],
       "first": [
         "crucible"
       ],
-      "second": []
+      "second": [
+        "crucible"
+      ]
     },
     {
       "source": "ollama",
@@ -176,11 +201,15 @@
       "detail": true,
       "question": "So what did he use for inference there?",
       "intro": "Tell me about Model development skills · CV",
-      "supplied": [],
+      "supplied": [
+        "training"
+      ],
       "first": [
         "training"
       ],
-      "second": []
+      "second": [
+        "training"
+      ]
     },
     {
       "source": "stack",
@@ -217,11 +246,15 @@
       "detail": true,
       "question": "What year did that go live?",
       "intro": "Tell me about Dax manufacturing platform · CV",
-      "supplied": [],
+      "supplied": [
+        "dax"
+      ],
       "first": [
         "dax"
       ],
-      "second": []
+      "second": [
+        "dax"
+      ]
     },
     {
       "source": "clinical",
@@ -243,22 +276,30 @@
       "detail": true,
       "question": "What sort of devices would that guidance apply to?",
       "intro": "Tell me about ExecuTorch documentation",
-      "supplied": [],
+      "supplied": [
+        "exec"
+      ],
       "first": [
         "exec"
       ],
-      "second": []
+      "second": [
+        "exec"
+      ]
     },
     {
       "source": "postcode",
       "detail": true,
       "question": "Which country does that library cover?",
       "intro": "Tell me about UKPostCodeIO",
-      "supplied": [],
+      "supplied": [
+        "postcode"
+      ],
       "first": [
         "postcode"
       ],
-      "second": []
+      "second": [
+        "postcode"
+      ]
     },
     {
       "source": "crucible",
@@ -281,13 +322,13 @@
       "question": "What model did he fine tune for that?",
       "intro": "Tell me about Small-model fine-tuning · CV",
       "supplied": [
-        "trainkernel"
+        "mapping"
       ],
       "first": [
         "mapping"
       ],
       "second": [
-        "trainkernel"
+        "mapping"
       ]
     },
     {
@@ -295,11 +336,15 @@
       "detail": true,
       "question": "What was the research tool actually detecting?",
       "intro": "Tell me about Casual Researcher at Hertfordshire · CV",
-      "supplied": [],
+      "supplied": [
+        "researcher"
+      ],
       "first": [
         "researcher"
       ],
-      "second": []
+      "second": [
+        "researcher"
+      ]
     },
     {
       "source": "weather",
@@ -317,22 +362,30 @@
       "detail": true,
       "question": "How many changes landed during that event?",
       "intro": "Tell me about PyTorch Docathon 2026",
-      "supplied": [],
+      "supplied": [
+        "docathon"
+      ],
       "first": [
         "docathon"
       ],
-      "second": []
+      "second": [
+        "docathon"
+      ]
     },
     {
       "source": "autogpt",
       "detail": true,
       "question": "In which year did you make those contributions?",
       "intro": "Tell me about AutoGPT contributions",
-      "supplied": [],
+      "supplied": [
+        "autogpt"
+      ],
       "first": [
         "autogpt"
       ],
-      "second": []
+      "second": [
+        "autogpt"
+      ]
     },
     {
       "source": "kernel",
@@ -430,13 +483,13 @@
       "question": "Did this make the whole job run faster too?",
       "intro": "Tell me about Halo · GPT-OSS distillation",
       "supplied": [
-        "trade"
+        "gpt"
       ],
       "first": [
         "gpt"
       ],
       "second": [
-        "trade"
+        "gpt"
       ]
     },
     {
@@ -761,41 +814,37 @@
       "detail": false,
       "question": "Does that include all shapes? Show me what failed.",
       "intro": "Tell me about OUROBOROS KernelSmith",
-      "supplied": [
-        "shapes"
-      ],
+      "supplied": [],
       "first": [
         "kernel"
       ],
-      "second": [
-        "shapes"
-      ]
+      "second": []
     },
     {
       "source": "ollama",
       "detail": false,
       "question": "What about the cloud based version instead?",
       "intro": "Tell me about OpenSceneSense Ollama",
-      "supplied": [
-        "video"
-      ],
+      "supplied": [],
       "first": [
         "ollama"
       ],
-      "second": [
-        "video"
-      ]
+      "second": []
     },
     {
       "source": "deployment",
       "detail": false,
       "question": "What else did he do in that role?",
       "intro": "Tell me about Deployment and payroll tools · CV",
-      "supplied": [],
+      "supplied": [
+        "deployment"
+      ],
       "first": [
         "deployment"
       ],
-      "second": []
+      "second": [
+        "deployment"
+      ]
     },
     {
       "source": "video",
@@ -803,13 +852,13 @@
       "question": "Is there an alternative where everything is local?",
       "intro": "Tell me about OpenSceneSense",
       "supplied": [
-        "ollama"
+        "video"
       ],
       "first": [
         "video"
       ],
       "second": [
-        "ollama"
+        "video"
       ]
     },
     {
@@ -849,25 +898,21 @@
       "detail": false,
       "question": "Explain the bug they uncovered in their first distillation run.",
       "intro": "Tell me about Halo · GPT-OSS distillation",
-      "supplied": [
-        "gpt"
-      ],
+      "supplied": [],
       "first": [
         "gpt"
       ],
-      "second": [
-        "gpt"
-      ]
+      "second": []
     }
   ],
   "chrome": "156.0.8078.79",
   "promptsSha256": "8a327525b9c8291c5bdd0f62399dcb10891d223553a4a0fb90840a7be9d6b9d9",
   "counts": {
     "details": 32,
-    "retained": 12,
+    "retained": 29,
     "matched_first": 32,
-    "matched_both": 12,
+    "matched_both": 29,
     "controls": 32,
-    "controls_retained": 1
+    "controls_retained": 2
   }
 }

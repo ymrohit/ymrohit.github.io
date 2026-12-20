@@ -14,6 +14,7 @@ from statistics import median
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 from probe import url
+from launch import exchange
 
 RESERVED = {
     "tests/sessions.txt": "28a0b6fedc87657a61b885bb3719b02832e900a41299c485b3fa90b93dad8bd2",
@@ -134,10 +135,11 @@ def run(browser, suite, target):
                     predicted=pred,
                     exact=exact,
                     answer=answer["answer"],
+                    action=answer.get("action"),
                     ms=answer["latencyMs"],
                 )
             )
-            previous.append(dict(id=request["id"], sources=pred))
+            previous.append(exchange(request, answer))
     assert not errors, errors
     page.close()
     return dict(files=files, predictions=rows, metrics=result(rows))

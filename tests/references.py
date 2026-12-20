@@ -15,6 +15,9 @@ from probe import url
 
 CHECKS = Path("tests/cases/order-checks.txt")
 GUARDS = Path("tests/cases/order-safety.txt")
+# Keep the historical control set intact. The two public result passages say
+# nothing about team composition. The follow-up reader must explicitly decline.
+TEAM_QUESTION = "Are the second and third ones a team project?"
 
 
 def cases():
@@ -90,6 +93,9 @@ def replay(browser, site):
         )
         assert answer["type"] == "answered", answer
         sources = [row["id"] for row in answer["sources"]]
+        if q == TEAM_QUESTION and "/v3/reader.bin" in files:
+            assert not answer.get("clarify") and not answer.get("action") and not sources
+            assert "couldn’t find enough evidence" in answer["answer"], answer
         predictions.append(
             {
                 "history": name,
@@ -112,13 +118,16 @@ def compare(before, current):
         "controls": 0,
         "unchanged": 0,
     }
+    changes = []
     for a, b in zip(before["predictions"], current["predictions"], strict=True):
         goal = b["expected"]
         assert (a["expected"], a["history"], a["question"]) == (goal, b["history"], b["question"])
         if goal is None:
             counts["controls"] += 1
             counts["unchanged"] += int(a == b)
-            assert a == b, (a, b)
+            if a != b:
+                changes.append((a["history"], a["question"], a["sources"], b["sources"],
+                                a["action"], b["action"]))
             continue
         counts["references"] += 1
         counts["previous_matches"] += int(a["sources"] == [goal])
@@ -126,6 +135,12 @@ def compare(before, current):
         assert a["sources"] != [goal] or b["sources"] == [goal], (a, b)
         if b["sources"] != [goal]:
             print(b["history"], b["question"], b["sources"], "expected", goal)
+    # Explicitly check *all* changes. Historical readers still have to match
+    # all 135 controls. The conversation reader has one reviewed refusal.
+    expected = ([("additional", TEAM_QUESTION, ["kernel", "agents"], [], None, None)]
+                if "/v3/reader.bin" in current["files"] else [])
+    assert changes == expected, changes
+    assert counts["controls"] == 135 and counts["references"] == 106
     assert counts["current_matches"] >= counts["previous_matches"]
     print(counts)
     return counts

@@ -1,0 +1,53 @@
+{
+  "format": "gzip, concatenated typed arrays in block order, little-endian. The final block is an ONNX delta relative to encoder.onnx.",
+  "sha256": "5470325578867bd9cc3d9c2aa730ffe357e7615e918fff5a06603a72d7ac177b",
+  "bytes": 1117529,
+  "decodedBytes": 1352806,
+  "blocks": [
+    {
+      "name": "context",
+      "bytes": 171500,
+      "sha256": "7c1b26a43db72b21cc2b95da408138e097ece5b5db7e323b56844b5d5bca505c"
+    },
+    {
+      "name": "scope",
+      "bytes": 78840,
+      "sha256": "a2dc47c113a0be5bfa6118de3666d59e21b15f70fa8cfb416443053fa1bf9fe3"
+    },
+    {
+      "name": "position",
+      "bytes": 78840,
+      "sha256": "a505b3ef55a96d825b664908914f0b50b5023d5cbb8dc7262eec7b48cbb60c41"
+    },
+    {
+      "name": "focus",
+      "bytes": 4112,
+      "sha256": "f130316fbe99cfc9ec159b8569c258a9c28bab69e4ba3e2eba899c4e49218c33"
+    },
+    {
+      "name": "opening",
+      "bytes": 14476,
+      "sha256": "0886cb32fd0b6d6a015f03fa609d79888587915e7179c132bd139cec3c9fd631"
+    },
+    {
+      "name": "reply",
+      "bytes": 19796,
+      "sha256": "13701907f76b073ef39c1e91d1c2d4bce80baef635738942096f09c4ecc4df34"
+    },
+    {
+      "name": "repeat",
+      "bytes": 19992,
+      "sha256": "59e6ab1fb6a38ba0a256aba75637c0426ec7d4527e01ce3a400906d0c4fe2b60"
+    },
+    {
+      "name": "alignment",
+      "bytes": 134280,
+      "sha256": "9885433f373322dcf98d8df6a082720a6b7240614747a9e780bb053c7f6e5958"
+    },
+    {
+      "name": "adapter",
+      "bytes": 830970,
+      "sha256": "03bb1b8ca91177a383f7e1249258135d86d2086d522d4e6282c61197d6ba2b2d"
+    }
+  ]
+}

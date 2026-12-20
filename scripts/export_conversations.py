@@ -12,7 +12,7 @@ from zipfile import ZipFile
 KIT = "275ad70bd2e52602f4b837053f3f4e771a28c7b80bbc7c956a2f00f0862b371b"
 MODELS = {"published": "base", "prototype": "client-ui23"}
 BATCHES = ("final", "newset")
-OUT = Path("public/work/profile-reasoner/trials.json")
+OUT = Path("ml/conversation-20261218.json")
 
 
 def export(kit, indirect):

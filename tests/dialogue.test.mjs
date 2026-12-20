@@ -31,7 +31,7 @@ for (const [suite,reportPath,reserve] of comparisons) {
       assert.equal(digest(await readFile("public/v3/"+name)),hash);
     assert.ok(manifest.members.every(m=>m.rows>0 && m.params>0));
     assert.equal(result.current.files["/v3/dialogue.onnx"],manifest.sha256);
-    for(const path of ["/profile-worker.js", "/v3/evidence.json", ...["/first-reader.js","/spelling.js","/v3/first.bin","/v3/letters.bin","/v3/requests.bin","/v3/spelling.json"]])
+    for(const path of ["/profile-worker.js", "/v3/evidence.json", "/v3/reader.bin", ...["/first-reader.js","/spelling.js","/v3/first.bin","/v3/letters.bin","/v3/requests.bin","/v3/spelling.json"]])
       assert.ok(result.current.files[path],path);
     for(const [path,hash] of Object.entries(result.current.files)){
       assert.equal(digest(await readFile("public"+path)),hash,path);

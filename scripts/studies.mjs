@@ -114,6 +114,12 @@ export function caseHtml(id, template) {
     {label:"Topic scoring key",url:launchUrl.replace("ml/"+launchName,"tests/launch-topics.json")},
     ...suites.map(({label,total,url})=>({label:label+" · "+total+" prompts",url})),
     {label:"Indirect follow-ups and controls",url:indirectUrl},
+    {label:"Previous indirect results",url:reportUrl.replace(reportName,"indirect-735d5b8.json")},
+    {label:"Original prototype study",url:reportUrl.replace(reportName,"conversation-20261218.json")},
+    {label:"Alternate openings",url:reportUrl.replace(reportName,"opening-results.json")},
+    {label:"Evidence changes and deletions",url:reportUrl.replace(reportName,"grounding-results.json")},
+    {label:"Two-topic conversations",url:reportUrl.replace(reportName,"branch-results.json")},
+    {label:"Replay the recorded replies",url:launchUrl.replace("ml/"+launchName,"tests/reader_replay.py")},
     {label:"How I checked references to lists",url:launchUrl.replace("ml/"+launchName,"tests/references.py")}
   );
   const article = reasoner ? reasonerArticle({

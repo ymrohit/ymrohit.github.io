@@ -1,4 +1,4 @@
-"""Replay seven historical site builds in Chrome, each with its own released worker.
+"""Replay historical site builds in Chrome, each with its own released worker.
 
 Point --sites at a directory containing <short commit>/index.html for each
 snapshot. Use --current-url instead to check just the current site against
@@ -27,7 +27,8 @@ VERSIONS = [
     ("145a913135ee2d05f7a15b26dab7b1e5abc5d68a", "New planners", "prior"),
     ("05560602e73a4241d2d4b663b53363706ce22d41", "Conversation history", "turns"),
     ("94e9a515ab113563ee11250d8fe03f407158f816", "Early reader", "questions"),
-    ("735d5b8a60b18ac57f05fb19d903266f2f223b9d", "Current", "questions"),
+    ("735d5b8a60b18ac57f05fb19d903266f2f223b9d", "List reader", "questions"),
+    ("current", "Current", "thread"),
 ]
 QUESTIONS = Path("tests/launch.txt")
 KEY = Path("tests/launch-topics.json")
@@ -57,6 +58,18 @@ def serve(directory):
             thread.join()
 
 
+def exchange(message, reply):
+    """Only the state available to the visitor. No expected record or answer."""
+    row = dict(id=message["id"], question=message["question"],
+               sources=[s["id"] for s in reply["sources"]])
+    if reply.get("clarify"):
+        row["pending"] = [r["id"] for r in reply["clarify"]]
+    for key in ("resolved", "unverified", "taskId"):
+        if reply.get(key) is not None:
+            row[key] = reply[key]
+    return row
+
+
 def context(protocol, previous):
     last = previous[-1] if previous else None
     fields = {"priorIds": last["sources"] if last else []}
@@ -65,6 +78,8 @@ def context(protocol, previous):
             f"Earlier question: {last['question'][:120]} Earlier answer: {last['answer'][:260]}"
             if last else ""
         )
+    elif protocol == "thread":
+        fields["history"] = [{k: v for k, v in row.items() if k != "answer"} for row in previous[-8:]]
     elif protocol in ("turns", "questions"):
         keys = ("id", "sources", "question") if protocol == "questions" else ("id", "sources")
         fields["history"] = [{k: r[k] for k in keys} for r in previous[-8:]]
@@ -142,6 +157,8 @@ def replay(browser, version, url):
     page.on("pageerror", lambda e: errors.append(str(e)))
     ids, files = load_worker(page, url)
     page.context.on("request", lambda r: errors.append(r.url))
+    if protocol == "thread":
+        assert page.evaluate("started.verifiedReader"), "The optional reader did not load"
     family = "august" if protocol == "text" else "v3"
     mapping = {}
     for topic, aliases in json.loads(KEY.read_text()).items():
@@ -150,7 +167,7 @@ def replay(browser, version, url):
         mapping.update(dict.fromkeys(matched, topic))
     predictions = []
     for group, dialogue in enumerate(QUESTIONS.read_text().strip().split("\n\n"), 1):
-        if protocol in ("turns", "questions"):
+        if protocol in ("turns", "questions", "thread"):
             page.evaluate("reader.postMessage({type:'forget'})")
         previous = []
         for turn, line in enumerate(dialogue.splitlines(), 1):
@@ -170,9 +187,7 @@ def replay(browser, version, url):
                 group=group, turn=turn, sources=sources, topics=topics,
                 expected=expected, match=expected == topics
             ))
-            previous.append(dict(
-                id=message["id"], question=question, answer=reply["answer"], sources=sources
-            ))
+            previous.append({**exchange(message, reply), "answer": reply["answer"]})
     assert not errors, errors
     page.close()
     subsets = {

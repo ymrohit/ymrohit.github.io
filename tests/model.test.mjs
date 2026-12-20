@@ -20,6 +20,7 @@ test("the release uses the same models, public corpus and worker as the browser 
     positions:"v3/positions.onnx",
     firstReader:"first-reader.js",
     spelling:"spelling.js",
+    reader:"v3/reader.bin",
     first:"v3/first.bin",
     letters:"v3/letters.bin",
     request:"v3/requests.bin",

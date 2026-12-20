@@ -4,3 +4,6 @@ Apache License, Version 2.0 (LICENSE.txt).
 Modified for the browser by removing the pooler, splitting and quantizing the embedding
 table, converting the transformer to ONNX and quantizing the linear layers to int8.
 The evidence selection network is separately trained for this site.
+The conversation reader reconstructs a second ONNX graph from that encoder
+and a quantized adapter for evidence and span selection. The additional
+weights are in reader.bin. See the repository README for training sources.

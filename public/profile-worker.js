@@ -242,6 +242,90 @@ async function evidence(revision) {
   return {docs,current};
 }
 
+// The optional conversation model is one lossless asset. Authenticate before
+// decoding. Each block gets its own aligned buffer for typed-array views.
+// If a browser cannot unpack it, the existing planner still answers.
+async function loadReader(base, packed) {
+  if (!packed || typeof DecompressionStream !== "function" ||
+      await digest(packed) !== "5470325578867bd9cc3d9c2aa730ffe357e7615e918fff5a06603a72d7ac177b") return null;
+  const stream = new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const data = await new Response(stream).arrayBuffer();
+  if (data.byteLength !== 1352806) return null;
+  let offset = 0;
+  function block(size) {
+    const start=offset;
+    offset+=size;
+    return new Uint8Array(data.slice(start,offset));
+  }
+  const heads = {
+    context:new Float32Array(block(171500).buffer),
+    scope:makePointer(block(78840)),
+    position:makePointer(block(78840)),
+    focus:makeFocus(block(4112)),
+    opening:makeOpening(block(14476)),
+    reply:learnSelection(block(19796),5),
+    repeat:learnSelection(block(19992),6),
+    alignment:makeAlignment(block(134280)),
+  };
+  const session=await joinReader(base,data.slice(offset));
+  return session ? {...heads,session} : null;
+}
+
+// Only the differences from the fixed encoder travel.
+async function joinReader(base,patch) {
+  if (!base || !patch || await digest(patch) !== "03bb1b8ca91177a383f7e1249258135d86d2086d522d4e6282c61197d6ba2b2d") return null;
+  const size=new DataView(patch).getUint32(0,true);
+  const header=JSON.parse(new TextDecoder().decode(new Uint8Array(patch,4,size)));
+  if (header.base!==await digest(base) || header.size>18000000) return null;
+  const out=new Uint8Array(header.size), original=new Uint8Array(base),delta=new Uint8Array(patch);
+  let dst=0, src=4+size;
+  for (const [p,j,n] of header.parts) {
+    out.set(delta.subarray(src,src+p-dst),dst);
+    out.set(original.subarray(j,j+n),p);
+    src+=p-dst;
+    dst=p+n;
+  }
+  out.set(delta.subarray(src),dst);
+  if (await digest(out)!==header.target) return null;
+  return ort.InferenceSession.create(out,{...options,graphOptimizationLevel:"basic"});
+}
+async function support(tokens,record) {
+  const {detail,vocab,table}=state;
+  const cut=tokens.length+2;
+  const ids=[101,...tokens,102,...wordpiece(vocab,record.text),102];
+  if (ids.length>256 || ids.length<=cut+1) return null;
+  const N=ids.length,words=new Float32Array(N*WIDTH);
+  for(let t=0;t<N;t++) {
+    let k=t*WIDTH;
+    for(let r=0;r<WIDTH/32;r++) {
+      const offset=(ids[t]*WIDTH/32+r)*18;
+      const scale=decodeBlock(table,offset);
+      for (let j=offset;j<offset+16;j++) {
+        words[k++]=((table[j]&15)-8)*scale;
+        words[k++]=((table[j]>>4)-8)*scale;
+      }
+    }
+  }
+  const inputs={words:tensor(words,[1,N,WIDTH]),mask:tensor(new Float32Array(N).fill(1),[1,N]),
+                segment:tensor(new Float32Array(N).fill(1,cut),[1,N])};
+  let scores;
+  try {
+    ({scores}=await detail.session.run(inputs));
+    const s=scores.data;
+    if(s.length!==N*3 || !s.every(Number.isFinite)) return null;
+    let gap=-Infinity, start=-1,end=-1;
+    for(let i=cut;i<N-1;i++) for(let j=i;j<Math.min(N-1,i+28);j++) {
+      const value=s[3*i+1]+s[3*j+2]-s[1]-s[2];
+      if(value>gap) {gap=value;start=i-cut;end=j-cut;}
+    }
+    return {evidence:s[0],gap,start,end};
+  } finally {
+    scores?.dispose();
+    Object.values(inputs).forEach(t=>t.dispose());
+  }
+}
+
+
 async function load(catalog = [], fingerprints, revision) {
   post("progress", { stage: "loading", text: "Loading the local model" });
   const binary = binaryLoader(fingerprints);
@@ -276,11 +360,11 @@ async function load(catalog = [], fingerprints, revision) {
   const network = async (name, fingerprint=false, abort)=>{
     const [bytes] = await Promise.all([binary("v3/" + name,abort),runtime]);
     const hash = fingerprint ? await digest(bytes) : "";
-    return {session:await ort.InferenceSession.create(bytes, options),hash};
+    return {session:await ort.InferenceSession.create(bytes, options),hash,raw:name==="encoder.onnx"?bytes:undefined};
   };
   const helpers=[
     network("related.onnx",true,signal), binary("v3/memory.bin",signal),
-    network("positions.onnx",false,signal),modes,auxiliary,spelling,
+    network("positions.onnx",false,signal),modes,auxiliary,spelling,binary("v3/reader.bin",signal),
   ].map(p=>p.catch(()=>null));
   const [words, weights, {docs}, base, plan, language, grammar, conversation] = await Promise.all([
     vocabulary, binary("v3/words.bin"), records,
@@ -290,13 +374,14 @@ async function load(catalog = [], fingerprints, revision) {
   // Start the grace period only once all required data is available. A
   // stalled helper must not strand a queued question or a second tab's lock.
   const deadline=new Promise(resolve=>{timer=setTimeout(()=>resolve(null),1200);});
-  const [projection,snapshot,pointer,chooseMode,assist,suggest] =
+  const [projection,snapshot,pointer,chooseMode,assist,suggest,patch] =
     await Promise.all(helpers.map(task=>Promise.race([task,deadline])));
   clearTimeout(timer);
   extras.abort();
   ort.env.wasm.wasmBinary = undefined;
   const {session:encoder} = base, {session:planner} = plan;
   const {session:writer} = language, related=projection?.session;
+  const additional=patch ? loadReader(base.raw,patch).catch(()=>null) : Promise.resolve(null);
   const vocab = await lexicon;
   const table = new Uint8Array(weights);
   if (table.length !== vocab.size * WIDTH / 32 * 18)
@@ -307,7 +392,8 @@ async function load(catalog = [], fingerprints, revision) {
   const {inputs, vectors:prepared} = await memory(docs, vocab, encoder, table, catalog, cache);
   const raw = new Float32Array(docs.length*WIDTH);
   docs.forEach((_,i)=>raw.set(pool(inputs.dh.data,inputs.d.data.subarray(i*DOC,(i+1)*DOC),i*DOC),i*WIDTH));
-  state = {vocab,table,docs,chooseMode,assist,suggest,encoder,planner,writer,grammar,inputs,related,key,
+  const detail=await additional;
+  state = {detail,vocab,table,docs,chooseMode,assist,suggest,encoder,planner,writer,grammar,inputs,related,key,
     dialogue:conversation.session,positions:pointer?.session,records:tensor(raw,[docs.length,WIDTH]),
     core:coreMemory(docs,inputs),turnVectors:new Map()};
   if (catalog.length) {
@@ -318,7 +404,7 @@ async function load(catalog = [], fingerprints, revision) {
       post("index-error", {});
     }
   }
-  post("ready", { records: docs.length });
+  post("ready", { records: docs.length,verifiedReader:!!detail });
 }
 
 // Mean-pool valid tokens, excluding the padded tail.
@@ -551,7 +637,12 @@ async function discuss(vector,previous,wordStates) {
       const second=revision && proposal && read(revision.data,proposal.data);
       const item=previous.some(t=>t.sources.length>1) ?
         await listItem(wordStates,values.history,second) : null;
-      return {first:first.sources,second,item};
+      const recent=previous.at(-1);
+      const observed=recent?.sources[0] || recent?.unverified;
+      const pos=docs.findIndex(d=>d.id===observed);
+      const place=scores=>!scores || pos<0?Infinity:1+scores.reduce((n,x)=>n+Number(x>scores[pos]),0);
+      const rank=Math.max(place(ranking.data),place(revision?.data));
+      return {first:first.sources,second,item,rank,stats:{left:place(ranking.data),right:place(revision?.data),gap:second?.gap,confidence:second?.confidence}};
     } finally {Object.values(outputs).forEach(t=>t.dispose());}
   } finally {Object.values(values).forEach(v=>v.dispose());}
 }
@@ -667,27 +758,556 @@ async function recover(previous) {
   }
 }
 
-async function ask({id,question,priorIds=[],history=[],type}) {
+// Parameters of the learned context classifier. Its input is a question alone.
+function contextScore(vector,tokens) {
+  const h=state.detail.context;
+  const hidden=32, first=30522, bias=first+hidden*384, last=bias+hidden;
+  let score=h[last+hidden];
+  for(const token of tokens)score+=h[token];
+  for(let i=0;i<hidden;i++){
+    let v=h[bias+i], k=first+i*384;
+    for(let j=0;j<384;j++)v+=h[k+j]*vector[j];
+    score+=Math.tanh(v)*h[last+i];
+  }
+  return score;
+}
+
+// Quantized dialogue pointer. It reads the same frozen token states as the site.
+// A second pair of logits identifies a contiguous subject reference for substitution.
+function makePointer(bytes) {
+  let offset=0;
+  function read(count){const x=new Float32Array(bytes.buffer,offset,count);offset+=count*4;return x}
+  function dense(n,k) {
+    const scale=read(k),v=new Int8Array(bytes.buffer,offset,n*k);offset+=n*k;
+    const w=Float32Array.from(v,(x,i)=>x*scale[Math.floor(i/n)]),b=read(k);
+    return (input,place=0,act=false,gain=1)=>{
+      const out=new Float32Array(k);
+      for(let i=0;i<k;i++) {
+        let value=0;
+        for(let j=0,t=n*i;j<n;j++,t++)value+=input[place+j]*w[t];
+        const z=value*gain+b[i];out[i]=act?Math.tanh(z):z;
+      }
+      return out;
+    };
+  }
+  const proj=dense(384,80),mean=dense(384,64),cut=dense(240,48),edit=dense(48,2),
+    fuse=dense(144,64),readout=dense(64,9);
+  if(offset!==bytes.byteLength)throw Error("Incomplete dialogue parameters");
+  return (hidden,vector,tokens)=>{
+    const len=tokens.length;
+    const window=new Float32Array(80*(len+4)),both=new Float32Array(144);
+    both.fill(-Infinity,0,80);
+    for(let i=0;i<=len+1;i++) {
+      const h=proj(hidden,i*WIDTH);
+      for(let j=0;j<h.length;j++) {
+        window[(i+1)*80+j]=Math.tanh(h[j]);
+        if(i && i<=len)both[j]=Math.max(both[j],h[j]);
+      }
+    }
+    both.set(mean(vector,0,true,15),80);
+    const logits=readout(fuse(both,0,true));
+    const op=logits.indexOf(Math.max(...logits));
+    const sorted=Array.from(logits).sort((a,b)=>b-a);
+    const gap=sorted[0]-sorted[1];
+    if(!logits.every(Number.isFinite))throw Error("Non-finite topic estimate");
+    let span=null;
+    if(op>=3){
+      let best=-Infinity,index=-1,second=-Infinity;
+      const base=edit(cut(window,0,true));
+      let max=base[0]+base[1];
+      for(let j=1;j<=len;j++){
+        const [a,b]=edit(cut(window,j*80,true));
+        if(a>best){index=j-1;best=a}
+        const score=best+b;
+        if(score>max && len-(j-index)>=2){
+          second=max;max=score;span={start:index,end:j,lead:score-base[0]-base[1]};
+        }else second=Math.max(second,score);
+      }
+      if(span)span.margin=max-second;
+    }
+    return {logits,op,gap,span};
+  };
+}
+const inferLink=(hidden,vector,tokens)=>{
+  const original=state.detail.scope(hidden,vector,tokens);
+  const placed=state.detail.position(hidden,vector,tokens);
+  const oldRef=original.op>=3 && original.span?.lead>1;
+  const newRef=placed.op>=3 && placed.span?.lead>1;
+  if(!newRef)return oldRef && original.op!==6 && placed.gap>3.5 && placed.op<3 && original.gap<1.4?placed:original;
+  // A specialist must give both a source position and a confident phrase.
+  if(original.op!==placed.op && (placed.gap<1.8 || placed.span.margin<2))return original;
+  if(!oldRef || placed.op===original.op || placed.gap>original.gap+.5)return placed;
+  return original;
+};
+
+// Calibrate the pointer against the two dialogue distributions and evidence similarities.
+// This head has no title, project ID or answer text inputs.
+function makeFocus(raw) {
+  const w=new Float32Array(raw.buffer);
+  return (signal,vector,tokens,anchor,other,rankings)=>{
+    const same=other===anchor,competing=other && !same;
+    let cosine=0,overlap=0;
+    if(competing){
+      const m=state.records.data,k=state.docs.indexOf(anchor)*WIDTH,d=state.docs.indexOf(other)*WIDTH;
+      for (let i=0;i<WIDTH;i++) {
+        cosine+=m[k+i]*m[d+i];overlap+=vector[i]*m[d+i];
+      }
+    }
+    const joined=Boolean(competing && anchor.url && other.url && (anchor.url===other.url ||
+      anchor.url.startsWith(other.url+"/") || other.url.startsWith(anchor.url+"/")));
+    const top=Math.max(...signal.logits);
+    const [fresh,detail,branch,...rest]=Array.from(signal.logits,x=>Math.max(-12,x-top)/5);
+    const x=[fresh,detail,branch,Math.max(...rest),Math.max(-2,Math.min(2,contextScore(vector,tokens)/3)),
+      Number(!!competing),Number(same),2*cosine,2*overlap,Number(joined),
+      Math.log(rankings.left)/4,Math.log(rankings.right)/4,
+      Math.min(1,(rankings.gap||0)/8),rankings.confidence||0];
+    let sum=0;
+    for(let h=0;h<w.length;h+=257) {
+      let logit=w[h+256];
+      for(let i=0;i<16;i++){
+        let val=w[h+224+i];
+        for(let j=0;j<14;j++)val+=w[h+14*i+j]*x[j];
+        logit+=Math.tanh(val)*w[h+240+i];
+      }
+      sum+=logit;
+    }
+    return {focus:sum/(w.length/257),cosine,overlap,joined};
+  };
+}
+function referencePlan(previous,signal,tokens,manualChoice=false) {
+  const {op,gap,span}=signal;
+  const groups=previous.slice(-WINDOW).map(t=>t.sources.map(id=>state.docs.find(d=>d.id===id)).filter(Boolean)).filter(g=>g.length);
+  const last=groups.at(-1)||[];
+  const recent=previous.at(-1);
+  // A verified, named failed lookup is a bookmark, never a new citation.
+  // Carry it at most one turn and only if its source was actually shown.
+  const bookmark=!recent?.sources?.length && recent?.unverified;
+  if(!last.length || !recent?.sources?.length && !(bookmark && last.length===1 && last[0].id===bookmark))return null;
+  if(bookmark && (op!==1 || gap<1.65))return null;
+  const unique=items=>Array.from(new Set(items));
+  const subjects=unique(groups.flat());
+  const recents=unique(groups.slice().reverse().flat());
+  let candidate=last.length===1?last[0]:null;
+  let ordinal=false, alternatives=[], words=tokens;
+  const many=groups.some(g=>g.length>1);
+  // The role and span logits are independent evidence. Strong boundaries
+  // can settle a close decision, but a weak old reference must never be
+  // silently reinterpreted as a request about the most recent subject.
+  const canBind=span && span.lead>1.0 && (gap>1.0 || (span.lead>2 && gap>.44));
+  if(op>=3 && op!==6 && !canBind && subjects.length>=2)return null;
+  if(op>=3 && canBind && subjects.length>=2){
+    const list=last.length>1 ? last : subjects;
+    const chosen=op===3?list[0]:op===4?(last.length>1?null:recents[1]):op===5?list[1]:op===6?last.at(-1):op===8?list[2]:null;
+    if(op===7)alternatives=last.length>1?last.slice(0,3):recents.slice(0,2).reverse();
+    else if(!chosen || (many && last.length===1))return null;
+    candidate=chosen;ordinal=true;
+    const left=tokens.slice(0,span.start),right=tokens.slice(span.end);
+    words=[...left,...(left.length && right.length>1?wordpiece(state.vocab,"it"):[]),...right];
+  } else if(last.length>1 && op===1 && gap>=1.2) {
+    // Multiple visible results may support mutually exclusive interpretations.
+    alternatives=last.slice(0,3);
+  } else if(many || !candidate)return null;
+  return {candidate,alternatives,words,ordinal};
+}
+// Estimate whether a submitted question opens a particular topic. Title overlap
+// is numerical supervision for the model, never a shortcut for answering a question.
+function makeOpening(bytes) {
+  const scale=new Float32Array(bytes.buffer,0,36);
+  const weights=new Int8Array(bytes.buffer,36*4,36*390);
+  const rest=new Float32Array(bytes.buffer,36*(4+390));
+  return (record,turn)=>{
+    const prior=state.turnVectors.get(turn.id);
+    if(!prior || !turn.question)return -Infinity;
+    const q=wordpiece(state.vocab,turn.question);
+    const n=wordpiece(state.vocab,record.title);
+    if(!q.length || !n.length)return -Infinity;
+    const x=q.filter(v=>!n.includes(v)).length;
+    const y=n.filter(v=>!q.includes(v)).length;
+    const counters=[1-x/q.length,1-y/n.length,Math.min(1,x/10),Math.min(1,y/10),Math.min(1,q.length/16),Math.min(1,n.length/14)];
+    let score=rest[72];
+    for(let i=0;i<36;i++){
+      let s=0,t=0;
+      for(let j=0;j<384;j++)s+=weights[390*i+j]*prior[j];
+      for(let j=0;j<6;j++)t+=weights[390*i+384+j]*counters[j];
+      score+=rest[36+i]*Math.tanh((s*.60+t*.87)*scale[i]+rest[i]);
+    }
+    return score;
+  };
+}
+
+// Read a typed answer only when the page is actually displaying a question
+// with two or three choices. The distribution includes "continue normally".
+function learnSelection(data,width){
+  const scale=new Float32Array(data.buffer,0,48);
+  const w=new Int8Array(data.buffer,192,384*48);
+  const params=new Float32Array(data.buffer,192+384*48);
+  return vector=>{
+    const h=new Float32Array(48);
+    for(let i=0;i<h.length;i++){
+      let q=0;
+      for(let j=0;j<384;j++)q+=vector[j]*w[384*i+j];
+      h[i]=Math.tanh(q*scale[i]+params[i]);
+    }
+    const logits=Array.from({length:width},(_,i)=>{
+      let z=params[288+i];
+      for(let j=0;j<h.length;j++)z+=h[j]*params[48+i*48+j];
+      return z;
+    });
+    const top=Math.max(...logits);
+    const probability=1/logits.reduce((n,x)=>n+Math.exp(x-top),0);
+    const index=logits.indexOf(top);
+    return Number.isFinite(probability) && probability>=.965 ? index : 0;
+  };
+}
+function positionReply(vector,count) {
+  const index=state.detail.reply(vector);
+  return index===4 ? count-1 : index<=count ? index-1 : -1;
+}
+async function readChoice(data) {
+  const {history,question,id}=data;
+  const prompt=history?.at(-1);
+  const options=prompt?.pending;
+  if(!state.detail || !state.chooseMode || !Array.isArray(options) || options.length<2 ||
+    options.length>3 || !prompt.question || typeof prompt.question!=="string")return;
+  const prior=history.slice(0,-1);
+  if(!options.every(key=>prior.some(row=>row.sources?.includes(key))))return;
+  const tokens=wordpiece(state.vocab,question);
+  if(tokens.length>12 || issue(question,tokens))return;
+  const row=pad(tokens,tokens.length+2);
+  const h=await encode(state.encoder,state.table,[row],tokens.length+2);
+  let position;
+  try {position=positionReply(pool(h.data,row,0),options.length);}
+  finally {h.dispose();}
+  if(position<0)return;
+  const key=options[position];
+  // Evaluate once more with the original submitted question. A selection
+  // never bypasses the reader, even if the earlier prompt is stale.
+  const answer=await ask({type:"ask",question:prompt.question,id,choice:key,
+      history:prior,priorIds:prior.at(-1)?.sources||[]});
+  if(answer.resolved===key)return {...answer,replyTo:prompt.question};
+}
+
+// The two inputs are encoded independently. Cache projected evidence only.
+// The query vector is temporary and disappears as soon as this request returns.
+function makeAlignment(bytes) {
+  let offset=0;
+  function layer(width,height,squash=true) {
+    const scale=new Float32Array(bytes.buffer,offset,height);offset+=4*height;
+    const w=new Int8Array(bytes.buffer,offset,width*height);offset+=width*height;
+    const bias=new Float32Array(bytes.buffer,offset,height);offset+=4*height;
+    const matrix=Float32Array.from(w,(v,i)=>v*scale[Math.floor(i/width)]);
+    return (x,start=0)=>{
+      const out=new Float32Array(height);
+      for(let i=0;i<height;i++){
+        let z=bias[i];
+        for(let k=0,t=i*width;k<width;k++,t++)z+=matrix[t]*x[start+k];
+        out[i]=squash?Math.tanh(z):z;
+      }
+      return out;
+    };
+  }
+  const d=128,toQ=layer(WIDTH,d),poolQ=layer(d*2,d),toD=layer(WIDTH,d),biasD=layer(d,1,false);
+  const memory=new WeakMap();
+  function makeQ(input,n) {
+    const joined=new Float32Array(2*d);joined.fill(-2,0,d);
+    for(let j=1;j<=n;j++) {
+      const h=toQ(input,j*WIDTH);
+      for(let i=0;i<d;i++){joined[i]=Math.max(joined[i],h[i]);joined[i+d]+=h[i]/n;}
+    }
+    return poolQ(joined);
+  }
+  async function calculate(tokens,run) {
+    const n=tokens.length+2;
+    const h=await encode(state.encoder,state.table,[pad(tokens,n)],n);
+    try{return run(h.data,tokens.length);}finally{h.dispose();}
+  }
+  async function score(tokens,record,prompt) {
+    const q=prompt || await calculate(tokens,makeQ);
+    if(!memory.has(record)) {
+      const body=wordpiece(state.vocab,record.text);
+      if(!body.length || body.length>=256)return null;
+      const rows=await calculate(body,(data,n)=>Array.from({length:n},(_,i)=>{
+        const key=toD(data,(i+1)*WIDTH);
+        return [key,biasD(key)[0]];
+      }));
+      memory.set(record,rows);
+    }
+    const rows=memory.get(record);
+    const amounts=rows.map(([key,bias])=>{
+      let s=0;
+      for(let i=0;i<d;i++)s+=q[i]*key[i];
+      return s*.46+bias;
+    });
+    const top=Math.max(...amounts);
+    const strength=top+.6*Math.log(amounts.reduce((z,s)=>z+Math.exp((s-top)/.6),0));
+    return Number.isFinite(strength)?{strength,at:amounts.indexOf(top)}:null;
+  }
+  return {makeQ,score};
+}
+
+async function assessDetail(words,doc,prompt) {
+    const raw=await support(words,doc);
+    if(!raw)return null;
+    const title=doc.title.replace(/ · CV$/,"");
+    const full=await support(words,{text:title+". "+doc.text});
+    if(!full)return null;
+  const joint=.62*raw.evidence+.38*full.evidence;
+  const independent=await state.detail.alignment.score(words,doc,prompt);
+  if(!independent)return null;
+  const {strength,at}=independent;
+  // A short span found by both readers is preferable to a broad match.
+  const agrees=at>=raw.start && at<=raw.end && raw.end-raw.start<8;
+  const score=.61*joint+.39*strength+(agrees ? .35 : 0);
+  // Check alignment in document coordinates, independently of the title.
+  const offset=wordpiece(state.vocab,title+". ").length;
+  const stable=agrees && raw.start+offset===full.start && raw.end+offset===full.end;
+  return {raw,full,joint,strength,agrees,stable,score};
+}
+const enough=(a,limit)=>!!a && a.score>=limit &&
+  (a.raw.gap>=0 || a.strength>=2.4 || (a.agrees && a.strength>1.5));
+
+// A bare "and the other one?" can carry a predicate across subjects.
+// Re-read the old question, remove its old reference, and evaluate it
+// against a different earlier record. Never transfer the old answer.
+async function replayDetail(previous,vector,tokens) {
+  if(tokens.length>18 || previous.length<3)return;
+  const last=previous.at(-1);
+  const prior=last.resolved || last.unverified;
+  if(!prior || last.pending || last.sources.length>1 || last.resolved && last.sources[0]!==prior)return;
+  const turns=previous.slice(-WINDOW);
+  const past=turns.slice(0,-1);
+  if (past.some(x=>x.sources.length>1))return;
+  const mentioned=past.flatMap(x=>x.sources);
+  const order=Array.from(new Set(mentioned));
+  if(order.length<2 || !order.includes(prior))return;
+  const which=state.detail.repeat(vector);
+  if(!which)return;
+  const origin=last.taskId===undefined ? last : turns.find(x=>x.id===last.taskId);
+  if(!origin?.question || !Number.isSafeInteger(origin.id))return;
+  const key=which===5?mentioned.slice().reverse().find(k=>k!==prior)
+    :which===4?order.at(-1):order[which-1];
+  const anchor=state.docs.find(d=>d.id===key);
+  if(!anchor)return;
+  const old=wordpiece(state.vocab,origin.question);
+  if (issue(origin.question,old))return;
+  const row=pad(old,old.length+2);
+  const h=await encode(state.encoder,state.table,[row],old.length+2);
+  let cue;
+  try {cue=inferLink(h.data,pool(h.data,row,0),old);}
+  finally {h.dispose();}
+  if(!cue || cue.op===0 || cue.op===2)return;
+  const plan=referencePlan(turns.slice(0,turns.indexOf(origin)).filter(t=>!t.pending),cue,old);
+  if(!plan || plan.words.length<2)return;
+  const value=await assessDetail(plan.words,anchor);
+  if(!value)return;
+  return enough(value,1.1) ? {selected:anchor,taskId:origin.id} : {unverified:true,anchor,taskId:origin.id};
+}
+// Resolve the referent and check the requested detail separately.
+// Never interpolate a number or use the reconstructed question as answer text.
+async function readThread({previous,signal,tokens,vector,sources,rankings,question,id,selected,choice}) {
+  if(!selected && !choice) {
+    const repeat=await replayDetail(previous,vector,tokens);
+    if(repeat)return repeat;
+  }
+  let plan=referencePlan(previous,signal,tokens);
+  if(!plan)return;
+  let {candidate:anchor,alternatives,ordinal,words}=plan;
+  const current=sources[0];
+  const latest=previous.at(-1)?.sources || [];
+  // Comparisons can be subsets of a longer list. Preserve a selection from
+  // outside this subset rather than treating the subset as the complete list.
+  if(latest.length>1 && current && !latest.includes(current.id))return;
+  if(!ordinal && latest.length>1 && current)return;
+  const check=doc=>assessDetail(words,doc,words===tokens?signal.aligned:null);
+  if(alternatives.length) {
+    if(selected || alternatives.length<2)return;
+    const enabled=[];
+    for (const record of alternatives){
+      const evidence=await check(record);
+      if(enough(evidence,ordinal ? .78 : 1.68) && (ordinal || evidence.strength>1.2 && evidence.joint>1.4))enabled.push(record);
+    }
+    if(enabled.length>1) {
+      if(choice && enabled.some(d=>d.id===choice))return {selected:enabled.find(d=>d.id===choice)};
+      return {clarify:enabled.map(d=>({id:d.id,title:d.title.replace(/ · CV$/,"")}))};
+    }
+    if(signal.op===7 && ordinal) {
+      if(current && (signal.gap<2.35 || !enabled.length || enabled[0]!==current))return;
+      if(enabled.length===1)return {selected:enabled[0]};
+      return {unverified:true};
+    }
+    return;
+  }
+  if(!anchor || (selected && !ordinal))return;
+  if(ordinal) {
+    if(selected && selected!==anchor)return;
+    const value=await check(anchor);
+    if(!value)return;
+    if(enough(value,.68))return {selected:anchor};
+    if(!selected && current!==anchor && signal.span.lead>1.85)return {unverified:true,anchor};
+    return;
+  }
+  if(selected)return;
+  const {focus,cosine,joined}=state.detail.focus(signal,vector,tokens,anchor,current,rankings);
+  // Separate entries in the same source collection can still be
+  // evidence from the same project. Compare host and collection path.
+  const sharedCollection=()=>{
+    if(!anchor?.url || !current?.url)return false;
+    try {
+      const a=new URL(anchor.url),b=new URL(current.url);
+      const folder=new URL(".",a);
+      return folder.pathname.split("/").filter(Boolean).length>=3 && folder.href===new URL(".",b).href;
+    } catch {return false;}
+  };
+  // Broad sections may refer to multiple distinct projects. Give a
+  // common address less weight as the number of documents on it grows.
+  const popularity=joined?state.docs.reduce((n,d)=>n+Number(d.url===anchor.url),0):0;
+  const related=joined ? cosine+.15/Math.max(1,Math.sqrt(popularity))>.57 : sharedCollection();
+  const specific=signal.op===1 || signal.op===6;
+  const turn=previous.at(-1);
+  if(!turn?.question && !current)return;
+  const explicit=state.detail.opening(anchor,turn.unverified ? previous.at(-2) : turn);
+  const shortBranch=signal.op===2 && signal.gap<1.6 && focus> -2.6;
+  const openQuestion=signal.op===0 && signal.gap<.8 && previous.length===1;
+  if(sources.length>1 && !(previous.length===1 && (openQuestion || specific && signal.gap>=1.05)))return;
+  const established=(turn.resolved===anchor.id || turn.unverified===anchor.id) && signal.op===1 && signal.gap>2 && focus>1;
+  const local=established || explicit>=Math.log(19) && (specific || shortBranch || openQuestion);
+  // A strong retrieval after a weak reference may be an explicit topic switch.
+  if(current && current!==anchor && previous.length>1 && signal.gap<1.4 &&
+     rankings.confidence>.93 && cosine<.5 && focus<2)return;
+
+  // Two measurements can use the same terminology. A high-confidence
+  // lookup on those words alone can select a different experiment. Only
+  // keep the last subject if the reference is clear and all three views
+  // agree on a short span that outscores the competing passage.
+  const linked=specific && signal.gap>3 && focus>3 && sources.length===1;
+  let value;
+  if(linked && current!==anchor && turn.sources?.[0]===anchor.id) {
+    value=await check(anchor);
+    if(value?.stable && value.joint>3 && value.strength>0 && value.raw.gap>0) {
+      const rival=await check(current);
+      if(rival && value.score>rival.score+1.6)return {selected:anchor};
+    }
+  }
+
+  // A precise continuation can belong in a neighbouring source.
+  // The existing dialogue model can already retrieve those directly.
+  // A resolved reference is as useful as a name. A later refusal can
+  // keep that reference for one turn if the continuation is confident.
+  if(!established && current && current!==anchor && explicit< -3 &&
+     (related && (rankings.confidence>.98 || (cosine>.53 && focus<5)) ||
+      (rankings.confidence>.975 && focus<5)))return;
+  // On very clear openers, an uncertain branch or new-topic prediction
+  // may be a question about a missing detail in that very same record.
+  const conflict=current && current!==anchor && !!turn.question && (specific || shortBranch || openQuestion);
+  const tentative=explicit>=3.1 && !selected;
+  if(!Number.isFinite(focus)||!local && !tentative && !conflict && (focus< -1.25 || signal.op===2 || signal.op===0 && current))return;
+  value??=await check(anchor);
+  if(!value)return;
+  if(current!==anchor && sources.length>1) {
+    if(enough(value,3.15))return {selected:anchor};
+    if(openQuestion && value.joint< -1.7 && value.strength<0)return {unverified:true,anchor};
+    return;
+  }
+  const bound=async()=>{
+    const title=anchor.title.replace(/ · CV$/,"");
+    const hint="About "+title+". "+question;
+    if(issue(hint,wordpiece(state.vocab,hint)))return;
+    return (await ask({id,question:hint,type:"preview",quiet:true})).supporting;
+  };
+  if(current===anchor) {
+    if(explicit>3.1 && (value.score<.45 && value.raw.gap< -1.2 ||
+        value.score<.55 && Math.min(value.strength,value.joint)< -1.7)) {
+      // A low answerability score may veto an otherwise precise selection.
+      // Keep a single, strongly linked result only if the token comparison
+      // and both passage readings locate the same short span. Check that
+      // an independent lookup with the subject supplied still agrees.
+      if(linked && signal.op===1 && value.stable && value.strength>0) {
+        const ids=await bound();
+        if(ids?.length===1 && ids[0]===anchor.id)return {selected:anchor};
+      }
+      return {unverified:true,anchor};
+    }
+    if(focus>=0)return {selected:anchor};
+    return;
+  }
+  // A focused question following a clear introduction can remain within
+  // the current record even when an unrelated source contains a similar fact.
+  if(local && current) {
+    if(enough(value,1.52) && value.strength> -3.5 && (value.joint>1 || value.raw.gap>1 || value.score>3.2))return {selected:anchor};
+    if(signal.gap>3 && value.agrees && value.strength>2 && value.score>.72)return {selected:anchor};
+    if(signal.gap<1.2 && focus<2.2 && previous.length>1) {
+      const rival=await check(current);
+      if(enough(rival,2.3) && value.score<.6)return;
+    }
+    if(!related || focus>=2.2 || signal.gap>2.2) return {unverified:true,anchor};
+    if(related && !openQuestion && signal.gap>.55 && value.score< -2 &&
+       value.strength> -1 && value.raw.gap< -3)return {unverified:true,anchor};
+  }
+  if(!current) {
+    if(tentative && enough(value,2.5) && signal.op<=6)return {selected:anchor};
+    if(specific && value.agrees && value.strength>2.7 && focus>=2.4 && value.score>.85)return {selected:anchor};
+    if(enough(value,1.52) && (focus>=-.3 && specific || local))return {selected:anchor};
+    if(enough(value,1.05) && signal.op<7 && value.strength> -1.25) {
+      const ids=await bound();
+      if(ids?.length===1 && ids[0]===anchor.id && (focus>1.7 || value.score>=2.1))return {selected:anchor};
+    }
+    if(focus>=1.5)return {unverified:true,anchor};
+    return;
+  }
+  if(previous.length===1 && specific && !related && focus>1.6 && value.score< -2.7 && value.strength< -1.2)return {unverified:true,anchor};
+  if(!conflict) {
+    if(tentative && enough(value,4.5) && (await bound())?.[0]===anchor.id)return {selected:anchor};
+    return;
+  }
+  // The name of the experiment is often absent from a natural first
+  // question. Compare what the two sources actually support. Related
+  // chapters frequently contain the intended next step or explanation.
+  const direct=signal.op===1 || signal.op===6 && signal.gap<1.8;
+  if(enough(value,1.6) && focus> -2.5 && (direct || shortBranch)) {
+    const rival=await check(current);
+    if(!rival)return;
+    const margin=value.score-rival.score;
+    if(!related && (direct || margin>0) && (margin>-.9 || value.score>4))return {selected:anchor};
+    if(related && direct && (margin>=1 || (value.score>=4 && margin> -1.5 && focus>0)))return {selected:anchor};
+    const names=await bound();
+    if(names?.length===1 && names[0]===anchor.id && (direct && focus>1 && margin> -1.6 || margin>1.4 && previous.length===1))return {selected:anchor};
+  }
+  if(!related && (specific || shortBranch) && (value.score< -1.35 || focus>4.5 && value.score<.75) && value.raw.gap<0) {
+    // Evidence in a different experiment cannot supply a missing quantity.
+    // Long topical jumps need an independent link from the conversation.
+    if(focus>2.9 && (cosine<.44 || explicit>-.8) && (previous.length===1 || explicit> -2.6) || focus>1.2 && cosine<.26 && previous.length===1)
+      return {unverified:true,anchor};
+  }
+
+}
+
+async function ask({id,question,priorIds=[],history=[],type,quiet=false,choice}) {
+  let recovered=false,signal,rankings,clarify,unverified,resolved,taskId;
   const start = performance.now();
   const {vocab,table,docs,encoder,inputs}=state;
   let primary, action, inputIssue, suggestion, ordered=false;
   const finish = (answer, sources = [], passes = 0) => ({
-    id, answer, sources, passes, primary, action, inputIssue, suggestion, ordered, corpusSize: docs.length, latencyMs: Math.round(performance.now() - start),
+    id, answer, sources, passes, primary, action, inputIssue, recovered, clarify, unverified, resolved, taskId, suggestion, ordered, corpusSize: docs.length, latencyMs: Math.round(performance.now() - start),
   });
   const tokens = wordpiece(vocab, question);
   inputIssue=issue(question,tokens);
   if (inputIssue) return finish(inputIssue);
   const length = tokens.length + 2;
   const row = pad(tokens, length);
-  post("progress", { id, stage: "encoding", text: "Reading your question" });
+  if (!quiet) post("progress", { id, stage: "encoding", text: "Reading your question" });
   const qh = await encode(encoder, table, [row], length);
   const vector=pool(qh.data,row,0);
   const previous=history.length?history:priorIds.length?[{sources:priorIds}]:[];
-  post("progress", {id,stage:"reasoning",text:previous.length?"Following the discussion":"Comparing sources"});
-  let sources,selected,passes=0;
+  if (!quiet) post("progress", {id,stage:"reasoning",text:previous.length?"Following the discussion":"Comparing sources"});
+  let sources,selected,passes=0,affinity=Infinity;
   try {
     if (type==="ask") await recover(previous);
-    const {first,second,item}=await discuss(vector,previous,qh);
+    const {first,second,item,rank,stats}=await discuss(vector,previous,qh);
+    rankings=stats;
+    if(type==="ask" && state.detail && state.chooseMode) {
+      try { signal=inferLink(qh.data,vector,tokens);signal.aligned=state.detail.alignment.makeQ(qh.data,tokens.length); } catch { /* retain baseline */ }
+    }
+    affinity=rank;
     sources=first;
     // An empty selection is a learned refusal. Only a deliberate deferral
     // calls the token-level reader, which reuses a block for four passes.
@@ -766,6 +1386,32 @@ async function ask({id,question,priorIds=[],history=[],type}) {
     action=request;
     sources=[];
   }
+  if (signal && state.detail && !ordered && !action) {
+    try {
+      if ((!previous.length || !previous.some(t=>t.sources?.length)) &&
+          signal.op===7 && signal.gap>3 && signal.span?.lead>2.4) {
+        suggestion=undefined;
+        return finish("Which project or result do you mean? Name it so I can check the right source.",[],passes);
+      }
+      const outcome=await readThread({previous,signal,tokens,vector,sources,rankings,question,id,selected,choice});
+      taskId=outcome?.taskId;
+      if(outcome?.clarify) {
+        clarify=outcome.clarify;suggestion=undefined;
+        return finish("Which one did you mean?",[],passes);
+      }
+      if(outcome?.unverified){
+        unverified=outcome.anchor?.id;
+        return finish("I couldn’t find enough evidence in Rohit’s public profile to answer that.",[],passes);
+      }
+      if(outcome?.selected){
+        recovered=sources[0]!==outcome.selected || sources.length!==1;
+        resolved=outcome.selected.id;
+        sources=[outcome.selected];
+        suggestion=undefined;
+      }
+    } catch(err) { /* Use the planner’s original sources if the extra reader fails. */ }
+  }
+
   // Choose the most relevant *cited* passage for a companion visual.
   // Never expose query embeddings to the page or update weights from a draft.
   if (follow || ordered) primary=sources[0].id;
@@ -788,7 +1434,7 @@ async function ask({id,question,priorIds=[],history=[],type}) {
     const key={plain:"text",why:"why",example:"example"}[mode];
     const sentence=doc.plain?.[key];
     if (sentence) cited.push({...doc,sentence,mode,excerpt:undefined});
-    else if (follow) cited.push({...doc,sentence:doc.text,mode:"source",excerpt:undefined});
+    else if (follow || resolved) cited.push({...doc,sentence:doc.text,mode:"source",excerpt:undefined});
     else cited.push(await realize(doc,cited.at(-1)));
   }
   return finish(cited.map(s => s.sentence).join(" "), cited, passes);
@@ -798,7 +1444,11 @@ async function handle(data) {
   try {
     if (data.type === "load") await load(data.catalog,data.fingerprints,data.revision);
     if (data.type==="forget") state?.turnVectors.clear();
-    if (data.type === "ask" || data.type === "preview") post("answered", await ask(data));
+    let reply;
+    if(data.type==="ask" && data.history?.at(-1)?.pending) {
+      try { reply=await readChoice(data); } catch { /* use regular dialogue if unavailable */ }
+    }
+    if (data.type === "ask" || data.type === "preview") post("answered", reply || await ask(data));
   } catch (error) {
     post("error", { id: data.id, error: String(error.message || error) });
   }

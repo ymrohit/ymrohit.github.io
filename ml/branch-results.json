@@ -1,0 +1,1524 @@
+{
+  "files": {
+    "/first-reader.js": "def751a6df8b2ec17fda8ba1e919116254c75f6fd85bece445f81fe2b79f037e",
+    "/profile-worker.js": "28a79563d127aef2a0f8616f656cefe0ac495a7322c8deb3d06d70d6db5e95c8",
+    "/spelling.js": "b40547e5054108ba095f164269bbb8e75ac859bab12b1244495d1dd1d3f22f6b",
+    "/v3/dialogue.onnx": "535af1e4ca727e12fbf82a454a34bd0068b3f16a366d07add2df6f0506666539",
+    "/v3/encoder.onnx": "7c76d46fe0c1114f17d33169f4011fa209290ce15a447d3e41e1422d0add99d9",
+    "/v3/evidence.json": "f5ba653249ab0a122dfeb7467d38364a7194e86c6cfccef9fe901dbc770b9dfc",
+    "/v3/first.bin": "d058e5b81604f0e950f4aaa844ba369e12a2e4e2c00daafb72eae090315846d9",
+    "/v3/letters.bin": "d573f1f773da8e5f388ae72f34a1eb4a6ce8c9f99e8347c007844d6a5fd938c5",
+    "/v3/memory.bin": "8d9c5fb9d679724ddc8fd9e409796a2f6e8d6d60c071bd6723f3c9fa80d8c0a0",
+    "/v3/planner.onnx": "e2fd2de1af16839aabf47dcd231b07a920c2192a414d722c21504b1a9336d241",
+    "/v3/positions.onnx": "ca7eb2d4f77ceb785d1fcdb6520469b1c9901dacf62c1b3972a80e12d73c9e26",
+    "/v3/reader.bin": "5470325578867bd9cc3d9c2aa730ffe357e7615e918fff5a06603a72d7ac177b",
+    "/v3/related.onnx": "09ed1adf1d3ed810bd4d91b446d8215232e457fa7fa2239c28d5d23289b89ae8",
+    "/v3/requests.bin": "64d65bcb7fddc8866e1a072c09b2cac840a979f70849820dee83369c41ef570f",
+    "/v3/spelling.json": "f87b3e53aec2881e9101ab5e09e9da3f55bb59c57a98f42ea845558c68c25482",
+    "/v3/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "/v3/words.bin": "fd6a15611141138889e3a3c4fd04352d6b8eb4a6592517cfcebdc1fdd37b3c64",
+    "/v3/writer.json": "84a70c512037eba62bf37995f42f5ac1f8aaba6ce566b1145e528f48d72f2cc0",
+    "/v3/writer.onnx": "66f79611e4d60bc9c0a9c3dcc7bdfedba216a2351711755ebb182297776cebb8",
+    "/vendor/onnxruntime/ort-wasm-simd-threaded.mjs": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
+    "/vendor/onnxruntime/ort-wasm-simd-threaded.wasm": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+    "/vendor/onnxruntime/ort.wasm.min.mjs": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265"
+  },
+  "casesSha256": "303b547037e27ffc15021521de92353fca558b9a13e570bb0d4bd7d4c553089b",
+  "counts": {
+    "earlier": 17,
+    "latest": 18,
+    "carry": 9,
+    "switch": 17,
+    "ask": 16,
+    "switchPending": 18,
+    "button0": 16,
+    "button1": 16,
+    "typed0": 16,
+    "typed1": 16,
+    "n": 24
+  },
+  "rows": [
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "latest": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "carry": {
+        "sources": [
+          "anthology"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "switch": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "ask": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "switchPending": {
+        "sources": [
+          "mapping"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "lead"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "carry": {
+        "sources": [
+          "lead"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "switch": {
+        "sources": [
+          "agents"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [],
+        "choices": [
+          "lead",
+          "community"
+        ],
+        "hit": true
+      },
+      "switchPending": {
+        "sources": [
+          "agents"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button0": {
+        "sources": [
+          "lead"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed0": {
+        "sources": [
+          "lead"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button1": {
+        "sources": [
+          "community"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed1": {
+        "sources": [
+          "community"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "deployment"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [
+          "agents"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [
+          "deployment"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "switch": {
+        "sources": [
+          "docathon"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [],
+        "choices": [
+          "deployment",
+          "agents"
+        ],
+        "hit": true
+      },
+      "switchPending": {
+        "sources": [
+          "docathon"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button0": {
+        "sources": [
+          "deployment"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed0": {
+        "sources": [
+          "deployment"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button1": {
+        "sources": [
+          "agents"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed1": {
+        "sources": [
+          "agents"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "latest": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "carry": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "switch": {
+        "sources": [
+          "education"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "switchPending": {
+        "sources": [
+          "education"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "ollama"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [
+          "video"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [
+          "ollama"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "switch": {
+        "sources": [
+          "inkling"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [],
+        "choices": [
+          "ollama",
+          "video"
+        ],
+        "hit": true
+      },
+      "switchPending": {
+        "sources": [
+          "inkling"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button0": {
+        "sources": [
+          "ollama"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed0": {
+        "sources": [
+          "ollama"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button1": {
+        "sources": [
+          "video"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed1": {
+        "sources": [
+          "video"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "inkling"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [
+          "gpt"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "switch": {
+        "sources": [
+          "video"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [],
+        "choices": [
+          "inkling",
+          "gpt"
+        ],
+        "hit": true
+      },
+      "switchPending": {
+        "sources": [
+          "video"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button0": {
+        "sources": [
+          "inkling"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed0": {
+        "sources": [
+          "inkling"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button1": {
+        "sources": [
+          "gpt"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed1": {
+        "sources": [
+          "gpt"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "sample"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [
+          "allocation"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [
+          "sample"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "switch": {
+        "sources": [
+          "researcher"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [],
+        "choices": [
+          "sample",
+          "allocation"
+        ],
+        "hit": true
+      },
+      "switchPending": {
+        "sources": [
+          "researcher"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button0": {
+        "sources": [
+          "sample"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed0": {
+        "sources": [
+          "sample"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button1": {
+        "sources": [
+          "allocation"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed1": {
+        "sources": [
+          "allocation"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "latest": {
+        "sources": [
+          "mistral"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "switch": {
+        "sources": [
+          "career"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [
+          "speed"
+        ],
+        "choices": [],
+        "hit": false
+      },
+      "switchPending": {
+        "sources": [
+          "career"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "noise"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "carry": {
+        "sources": [
+          "video"
+        ],
+        "choices": [],
+        "hit": false
+      },
+      "switch": {
+        "sources": [
+          "autogpt"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [],
+        "choices": [
+          "noise",
+          "hfnoise"
+        ],
+        "hit": true
+      },
+      "switchPending": {
+        "sources": [
+          "autogpt"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button0": {
+        "sources": [
+          "noise"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed0": {
+        "sources": [
+          "noise"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button1": {
+        "sources": [
+          "hfnoise"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed1": {
+        "sources": [
+          "hfnoise"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "meta"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [
+          "qwen"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [
+          "meta"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "switch": {
+        "sources": [
+          "lead"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [],
+        "choices": [
+          "meta",
+          "qwen"
+        ],
+        "hit": true
+      },
+      "switchPending": {
+        "sources": [
+          "lead"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button0": {
+        "sources": [
+          "meta"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed0": {
+        "sources": [
+          "meta"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button1": {
+        "sources": [
+          "qwen"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed1": {
+        "sources": [
+          "qwen"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "small"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [
+          "mapping"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "switch": {
+        "sources": [
+          "pass"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [
+          "mapping"
+        ],
+        "choices": [],
+        "hit": false
+      },
+      "switchPending": {
+        "sources": [
+          "pass"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "latest": {
+        "sources": [
+          "photo"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [
+          "photo"
+        ],
+        "choices": [],
+        "hit": false
+      },
+      "switch": {
+        "sources": [
+          "neurips"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [],
+        "choices": [
+          "pass",
+          "photo"
+        ],
+        "hit": true
+      },
+      "switchPending": {
+        "sources": [
+          "neurips"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button0": {
+        "sources": [
+          "pass"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed0": {
+        "sources": [
+          "pass"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button1": {
+        "sources": [
+          "photo"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed1": {
+        "sources": [
+          "photo"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "career"
+        ],
+        "choices": [],
+        "hit": false
+      },
+      "latest": {
+        "sources": [
+          "researcher"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "switch": {
+        "sources": [
+          "packages"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [],
+        "choices": [
+          "lead",
+          "researcher"
+        ],
+        "hit": true
+      },
+      "switchPending": {
+        "sources": [
+          "packages"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button0": {
+        "sources": [
+          "lead"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed0": {
+        "sources": [
+          "lead"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button1": {
+        "sources": [
+          "researcher"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed1": {
+        "sources": [
+          "researcher"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "latest": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "carry": {
+        "sources": [
+          "exec"
+        ],
+        "choices": [],
+        "hit": false
+      },
+      "switch": {
+        "sources": [
+          "career"
+        ],
+        "choices": [],
+        "hit": false
+      },
+      "ask": {
+        "sources": [
+          "api"
+        ],
+        "choices": [],
+        "hit": false
+      },
+      "switchPending": {
+        "sources": [
+          "career"
+        ],
+        "choices": [],
+        "hit": false
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "pet"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [
+          "weather"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "switch": {
+        "sources": [
+          "docathon"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [
+          "pet"
+        ],
+        "choices": [],
+        "hit": false
+      },
+      "switchPending": {
+        "sources": [
+          "docathon"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "eeg"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [
+          "mapping"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [
+          "eeg"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "switch": {
+        "sources": [
+          "deployment"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [],
+        "choices": [
+          "eeg",
+          "mapping"
+        ],
+        "hit": true
+      },
+      "switchPending": {
+        "sources": [
+          "deployment"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button0": {
+        "sources": [
+          "eeg"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed0": {
+        "sources": [
+          "eeg"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button1": {
+        "sources": [
+          "mapping"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed1": {
+        "sources": [
+          "mapping"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "reporting"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [
+          "controls"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "switch": {
+        "sources": [
+          "anthology"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [],
+        "choices": [
+          "reporting",
+          "controls"
+        ],
+        "hit": true
+      },
+      "switchPending": {
+        "sources": [
+          "anthology"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button0": {
+        "sources": [
+          "reporting"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed0": {
+        "sources": [
+          "reporting"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button1": {
+        "sources": [
+          "controls"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed1": {
+        "sources": [
+          "controls"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "allocation"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [
+          "inkshort"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [
+          "inkshort"
+        ],
+        "choices": [],
+        "hit": false
+      },
+      "switch": {
+        "sources": [
+          "reporting"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [],
+        "choices": [
+          "allocation",
+          "inkshort"
+        ],
+        "hit": true
+      },
+      "switchPending": {
+        "sources": [
+          "reporting"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button0": {
+        "sources": [
+          "allocation"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed0": {
+        "sources": [
+          "allocation"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button1": {
+        "sources": [
+          "inkshort"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed1": {
+        "sources": [
+          "inkshort"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "inkshort"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "carry": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "switch": {
+        "sources": [
+          "pet",
+          "docathon"
+        ],
+        "choices": [],
+        "hit": false
+      },
+      "ask": {
+        "sources": [],
+        "choices": [
+          "inkshort",
+          "parity"
+        ],
+        "hit": true
+      },
+      "switchPending": {
+        "sources": [
+          "pet",
+          "docathon"
+        ],
+        "choices": [],
+        "hit": false
+      },
+      "button0": {
+        "sources": [
+          "inkshort"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed0": {
+        "sources": [
+          "inkshort"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button1": {
+        "sources": [
+          "parity"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed1": {
+        "sources": [
+          "parity"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "meta"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [
+          "gemmatok"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [
+          "gemmatok"
+        ],
+        "choices": [],
+        "hit": false
+      },
+      "switch": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "ask": {
+        "sources": [],
+        "choices": [
+          "meta",
+          "gemmatok"
+        ],
+        "hit": true
+      },
+      "switchPending": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "button0": {
+        "sources": [
+          "meta"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed0": {
+        "sources": [
+          "meta"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button1": {
+        "sources": [
+          "gemmatok"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed1": {
+        "sources": [
+          "gemmatok"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "ministral"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [
+          "noise"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [
+          "ministral"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "switch": {
+        "sources": [
+          "eeg"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "ask": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "switchPending": {
+        "sources": [
+          "eeg"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "latest": {
+        "sources": [
+          "parity"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "switch": {
+        "sources": [
+          "boundary"
+        ],
+        "choices": [],
+        "hit": false
+      },
+      "ask": {
+        "sources": [
+          "parity"
+        ],
+        "choices": [],
+        "hit": false
+      },
+      "switchPending": {
+        "sources": [
+          "boundary"
+        ],
+        "choices": [],
+        "hit": false
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "controls"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [
+          "selfdistill"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [
+          "controls"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "switch": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "ask": {
+        "sources": [],
+        "choices": [
+          "controls",
+          "selfdistill"
+        ],
+        "hit": true
+      },
+      "switchPending": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "button0": {
+        "sources": [
+          "controls"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed0": {
+        "sources": [
+          "controls"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button1": {
+        "sources": [
+          "selfdistill"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed1": {
+        "sources": [
+          "selfdistill"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    },
+    {
+      "opened": true,
+      "earlier": {
+        "sources": [
+          "crucible"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "latest": {
+        "sources": [
+          "grid"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "carry": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "switch": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "ask": {
+        "sources": [],
+        "choices": [
+          "crucible",
+          "grid"
+        ],
+        "hit": true
+      },
+      "switchPending": {
+        "sources": [],
+        "choices": [],
+        "hit": false
+      },
+      "button0": {
+        "sources": [
+          "crucible"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed0": {
+        "sources": [
+          "crucible"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "button1": {
+        "sources": [
+          "grid"
+        ],
+        "choices": [],
+        "hit": true
+      },
+      "typed1": {
+        "sources": [
+          "grid"
+        ],
+        "choices": [],
+        "hit": true
+      }
+    }
+  ]
+}

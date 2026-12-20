@@ -176,8 +176,14 @@ export function PlainEvidence({source}) {
   </article>;
 }
 
-function NextStep({result,onEdit,onPrevious,onResults,canRevisit}) {
+function NextStep({result,onEdit,onPrevious,onResults,canRevisit,priorTitle,onResolve}) {
   const {action,suggestion}=result;
+  if (result.clarify?.length>1) return <div className="next-step choose-source" role="group" aria-label="Choose an earlier result">
+    <p>{result.answer}</p>
+    {result.clarify.map((record,i)=><button type="button" key={record.id} onClick={()=>onResolve(record.id)}>
+      <span className="mark">{ordinal(i)}</span><span>{record.title}</span><ArrowRightIcon size={18}/>
+    </button>)}
+  </div>;
   const guide={
     start:onResults ? "Start with three results from my day job, open-source work and AI research." : "Start with my work or open my CV.",
     cv:"My CV covers four roles, engineering projects, research, open-source contributions and both degrees.",
@@ -186,7 +192,8 @@ function NextStep({result,onEdit,onPrevious,onResults,canRevisit}) {
     reset:"Use Clear context to remove recent questions and answers from this tab."
   };
   return <div className="next-step">
-    <p>{canRevisit ? "I couldn’t match that follow-up confidently. Try including the project or role by name." : guide[action] || result.answer}</p>
+    <p>{priorTitle ? <>I couldn’t verify that detail in <strong>{priorTitle}</strong>. Try another question or name a different project.</> :
+      canRevisit ? "I couldn’t match that follow-up confidently. Try including the project or role by name." : guide[action] || result.answer}</p>
     {suggestion && !guide[action] && <button className="try-spelling" onClick={()=>onEdit(suggestion)}>
       Edit this wording <span>{suggestion}</span></button>}
     {!canRevisit && <div className="links">
@@ -203,7 +210,7 @@ function NextStep({result,onEdit,onPrevious,onResults,canRevisit}) {
 }
 
 const labels={plain:"In plain English",why:"Why it matters",example:"An example"};
-export function Answer({result,onClear,focus,onFocus,inline,visit,view,figure,onOpen,onEdit,onDepth,onResults,onPrevious,canRevisit}) {
+export function Answer({result,onClear,focus,onFocus,inline,visit,view,figure,onOpen,onEdit,onDepth,onResults,onPrevious,canRevisit,priorTitle,onResolve}) {
   const [shown,show]=useState({});
   const grouped = result.sources?.length > 1;
   const shared=inline && commonScale(result.sources || []);
@@ -223,7 +230,9 @@ export function Answer({result,onClear,focus,onFocus,inline,visit,view,figure,on
         onFocus={()=>onFocus(source.id)} onBlur={()=>onFocus(null)}>
         {grouped ? <h2><button className="open-result" onClick={()=>onOpen(source)}>
           <span className="ordinal">{ordinal(i)}</span>{source.facet || source.title}<ArrowRightIcon size={16}/>
-        </button></h2> : <h2 className="sr-only">{source.facet || source.title}</h2>}
+        </button></h2> : result.resolved ?
+          <h2 className="source-topic">{source.title.replace(/ · CV$/,"")}</h2> :
+          <h2 className="sr-only">{source.facet || source.title}</h2>}
         {reading && <small className="simpler-label">{reading}</small>}
         {(result.action==="proof" || result.inherited==="proof") && <small className="simpler-label">
           {source.url.startsWith("#") ? "From my CV · self-reported" : "From the published source"}</small>}
@@ -262,9 +271,10 @@ export function Answer({result,onClear,focus,onFocus,inline,visit,view,figure,on
         </div>
         {fold && <div id={"figure-"+i} hidden={!expanded}>{plot}</div>}
       </section>;
-    }) : <NextStep result={result} canRevisit={canRevisit} onEdit={onEdit} onPrevious={onPrevious} onResults={onResults}/>}
+    }) : <NextStep result={result} priorTitle={priorTitle} onResolve={onResolve} canRevisit={canRevisit} onEdit={onEdit} onPrevious={onPrevious} onResults={onResults}/>}
     <div className="answer-footer">
-      {canRevisit ? <>
+      {result.clarify?.length ? <button type="button" onClick={()=>onEdit(result.question)}>Edit question</button> :
+      canRevisit ? <>
         <button type="button" onClick={()=>onEdit(result.question)}>Edit question</button>
         <a href={"mailto:"+profile.email}>Ask Rohit <ArrowUpRightIcon size={14}/></a>
       </> : result.sources?.length || result.action==="experience" ? <small>Based on my public work and CV</small> :

@@ -1,0 +1,545 @@
+{
+  "worker": "28a79563d127aef2a0f8616f656cefe0ac495a7322c8deb3d06d70d6db5e95c8",
+  "reader": "5470325578867bd9cc3d9c2aa730ffe357e7615e918fff5a06603a72d7ac177b",
+  "evidence": "f5ba653249ab0a122dfeb7467d38364a7194e86c6cfccef9fe901dbc770b9dfc",
+  "method": "One local edit per copy. The previous subject is supplied directly. Each measurement rebuilds the evidence vectors. Only record identifiers and outcome flags are published.",
+  "changed": [
+    {
+      "record": "lead",
+      "before": true,
+      "after": false,
+      "stale": false
+    },
+    {
+      "record": "community",
+      "before": false,
+      "after": false,
+      "stale": false
+    },
+    {
+      "record": "delivery",
+      "before": false,
+      "after": false,
+      "stale": false
+    },
+    {
+      "record": "agents",
+      "before": false,
+      "after": false,
+      "stale": false
+    },
+    {
+      "record": "inkling",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "gpt",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "inkling",
+      "before": false,
+      "after": false,
+      "stale": false
+    },
+    {
+      "record": "sample",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "kernelset",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "parity",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "nemotron",
+      "before": false,
+      "after": false,
+      "stale": false
+    },
+    {
+      "record": "mistral",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "noise",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "hfnoise",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "hfnoise",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "batching",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "meta",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "ministral",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "mapping",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "photo",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "limits",
+      "before": false,
+      "after": false,
+      "stale": false
+    },
+    {
+      "record": "eeg",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "mapping",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "mapping",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "reporting",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "controls",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "allocation",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "inkshort",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "gpt",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "inkshort",
+      "before": false,
+      "after": false,
+      "stale": false
+    },
+    {
+      "record": "parity",
+      "before": false,
+      "after": false,
+      "stale": false
+    },
+    {
+      "record": "meta",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "gemmatok",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "ministral",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "noise",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "sample",
+      "before": false,
+      "after": false,
+      "stale": false
+    },
+    {
+      "record": "parity",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "selfdistill",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "orca",
+      "before": true,
+      "after": true,
+      "stale": false
+    },
+    {
+      "record": "lengths",
+      "before": false,
+      "after": false,
+      "stale": false
+    }
+  ],
+  "removed": [
+    {
+      "record": "ablation",
+      "sources": []
+    },
+    {
+      "record": "adaptive",
+      "sources": []
+    },
+    {
+      "record": "agents",
+      "sources": []
+    },
+    {
+      "record": "allocation",
+      "sources": []
+    },
+    {
+      "record": "anthology",
+      "sources": []
+    },
+    {
+      "record": "automation",
+      "sources": []
+    },
+    {
+      "record": "bandit",
+      "sources": []
+    },
+    {
+      "record": "batching",
+      "sources": []
+    },
+    {
+      "record": "boundary",
+      "sources": []
+    },
+    {
+      "record": "clinical",
+      "sources": []
+    },
+    {
+      "record": "controls",
+      "sources": []
+    },
+    {
+      "record": "crucible",
+      "sources": []
+    },
+    {
+      "record": "dax",
+      "sources": []
+    },
+    {
+      "record": "deployment",
+      "sources": []
+    },
+    {
+      "record": "device",
+      "sources": [
+        "sample"
+      ]
+    },
+    {
+      "record": "dialogue",
+      "sources": []
+    },
+    {
+      "record": "docathon",
+      "sources": []
+    },
+    {
+      "record": "eeg",
+      "sources": []
+    },
+    {
+      "record": "evidence",
+      "sources": []
+    },
+    {
+      "record": "firstgrid",
+      "sources": []
+    },
+    {
+      "record": "gemmatok",
+      "sources": []
+    },
+    {
+      "record": "gpt",
+      "sources": []
+    },
+    {
+      "record": "grid",
+      "sources": []
+    },
+    {
+      "record": "halo",
+      "sources": []
+    },
+    {
+      "record": "hfnoise",
+      "sources": []
+    },
+    {
+      "record": "icml",
+      "sources": [
+        "icml",
+        "neurips"
+      ]
+    },
+    {
+      "record": "inkling",
+      "sources": []
+    },
+    {
+      "record": "kernel",
+      "sources": []
+    },
+    {
+      "record": "laps",
+      "sources": [
+        "laps"
+      ]
+    },
+    {
+      "record": "lead",
+      "sources": []
+    },
+    {
+      "record": "lengths",
+      "sources": []
+    },
+    {
+      "record": "limits",
+      "sources": [
+        "lead"
+      ]
+    },
+    {
+      "record": "limitsgpu",
+      "sources": []
+    },
+    {
+      "record": "loop",
+      "sources": []
+    },
+    {
+      "record": "mapping",
+      "sources": []
+    },
+    {
+      "record": "meta",
+      "sources": []
+    },
+    {
+      "record": "mistral",
+      "sources": []
+    },
+    {
+      "record": "nemotron",
+      "sources": []
+    },
+    {
+      "record": "neurips",
+      "sources": [
+        "bandit"
+      ]
+    },
+    {
+      "record": "noise",
+      "sources": []
+    },
+    {
+      "record": "ollama",
+      "sources": [
+        "ollama"
+      ]
+    },
+    {
+      "record": "orca",
+      "sources": [
+        "lengths"
+      ]
+    },
+    {
+      "record": "packing",
+      "sources": []
+    },
+    {
+      "record": "parity",
+      "sources": []
+    },
+    {
+      "record": "pet",
+      "sources": [
+        "pet"
+      ]
+    },
+    {
+      "record": "photo",
+      "sources": []
+    },
+    {
+      "record": "presentation",
+      "sources": [
+        "presentation"
+      ]
+    },
+    {
+      "record": "profile",
+      "sources": []
+    },
+    {
+      "record": "publication",
+      "sources": []
+    },
+    {
+      "record": "researcher",
+      "sources": []
+    },
+    {
+      "record": "review",
+      "sources": []
+    },
+    {
+      "record": "sample",
+      "sources": [
+        "tiles"
+      ]
+    },
+    {
+      "record": "scan",
+      "sources": []
+    },
+    {
+      "record": "scope",
+      "sources": [
+        "agents"
+      ]
+    },
+    {
+      "record": "shapes",
+      "sources": []
+    },
+    {
+      "record": "small",
+      "sources": [
+        "trainkernel"
+      ]
+    },
+    {
+      "record": "softplus",
+      "sources": [
+        "loop"
+      ]
+    },
+    {
+      "record": "starts",
+      "sources": []
+    },
+    {
+      "record": "style",
+      "sources": []
+    },
+    {
+      "record": "tiles",
+      "sources": []
+    },
+    {
+      "record": "tokenizers",
+      "sources": []
+    },
+    {
+      "record": "trade",
+      "sources": []
+    },
+    {
+      "record": "trainkernel",
+      "sources": []
+    },
+    {
+      "record": "video",
+      "sources": []
+    },
+    {
+      "record": "witness",
+      "sources": [
+        "starts"
+      ]
+    },
+    {
+      "record": "writing",
+      "sources": [
+        "writing"
+      ]
+    }
+  ]
+}

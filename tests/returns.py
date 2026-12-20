@@ -14,6 +14,7 @@ CACHE = "ymrohit-public-models"
 FILES = {
     "/v3/" + name
     for name in (
+        "reader.bin",
         "first.bin",
         "letters.bin",
         "requests.bin",

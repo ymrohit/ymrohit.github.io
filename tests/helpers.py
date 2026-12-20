@@ -102,6 +102,7 @@ if __name__ == "__main__":
             "v3/spelling.json",
             "v3/related.onnx",
             "v3/memory.bin",
+            "v3/reader.bin",
             "v3/letters.bin",
             "v3/positions.onnx",
             "v3/requests.bin",

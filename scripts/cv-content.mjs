@@ -42,8 +42,8 @@ export const projects = [
   },
   {
     links: [["profile-reasoner","Profile Reasoner v3"]],
-    result: "25 to 46 matches out of 60",
-    body: "Trained recurrent transformers to read 108 public records in the browser with ONNX Runtime. Tested seven releases on the same 60 questions, counting exact topics or correct declines.",
+    result: "25 to 51 matches out of 60",
+    body: "Trained recurrent transformers to read 108 public records locally with ONNX Runtime. Improved follow-ups from 12/32 to 29/32 on a separate source test. Kept the entire site under 50 MB.",
   },
   {
     links: [["openscenesense","OpenSceneSense"],["openscenesense-ollama","OpenSceneSense Ollama"]],

@@ -97,7 +97,7 @@ function Evaluation() {
     <a className="followup-study" data-reading="method" href="/work/profile-reasoner/#follow-ups">
       <b>{indirect.matched_both} / {indirect.details}</b> Indirect follow-ups →
     </a>
-    <small>I left the project name out. See how the unreleased prototype handled it.</small>
+    <small>I left the project name out. See which details the reader found and where it lost track.</small>
   </div>;
 }
 
