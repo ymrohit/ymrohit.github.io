@@ -2,6 +2,10 @@
 
 [ymrohit.com](https://ymrohit.com/) is my portfolio and a working example of small neural models running in a browser. It brings together production engineering at Xeal Pharma, [PyTorch Docathon 2026](https://docs.pytorch.org/docs/docathons/docathon-leaderboard-2026.html), [open source](https://github.com/ymrohit) and my [writing and research](https://ymrohit.com/#writing).
 
+**[Interview my CV offline](https://ymrohit.com/offline/)**. Open the page online and wait for “Ready to go offline”. Disconnect, keep the tab open and ask “How much memory did Halo save?” Then ask “Was it faster?” The second question leaves out the project name. The reader can use the previous answer to find the measurements for throughput and elapsed time. Try a different project or ask about a result I haven’t published.
+
+The [demo](src/Offline.jsx) uses the same reader, charts and evidence as the homepage. The status follows the browser’s connection signal. There is no connection probe. Questions stay in memory and sharing sends only the public title and link. Opening a fresh page, reloading or visiting a source can require a connection. The [browser test](tests/offline_demo.py) disconnects Chromium, counts requests during both questions, checks the figures and tests the share payload, history and an interrupted load.
+
 Start with [three results](https://ymrohit.com/) or open the [two-page CV](https://ymrohit.com/rohit-yelukati-mahendra-cv.pdf). Both work before the model loads. The CV is built from the public [career summary](https://ymrohit.com/cv/). A comparison on the opening screen lets you replay the wait for a production page to open before and after an engineering change.
 
 Try “What are your biggest achievements?” Then open a numbered result or ask “Why does that matter?” You can switch to a plain explanation, follow a citation or return to a previous answer with Back. Ask “Can I read your articles?” to see the source material behind the visual studies. The page learns from what you open and the level of detail you choose.
@@ -134,7 +138,7 @@ Questions and preferences stay in memory in the current tab. The only on-page le
 
 ## Run the checks
 
-Node 24 builds the static React page, eight studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. The complete static build occupies 49,594,029 bytes, including the error page and routing configuration. One local [cold navigation](tests/download.py) used 27 requests and 48,478,707 decoded body bytes. The test matches each response with a browser timing entry from the page or its worker. It counts preloaded images even when Chrome reports a zero transfer size. It reports encoded bodies separately from estimated header overhead. The homepage never requests the study transcripts. The comparison page works offline once loaded, including its topic switch and release inspector. Downloading the complete trial file is a separate request. The build fingerprints thirteen public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. The worker waits up to 1.2 seconds for optional downloads after the required files are ready. [Delayed helper tests](tests/helpers.py) hold ten separate requests open, inject stale files and verify that the question can still be answered or retried. Browser checks also cover blocked storage and missing snapshots.
+Node 24 builds both React entry pages, the public CV, eight studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. The complete static build occupies 49,722,687 bytes, including the error page and routing configuration. Two local [cold navigations](tests/download.py) each used 27 requests. The homepage loaded 48,486,493 decoded body bytes and the offline demo loaded 48,483,989. The test matches each response with a browser timing entry from the page or its worker. It counts preloaded images even when Chrome reports a zero transfer size. It reports encoded bodies separately from estimated header overhead. The homepage never requests the study transcripts. The comparison page works offline once loaded, including its topic switch and release inspector. Downloading the complete trial file is a separate request. The build fingerprints thirteen public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. The worker waits up to 1.2 seconds for optional downloads after the required files are ready. [Delayed helper tests](tests/helpers.py) hold ten separate requests open, inject stale files and verify that the question can still be answered or retried. Browser checks also cover blocked storage and missing snapshots.
 
 ```sh
 npm ci
@@ -175,7 +179,7 @@ python tests/arrivals.py --save .training/cold-visits.json
 
 ### Check search discovery
 
-The [sitemap](https://ymrohit.com/sitemap.xml) lists ten canonical pages, including the [public CV](https://ymrohit.com/cv/) and my [PyTorch Docathon contribution notes](https://ymrohit.com/work/docathon-2026/). The homepage and the script-free CV link to all eight studies. The [build](scripts/discovery.mjs) connects the pages to one author through JSON-LD and cites public sources. No visitor input, tracking code or remote model is needed to read them.
+The [sitemap](https://ymrohit.com/sitemap.xml) lists eleven canonical pages, including the [offline interview](https://ymrohit.com/offline/), the [public CV](https://ymrohit.com/cv/) and my [PyTorch Docathon contribution notes](https://ymrohit.com/work/docathon-2026/). The homepage and the script-free CV link to all eight studies. The [build](scripts/discovery.mjs) connects the pages to one author through JSON-LD and cites public sources. No visitor input, tracking code or remote model is needed to read them.
 
 The build checks the generated files. [The crawl test](tests/discovery.py) also checks the HTTP responses an actual reader receives. Cloudflare prepends its managed rules to [robots.txt](https://ymrohit.com/robots.txt). The source file permits OAI-SearchBot for search and keeps GPTBot blocked. A successful check verifies access and markup. Indexing and citations depend on the search service.
 
@@ -189,6 +193,7 @@ Only [the ownership check](functions/%5Bfile%5D.js) for [IndexNow](https://www.i
 
 ```sh
 python tests/discovery.py
+python tests/offline_demo.py
 PROFILE_URL=https://ymrohit.com/ python tests/discovery.py
 ```
 

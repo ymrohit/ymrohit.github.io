@@ -1,42 +1,46 @@
 {
   "/": {
-    "modified": "2026-12-20T20:51:27Z",
-    "sha256": "f4530e912d59a18add1fb8b493da7bfec72182f076cc1717627ffc848a812f70"
+    "modified": "2026-12-20T21:31:45Z",
+    "sha256": "82cf098d8b0dac918b8a92ad44f4b2a65e8ea33343f42970c97bf1c409058228"
   },
   "/cv/": {
     "modified": "2026-12-20T20:25:33Z",
-    "sha256": "8851f74f56c1eb08d58dcec43f21a0bec4ec37cbce45be3573790469bda8ce18"
+    "sha256": "fadafa671c52f147c47d3e3cf09294bb230397fa47ff01c191493fffbfc34ccd"
+  },
+  "/offline/": {
+    "modified": "2026-12-20T21:31:45Z",
+    "sha256": "2570138d2dc797842741d2a59a6fbd7a013ad6d2f0b6081a3f9fbf7d82654d8f"
   },
   "/work/profile-reasoner/": {
     "modified": "2026-12-20T20:25:33Z",
-    "sha256": "376c7071ae5e96838e17682a164be9df3762a2d45beebb7b3d49278365e8e419"
+    "sha256": "c208008d97f4280412ee10cb8ab27a8cf80809fb9856e675134422f23a557d67"
   },
   "/work/ouroboros-kernelsmith/": {
     "modified": "2026-12-20T20:25:33Z",
-    "sha256": "d7a90d3c67118c5f67540238bea67e1afab932d42ccf356f0275ed44ec4b913c"
+    "sha256": "a80080d853b667270886e4a640c9d2fcd3f0808a4beef8d98caf9e885b6451da"
   },
   "/work/halo/": {
     "modified": "2026-12-20T20:25:33Z",
-    "sha256": "e316d4b7157949abe29d9daae5a4c588b27d5a6ab768fe6c2b2cfce78f054b13"
+    "sha256": "3b27ba1764b0674be04336d1457b4307ddc312fe30119ed46d6aaa414091872e"
   },
   "/work/neurips/": {
     "modified": "2026-12-20T20:25:33Z",
-    "sha256": "99d9fe13ec0c69dc2ce72aad4f15874e73bee89bb9bfc58d8f533157683bbb37"
+    "sha256": "8ecbbf38a3f889d003b36230d2b8801e0da231e4d110ff389c7d3597a475b5ae"
   },
   "/work/crucible-studio/": {
     "modified": "2026-12-20T20:25:33Z",
-    "sha256": "459443505f4452788723137a5311a72006e2d8fa1991f14d719bd52aea96b823"
+    "sha256": "1a3aa675207b4d2f05238cfa669f9909c1e55d42ce48dceeb861b387a0341b0a"
   },
   "/work/openscenesense/": {
     "modified": "2026-12-20T20:25:33Z",
-    "sha256": "f944ff98e9bd2cb7e126242c7c9668d9f10d960a1a41b509d1af3fc97dbc17ac"
+    "sha256": "715a65852b116b7cac761cfda034c6cc103afc98963623e027eedd4174695e91"
   },
   "/work/openscenesense-ollama/": {
     "modified": "2026-12-20T20:25:33Z",
-    "sha256": "6035e49a4a322100e3053cfc931a6d84c9f19d7de1fceaabae20fd52a87e6314"
+    "sha256": "46601598132e7e4c1ea3d9d01047f31a54ab7ea0f6bf4d3826cf0eb95b692864"
   },
   "/work/docathon-2026/": {
     "modified": "2026-12-20T20:25:33Z",
-    "sha256": "9e76f0597e0605d6727ea9db39fb8377e704421e6659632abc0a1e5310f5a381"
+    "sha256": "41d913e80e58aa5bd22c0839d136cbe16609785ba1497f3f1721cb2bb1e8a8a7"
   }
 }
