@@ -1,0 +1,42 @@
+{
+  "/": {
+    "modified": "2026-12-20T20:51:27Z",
+    "sha256": "f4530e912d59a18add1fb8b493da7bfec72182f076cc1717627ffc848a812f70"
+  },
+  "/cv/": {
+    "modified": "2026-12-20T20:25:33Z",
+    "sha256": "8851f74f56c1eb08d58dcec43f21a0bec4ec37cbce45be3573790469bda8ce18"
+  },
+  "/work/profile-reasoner/": {
+    "modified": "2026-12-20T20:25:33Z",
+    "sha256": "376c7071ae5e96838e17682a164be9df3762a2d45beebb7b3d49278365e8e419"
+  },
+  "/work/ouroboros-kernelsmith/": {
+    "modified": "2026-12-20T20:25:33Z",
+    "sha256": "d7a90d3c67118c5f67540238bea67e1afab932d42ccf356f0275ed44ec4b913c"
+  },
+  "/work/halo/": {
+    "modified": "2026-12-20T20:25:33Z",
+    "sha256": "e316d4b7157949abe29d9daae5a4c588b27d5a6ab768fe6c2b2cfce78f054b13"
+  },
+  "/work/neurips/": {
+    "modified": "2026-12-20T20:25:33Z",
+    "sha256": "99d9fe13ec0c69dc2ce72aad4f15874e73bee89bb9bfc58d8f533157683bbb37"
+  },
+  "/work/crucible-studio/": {
+    "modified": "2026-12-20T20:25:33Z",
+    "sha256": "459443505f4452788723137a5311a72006e2d8fa1991f14d719bd52aea96b823"
+  },
+  "/work/openscenesense/": {
+    "modified": "2026-12-20T20:25:33Z",
+    "sha256": "f944ff98e9bd2cb7e126242c7c9668d9f10d960a1a41b509d1af3fc97dbc17ac"
+  },
+  "/work/openscenesense-ollama/": {
+    "modified": "2026-12-20T20:25:33Z",
+    "sha256": "6035e49a4a322100e3053cfc931a6d84c9f19d7de1fceaabae20fd52a87e6314"
+  },
+  "/work/docathon-2026/": {
+    "modified": "2026-12-20T20:25:33Z",
+    "sha256": "9e76f0597e0605d6727ea9db39fb8377e704421e6659632abc0a1e5310f5a381"
+  }
+}

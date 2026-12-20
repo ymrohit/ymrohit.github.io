@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { profile, byId, selectedWork } from "../src/data.js";
 import { cvPdf } from "../src/cv-link.js";
-import { studyHead } from "../scripts/discovery.mjs";
+import { createHash } from "node:crypto";
+import { sitemap, studyHead } from "../scripts/discovery.mjs";
 import { pageMetadata } from "./page-metadata.mjs";
 
 const read = path => readFileSync("dist/client/"+path, "utf8");
@@ -25,7 +26,7 @@ test("every indexable HTML page is discoverable in the sitemap exactly once, wit
   const xml = read("sitemap.xml");
   assert.match(xml,/^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   assert.match(xml,/<\/urlset>\s*$/);
-  const urls = [...xml.matchAll(/<url><loc>([^<]+)<\/loc><\/url>/g)].map(m=>m[1]);
+  const urls = [...xml.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>[^<]+<\/lastmod>)?<\/url>/g)].map(m=>m[1]);
   assert.deepEqual(urls.sort(),paths.map(path=>origin+path).sort());
   assert.equal(new Set(urls).size,urls.length);
   const rules = read("robots.txt");
@@ -189,5 +190,24 @@ test("only the verification prefix uses a function and arbitrary keys cannot be 
     ["https://www.ymrohit.com/"+bad,"GET"],
   ]) {
     assert.equal(await onRequest({request:new Request(url,{method}),next:()=>missing}),missing);
+  }
+});
+
+test("the sitemap dates only the exact HTML revisions that were recorded", () => {
+  const xml = read("sitemap.xml");
+  const revisions = JSON.parse(readFileSync("scripts/sitemap-revisions.json","utf8"));
+  assert.equal(xml, sitemap(path => read(path.slice(1)+"index.html")));
+  assert.doesNotMatch(sitemap(), /lastmod/);
+  assert.doesNotMatch(sitemap(() => "edited content"), /lastmod/);
+  for (const {path,html,url} of pages) {
+    const record = revisions[path];
+    const matching = record && createHash("sha256").update(html).digest("hex")===record.sha256;
+    const entry = xml.split("<loc>"+url+"</loc>")[1].split("</url>")[0];
+    if (!matching) {
+      assert.equal(entry,"");
+      continue;
+    }
+    assert.equal(new Date(record.modified).toISOString(),record.modified.replace("Z",".000Z"));
+    assert.equal(entry,"<lastmod>"+record.modified+"</lastmod>");
   }
 });

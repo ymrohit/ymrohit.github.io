@@ -1,5 +1,7 @@
 // Use the same React tree for the first paint and for hydration. This process
 // only runs at build time. No request to an application server is needed.
+import { readFileSync } from "node:fs";
+import { sitemap } from "./discovery.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
@@ -29,3 +31,6 @@ try {
 } finally {
   await server.close();
 }
+
+// Hash the rendered homepage, not the empty application shell.
+await writeFile("dist/client/sitemap.xml",sitemap(path=>readFileSync("dist/client"+path+"index.html")));

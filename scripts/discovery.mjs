@@ -1,5 +1,7 @@
 // Build-time only. The same public work list drives the HTML, sitemap and
 // structured data. No runtime answers, visitor state or contact fields enter it.
+import { createHash } from "node:crypto";
+import revisions from "./sitemap-revisions.json" with { type: "json" };
 import { profile, byId, selectedWork } from "../src/data.js";
 import { cvPdf } from "../src/cv-link.js";
 import { escape } from "./study-figures.mjs";
@@ -26,6 +28,27 @@ const parts = [
   ...selectedWork.map(id => ({ url: studyUrl(id), name: byId(id).title })),
 ];
 
+// A publication date belongs to a particular HTML revision. Leave it out
+// when previewing the site or when a newer page has no recorded date yet.
+export function sitemap(readPage) {
+  const rows = [home, ...parts.map(p=>p.url)].map(url => {
+    const path = new URL(url).pathname;
+    const record = revisions[path];
+    let date = "";
+    if (readPage && record) {
+      const digest = createHash("sha256").update(readPage(path)).digest("hex");
+      if (digest === record.sha256) date = "<lastmod>"+escape(record.modified)+"</lastmod>";
+    }
+    return "  <url><loc>" + escape(url) + "</loc>" + date + "</url>";
+  });
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...rows,
+    "</urlset>", "",
+  ].join("\n");
+}
+
 export const crawlFiles = {
   "robots.txt": [
     "# Search is separate from model training. Cloudflare adds its managed rules first.",
@@ -34,12 +57,7 @@ export const crawlFiles = {
     "User-agent: *", "Allow: /", "",
     "Sitemap: " + home + "sitemap.xml", "",
   ].join("\n"),
-  "sitemap.xml": [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...[home, ...parts.map(p => p.url)].map(url => "  <url><loc>" + escape(url) + "</loc></url>"),
-    "</urlset>", "",
-  ].join("\n"),
+  "sitemap.xml": sitemap(),
 };
 
 function head(template, page, article) {
