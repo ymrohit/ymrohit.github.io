@@ -134,7 +134,7 @@ Questions and preferences stay in memory in the current tab. The only on-page le
 
 ## Run the checks
 
-Node 24 builds the static React page, eight studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. The local build occupies 49,591,811 bytes. The published build adds one 32-byte ownership file, bringing the total to 49,591,843 bytes. One local [cold navigation](tests/download.py) used 27 requests and 48,478,604 decoded body bytes. The homepage never requests the study transcripts. The comparison page works offline once loaded, including its topic switch and release inspector. Downloading the complete trial file is a separate request. The build fingerprints thirteen public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. The worker waits up to 1.2 seconds for optional downloads after the required files are ready. [Delayed helper tests](tests/helpers.py) hold ten separate requests open, inject stale files and verify that the question can still be answered or retried. Browser checks also cover blocked storage and missing snapshots.
+Node 24 builds the static React page, eight studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. The complete static build occupies 49,593,536 bytes, including the error page and routing configuration. One local [cold navigation](tests/download.py) used 27 requests and 48,478,604 decoded body bytes. The homepage never requests the study transcripts. The comparison page works offline once loaded, including its topic switch and release inspector. Downloading the complete trial file is a separate request. The build fingerprints thirteen public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. The worker waits up to 1.2 seconds for optional downloads after the required files are ready. [Delayed helper tests](tests/helpers.py) hold ten separate requests open, inject stale files and verify that the question can still be answered or retried. Browser checks also cover blocked storage and missing snapshots.
 
 ```sh
 npm ci
@@ -181,7 +181,9 @@ The build checks the generated files. [The crawl test](tests/discovery.py) also 
 
 The homepage uses the same JPEG portrait as my GitHub profile. The two OpenSceneSense articles identify the author, repository and Python package for each edition. The [Halo benchmark](https://ymrohit.com/work/halo/) separates the change in peak allocation from throughput and elapsed time.
 
-The Pages deployment includes the ownership file for [IndexNow](https://www.indexnow.org/documentation) when the repository has an INDEXNOW_KEY secret. URL submission is manual. The browser sends no notifications.
+The canonical domain uses Cloudflare Pages, which builds separately from GitHub Pages. A top-level [404 page](public/404.html) keeps missing URLs out of the index and offers direct routes back to the work and CV.
+
+Only [the ownership check](functions/%5Bfile%5D.js) for [IndexNow](https://www.indexnow.org/documentation) uses a Pages Function. The [routing file](public/_routes.json) keeps the portfolio, studies and model files static. The function serves a plain text response on the canonical domain when the requested key matches its published SHA-256 digest. To rotate the key, generate a fresh 32-character lowercase hexadecimal value privately and replace the digest. Use the corresponding root-level filename with the indexnow- prefix in the keyLocation field. URL submissions are manual. No browser code or build step submits URLs.
 
 ```sh
 python tests/discovery.py

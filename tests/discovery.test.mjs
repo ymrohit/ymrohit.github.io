@@ -18,10 +18,10 @@ const pages = paths.map(path => {
   return {path,url,html,nodes,page,person};
 });
 
-test("every HTML page is discoverable in the sitemap exactly once, without query strings or fragments", () => {
+test("every indexable HTML page is discoverable in the sitemap exactly once, without query strings or fragments", () => {
   const built = readdirSync("dist/client", {recursive:true})
     .filter(f => f.endsWith(".html")).map(f => "/"+f.replaceAll("\\","/").replace(/index\.html$/, ""));
-  assert.deepEqual(built.sort(), [...paths].sort());
+  assert.deepEqual(built.sort(), [...paths, "/404.html"].sort());
   const xml = read("sitemap.xml");
   assert.match(xml,/^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   assert.match(xml,/<\/urlset>\s*$/);
@@ -154,5 +154,31 @@ test("each OpenSceneSense package is linked to its own source and named author",
     assert.equal(code.codeRepository,"https://github.com/ymrohit/"+id);
     assert.equal(code.sameAs,"https://pypi.org/project/"+id+"/");
     assert.ok(html.includes('href="'+code.sameAs+'"'));
+  }
+});
+
+test("the error page offers usable recovery links and stays out of the index", () => {
+  const html = read("404.html");
+  assert.match(html,/<meta name="robots" content="noindex">/);
+  assert.match(html,/<h1>Page not found<\/h1>/);
+  assert.doesNotMatch(html,/<script|rel="canonical"|profile-worker/i);
+  assert.ok(html.includes('src="'+profile.portrait+'"'));
+  assert.ok(html.includes(profile.name));
+  assert.ok(pages[0].html.includes('id="work"'));
+  for (const href of ["/","/#work","/cv/"]) assert.ok(html.includes('href="'+href+'"'));
+  assert.ok(!read("sitemap.xml").includes("404"));
+});
+
+test("only the verification prefix uses a function and arbitrary keys cannot be reflected", async () => {
+  assert.deepEqual(JSON.parse(read("_routes.json")), {version:1,include:["/indexnow-*"],exclude:[]});
+  const {onRequest} = await import("../functions/[file].js");
+  const missing = new Response(null,{status:404});
+  const bad = "indexnow-"+"0".repeat(32)+".txt";
+  for (const [url,method] of [
+    [origin+"/","GET"], [origin+"/robots.txt","GET"], [origin+"/indexnow-missing.txt","GET"],
+    [origin+"/"+bad,"GET"], [origin+"/"+bad,"HEAD"], [origin+"/"+bad,"POST"],
+    ["https://www.ymrohit.com/"+bad,"GET"],
+  ]) {
+    assert.equal(await onRequest({request:new Request(url,{method}),next:()=>missing}),missing);
   }
 });
