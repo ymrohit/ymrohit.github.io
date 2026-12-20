@@ -38,7 +38,7 @@ export const misses = [
 export const projects = [
   ["ouroboros-kernelsmith", "KernelSmith", "69 kernels", "I trained a model to write Triton GPU kernels and tested them against torch.compile on an H200."],
   ["halo", "Halo", "57.74% less memory", "I kept frozen weights packed during training and checked that all 240 adapter tensors matched."],
-  ["profile-reasoner", "This website", "In your browser", "I trained small transformers to answer questions and follow a conversation in this tab. The page learns which topics and formats you explore."],
+  ["profile-reasoner", "This website", "In your browser", "I trained small transformers to answer questions and cite my work in this tab. See what happens when I leave out the project name."],
   ["neurips", "NeurIPS 2026", "5 studies", "I reran published experiments for the ML Intern hackathon and found a counterexample in reinforcement learning."],
   ["crucible-studio", "Crucible Studio", "+13.3 points", "I tested generated code against problems the model couldn’t see, then let it repair its mistakes."],
   ["openscenesense-ollama", "OpenSceneSense Local", "Ollama", "I built a local video analysis pipeline for footage that needs to stay on one machine."],

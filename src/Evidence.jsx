@@ -33,7 +33,7 @@ export function Comparison({labels,values,unit,scale=0}) {
   const top = Math.max(...rows.map(r=>r.max),scale,percent ? 100 : 0.01);
   if (!Number.isFinite(top)) return null;
   return <div className="comparison-plot">
-    <small>{unit}</small>
+    {unit && <small>{unit}</small>}
     {rows.map(({label,value,min,max},i)=><div className="graph-line" key={label}>
       <span>{label}</span>
       <div aria-hidden="true"><i style={{"--length":max/top,"--start":(max ? min/max*100 : 0)+"%","--i":i}}/></div>

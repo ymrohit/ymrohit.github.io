@@ -473,7 +473,10 @@ export function App() {
       if (target==="learning") return setPanel("preferences");
       if (target==="limits") return setPanel("limits");
       setPanel("");
-      const prior = chapter?.project || {halo:"halo",kernels:"ouroboros-kernelsmith",benchmarks:"halo",neurips:"neurips"}[target];
+      // Direct project fragments should open their own evidence even when the
+      // reader has not loaded yet. Keep the two older link aliases working.
+      const prior = chapter?.project || projects.find(row=>row.id===target)?.id ||
+        {kernels:"ouroboros-kernelsmith",benchmarks:"halo"}[target];
       if (typeof prior==="string") {
         const key = "work/"+prior;
         pin(key); expand(key);selectChapter(chapter?.figure || null);choosePlot(null);

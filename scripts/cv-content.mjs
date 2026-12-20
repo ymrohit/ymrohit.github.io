@@ -42,8 +42,8 @@ export const projects = [
   },
   {
     links: [["profile-reasoner","Profile Reasoner v3"]],
-    result: "Browser inference",
-    body: "Trained recurrent transformers for ymrohit.com to select sources from 108 public records and follow conversations. The models run locally with ONNX Runtime and WebAssembly, adapting to how visitors read.",
+    result: "25 to 46 matches out of 60",
+    body: "Trained recurrent transformers to read 108 public records in the browser with ONNX Runtime. Tested seven releases on the same 60 questions, counting exact topics or correct declines.",
   },
   {
     links: [["openscenesense","OpenSceneSense"],["openscenesense-ollama","OpenSceneSense Ollama"]],

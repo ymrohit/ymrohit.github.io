@@ -75,27 +75,29 @@ function Kernels({onOpen,view}) {
 }
 
 function Evaluation() {
-  const {history,checks} = __INTERVIEW_METRICS__;
+  const {history,checks,indirect} = __INTERVIEW_METRICS__;
   const launch=history[0];
   const current=history.at(-1);
   const {matched,total}=current.all;
   return <div className="measure release-metrics">
     <h3><span className="sr-only">From </span>{launch.all.matched} <span aria-hidden="true">→</span>
       <span className="sr-only"> to </span> <strong>{matched}</strong>
-      <small>Matches out of {total} questions, from launch to today</small>
+      <small>Matches on the same {total} questions across {history.length} releases</small>
     </h3>
     <Comparison labels={history.map(version=>version.label)} values={history.map(v=>String(v.all.matched))}
-      unit={"Same questions on "+history.length+" releases"} scale={total}/>
-    <small>Each answer had to cite exactly the expected topics or decline when the evidence was missing.
-      Follow-ups improved from {launch.followups.matched} to {current.followups.matched} out of {current.followups.total}.</small>
+      scale={total}/>
+    <small>Exact topics or a correct decline. Follow-ups rose from {launch.followups.matched} to {current.followups.matched} out of {current.followups.total}.</small>
     <a href="/work/profile-reasoner/#questions">Inspect all {total} questions →</a>
     <div className="record-test">
       <a data-reading="source" href="/work/profile-reasoner/#checks">
         <b>{checks.exact} / {checks.total}</b> Source checks →
       </a>
-      <small>Across five separate development tests, the model missed {checks.total-checks.exact} questions.
-        It correctly declined {checks.correct_declines} of {checks.unsupported} unsupported requests.</small>
+      <small>Across five development tests, the model missed {checks.total-checks.exact} questions. It declined {checks.correct_declines} of {checks.unsupported} unsupported requests.</small>
     </div>
+    <a className="followup-study" data-reading="method" href="/work/profile-reasoner/#follow-ups">
+      <b>{indirect.matched_both} / {indirect.details}</b> Indirect follow-ups →
+    </a>
+    <small>I left the project name out. See how the unreleased prototype handled it.</small>
   </div>;
 }
 

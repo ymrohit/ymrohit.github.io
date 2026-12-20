@@ -6,10 +6,11 @@ Start with [three results](https://ymrohit.com/) or open the [two-page CV](https
 
 Try “What are your biggest achievements?” Then open a numbered result or ask “Why does that matter?” You can switch to a plain explanation, follow a citation or return to a previous answer with Back. Ask “Can I read your articles?” to see the source material behind the visual studies. The page learns from what you open and the level of detail you choose.
 
-## Three experiments you can inspect
+## Four experiments you can inspect
 
 | Open a chapter | What to look for |
 | --- | --- |
+| [Profile Reasoner, one follow-up across three projects](https://ymrohit.com/work/profile-reasoner/) | Change the previous topic to compare the published reader with an unreleased prototype. The [recorded replies](public/work/profile-reasoner/trials.json) include every miss in the conversational test. |
 | [Halo, the last 128 columns](https://ymrohit.com/#halo/tiles) | Why a different tile width kept all 24 projections on the fast path. The [paired timing records](https://ymrohit.com/#halo/timing) show the cost of decoding packed weights during training. |
 | [KernelSmith, where the compiler wins](https://ymrohit.com/#kernels/shape-grid) | Move across 816 shape and precision tests. The losses cluster around a particular shape. The [seed comparison](https://ymrohit.com/#kernels/seeds) shows why it is hard to rank the training variants. |
 | [NeurIPS reproduction hackathon, loss curves](https://ymrohit.com/#neurips/curves) | Inspect 6,003 readings at three learning rates. A higher rate moves the loss peak earlier. The [counterexample](https://ymrohit.com/#neurips/cycle) explains how a policy sequence can get stuck. |
@@ -75,6 +76,31 @@ I ran a [separate check on list references](tests/references.py) against the wor
 
 I also tried [32 indirect questions](tests/cases/indirect.txt) about a detail in one earlier record. The model found the source on 32/32 named opening questions, then selected that source alone on only 12/32 follow-ups. For instance it found UKPostCodeIO but missed a follow-up about its language. Giving the model the intended source directly as history produced the same result. The [full predictions](ml/indirect-results.json) include 32 controls such as topic changes and questions about missing information. I keep these stress tests separate from the five earlier sets.
 
+### Can the reader keep track of “that”?
+
+The [engineering case study](scripts/reasoner-study.mjs) opens with one follow-up after three different conversations. The published reader returned Kernel Mint’s 30 cases every time. An **unreleased prototype** recovered the 97 NHS pipeline tests, kept the 30 cases for Kernel Mint and declined to invent a count for a list of testing tools. The comparison uses recorded replies. Only the published reader runs on the homepage.
+
+I added a trained reference resolver, a model for comparing question and passage tokens, and a reader that proposes a supporting span. The browser can reconstruct the second encoder from the existing weights and a small patch. A confirmation names the record to check. It supplies no answer.
+
+On the existing tests the prototype matched 51/60 shared questions, including 33/40 follow-ups. It kept the intended record on 28/32 indirect questions, gaining 17 and losing one about Inkling memory. All 541 routine responses retained the same text, source lists and actions. I used those tests during development.
+
+I froze the prototype before writing two more sets of 30 follow-ups. Each followed two records with different answers and a third missing the detail. I let each reader use its own first reply. Their opening sources and text agreed on all 180 conversational trials.
+
+| Conversational openings | Published | Prototype |
+| --- | ---: | ---: |
+| Right record on both turns and requested phrase in reply | 13/120 | 53/120 |
+| Any citation when the detail was missing | 28/60 | 22/60 |
+| Passed all three contexts | 0/60 | 9/60 |
+| Median warm follow-up | 18 ms | 112.5 ms |
+| 95th percentile | 57 ms | 217.35 ms |
+| Whole static build in the 18 December 2026 experiment | 48,147,651 bytes | 49,709,632 bytes |
+
+A supported answer needs exactly the expected record, the literal phrase and no action. A complete trio also requires the right opening and a reply without citations, actions or clarification on the missing detail. A citation in that last condition triggers review. It can lead to a helpful alternative. The same question after an exact title or a competing title then the target title is a repeat. The 540 trials per reader share 60 questions. I authored the tests and counted their outcomes. There are no human ratings here.
+
+Giving the previous title more weight reached 62/120 on reused examples but cut routine matches from 534 to 510 of 541. Removing the final question mark alone took the selected prototype from 53 to 32 of 120. A separate typing experiment improved from 8 to 15 of 18 on new informal follow-ups. Neither variant runs on the site.
+
+[Inspect the paired browser replies](public/work/profile-reasoner/trials.json) or run `node --test tests/conversation-study.test.mjs`. The [scorer](scripts/conversation-metrics.mjs) recomputes outcomes and time percentiles from the recorded replies and samples. The file also includes aggregate diagnostics, historical sizes and worker fingerprints. The [exporter](scripts/export_conversations.py) takes the original study archive and the prototype’s `tests/indirect.py --save` output. The archive and experimental weights remain outside the site. The public data supports rescoring the comparison. Running new questions on the prototype requires those separate weights.
+
 ### Response time
 
 Latency is from one desktop running WebAssembly with one thread after loading. It excludes the network wait, page rendering and time a person spends reading. [Cold-load tests](tests/arrivals.py) use separate, fresh phone-sized Chrome sessions and an 80 ms delay on a single shared link. They charge uncompressed bytes and submit the question two seconds after navigation. The clock for the answer starts on submission.
@@ -101,7 +127,7 @@ Questions and preferences stay in memory in the current tab. The only on-page le
 
 ## Run the checks
 
-Node 24 builds the static React page, seven studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. For this build the complete site occupies 48,147,651 bytes. One local cold navigation used 26 requests and 47,318,482 decoded body bytes. The build fingerprints twelve public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. The worker waits up to 1.2 seconds for optional downloads after the required files are ready. [Delayed helper tests](tests/helpers.py) hold nine separate requests open, inject stale files and verify that the question can still be answered or retried. Browser checks also cover blocked storage and missing snapshots.
+Node 24 builds the static React page, seven studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. For this build the complete site occupies 48,364,456 bytes. One [cold navigation](tests/download.py) used 26 requests and 47,319,446 decoded body bytes. The homepage never requests the study transcripts. The comparison page works offline once loaded, including its topic switch and release inspector. Downloading the complete trial file is a separate request. The build fingerprints twelve public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. The worker waits up to 1.2 seconds for optional downloads after the required files are ready. [Delayed helper tests](tests/helpers.py) hold nine separate requests open, inject stale files and verify that the question can still be answered or retried. Browser checks also cover blocked storage and missing snapshots.
 
 ```sh
 npm ci
@@ -122,7 +148,7 @@ python tests/interview_eval.py
 python tests/interview_eval.py --regression
 for check in counterfactual transfer snapshot offline visit readers adaptive \
     browser_v3 engines interface visual_records first_paint recovery summary \
-    download returns timeline reading_paths reading_list starters stories study_pages cold_study \
+    download returns timeline reading_paths reading_list starters stories study_pages engineering_study cold_study \
     entry delayed controls interruptions comparisons conversation_modes choices reviewed \
     helpers positions indirect
 do
@@ -137,6 +163,8 @@ python tests/arrivals.py --save .training/cold-visits.json
 [Chart controls](tests/controls.py) use native selections in Chromium, Firefox and WebKit. They cover the first selection, a pause, switching back to Inkling, crossing other rows on the way to a chart, and keeping keyboard focus while an explanation changes into a comparison. A scripted selection alone can miss an event-ordering bug in a controlled dropdown.
 
 [Conversation tasks](tests/conversation_modes.py) check actions, facts, references and refusals. [Reading choices](tests/choices.py) compare deliberate choices on the same page with adaptation on and off. [Source changes](tests/reviewed.py) test revised text, links and removed records. These scripts use simulated visitors.
+
+[Study checks](tests/engineering_study.py) exercise the topic switch with native arrow keys and touch, including a session without scripts. They compare the visible answers and JSON download with the recorded evidence, and check all expanded tables at widths from 320 to 1,920 pixels.
 
 ### Rebuild the launch comparison
 

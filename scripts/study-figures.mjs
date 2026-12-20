@@ -6,16 +6,16 @@ import { ablations, longRun, shortRun, originalGrid, secondGrid, decoder, stabil
 export const escape = text => String(text).replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 const link=(url,label)=>'<a href="'+escape(url)+'">'+escape(label)+' ↗</a>';
 
-function figure(title,body,caption) {
+export function figure(title,body,caption) {
   return '<figure class="study-figure"><figcaption><strong>'+escape(title)+'</strong></figcaption>'+
     body+'<div class="figure-note">'+caption+'</div></figure>';
 }
-function bars(values,labels,max,unit="") {
+export function bars(values,labels,max,unit="") {
   return '<div class="study-bars">'+values.map((value,i)=>
     '<div><span>'+escape(labels[i])+'</span><span aria-hidden="true"><i style="width:'+
     (100*Number(value)/max).toFixed(2)+'%"></i></span><b>'+escape(value+unit)+'</b></div>').join("")+'</div>';
 }
-function table(headers,rows) {
+export function table(headers,rows) {
   return '<table><thead><tr>'+headers.map(x=>'<th scope="col">'+x+'</th>').join("")+
     '</tr></thead><tbody>'+rows.map(([head,...values])=>'<tr><th scope="row">'+head+'</th>'+
       values.map(v=>'<td>'+v+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
@@ -55,7 +55,7 @@ function kernels() {
       'Geometric mean speed relative to the compiler across six operations. All 12 runs cleared 1×. Variation across seeds made it hard to rank the four approaches. '+link(ablations,"Ablation report")+' · '+link("/#kernels/seeds","Compare seeds"));
 }
 
-export function studyFigures(item,records,{now,history,conversations,suites,checks}) {
+export function studyFigures(item,records) {
   const record=id=>records.find(r=>r.id===id);
   switch(item.id) {
     case "halo": return halo();
@@ -67,26 +67,6 @@ export function studyFigures(item,records,{now,history,conversations,suites,chec
     case "crucible-studio": return figure("Pass@1 on 40 coding problems",
       bars(record("pass").visual.values.map(v=>v.replace("%","")),["One shot","Repair"],100,"%"),
       'Three seeds with Gemma 4 31B. I tested whole applications separately. In that test the repair loop took the number of passing applications from zero to four out of four.');
-    case "profile-reasoner": {
-      const launch=history[0], latest=history.at(-1);
-      const total=launch.all.total;
-      const fraction=m=>m.matched+" / "+m.total;
-      return figure("From "+launch.all.matched+" to "+latest.all.matched+" matches in "+total+" questions",
-        '<div class="history-bars">'+bars(history.map(v=>v.all.matched),history.map(v=>v.label),total)+'</div>'+
-        table(["Shared test","Launch","Current"],[
-          ["All questions",fraction(launch.all),fraction(latest.all)],
-          ["Follow-ups",fraction(launch.followups),fraction(latest.followups)],
-          ["Correct declines",fraction(launch.unsupported),fraction(latest.unsupported)]
-        ]),
-        'I rebuilt '+history.length+' releases from 25 August to 17 December 2026 and ran each in Chrome. The first version had 67 public records. Today’s has 108. I used 16 topics they all covered. A match required exactly the expected topics, with no extras, or a decline for an unsupported question. Each model used its own earlier answers. <a href="#questions">Inspect the questions and results</a>.')+
-        '<section id="checks">'+figure("How often did the model choose the right sources?",
-        table(["Development test","Matches"],[
-          ...suites.map(({label,total,exact})=>[escape(label),exact+" / "+total]),
-          ["Total",checks.exact+" / "+checks.total],
-        ]),
-        'These '+suites.length+' tests use today’s records, including projects added after launch. I counted an exact set of sources or a correct decline. The model declined '+checks.correct_declines+' of '+checks.unsupported+' unsupported requests. It missed '+(checks.total-checks.exact)+' questions overall.<br><br>'+
-        'In the '+conversations+' scripted conversations, '+now.supported_exact+' matches were exact source sets and '+now.correct_declines+' were correct declines. I scored references such as “the second one” in the order the model returned before personalisation. I used these tests during development. They cannot measure how useful visitors found the answers.')+'</section>';
-    }
     case "openscenesense":
     case "openscenesense-ollama": {
       const local=item.id.endsWith("-ollama");

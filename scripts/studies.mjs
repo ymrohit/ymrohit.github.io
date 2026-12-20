@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
-import { questions, missedSources } from "./benchmark.mjs";
+import { reasonerArticle } from "./reasoner-study.mjs";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { byId, selectedWork } from "../src/data.js";
 import { escape, studyFigures } from "./study-figures.mjs";
 import { profileHtml, cvHtml } from "./profile.mjs";
 
 // Pass aggregates to the interactive page. Render the long comparison only on
-// the separate case study. Full transcripts and model hashes stay in Git.
+// the separate case study. Recorded comparisons never enter the inference worker.
 const reportName = "session-results.json";
 const report = JSON.parse(readFileSync("ml/" + reportName, "utf8"));
 const manifest = JSON.parse(readFileSync("ml/interview-models.json", "utf8"));
@@ -56,18 +56,9 @@ const indirect = JSON.parse(readFileSync("ml/"+indirectFile,"utf8"));
 const indirectUrl = reportUrl.replace(reportName,indirectFile);
 if (indirect.files["/profile-worker.js"]!==report.current.files["/profile-worker.js"])
   throw Error("Repeat the indirect follow-up test for this worker");
-const {details,matched_first,matched_both} = indirect.counts;
-export const interview = {history,checks};
+export const interview = {history,checks,indirect:indirect.counts};
 
 const studies = {
-  "profile-reasoner": [
-    "Can a portfolio follow a conversation?",
-    `Ask for my strengths, choose the second result and ask why it matters. A small reader can answer clear questions and some follow-ups while the full model loads. The full reader uses MiniLM and two groups of attention models to compare your question with ${evidence.length} public records and up to ${dialogue.window} earlier exchanges. For a closer reading, ${manifest.planners.length} planners reuse a transformer block four times over ${coreCount} core records. If you refer to a list, a small neural network reads your words and the order you saw to pick an earlier item. The site cites up to three sources or says when it lacks evidence. I wrote the plain-language explanations and linked each to the version of the source I used.`,
-    "Short follow-ups can be ambiguous. When I asked to revisit my performance in a competition, the model returned the Docathon alongside two unrelated projects. It also declined a question about my university duties. Even a correct source can lead to an unhelpful explanation.",
-    "Let the model load, disconnect the network and ask about Halo. Follow up about warm throughput. Then go back to your first answer and try a different question. Clear context discards the conversation. External evidence links need a connection.",
-    "/#reasoner", "Ask about my work",
-    "A logistic model learns which subjects you explore. A second model uses recursive least squares to estimate whether you prefer short answers, detailed methods, source links or charts. Opening a reference carries more weight than a pause. Choosing a simpler explanation can bring it forward on a related topic. The page can reorder examples or give a chart more room on the next answer. The cited set stays fixed. Questions and preferences stay in this tab. Adaptive view lets you turn off or clear preferences. Reloading clears both.",
-  ],
   "ouroboros-kernelsmith": [
     "Can a model write faster GPU kernels?",
     "I trained Qwen3.6-27B with supervised fine-tuning and GRPO. A separate referee controls compilation, correctness checks and timing. Candidates have to beat torch.compile with max-autotune after accounting for run-to-run variation.",
@@ -114,50 +105,49 @@ const studies = {
 
 export function caseHtml(id, template) {
   const item = byId(id);
-  const [question, method, limits, replay, target, label, extra] = studies[id];
+  const reasoner = id === "profile-reasoner";
+  const [question, method, limits, replay, target, label] = studies[id] || [];
   const title = escape(item.title + " | Rohit Yelukati Mahendra");
   const links = [{label:item.linkLabel,url:item.sourceUrl},...(item.relatedLinks || [])];
-  if (id === "profile-reasoner") links.push(
+  if (reasoner) links.push(
     {label:"Launch comparison · "+history.length+" releases",url:launchUrl},
     {label:"Topic scoring key",url:launchUrl.replace("ml/"+launchName,"tests/launch-topics.json")},
     ...suites.map(({label,total,url})=>({label:label+" · "+total+" prompts",url})),
     {label:"Indirect follow-ups and controls",url:indirectUrl},
     {label:"How I checked references to lists",url:launchUrl.replace("ml/"+launchName,"tests/references.py")}
   );
-  const body = [
-    '<main class="study"><nav><a href="/">Rohit Yelukati Mahendra</a><a href="/#work">All work ↗</a></nav>',
+  const article = reasoner ? reasonerArticle({
+    item, links, evidence, launch, launchText, releases, history, checks, suites,
+    now, conversations, indirect, manifest, dialogue, coreCount,
+  }) : [
     '<article><p class="eyebrow">'+escape(item.title)+'</p><h1>'+escape(question)+'</h1>',
     '<p class="study-result">'+escape(item.detail)+'</p>',
     '<h2>Method</h2><p>'+escape(method)+'</p>',
-    studyFigures(item,evidence,{history,checks,suites,now,conversations}),
-    id==="profile-reasoner" ? [
-      missedSources(suites,evidence),
-      '<h2>What if I leave the project name out?</h2>',
-      '<p>In a separate stress test, I asked about a named project or role, then asked for one detail without repeating the name. The model found the intended source on '+matched_first+' of '+details+' opening questions. It kept that source for both turns in only <strong>'+matched_both+' of '+details+'</strong> cases.</p>',
-      '<p>For example, it found UKPostCodeIO and then missed a question about which language it uses. The earlier source still says Python. If the model draws a blank, the page keeps that source in view when it can and lets you edit the question. <a href="'+indirectUrl+'">Inspect the follow-ups and controls</a>.</p>',
-      '<h2>Where the model improved</h2>',
-      '<p>In one conversation the visitor wanted to move from a managed video service to a version that runs on a laptop. The launch model switched to this website. The current one picked OpenSceneSense Ollama and stayed on it for a follow-up about audio.</p>',
-      '<p>It also regressed. When asked what the dashboards in Dax helped with, the original model selected Dax. Today’s model declined. The last three releases tied overall on the shared test.</p>',
-      '<h2>How I counted a match</h2>',
-      '<p>I fixed the questions and topic labels before the first comparison and reused them for each later release. I counted a topic once if several sources covered it. Extra topics counted as a miss. I tested each release with its own public records, so the comparison reflects changes to both the model and the evidence.</p>',
-      '<p>Two records fell outside the original key. Grouping the launch router with this website and the independent code checker with KernelSmith would change the scores to 26 and 47. The gain stays at 21. The chart uses the original key.</p>'
-    ].join("") : "",
-    extra ? '<h2>Learning during a visit</h2><p>'+escape(extra)+'</p>':'',
+    studyFigures(item,evidence),
     '<h2>Limits</h2><p>'+escape(limits)+'</p>',
     '<h2>How to check it</h2><p>'+escape(replay)+'</p>',
     '<a class="text-link" href="'+target+'">'+label+' →</a>',
     '<h2>Sources</h2><div class="controls">',
     ...links.map(link => '<a class="text-link" href="'+escape(link.url)+'">'+escape(link.label)+' ↗</a>'),
     '</div>',
-    id==="profile-reasoner" ? questions(launchText,releases) : "",
-    '</article></main>',
+    '</article>',
   ].join("\n");
+  const body = [
+    '<main class="study'+(reasoner ? ' reasoner-study' : '')+'"><nav><a href="/">Rohit Yelukati Mahendra</a><a href="/#work">All work ↗</a></nav>',
+    article,
+    '</main>',
+  ].join("\n");
+  if (reasoner) {
+    // Keep article styles out of every other page, including the main bundle.
+    const css = readFileSync("src/reasoner-study.css","utf8");
+    template = template.replace("</head>",()=>"<style>"+css+"</style></head>");
+  }
   return template.replace(/<script[^>]*><\/script>/g, "")
     .replace(/<title>.*?<\/title>/, "<title>"+title+"</title>")
     .replace(/(property="og:title" content=")[^"]*/, "$1"+title)
     .replace(/(description" content=")[^"]*/g, "$1"+escape(item.summary))
     .replace('href="https://ymrohit.com/"', 'href="https://ymrohit.com/work/'+id+'/"')
-    .replace('<div id="root"></div>',body);
+    .replace('<div id="root"></div>',()=>body);
 }
 
 export function studiesPlugin() {
@@ -173,7 +163,7 @@ export function studiesPlugin() {
           res.setHeader("Content-Type","text/html; charset=utf-8");
           return res.end(cvHtml(template,evidence));
         }
-        const id = req.url.match(/^\/work\/([^/]+)\/?$/)?.[1];
+        const id = req.url.split("?")[0].match(/^\/work\/([^/]+)\/?$/)?.[1];
         if (!selectedWork.includes(id)) return next();
         const html = readFileSync("index.html", "utf8").replace("</head>",'<link rel="stylesheet" href="/src/styles.css"><link rel="stylesheet" href="/src/portfolio.css"></head>');
         res.setHeader("Content-Type","text/html; charset=utf-8");

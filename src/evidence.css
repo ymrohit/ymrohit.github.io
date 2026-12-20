@@ -238,8 +238,21 @@
 .release-metrics .graph-line:last-child :is(span,b) { color:var(--accent-strong); font-weight:750; }
 .release-metrics > small, .record-test small { display:block; line-height:1.54; font-size:.85rem; margin:1rem 0 .58rem; }
 .release-metrics .record-test { margin:1.12rem 0 .3rem; padding-top:1rem; border-top:1px solid var(--line); }
-.release-metrics .record-test b { font-size:1.19rem; white-space:nowrap; color:var(--ink); letter-spacing:-.03em; margin-right:.25rem; }
+.release-metrics .record-test b, .release-metrics .followup-study b { font-size:1.19rem; white-space:nowrap; color:var(--ink); letter-spacing:-.03em; margin-right:.25rem; }
 .release-metrics .record-test small { margin-top:.4rem; }
+/* Keep the full study link visible on shorter laptop screens. */
+@media (max-height:930px) {
+  .margin .proof:has(.release-metrics) .proof-heading { padding-bottom:.2rem; }
+  .margin .proof .release-metrics h3 { font-size:2rem; margin:.52rem 0 .63rem; }
+  .margin .release-metrics .graph-line + .graph-line { margin-top:clamp(.2rem, .48vh, .38rem); }
+  .margin .release-metrics .graph-line b { font-size:1rem; }
+  .margin .release-metrics .comparison-plot { margin-bottom:.65rem; }
+  .margin .release-metrics .record-test { padding-top:.48rem; margin-top:.58rem; }
+  .margin .release-metrics > small { margin:.42rem 0; }
+  .margin .release-metrics :is(.record-test, .followup-study) b { font-size:1.05rem; }
+  .margin .release-metrics > small, .margin .record-test small { line-height:1.42; }
+  .margin .release-metrics + .primary-links { margin-top:.5rem; }
+}
 @container (max-width:320px) {
   .release-metrics .graph-line { grid-template-columns:6.2rem minmax(0,1fr) auto; font-size:.8rem; }
 }
