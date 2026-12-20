@@ -22,6 +22,10 @@
 .study-pair+.study-pair { margin-top:1.5rem; }
 .study-figure dl>div { display:grid; grid-template-columns:26% auto; column-gap:1rem; padding-block:.9rem; border-top:1px solid var(--line); line-height:1.65; font-size:1rem; }
 .study-figure dd { margin:0; }
+.study code { overflow-wrap:anywhere; font-size:.93em; }
+.study-figure .review-links dd { display:flex; flex-wrap:wrap; gap:.15rem 1.25rem; }
+.review-links a { display:inline-flex; align-items:center; min-height:36px; font-variant-numeric:tabular-nums; }
+@media (pointer:coarse) { .review-links a { min-height:44px; } }
 .figure-note { line-height:1.66; font-weight:530; color:var(--muted); font-size:.93rem; margin-top:1.4rem; }
 @media(max-width:580px) {
   .study-figure dl>div { display:block; }

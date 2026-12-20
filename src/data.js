@@ -160,7 +160,7 @@ export const evidence = [
 
 export const selectedWork = [
   "profile-reasoner", "ouroboros-kernelsmith", "halo", "neurips",
-  "crucible-studio", "openscenesense", "openscenesense-ollama",
+  "crucible-studio", "openscenesense", "openscenesense-ollama", "docathon-2026",
 ];
 
 export const suggestedPrompts = [

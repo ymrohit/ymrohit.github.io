@@ -1,0 +1,113 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { profile, byId, selectedWork } from "../src/data.js";
+import { cvPdf } from "../src/cv-link.js";
+import { studyHead } from "../scripts/discovery.mjs";
+import { pageMetadata } from "./page-metadata.mjs";
+
+const read = path => readFileSync("dist/client/"+path, "utf8");
+const origin = "https://ymrohit.com";
+const paths = ["/", "/cv/", ...selectedWork.map(id => "/work/"+id+"/")];
+const pages = paths.map(path => {
+  const url = origin+path;
+  const html = read(path.slice(1)+"index.html");
+  const nodes = pageMetadata(html, {interactive:path==="/"});
+  const page = nodes.find(node => node["@id"] === url);
+  const person = nodes.find(node => node["@type"] === "Person");
+  return {path,url,html,nodes,page,person};
+});
+
+test("every HTML page is discoverable in the sitemap exactly once, without query strings or fragments", () => {
+  const built = readdirSync("dist/client", {recursive:true})
+    .filter(f => f.endsWith(".html")).map(f => "/"+f.replaceAll("\\","/").replace(/index\.html$/, ""));
+  assert.deepEqual(built.sort(), [...paths].sort());
+  const xml = read("sitemap.xml");
+  assert.match(xml,/^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+  assert.match(xml,/<\/urlset>\s*$/);
+  const urls = [...xml.matchAll(/<url><loc>([^<]+)<\/loc><\/url>/g)].map(m=>m[1]);
+  assert.deepEqual(urls.sort(),paths.map(path=>origin+path).sort());
+  assert.equal(new Set(urls).size,urls.length);
+  const rules = read("robots.txt");
+  assert.doesNotMatch(rules,/[<>]/);
+  assert.match(rules,/^User-agent: OAI-SearchBot\nAllow: \/$/m);
+  assert.match(rules,/^User-agent: GPTBot\nDisallow: \/$/m);
+  assert.match(rules,/^User-agent: \*\nAllow: \/$/m);
+  assert.deepEqual(rules.match(/^Sitemap:.+$/gm),["Sitemap: "+origin+"/sitemap.xml"]);
+});
+
+test("the same public identity, titles and source links are present before any client code runs", () => {
+  const [home,cv] = pages;
+  const titles = new Set(), descriptions = new Set();
+  const personId = origin+"/#rohit";
+  for (const {url,path,html,nodes,page,person} of pages) {
+    assert.equal((html.match(/rel="canonical"/g) || []).length,1);
+    assert.ok(html.includes('<link rel="canonical" href="'+url+'"'));
+    assert.ok(html.includes('<meta property="og:url" content="'+url+'"'));
+    assert.doesNotMatch(html,/noindex|nosnippet/i);
+    assert.ok(html.includes("<title>"+page.name+"</title>"));
+    assert.ok(html.includes('<meta name="description" content="'+page.description+'"'));
+    titles.add(page.name);
+    descriptions.add(page.description);
+    assert.equal(page.url,url);
+    assert.equal(page.author["@id"],personId);
+    assert.equal(person["@id"],personId);
+    assert.equal(person.name,profile.name);
+    assert.deepEqual(person.sameAs,[profile.githubUrl,profile.huggingFaceUrl,profile.linkedinUrl]);
+    assert.ok(!JSON.stringify(nodes).includes(profile.email));
+    assert.equal(nodes.find(n=>n["@type"]==="WebSite").url,origin+"/");
+    if (!path.startsWith("/work/")) {
+      assert.equal(page.mainEntity["@id"],personId);
+      assert.equal(page.citation.url,byId("docathon-2026").sourceUrl);
+      assert.ok(html.includes('href="'+page.citation.url+'"'));
+      continue;
+    }
+    const article=nodes.find(n=>n["@type"]==="Article");
+    assert.equal(page.mainEntity["@id"],article["@id"]);
+    assert.equal(article.mainEntityOfPage["@id"],url);
+    assert.equal(article.author["@id"],personId);
+    assert.ok(article.citation.length);
+    for (const source of article.citation) {
+      assert.equal(new URL(source.url).protocol,"https:");
+      assert.ok(html.includes('href="'+source.url+'"'),source.url);
+    }
+    assert.ok(html.includes('href="'+article.about.url+'"'));
+    assert.equal(article.about.name,byId(path.split("/")[2]).title);
+  }
+  assert.equal(titles.size,paths.length);
+  assert.equal(descriptions.size,paths.length);
+  assert.equal(home.page["@type"],"ProfilePage");
+  assert.deepEqual(home.page.hasPart.map(p=>p.url).sort(),pages.slice(1).map(p=>p.url).sort());
+  assert.equal(cv.page.encoding.contentUrl,origin+cvPdf);
+  assert.ok(cv.html.includes('href="'+cvPdf+'" download'));
+});
+
+test("the initial homepage and the no-script version lead directly to the work", () => {
+  const html = pages[0].html;
+  const fallback = html.match(/<noscript[^>]*>([\s\S]*?)<\/noscript>/)[1];
+  const app = html.split("</noscript>")[1];
+  const directory = app.match(/<nav class="study-directory"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  for (const id of selectedWork) {
+    const href='href="/work/'+id+'/"';
+    assert.ok(directory.includes(href) && directory.includes(byId(id).title),id);
+    assert.ok(fallback.includes(href),id);
+    assert.ok(pages[1].html.includes(href),id);
+  }
+  assert.ok(app.includes('href="/cv/"'));
+  const award = read("work/docathon-2026/index.html");
+  const reviews = [...award.matchAll(/href="(https:\/\/github\.com\/pytorch\/[^"]+\/pull\/\d+)"/g)];
+  assert.equal(new Set(reviews.map(m=>m[1])).size,19);
+  assert.ok(award.includes(byId("docathon-2026").sourceUrl));
+});
+
+test("titles and citations cannot close the structured data block", () => {
+  const item=byId("halo");
+  const label='</script><script src="https://example.invalid/"></script>&';
+  const html=studyHead("<head><title>Template</title></head>",{
+    item, headline:label, description:label, links:[{label,url:item.sourceUrl}],
+  });
+  const article=pageMetadata(html).find(n=>n["@type"]==="Article");
+  assert.equal(article.headline,label);
+  assert.equal(article.citation[0].name,label);
+  assert.ok(!html.includes('<script src='));
+});

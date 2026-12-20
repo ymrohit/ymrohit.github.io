@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { geometry } from "./geometry";
 import { panelShare } from "./layout";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, XIcon } from "@primer/octicons-react";
-import { profile } from "./data";
+import { byId, profile, selectedWork } from "./data";
 import { Experience, CareerLinks } from "./Experience";
 import { roles, careerCatalog } from "./career";
 import { Identity, Award } from "./Identity";
@@ -1008,6 +1008,13 @@ export function App() {
       <Experience hasAnswer={answered} order={careerOrder} active={roleEvidence && careerKey} evidence={roleEvidence}/>
     </main>
     <footer>
+      <nav className="study-directory" aria-labelledby="study-directory-title">
+        <h2 id="study-directory-title">Case studies</h2>
+        <div>
+          {selectedWork.map(id=>
+            <a key={id} href={"/work/"+id+"/"}>{byId(id).title}{id==="neurips" && " hackathon"} <span aria-hidden="true">→</span></a>)}
+        </div>
+      </nav>
       <div className="links">
         <a href={profile.githubUrl}>GitHub ↗</a><a href={profile.huggingFaceUrl}>Hugging Face ↗</a>
         <a href={profile.linkedinUrl}>LinkedIn ↗</a><a href={"mailto:"+profile.email}>Email ↗</a>

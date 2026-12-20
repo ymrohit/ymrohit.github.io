@@ -1,3 +1,4 @@
+import { pageMetadata } from "./page-metadata.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -49,17 +50,17 @@ test("the static CV keeps exactly one public mail link usable without a decoding
   const mail='<a href="mailto:'+profile.email+'">'+profile.email+'</a>';
   assert.equal(html.split("<!--email_off-->").length,2);
   assert.ok(html.includes("<!--email_off-->"+mail+"<!--/email_off-->"));
-  assert.ok(!html.includes("<script"));
+  pageMetadata(html);
   assert.ok(!summary(records).includes("email_off"));
 });
 
-test("every study renders without a script and has a unique canonical URL",async () => {
+test("every study renders without JavaScript and has a unique canonical URL",async () => {
   const template = await readFile("index.html","utf8");
   for(const id of selectedWork){
     const page = caseHtml(id,template);
     assert.ok(page.includes("https://ymrohit.com/work/"+id+"/"));
     assert.ok(page.includes(byId(id).title));
-    assert.ok(!page.includes("<script"));
+    pageMetadata(page);
     if (id==="profile-reasoner") {
       let total=0, exact=0, unsupported=0, correct_declines=0;
       for (const name of ["session","visit","discussion","interview","field"]) {

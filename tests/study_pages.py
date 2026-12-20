@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import os
+import json
 from playwright.sync_api import sync_playwright
 from probe import url
 
@@ -11,9 +12,26 @@ studies = {
     "profile-reasoner": ("Launch", "First V3", "Current", "MiniLM", "All 60 questions", "Early reader", "144 / 144", "534 / 541", "12 of 32", "29 of 32"),
     "neurips": ("RaZeR", "Sharpness", "GP Bandits", "ORCA", "Exploring Starts"),
     "crucible-studio": ("39.2%", "52.5%"),
+    "docathon-2026": ("ymrohit", "47 points", "31 points", "torch.no_grad()", "#182559", "#19518", "#3881"),
     "openscenesense": ("Managed", "Ollama", "Provider", "JSON"),
     "openscenesense-ollama": ("Managed", "Ollama", "Provider", "JSON"),
 }
+
+
+def check_article(page):
+    scripts = page.locator("script")
+    assert scripts.count() == 1
+    assert page.locator('head > script[type="application/ld+json"]:not([src])').count() == 1
+    graph = json.loads(scripts.text_content())["@graph"]
+    article, = [item for item in graph if item["@type"] == "Article"]
+    headline = " ".join(page.locator("h1").inner_text().split())
+    assert article["headline"] == headline
+    assert article["url"] == page.locator("link[rel=canonical]").get_attribute("href")
+    author, = [item for item in graph if item["@id"] == article["author"]["@id"]]
+    assert author["name"] == page.locator("a[rel=author]").inner_text().strip()
+    links = page.locator("article a").evaluate_all("xs => xs.map(a=>a.href)")
+    for citation in article["citation"]:
+        assert citation["url"] in links, citation
 
 
 def run(browser):
@@ -30,7 +48,7 @@ def run(browser):
             p.locator("link[rel=canonical]").get_attribute("href") == "https://ymrohit.com/" + path
         )
         assert p.locator("main figure").count()
-        assert p.locator("script").count() == 0
+        check_article(p)
         body = p.locator("main").inner_text()
         for label in labels:
             assert label in body, (project, label)

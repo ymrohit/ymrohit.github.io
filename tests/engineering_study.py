@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlparse, urljoin
 from playwright.sync_api import sync_playwright
 from probe import url
+from study_pages import check_article
 
 STUDY = urljoin(url, "work/profile-reasoner/")
 DATA = Path("public/work/profile-reasoner/trials.json").read_bytes()
@@ -64,7 +65,7 @@ def check(browser, engine, mobile):
     while page.evaluate("document.fonts.status") != "loaded":
         assert time.monotonic() < deadline, "Font loading timed out"
         page.wait_for_timeout(50)
-    assert page.locator("script").count() == 0
+    check_article(page)
     assert not [r for r in requests if r.endswith((".js", ".onnx", ".json", ".wasm", ".bin"))], requests
     assert page.locator("input[type=radio]").count() == 3
     assert page.locator(".answer-plots .hit").count() == 68

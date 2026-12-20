@@ -1,3 +1,4 @@
+import { profileHead } from "./discovery.mjs";
 import { profile, byId } from "../src/data.js";
 import { roles, education } from "../src/career.js";
 import { cvPdf } from "../src/cv-link.js";
@@ -7,7 +8,7 @@ const escape = value => value.replaceAll("&","&amp;").replaceAll('"',"&quot;").r
 const link = (url,text) => '<a href="'+escape(url)+'">'+escape(text)+'</a>';
 
 // Print and script-free browsing use the same two sections and public links.
-export function summary(records,{standalone=false}={}) {
+export function summary(records,{standalone=false, web=standalone}={}) {
   const email=link("mailto:"+profile.email,profile.email);
   // Exempt just the published CV address from script-dependent link rewriting.
   const contact=standalone ? "<!--email_off-->"+email+"<!--/email_off-->" : email;
@@ -15,6 +16,7 @@ export function summary(records,{standalone=false}={}) {
   const source=(id,label)=>link(record(id).url,label);
   const tools=id=>escape(record(id).visual.values.join(", "));
   const award=byId("docathon-2026");
+  const place=web ? link("/work/"+award.id+"/","1st worldwide") : "1st worldwide";
   const projectLinks=links=>links.map(([id,label])=>
     '<span id="'+id+'">'+link("/work/"+id+"/",label)+'</span>').join(" &amp; ");
   const foot=page=>'<div class="paper-foot"><span>'+escape(profile.name)+' · ymrohit.com</span><span>'+page+' / 2</span></div>';
@@ -25,7 +27,7 @@ export function summary(records,{standalone=false}={}) {
     '<div class="paper-contact">'+link("https://ymrohit.com/","ymrohit.com")+contact+'</div></header>',
     '<div class="paper-social">'+link(profile.githubUrl,"GitHub · "+profile.handle)+link(profile.huggingFaceUrl,"Hugging Face · YMRohit")+link(profile.linkedinUrl,"LinkedIn")+'</div>',
     '<p class="paper-intro">Sole developer at a UK pharmaceutical manufacturer since 2021. I build AI tools for operations, quality and dispensary teams. In my open-source work, I train and test models that write GPU code.</p>',
-    '<p class="paper-award">'+link(award.sourceUrl,award.title)+' · <b>1st worldwide</b> with 47 points from 19 merged documentation pull requests.</p>',
+    '<p class="paper-award">'+link(award.sourceUrl,award.title)+' · <b>'+place+'</b> with 47 points from 19 merged documentation pull requests.</p>',
     '<section id="experience"><h2>Experience</h2>',
     ...roles.map(role=>[
       '<article id="'+role.id+'"><div class="paper-row"><h3>'+escape(role.title)+'</h3><span>'+escape(role.dates)+'</span></div>',
@@ -69,16 +71,12 @@ function cvToolbar(standalone) {
 }
 
 export function profileHtml(template,records) {
-  const profileBody=cvToolbar(false)+summary(records);
-  return template.replace('<div id="root"></div>',()=>'<noscript id="public-profile"><style>#root{display:none}</style>'+profileBody+'</noscript>\n<div id="root"></div>');
+  const profileBody=cvToolbar(false)+summary(records,{web:true});
+  return profileHead(template).replace('<div id="root"></div>',()=>'<noscript id="public-profile"><style>#root{display:none}</style>'+profileBody+'</noscript>\n<div id="root"></div>');
 }
 
 export function cvHtml(template,records) {
   const toolbar=cvToolbar(true);
-  return template.replace(/<script[^>]*><\/script>/g, "")
-    .replace(/<title>.*?<\/title>/,"<title>Rohit Yelukati Mahendra | Public CV</title>")
-    .replace(/(property="og:title" content=")[^"]*/, "$1Rohit Yelukati Mahendra | CV")
-    .replace(/(description" content=")[^"]*/g,"$1Applied AI Engineer based in Birmingham, UK. Experience, education, selected work and contact links.")
-    .replace('href="https://ymrohit.com/"','href="https://ymrohit.com/cv/"')
+  return profileHead(template, true).replace(/<script[^>]*><\/script>/g, "")
     .replace('<div id="root"></div>',()=>toolbar+summary(records,{standalone:true}));
 }

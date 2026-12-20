@@ -14,6 +14,24 @@
 .queued button { min-height:44px; }
 .portfolio footer .links:last-child { display:flex; flex-wrap:wrap; }
 .portfolio footer { flex-wrap:wrap; gap:1rem 1.5rem; }
+.study-directory {
+  flex:1 0 100%; display:grid; grid-template-columns:1fr 2.16fr;
+  gap:clamp(1.5rem,4vw,5rem); padding:0 0 1.45rem; border-bottom:1px solid var(--line);
+}
+.study-directory h2 { margin:.45rem 0 0; font-size:1.24rem; color:var(--ink); letter-spacing:-.04em; }
+.study-directory div { display:grid; grid-template-columns:1fr 1fr; column-gap:1.5rem; }
+.study-directory a {
+  display:flex; align-items:center; gap:.5rem; min-height:44px; width:fit-content;
+  font-weight:660; color:var(--accent-strong); font-size:.92rem; line-height:1.4;
+}
+.study-directory a:hover { text-decoration:underline; text-underline-offset:.23em; }
+@media (max-width:850px) {
+  .study-directory { grid-template-columns:1fr; gap:.75rem; }
+}
+@media (max-width:540px) {
+  .study-directory div { grid-template-columns:1fr; }
+  .study-directory a { width:auto; justify-content:space-between; }
+}
 .quick-actions { display:flex; flex-wrap:wrap; align-items:center; gap:0 1.4rem; margin-top:.55rem; }
 .quick-actions button { margin:0; font-size:.88rem; }
 .results-link { color:var(--ink); font-weight:760; }

@@ -1,0 +1,105 @@
+// Build-time only. The same public work list drives the HTML, sitemap and
+// structured data. No runtime answers, visitor state or contact fields enter it.
+import { profile, byId, selectedWork } from "../src/data.js";
+import { cvPdf } from "../src/cv-link.js";
+import { escape } from "./study-figures.mjs";
+
+const origin = "https://ymrohit.com";
+const home = origin + "/";
+const cv = home + "cv/";
+const studyUrl = id => home + "work/" + id + "/";
+const award = byId("docathon-2026");
+const author = {
+  "@type": "Person", "@id": home + "#rohit",
+  name: profile.name, alternateName: profile.handle, url: home,
+  jobTitle: "Applied AI Engineer",
+  image: home + "assets/rohit-avatar.png",
+  sameAs: [profile.githubUrl, profile.huggingFaceUrl, profile.linkedinUrl],
+};
+const person = { "@id": author["@id"] };
+const website = {
+  "@type": "WebSite", "@id": home + "#website",
+  name: profile.name, url: home, publisher: person, inLanguage: "en-GB",
+};
+const parts = [
+  { url: cv, name: "Public CV" },
+  ...selectedWork.map(id => ({ url: studyUrl(id), name: byId(id).title })),
+];
+
+export const crawlFiles = {
+  "robots.txt": [
+    "# Search is separate from model training. Cloudflare adds its managed rules first.",
+    "User-agent: OAI-SearchBot", "Allow: /", "",
+    "User-agent: GPTBot", "Disallow: /", "",
+    "User-agent: *", "Allow: /", "",
+    "Sitemap: " + home + "sitemap.xml", "",
+  ].join("\n"),
+  "sitemap.xml": [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...[home, ...parts.map(p => p.url)].map(url => "  <url><loc>" + escape(url) + "</loc></url>"),
+    "</urlset>", "",
+  ].join("\n"),
+};
+
+function head(template, page, article) {
+  const { url, name, description } = page;
+  const graph = [
+    website,
+    article ? author : { ...author, award: "First place worldwide, " + award.title + " (47 points)" },
+    {
+      "@id": url, inLanguage: "en-GB", isPartOf: { "@id": website["@id"] },
+      author: person, ...page,
+    },
+  ];
+  if (article) graph.push(article);
+  // A title or citation containing </script> must stay inert inside HTML.
+  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
+    .replaceAll("<", "\\u003c").replaceAll(">", "\\u003e").replaceAll("&", "\\u0026");
+  const og = {
+    type: article ? "article" : url === home ? "profile" : "website",
+    title: name, description, url, site_name: website.name, locale: "en_GB",
+    image: author.image, "image:alt": author.name,
+  };
+  const tags = [
+    "<title>" + escape(name) + "</title>",
+    '<meta name="description" content="' + escape(description) + '" />',
+    '<meta name="author" content="' + escape(author.name) + '" />',
+    '<link rel="canonical" href="' + escape(url) + '" />',
+    ...(url === cv ? ['<link rel="alternate" type="application/pdf" href="' + origin + cvPdf + '" />'] : []),
+    ...Object.entries(og).map(([key,value]) => '<meta property="og:' + key + '" content="' + escape(value) + '" />'),
+    '<meta name="twitter:card" content="summary" />',
+    '<script type="application/ld+json">' + json + '</script>',
+  ];
+  const marker = /<title>[^<]*<\/title>/;
+  if (!marker.test(template)) throw Error("Page title is missing for " + url);
+  return template.replace(marker, () => tags.join("\n    "));
+}
+
+export function profileHead(template, standalone = false) {
+  const shared = { mainEntity: person, citation: { "@type": "WebPage", url: award.sourceUrl } };
+  return head(template, standalone ? {
+    ...shared, "@type": "WebPage", url: cv, name: profile.name + " | Public CV",
+    description: "Rohit Yelukati Mahendra’s two-page CV covers his applied AI roles, Python engineering, GPU research, open-source projects and education.",
+    encoding: { "@type": "MediaObject", encodingFormat: "application/pdf", contentUrl: origin + cvPdf },
+  } : {
+    ...shared, "@type": "ProfilePage", url: home,
+    name: profile.name + " | Applied AI and GPU engineering",
+    description: "Rohit Yelukati Mahendra is an applied AI engineer in Birmingham, UK. Explore his PyTorch Docathon win, GPU benchmarks and AI that runs in your browser.",
+    hasPart: parts.map(({url,name}) => ({ "@type": "WebPage", "@id": url, url, name })),
+  });
+}
+
+export function studyHead(template, { item, headline, title = item.title, description, links }) {
+  const url = studyUrl(item.id);
+  const name = title + " | " + profile.name;
+  const id = url + "#article";
+  return head(template, {
+    "@type": "WebPage", url, name, description, mainEntity: { "@id": id },
+  }, {
+    "@type": "Article", "@id": id, url, headline, description,
+    author: person, inLanguage: "en-GB", mainEntityOfPage: { "@id": url },
+    about: { "@type": "Thing", name: item.title, url: item.evidenceUrl || item.sourceUrl },
+    citation: links.map(link => ({ "@type": "CreativeWork", url: link.url, name: link.label })),
+  });
+}

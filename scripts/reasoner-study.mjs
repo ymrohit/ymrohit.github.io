@@ -231,7 +231,7 @@ export function reasonerArticle(input) {
   const index = [["example","One follow-up"],["design","Browser design"],["releases","Eight releases"],
     ["checks","Source checks"],["follow-ups","Follow-ups"],["trade-offs","Trade-offs"],
     ["sources","Sources"],["questions","All "+versions[0].predictions.length+" questions"]];
-  return `<article class="case-article">
+  return `<article class="case-article" id="article">
     <header class="case-opening">
       <div class="case-intro">
         <p class="case-kicker">${escape(item.title)} · Engineering case study</p>

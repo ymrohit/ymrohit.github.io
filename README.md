@@ -17,7 +17,7 @@ Try “What are your biggest achievements?” Then open a numbered result or ask
 
 My [OUROBOROS article](https://huggingface.co/blog/YMRohit/ouroboros), [Kernel Mint article](https://huggingface.co/blog/YMRohit/ouroboros-kernel-mint) and [Halo report](https://ymrohit-halo-competition-entries.static.hf.space/opt-inkling.html) provide the background. The plots use recorded measurements. The [69 stability results](https://github.com/ymrohit/ouroboros-kernelsmith/blob/b0e8e49f18e94cea21cdb05a3e298b08240dd2ee/reports/rebench_stability_v2.json) come from five runs each on an H200. They are a separate experiment from the shape sweeps.
 
-Scroll through an open study to follow the adjacent figure. On narrow screens the graphics sit in the text. Chapter headings link to public fragments you can share. Seven [static studies](scripts/studies.mjs) and the printable profile work without JavaScript. A changed record invalidates figures depending on that version of its evidence.
+Scroll through an open study to follow the adjacent figure. On narrow screens the graphics sit in the text. Chapter headings link to public fragments you can share. Eight [static studies](scripts/studies.mjs) and the printable profile work without JavaScript. A changed record invalidates figures depending on that version of its evidence.
 
 ## How has the site changed since launch?
 
@@ -132,7 +132,7 @@ Questions and preferences stay in memory in the current tab. The only on-page le
 
 ## Run the checks
 
-Node 24 builds the static React page, seven studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. For this build the complete site occupies 49,511,743 bytes. One [cold navigation](tests/download.py) used 27 requests and 48,471,807 decoded body bytes. The homepage never requests the study transcripts. The comparison page works offline once loaded, including its topic switch and release inspector. Downloading the complete trial file is a separate request. The build fingerprints thirteen public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. The worker waits up to 1.2 seconds for optional downloads after the required files are ready. [Delayed helper tests](tests/helpers.py) hold ten separate requests open, inject stale files and verify that the question can still be answered or retried. Browser checks also cover blocked storage and missing snapshots.
+Node 24 builds the static React page, eight studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. For this build the complete site occupies 49,550,508 bytes. One [cold navigation](tests/download.py) used 27 requests and 48,477,303 decoded body bytes. The homepage never requests the study transcripts. The comparison page works offline once loaded, including its topic switch and release inspector. Downloading the complete trial file is a separate request. The build fingerprints thirteen public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. The worker waits up to 1.2 seconds for optional downloads after the required files are ready. [Delayed helper tests](tests/helpers.py) hold ten separate requests open, inject stale files and verify that the question can still be answered or retried. Browser checks also cover blocked storage and missing snapshots.
 
 ```sh
 npm ci
@@ -170,6 +170,17 @@ python tests/arrivals.py --save .training/cold-visits.json
 [Conversation tasks](tests/conversation_modes.py) check actions, facts, references and refusals. [Reading choices](tests/choices.py) compare deliberate choices on the same page with adaptation on and off. [Source changes](tests/reviewed.py) test revised text, links and removed records. These scripts use simulated visitors.
 
 [Study checks](tests/engineering_study.py) exercise the topic switch with native arrow keys and touch, including a session without scripts. They compare the visible answers and JSON download with the recorded evidence, and check all expanded tables at widths from 320 to 1,920 pixels.
+
+### Check search discovery
+
+The [sitemap](https://ymrohit.com/sitemap.xml) lists ten canonical pages, including the [public CV](https://ymrohit.com/cv/) and my [PyTorch Docathon contribution notes](https://ymrohit.com/work/docathon-2026/). The homepage and the script-free CV link to all eight studies. The [build](scripts/discovery.mjs) connects the pages to one author through JSON-LD and cites public sources. No visitor input, tracking code or remote model is needed to read them.
+
+The build checks the generated files. [The crawl test](tests/discovery.py) also checks the HTTP responses an actual reader receives. Cloudflare prepends its managed rules to [robots.txt](https://ymrohit.com/robots.txt). The source file permits OAI-SearchBot for search and keeps GPTBot blocked. A successful check verifies access and markup. Indexing and citations depend on the search service.
+
+```sh
+python tests/discovery.py
+PROFILE_URL=https://ymrohit.com/ python tests/discovery.py
+```
 
 ### Rebuild the launch comparison
 

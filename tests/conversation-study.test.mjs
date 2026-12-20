@@ -1,3 +1,4 @@
+import { pageMetadata } from "./page-metadata.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -67,7 +68,8 @@ test("the graphic, unsupported cases, paired answers and latency use separate de
   assert.equal((html.match(/class="hit"/g)||[]).length,previous.matched+current.matched);
   assert.equal((html.match(/class="miss"/g)||[]).length,2*supported-previous.matched-current.matched);
   assert.equal((html.match(/class="recorded-answers"/g)||[]).length,3);
-  assert.doesNotMatch(html,/<script|\/home\/|localhost|\bclient-ui\d+/);
+  pageMetadata(html);
+  assert.doesNotMatch(html,/\/home\/|localhost|\bclient-ui\d+/);
   assert.doesNotMatch(html,/unreleased|still an experiment/i);
   assert.match(html,/29 of 32/);
   assert.deepEqual(scores.openings,{title:73,decoy:70,unpunctuated:32});
