@@ -178,7 +178,7 @@ if __name__ == "__main__":
         sizes = {
             r["path"]: r["headers"] + r["encoded"]
             for r in report["files"]
-            if r["path"] in assets and sha256(assets[r["path"]]).hexdigest() == r["sha256"]
+            if r["path"] in assets and sha256(assets[r["path"]]).hexdigest() == r.get("sha256")
         }
     cases = [line.split("|") for line in Path("tests/cold-goals.txt").read_text().splitlines()]
     assert len(cases) == 20

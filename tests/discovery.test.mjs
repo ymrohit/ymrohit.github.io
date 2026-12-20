@@ -134,7 +134,16 @@ test("the name, profile photo and social previews point to the same JPEG", () =>
 
 test("the Inkling result is readable as text and links to the published measurements", () => {
   const opening=pages[0].html.split("</noscript>")[1].replace(/<[^>]*>/g,"");
-  assert.match(opening,/Halo 57\.74% less memory/);
+  const row=pages[0].html.match(/<article [^>]*id="halo">([\s\S]*?)<\/article>/)[1].replace(/<[^>]*>/g,"");
+  const {inkling} = JSON.parse(readFileSync("src/measurements.json","utf8"));
+  const [memory,rate,time] = inkling.changes;
+  assert.ok([memory,rate,time].every(n=>n<0));
+  assert.ok(opening.includes(row));
+  assert.ok(row.includes("Halo "+(-memory)+"% less memory"));
+  assert.ok(row.includes("Inkling-2-Mini") && row.includes("H200"));
+  assert.ok(row.includes(inkling.memory.join(" to ")+" GiB"));
+  assert.ok(row.includes("Warm throughput fell "+(-rate)+"%"));
+  assert.ok(row.includes("finished "+(-time)+"% sooner"));
   const {page,html}=pages.find(p=>p.path==="/work/halo/");
   const result=html.match(/<p class="study-result" id="result">([^<]+)<\/p>/)[1];
   assert.ok(page.description.includes(profile.name));

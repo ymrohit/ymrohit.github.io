@@ -1,6 +1,7 @@
 """Cold page load, including Web Worker responses, with a second offline phase."""
 
 import argparse
+from collections import defaultdict, deque
 import hashlib
 import json
 import os
@@ -23,31 +24,35 @@ def measure(browser, target):
     page.wait_for_selector(".router-state.ready", timeout=90000)
     page.evaluate("document.fonts.ready")
     page.wait_for_timeout(400)
-    # Chrome DevTools can transcode plain text for response.body(). Count
-    # the browser's actual decoded resource bytes in the page and its worker.
-    timings = {}
+    # Use same-origin Resource Timing for both sizes. DevTools can transcode
+    # text, undercount the worker script and report negative bytes for a
+    # preloaded image. Match every entry once, even on duplicate URLs.
+    timings = defaultdict(deque)
     for scope in [page, *page.workers]:
-        for record in scope.evaluate(
-            """performance.getEntriesByType('resource').map(r=>[r.name,r.decodedBodySize])"""
+        for name, decoded, encoded, transfer in scope.evaluate(
+            """[...performance.getEntriesByType('navigation'),
+                ...performance.getEntriesByType('resource')]
+                .map(r=>[r.name,r.decodedBodySize,r.encodedBodySize,r.transferSize])"""
         ):
-            timings[record[0]] = record[1]
+            timings[name].append((decoded, encoded, transfer))
     files = []
     for r in responses:
         src = urlparse(r.url)
         assert src.netloc == urlparse(target).netloc and r.ok, (r.status, r.url)
-        body = r.body()
-        sizes = r.request.sizes()
-        decoded = timings.get(r.url) or len(body)
+        assert timings[r.url], ("No Resource Timing entry", r.url)
+        decoded, encoded, transfer = timings[r.url].popleft()
+        assert decoded > 0 and encoded > 0, ("Incomplete response size", r.url)
+        # Early Hints can set transferSize to zero even on a cold navigation.
+        # Count that body in full and keep a header estimate for every file.
+        headers = max(300, transfer - encoded, r.request.sizes()["responseHeadersSize"])
         files.append(
-            {
-                "path": src.path,
-                "bytes": decoded,
-                "encoded": sizes["responseBodySize"],
-                "headers": sizes["responseHeadersSize"],
-            }
+            {"path": src.path, "bytes": decoded, "encoded": encoded, "headers": headers}
         )
+        body = r.body()
         if decoded == len(body):
             files[-1]["sha256"] = hashlib.sha256(body).hexdigest()
+    unmatched = [name for name, remaining in timings.items() if remaining]
+    assert not unmatched, ("Unmatched Resource Timing entries", unmatched)
     paths = [f["path"] for f in files]
     for name in [
         "reader.bin",
@@ -73,7 +78,8 @@ def measure(browser, target):
     assert paths.count("/assets/rohit-yelukati-mahendra.jpg") == 1
     assert "/assets/rohit-avatar.png" not in paths
     body = sum(f["bytes"] for f in files)
-    transferred = sum(f["encoded"] + f["headers"] for f in files)
+    encoded_body = sum(f["encoded"] for f in files)
+    transferred = encoded_body + sum(f["headers"] for f in files)
     ctx.on("request", lambda req: later.append(req.url))
     ctx.set_offline(True)
     page.locator("#profile-prompt").fill("What are your strengths?")
@@ -88,12 +94,14 @@ def measure(browser, target):
         "requests",
         body,
         "decoded body bytes",
+        encoded_body,
+        "encoded body bytes",
         transferred,
-        "encoded bytes plus headers",
+        "bytes with estimated headers",
     )
     assert body < LIMIT and transferred < LIMIT
     ctx.close()
-    return {"url": target, "files": files, "bytes": body, "transfer": transferred}
+    return {"url": target, "files": files, "bytes": body, "encoded": encoded_body, "transfer": transferred}
 
 
 if __name__ == "__main__":

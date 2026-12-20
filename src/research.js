@@ -37,7 +37,7 @@ export const misses = [
 // Labels and copy are the page content. All semantic comparisons use encoder output.
 export const projects = [
   ["ouroboros-kernelsmith", "KernelSmith", "69 kernels", "I trained a model to write Triton GPU kernels and tested them against torch.compile on an H200."],
-  ["halo", "Halo", "57.74% less memory", "I kept frozen weights packed during training and checked that all 240 adapter tensors matched."],
+  ["halo", "Halo", "57.74% less memory", "On one H200 I cut Inkling-2-Mini’s peak GPU memory from 53.63 to 22.66 GiB. Warm throughput fell 3.05%. The job finished 1.51% sooner."],
   ["profile-reasoner", "This website", "In your browser", "I trained small transformers to answer questions and cite my work in this tab. See what happens when I leave out the project name."],
   ["neurips", "NeurIPS 2026", "5 studies", "I reran published experiments for the ML Intern hackathon and found a counterexample in reinforcement learning."],
   ["crucible-studio", "Crucible Studio", "+13.3 points", "I tested generated code against problems the model couldn’t see, then let it repair its mistakes."],
