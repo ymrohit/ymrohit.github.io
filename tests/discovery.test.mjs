@@ -111,3 +111,48 @@ test("titles and citations cannot close the structured data block", () => {
   assert.equal(article.citation[0].name,label);
   assert.ok(!html.includes('<script src='));
 });
+
+test("the name, profile photo and social previews point to the same JPEG", () => {
+  const photo = origin + profile.portrait;
+  const data = readFileSync("dist/client"+profile.portrait);
+  assert.match(photo, /\/rohit-yelukati-mahendra\.jpg$/);
+  assert.equal(data.subarray(0,3).toString("hex"),"ffd8ff");
+  const {page,html} = pages[0];
+  assert.equal(page.primaryImageOfPage["@type"],"ImageObject");
+  assert.equal(page.primaryImageOfPage.caption,profile.name);
+  assert.equal(page.primaryImageOfPage.contentUrl,photo);
+  assert.equal(page.primaryImageOfPage.encodingFormat,"image/jpeg");
+  assert.ok(html.includes('src="'+profile.portrait+'" alt="'+profile.name+'"'));
+  for (const {html,person} of pages) {
+    assert.equal(person.image,photo);
+    assert.ok(html.includes('<meta property="og:image" content="'+photo+'"'));
+    assert.ok(html.includes('<meta property="og:image:type" content="image/jpeg"'));
+    assert.ok(html.includes('<meta name="twitter:image" content="'+photo+'"'));
+    assert.ok(!html.includes("rohit-avatar.png"));
+  }
+});
+
+test("the Inkling result is readable as text and links to the published measurements", () => {
+  const opening=pages[0].html.split("</noscript>")[1].replace(/<[^>]*>/g,"");
+  assert.match(opening,/Halo 57\.74% less memory/);
+  const {page,html}=pages.find(p=>p.path==="/work/halo/");
+  const result=html.match(/<p class="study-result" id="result">([^<]+)<\/p>/)[1];
+  assert.ok(page.description.includes(profile.name));
+  for(const fact of ["Inkling-2-Mini","53.63","22.66","57.74%","3.05%","1.51%","200 updates","H200"]) {
+    assert.ok(result.includes(fact),fact);
+  }
+  assert.match(html,/inkling_memory\/scale\/result\.json\.html/);
+});
+
+test("each OpenSceneSense package is linked to its own source and named author", () => {
+  for (const id of ["openscenesense","openscenesense-ollama"]) {
+    const {nodes,html,person}=pages.find(p=>p.path==="/work/"+id+"/");
+    const code=nodes.find(n=>n["@type"]==="Article").about;
+    assert.equal(code["@type"],"SoftwareSourceCode");
+    assert.equal(code.author["@id"],person["@id"]);
+    assert.equal(code.programmingLanguage,"Python");
+    assert.equal(code.codeRepository,"https://github.com/ymrohit/"+id);
+    assert.equal(code.sameAs,"https://pypi.org/project/"+id+"/");
+    assert.ok(html.includes('href="'+code.sameAs+'"'));
+  }
+});

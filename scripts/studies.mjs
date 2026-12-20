@@ -81,9 +81,10 @@ const studies = {
   },
   "halo": {
     headline: "How much GPU memory did Halo save on Inkling?",
-    title: "Halo and Inkling GPU memory",
-    description: "Keeping Inkling’s frozen weights packed cut peak allocation by 57.74% on an H200. All 240 trained tensors matched, with 3.05% lower warm throughput.",
-    method: "Inkling’s frozen experts occupied training memory even though the optimiser never updated them. I kept the weights packed until computation and compared the result against stock Halo on the same H200 workload. I also tested distillation, offline GRPO and CPU tokenization for other models.",
+    title: "Halo and Inkling-2-Mini GPU memory",
+    description: "Rohit Yelukati Mahendra cut peak GPU memory by 57.74% on Inkling-2-Mini with Halo. Warm throughput fell 3.05%. The full job finished 1.51% sooner.",
+    result: "I kept Inkling-2-Mini’s frozen weights packed for 200 updates on one H200. Peak GPU memory fell from 53.63 to 22.66 GiB, a 57.74% reduction. Warm throughput fell 3.05%. The full job finished 1.51% sooner.",
+    method: "Inkling’s frozen experts occupied training memory even though the optimiser never updated them. I kept the weights packed until computation and compared the result against stock Halo on the same H200 workload. In a separate test on eight H200s, my Nemotron kernels increased offline GRPO throughput by 10.20% per GPU.",
     limits: "Warm training slowed down on Inkling. GPT-OSS needed much less memory, but its 16-update job took 137.8 seconds instead of 53.8. A memory saving can make a job fit without making it faster.",
     replay: "Follow the Inkling report’s full 1,024-token replay on one H200. Use the same seed and inputs, three pairs of 200-update runs and a clean output directory. Compare peak allocation and the final 240 tensors. The short 16-update test has a different baseline.",
     target: "/#halo",
@@ -112,8 +113,9 @@ const studies = {
   "openscenesense": {
     headline: "How do I give a video model a budget?",
     title: "OpenSceneSense for video analysis",
-    description: "OpenSceneSense selects frames locally and sends them to a managed vision model. See the Python pipeline, input budget and structured results.",
-    method: "I choose representative frames locally, track the input budget and send selected images to a managed vision provider. Each stage returns structured data through a shared schema so applications can resume interrupted work.",
+    description: "Rohit Yelukati Mahendra created OpenSceneSense, a Python library for video analysis. See how it selects frames within a budget and returns timestamped events.",
+    result: "I created OpenSceneSense to turn video into timestamped events. The Python library selects frames on your machine, sends those frames to a vision model and returns summaries and events as structured JSON.",
+    method: "With the settings in my quick start, four frames per minute gives a three-minute video a target of 12 frames. A ten-minute video reaches the cap of 32. The dynamic selector keeps the opening and closing frames, favours strong scene changes and fills the largest gaps.",
     limits: "Selected images leave the device. Sampling can miss brief events. A valid schema tells an application how to read the output but cannot establish whether a visual description is true.",
     replay: "Use the Python package examples in the repository with a short, non-sensitive clip and a configured provider. Compare events to known timestamps, vary the frame budget and check the stage telemetry.",
     target: "/work/openscenesense-ollama/",
@@ -139,8 +141,7 @@ export function caseHtml(id, template) {
   const {headline, method, limits, replay, target, label} = study;
   const links = [{label:item.linkLabel,url:item.sourceUrl},...(item.relatedLinks || [])];
   if (recognition) links.push(...docathon.sources);
-  if (id === "openscenesense" || id === "openscenesense-ollama")
-    links.push({label:"Python package on PyPI", url:"https://pypi.org/project/"+id+"/"});
+  if (item.packageUrl) links.push({label:"Python package on PyPI", url:item.packageUrl});
   if (reasoner) links.push(
     {label:"Website repository",url:item.evidenceUrl},
     {label:"Launch comparison · "+history.length+" releases",url:launchUrl},
@@ -160,7 +161,7 @@ export function caseHtml(id, template) {
     now, conversations, indirect, manifest, dialogue, coreCount,
   }) : [
     '<article id="article"><p class="eyebrow">'+escape(item.title)+'</p><h1>'+escape(headline)+'</h1>',
-    '<p class="study-result" id="result">'+escape(item.detail)+'</p>',
+    '<p class="study-result" id="result">'+escape(study.result ?? item.detail)+'</p>',
     '<h2 id="method">Method</h2><p>'+escape(method)+'</p>',
     studyFigures(item,evidence),
     '<h2 id="limits">Limits</h2><p>'+escape(limits)+'</p>',

@@ -11,9 +11,11 @@ Try “What are your biggest achievements?” Then open a numbered result or ask
 | Open a chapter | What to look for |
 | --- | --- |
 | [Profile Reasoner, one follow-up across three topics](https://ymrohit.com/work/profile-reasoner/) | Change the previous topic and compare the earlier list reader with the conversation reader that runs on the homepage. The [recorded replies](public/work/profile-reasoner/trials.json) include every miss. |
-| [Halo, the last 128 columns](https://ymrohit.com/#halo/tiles) | Why a different tile width kept all 24 projections on the fast path. The [paired timing records](https://ymrohit.com/#halo/timing) show the cost of decoding packed weights during training. |
+| [Halo on Inkling-2-Mini](https://ymrohit.com/work/halo/) | Over 200 updates on one H200, peak GPU memory fell from 53.63 GiB to 22.66 GiB (57.74%). Warm throughput fell 3.05%. The full job finished 1.51% sooner. See [the tile layout](https://ymrohit.com/#halo/tiles) and [paired timing records](https://ymrohit.com/#halo/timing). |
 | [KernelSmith, where the compiler wins](https://ymrohit.com/#kernels/shape-grid) | Move across 816 shape and precision tests. The losses cluster around a particular shape. The [seed comparison](https://ymrohit.com/#kernels/seeds) shows why it is hard to rank the training variants. |
 | [NeurIPS reproduction hackathon, loss curves](https://ymrohit.com/#neurips/curves) | Inspect 6,003 readings at three learning rates. A higher rate moves the loss peak earlier. The [counterexample](https://ymrohit.com/#neurips/cycle) explains how a policy sequence can get stuck. |
+
+I also created [OpenSceneSense](https://ymrohit.com/work/openscenesense/), a [Python package](https://pypi.org/project/openscenesense/) for timestamped video analysis. Compare its frame budget with the [local Ollama edition](https://ymrohit.com/work/openscenesense-ollama/).
 
 My [OUROBOROS article](https://huggingface.co/blog/YMRohit/ouroboros), [Kernel Mint article](https://huggingface.co/blog/YMRohit/ouroboros-kernel-mint) and [Halo report](https://ymrohit-halo-competition-entries.static.hf.space/opt-inkling.html) provide the background. The plots use recorded measurements. The [69 stability results](https://github.com/ymrohit/ouroboros-kernelsmith/blob/b0e8e49f18e94cea21cdb05a3e298b08240dd2ee/reports/rebench_stability_v2.json) come from five runs each on an H200. They are a separate experiment from the shape sweeps.
 
@@ -132,7 +134,7 @@ Questions and preferences stay in memory in the current tab. The only on-page le
 
 ## Run the checks
 
-Node 24 builds the static React page, eight studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. For this build the complete site occupies 49,550,508 bytes. One [cold navigation](tests/download.py) used 27 requests and 48,477,303 decoded body bytes. The homepage never requests the study transcripts. The comparison page works offline once loaded, including its topic switch and release inspector. Downloading the complete trial file is a separate request. The build fingerprints thirteen public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. The worker waits up to 1.2 seconds for optional downloads after the required files are ready. [Delayed helper tests](tests/helpers.py) hold ten separate requests open, inject stale files and verify that the question can still be answered or retried. Browser checks also cover blocked storage and missing snapshots.
+Node 24 builds the static React page, eight studies and the Sites packaging. The [budget test](tests/payload.test.mjs) counts the entire uncompressed client against 50,000,000 bytes. The local build occupies 49,591,811 bytes. The published build adds one 32-byte ownership file, bringing the total to 49,591,843 bytes. One local [cold navigation](tests/download.py) used 27 requests and 48,478,604 decoded body bytes. The homepage never requests the study transcripts. The comparison page works offline once loaded, including its topic switch and release inspector. Downloading the complete trial file is a separate request. The build fingerprints thirteen public binaries. The worker verifies cached copies before reuse and can share downloads across simultaneous tabs where browser locks are available. The worker waits up to 1.2 seconds for optional downloads after the required files are ready. [Delayed helper tests](tests/helpers.py) hold ten separate requests open, inject stale files and verify that the question can still be answered or retried. Browser checks also cover blocked storage and missing snapshots.
 
 ```sh
 npm ci
@@ -176,6 +178,10 @@ python tests/arrivals.py --save .training/cold-visits.json
 The [sitemap](https://ymrohit.com/sitemap.xml) lists ten canonical pages, including the [public CV](https://ymrohit.com/cv/) and my [PyTorch Docathon contribution notes](https://ymrohit.com/work/docathon-2026/). The homepage and the script-free CV link to all eight studies. The [build](scripts/discovery.mjs) connects the pages to one author through JSON-LD and cites public sources. No visitor input, tracking code or remote model is needed to read them.
 
 The build checks the generated files. [The crawl test](tests/discovery.py) also checks the HTTP responses an actual reader receives. Cloudflare prepends its managed rules to [robots.txt](https://ymrohit.com/robots.txt). The source file permits OAI-SearchBot for search and keeps GPTBot blocked. A successful check verifies access and markup. Indexing and citations depend on the search service.
+
+The homepage uses the same JPEG portrait as my GitHub profile. The two OpenSceneSense articles identify the author, repository and Python package for each edition. The [Halo benchmark](https://ymrohit.com/work/halo/) separates the change in peak allocation from throughput and elapsed time.
+
+The Pages deployment includes the ownership file for [IndexNow](https://www.indexnow.org/documentation) when the repository has an INDEXNOW_KEY secret. URL submission is manual. The browser sends no notifications.
 
 ```sh
 python tests/discovery.py

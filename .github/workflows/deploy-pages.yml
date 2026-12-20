@@ -33,6 +33,15 @@ jobs:
       - name: Build site
         run: npm run build
 
+      - name: Include the IndexNow ownership file
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          if [[ -n "$INDEXNOW_KEY" ]]; then
+            [[ "$INDEXNOW_KEY" =~ ^[a-f0-9]{32}$ ]] || exit 1
+            printf '%s' "$INDEXNOW_KEY" > "dist/client/$INDEXNOW_KEY.txt"
+          fi
+
       - name: Configure Pages
         uses: actions/configure-pages@v6.0.0
 

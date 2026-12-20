@@ -13,7 +13,7 @@ const author = {
   "@type": "Person", "@id": home + "#rohit",
   name: profile.name, alternateName: profile.handle, url: home,
   jobTitle: "Applied AI Engineer",
-  image: home + "assets/rohit-avatar.png",
+  image: origin + profile.portrait,
   sameAs: [profile.githubUrl, profile.huggingFaceUrl, profile.linkedinUrl],
 };
 const person = { "@id": author["@id"] };
@@ -60,6 +60,7 @@ function head(template, page, article) {
     type: article ? "article" : url === home ? "profile" : "website",
     title: name, description, url, site_name: website.name, locale: "en_GB",
     image: author.image, "image:alt": author.name,
+    "image:type": "image/jpeg", "image:width": "460", "image:height": "460",
   };
   const tags = [
     "<title>" + escape(name) + "</title>",
@@ -69,6 +70,8 @@ function head(template, page, article) {
     ...(url === cv ? ['<link rel="alternate" type="application/pdf" href="' + origin + cvPdf + '" />'] : []),
     ...Object.entries(og).map(([key,value]) => '<meta property="og:' + key + '" content="' + escape(value) + '" />'),
     '<meta name="twitter:card" content="summary" />',
+    '<meta name="twitter:image" content="' + escape(author.image) + '" />',
+    '<meta name="twitter:image:alt" content="' + escape(author.name) + '" />',
     '<script type="application/ld+json">' + json + '</script>',
   ];
   const marker = /<title>[^<]*<\/title>/;
@@ -84,6 +87,10 @@ export function profileHead(template, standalone = false) {
     encoding: { "@type": "MediaObject", encodingFormat: "application/pdf", contentUrl: origin + cvPdf },
   } : {
     ...shared, "@type": "ProfilePage", url: home,
+    primaryImageOfPage: {
+      "@type": "ImageObject", url: author.image, contentUrl: author.image,
+      encodingFormat: "image/jpeg", caption: author.name,
+    },
     name: profile.name + " | Applied AI and GPU engineering",
     description: "Rohit Yelukati Mahendra is an applied AI engineer in Birmingham, UK. Explore his PyTorch Docathon win, GPU benchmarks and AI that runs in your browser.",
     hasPart: parts.map(({url,name}) => ({ "@type": "WebPage", "@id": url, url, name })),
@@ -99,7 +106,11 @@ export function studyHead(template, { item, headline, title = item.title, descri
   }, {
     "@type": "Article", "@id": id, url, headline, description,
     author: person, inLanguage: "en-GB", mainEntityOfPage: { "@id": url },
-    about: { "@type": "Thing", name: item.title, url: item.evidenceUrl || item.sourceUrl },
+    about: item.packageUrl ? {
+      "@type": "SoftwareSourceCode", name: item.title, author: person,
+      url: item.sourceUrl, codeRepository: item.sourceUrl,
+      programmingLanguage: "Python", sameAs: item.packageUrl,
+    } : { "@type": "Thing", name: item.title, url: item.evidenceUrl || item.sourceUrl },
     citation: links.map(link => ({ "@type": "CreativeWork", url: link.url, name: link.label })),
   });
 }

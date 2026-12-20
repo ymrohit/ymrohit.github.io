@@ -960,7 +960,7 @@ export function App() {
               const open=expanded===row.key;
               return <article key={row.id} className={"work-item"+(row===item?" current":"")} data-observe={row.key} data-evidence-id={row.id} id={row.id}>
                 <button type="button" className="work-row" data-passage="prose" onClick={e=>openProject(row.key,e.currentTarget)} aria-expanded={open}>
-                  <span><strong>{row.name}</strong><small>{row.result}</small><span className="read-arrow">{open?"−":"↗"}</span></span>
+                  <span><strong>{row.name}</strong>{" "}<small>{row.result}</small>{" "}<span className="read-arrow" aria-hidden="true">{open?"−":"↗"}</span></span>
                   {row.chart==="operators" && !open && <KernelPreview/>}
                   <span className="description">{row.description}</span>
                 </button>
@@ -1012,7 +1012,7 @@ export function App() {
         <h2 id="study-directory-title">Case studies</h2>
         <div>
           {selectedWork.map(id=>
-            <a key={id} href={"/work/"+id+"/"}>{byId(id).title}{id==="neurips" && " hackathon"} <span aria-hidden="true">→</span></a>)}
+            <a key={id} href={"/work/"+id+"/"}>{byId(id).title}{id==="neurips" && " hackathon"}{id==="halo" && " on Inkling-2-Mini"} <span aria-hidden="true">→</span></a>)}
         </div>
       </nav>
       <div className="links">

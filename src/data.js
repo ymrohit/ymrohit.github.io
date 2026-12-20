@@ -1,6 +1,7 @@
 export const profile = {
   name: "Rohit Yelukati Mahendra",
   handle: "ymrohit",
+  portrait: "/assets/rohit-yelukati-mahendra.jpg",
   tagline: "I build AI systems that prove their work.",
   descriptor: "PYTHON · AI SYSTEMS · OPEN SOURCE",
   summary:
@@ -130,6 +131,8 @@ export const evidence = [
     secondaryMetric: "MANAGED VISION",
     tags: ["multimodal", "python", "ai-systems"],
     sourceUrl: "https://github.com/ymrohit/openscenesense",
+    packageUrl: "https://pypi.org/project/openscenesense/",
+    relatedLinks: [{ label: "Frame selection code", url: "https://github.com/ymrohit/openscenesense/blob/v1.2.0.post1/openscenesense/frame_selectors.py" }],
     linkLabel: "Open repository",
     icon: "play",
     execution: {
@@ -149,6 +152,7 @@ export const evidence = [
     secondaryMetric: "LOCAL VISION",
     tags: ["multimodal", "local-ai", "python"],
     sourceUrl: "https://github.com/ymrohit/openscenesense-ollama",
+    packageUrl: "https://pypi.org/project/openscenesense-ollama/",
     linkLabel: "Open repository",
     icon: "terminal",
     execution: {

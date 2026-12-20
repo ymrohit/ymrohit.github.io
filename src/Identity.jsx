@@ -42,9 +42,9 @@ export function Identity({home}) {
     };
   },[]);
   return <header className="identity-nav">
-    <a className="person" href="#content" onClick={home}>
-      <img width="460" height="460" src="/assets/rohit-avatar.png" alt=""/>
-      <div><strong>Rohit Yelukati Mahendra</strong><small>Applied AI Engineer</small></div>
+    <a className="person" href="#content" onClick={home} aria-label={profile.name+" · Applied AI Engineer"}>
+      <img width="460" height="460" src={profile.portrait} alt={profile.name}/>
+      <div><strong>{profile.name}</strong><small>Applied AI Engineer</small></div>
     </a>
     <nav aria-label="Main">
       {sections.map(([id,label])=><a key={id} href={"#"+id} onClick={id==="content"?home:undefined}

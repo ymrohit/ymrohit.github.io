@@ -70,7 +70,8 @@ def measure(browser, target):
         assert paths.count("/v3/" + name) == 1, paths
     assert sum(p.endswith(".wasm") for p in paths) == 1
     assert sum(p.endswith(".woff2") for p in paths) > 0
-    assert "/assets/rohit-avatar.png" in paths
+    assert paths.count("/assets/rohit-yelukati-mahendra.jpg") == 1
+    assert "/assets/rohit-avatar.png" not in paths
     body = sum(f["bytes"] for f in files)
     transferred = sum(f["encoded"] + f["headers"] for f in files)
     ctx.on("request", lambda req: later.append(req.url))
